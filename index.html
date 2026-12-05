@@ -215,6 +215,9 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 .rail article ul{margin:0 0 1em;padding-left:1.1em}
 .rail article li{margin-bottom:6px}
 .rail article b{font-weight:600}
+.rail .memo{margin-top:18px;padding:12px 0 0 14px;border-left:1px solid var(--rule);font-size:14px;line-height:1.75;color:var(--sub)}
+.rail .memo .mono{display:block;font-size:11.5px;margin-bottom:6px;color:var(--sub)}
+.rail .memo p{margin:0}
 .rail .back{all:unset;cursor:pointer;color:var(--sub);margin-top:14px;display:inline-block;padding:6px 0}
 .rail .back:hover{color:var(--ivory)}
 .cmp{width:100%;border-collapse:collapse;margin:4px 0 1.2em;font-size:14px}
@@ -395,6 +398,63 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 .lnk span{color:var(--sub);font-size:15px}
 .lnk i{font-style:normal;text-align:right;font-size:20px}
 @media(max-width:700px){.lnk a{grid-template-columns:minmax(0,1fr) 2em}.lnk span{grid-column:1}}
+
+/* notes (shared with statement) */
+.stw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,0fr);column-gap:0;align-items:start;transition:grid-template-columns .55s cubic-bezier(.3,.7,.2,1),column-gap .55s cubic-bezier(.3,.7,.2,1)}
+.st.open .stw{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);column-gap:clamp(28px,4vw,64px)}
+.rail{overflow:hidden}
+.rail-in{width:max(100%,340px)}
+.st .tr{max-width:none}
+.anno{all:unset;cursor:pointer;border-bottom:1px dashed color-mix(in srgb,var(--ivory) 55%,transparent);padding-bottom:1px;transition:background .15s}
+.anno::after{content:attr(data-k);font-family:"IBM Plex Mono",monospace;font-size:.6em;vertical-align:super;margin-left:2px;color:var(--sub)}
+.anno:hover,.anno:focus-visible,.anno.on{background:color-mix(in srgb,var(--ivory) 12%,transparent);border-bottom:1px solid var(--ivory)}
+.anno:focus-visible{outline:1px solid var(--ivory);outline-offset:2px}
+.rail{position:sticky;top:72px;align-self:start;opacity:0;visibility:hidden;transform:translateX(18px);transition:opacity .45s ease,transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s linear .45s}
+.st.open .rail{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s}
+#rail-body.swap{animation:swap .35s ease}
+@keyframes swap{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.rail-in{max-height:calc(100svh - 96px);overflow:auto;border-top:1px solid var(--ivory);padding-top:14px;padding-right:6px}
+.rail-h{display:flex;justify-content:space-between;align-items:center;color:var(--sub);margin-bottom:16px}
+.rail-x{display:inline-block;background:none;border:1px solid var(--rule);color:var(--ivory);font:inherit;padding:6px 12px;cursor:pointer;min-height:36px}
+.rail-list{list-style:none;margin:0;padding:0}
+.rail-list li{border-bottom:1px solid var(--rule)}
+.rail-list button{all:unset;cursor:pointer;display:grid;grid-template-columns:2em minmax(0,1fr);gap:8px;width:100%;padding:11px 0;font-family:"Hahmlet",serif;font-size:17px}
+.rail-list button span{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--sub);padding-top:4px}
+.rail-list button:hover,.rail-list button:focus-visible{color:#fff}
+.rail article{font-size:15px;line-height:1.8}
+.rail article h3{font-family:"Hahmlet",serif;font-weight:300;font-size:23px;line-height:1.3;margin:0 0 14px}
+.rail article h4{font-family:"Hahmlet",serif;font-weight:400;font-size:17px;margin:22px 0 8px;padding-top:14px;border-top:1px solid var(--rule)}
+.rail article ul{margin:0 0 1em;padding-left:1.1em}
+.rail article li{margin-bottom:6px}
+.rail article b{font-weight:600}
+.rail .memo{margin-top:18px;padding:12px 0 0 14px;border-left:1px solid var(--rule);font-size:14px;line-height:1.75;color:var(--sub)}
+.rail .memo .mono{display:block;font-size:11.5px;margin-bottom:6px;color:var(--sub)}
+.rail .memo p{margin:0}
+.rail .back{all:unset;cursor:pointer;color:var(--sub);margin-top:14px;display:inline-block;padding:6px 0}
+.rail .back:hover{color:var(--ivory)}
+.cmp{width:100%;border-collapse:collapse;margin:4px 0 1.2em;font-size:14px}
+.cmp th,.cmp td{text-align:left;padding:8px 8px 8px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.cmp th{color:var(--sub);font-weight:400}
+.loop{margin:0 0 16px;background:#0a131c}
+.dfig3{margin:0 0 14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.dstep .dsvg{background:#0a131c;padding:6px 0}
+.dstep svg{display:block;width:100%;height:auto}
+.dstep .mono{display:block;color:var(--sub);margin-top:8px}
+.dstep b{font-family:"Hahmlet",serif;font-weight:400;font-size:16px}
+.dstep:last-child .dsvg{outline:1px solid var(--ivory);outline-offset:-1px}
+.dlist{border-bottom:1px solid var(--rule);padding-bottom:14px!important;margin-bottom:16px!important}
+.loop svg{display:block;width:100%;height:auto}
+@media(max-width:900px){
+.stw{grid-template-columns:minmax(0,1fr)}
+.rail,.st.open .rail{opacity:1;visibility:visible;transition:transform .3s cubic-bezier(.2,.7,.2,1);position:fixed;left:0;right:0;bottom:0;top:auto;z-index:20;background:var(--char);border-top:1px solid var(--ivory);box-shadow:0 -12px 30px rgba(0,0,0,.45);transform:translateY(105%);transition:transform .25s}
+.st.open .rail{transform:none}
+.stw,.st.open .stw{grid-template-columns:minmax(0,1fr);column-gap:0;transition:none}
+.rail{overflow:visible}
+.rail-in{width:auto}
+.rail-in{max-height:68svh;border-top:0;padding:14px max(4vw,16px) 24px}
+}
+
+.st .desc{max-width:none}
 </style>
 <header class="hd pg mono">
 <a class="mark" href="#home" style="text-transform:none;letter-spacing:0">관람 기록</a>
@@ -433,14 +493,14 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 </div>
 </section>
 
-<section class="rsc pg">
+<section class="rsc pg st">
 <header><h2>Work</h2><span class="ko">작품 설명</span></header>
-<div class="body desc">
+<div class="body stw"><div class="desc" id="trtext">
 <p class="tag">변화의 조건은 그 자체로 변화를 통해 형성된다.</p>
 <p class="media mono">매체 · 인공생명 시뮬레이션, AI 에이전트들의 집단 심의, 벽면과 바닥의 영상, 공간 음향</p>
-<p>하나의 세포에서 서로 다른 형태와 관계가 생겨난다. 세포들은 주변의 자원과 다른 세포들에 반응하여 움직이며, 자원을 섭취하고, 증식하고, 죽는다. 유전과 변이가 축적되면서 뚜렷한 계통들이 나타난다. 자원장 또한 그 자체의 규칙에 따라 변화하며, 어느 쪽도 세계 전체를 조직한다는 공통의 목적을 갖고 있지 않다.</p>
+<p>하나의 세포에서 서로 다른 형태와 관계가 생겨난다. 세포들은 주변의 자원과 다른 세포들에 반응하여 움직이며, 자원을 섭취하고, 증식하고, 죽는다. <button type="button" class="anno" data-n="cell">유전과 변이가 축적되면서 뚜렷한 계통들이 나타난다</button>. <button type="button" class="anno" data-n="field">자원장</button> 또한 그 자체의 규칙에 따라 변화하며, 어느 쪽도 세계 전체를 조직한다는 공통의 목적을 갖고 있지 않다.</p>
 <p>완전히 통제할 수 없는 이 세계 위에, 작품은 AI 에이전트들로 이루어진 조직이 내리는 자원 배분 결정을 덧씌운다. 서로 다른 입장에서 나온 제안과 비판을 거쳐 선택된 방침들은 각 위치의 자원 조건에 작용한다.</p>
-<p>그러한 의도와는 별개로, 세포 집단은 변화된 환경에 반응하여 예기치 못한 형태와 분포와 관계를 만들어낸다. 이러한 전개는 다시 다음 결정의 재료가 되고, 새로운 방침들이 또다시 자원 조건에 작용한다.</p>
+<p>그러한 의도와는 별개로, 세포 집단은 변화된 환경에 반응하여 <button type="button" class="anno" data-n="gap">예기치 못한 형태와 분포와 관계</button>를 만들어낸다. <button type="button" class="anno" data-n="loop">이러한 전개는 다시 다음 결정의 재료가 되고</button>, 새로운 방침들이 또다시 자원 조건에 작용한다.</p>
 <p>세포 집단의 활동, 자원장의 변동, 그리고 조직의 결정은 서로의 조건을 끊임없이 바꾸어 가며, 누구도 전체를 설계하지 않은 하나의 복잡한 시스템을 점차 형성해 간다.</p>
 <h3>Technology &amp; System<small>기술과 시스템</small></h3>
 <p>15개의 AI 에이전트는 세포 집단과 자원장의 상태를 관찰하고, 과거의 결정과 그 뒤에 이어진 전개를 함께 살피며 다음 자원 배분을 검토한다.</p>
@@ -448,11 +508,17 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <p>다른 4개의 에이전트는 다음을 검토한다. 세포가 제안된 위치에 도달할 수 있는지, 제안이 자원 조건과 물리적 조건에 부합하는지, 세포 집단에 어떤 영향을 미칠 수 있는지, 그리고 같은 위치나 지나치게 안전한 선택지에 치우쳐 있지 않은지.</p>
 <p>또 다른 2개의 에이전트는 각각, 제안이 세포 집단의 활동을 뒷받침하는 조건을 제공하는지, 그리고 그 개입이 형태와 관계에 어떤 종류의 변화를 낳을 수 있는지를 평가한다.</p>
 <p>마지막 에이전트는 논의를 검토하고 배분 방침을 선택한다. 모든 제안을 평균 낼 필요는 없다.</p>
-<p>선택된 방침은 자원 용량과 재생 능력을 조정하는 두 개의 가중치 맵(Weight Map) 형태를 띠며, 최대 다섯 개의 국지적 거점을 통해 자원 조건에 작용한다. 원래의 자원장에서 출발하여, 용량과 재생 능력의 증가와 감소가 전체적으로 균형을 이루도록 조정이 이루어진다. 제안들은 또한 자원 및 공간 제약 조건에 비추어 점검된다.</p>
+<p>선택된 방침은 자원 용량과 재생 능력을 조정하는 <button type="button" class="anno" data-n="wmap">두 개의 가중치 맵(Weight Map)</button> 형태를 띠며, <button type="button" class="anno" data-n="anchor">최대 다섯 개의 국지적 거점</button>을 통해 자원 조건에 작용한다. 원래의 자원장에서 출발하여, 용량과 재생 능력의 증가와 감소가 전체적으로 균형을 이루도록 조정이 이루어진다. 제안들은 또한 자원 및 공간 제약 조건에 비추어 점검된다.</p>
 <p>세포의 이동, 섭취, 증식, 변이, 죽음은 자원장의 변동과 함께 각자의 규칙에 따라 계속된다. 그 결과로 나타난 전개는 일정한 간격으로 관찰에 다시 반영된다.</p>
-<p>영상은 세포 집단의 형태와 분포, 내려진 결정, 그리고 세계의 반응을 보여준다. 소리는 세포 집단의 활동을 변환하여 생성된다.</p>
-<p>선택된 제안, 그것이 선택된 이유, 그리고 뒤따르는 변화는 기록되어 다음 결정으로 이어진다. 시스템은 조직의 판단과 실제로 전개되는 상황을 비교함으로써 배분 방침을 계속 갱신한다.</p>
+<p><button type="button" class="anno" data-n="av">영상은 세포 집단의 형태와 분포, 내려진 결정, 그리고 세계의 반응을 보여준다</button>. 소리는 세포 집단의 활동을 변환하여 생성된다.</p>
+<p>선택된 제안, 그것이 선택된 이유, 그리고 뒤따르는 변화는 <button type="button" class="anno" data-n="loop">기록되어 다음 결정으로 이어진다</button>. 시스템은 조직의 판단과 실제로 전개되는 상황을 비교함으로써 배분 방침을 계속 갱신한다.</p>
 <p class="mono" style="color:var(--sub);margin-top:32px">출처 · 『真鍋大度個展「關係時態」展覽手冊』 영문판 8–9쪽, 타이중시립미술관</p>
+</div>
+<aside class="rail" id="rail" aria-live="polite">
+<div class="rail-in">
+<div class="rail-h mono"><span id="rail-t">해석 노트</span><button type="button" class="rail-x" id="rail-x" aria-label="닫기">닫기</button></div>
+<div id="rail-body"></div>
+</div></aside>
 </div>
 </section>
 
@@ -476,6 +542,20 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 </section>
 </template>
 
+<template id="notes-manabe-room-a">
+<article data-n="field"><h3>자원장</h3><p>세포들이 살아가는 바탕이 되는 자원의 분포다. 위치마다 자원의 용량과 재생 능력이 다르다. 자원장은 세포와 별개로 자기 규칙에 따라 변해 간다. 세포 집단도 자원장도 세계 전체를 조직하려는 목적을 갖고 있지 않다.</p></article>
+<article data-n="cell"><h3>세포와 계통</h3><p>세계는 하나의 세포에서 시작된다. 세포들은 주변의 자원과 다른 세포에 반응해 움직이고, 자원을 섭취하고, 증식하고, 죽는다. 유전과 변이가 쌓여 가면서 서로 구별되는 계통들이 생겨난다.</p></article>
+<article data-n="wmap"><h3>가중치 맵</h3><p>선택된 방침은 두 장의 가중치 맵이 된다. 한 장은 자원의 용량을, 다른 한 장은 재생 능력을 조정한다. 조정은 원래의 자원장에서 출발하며, 늘어나는 곳과 줄어드는 곳이 전체적으로 균형을 이루도록 맞춰진다. 제안은 자원과 공간의 제약 조건에 비추어서도 점검된다.</p>
+<div class="memo"><span class="mono">작가 사이트 · 시뮬레이션과 15개 역할의 의회</span><p>작가 사이트의 의회 기록 자료에는 보정 맵 그림이 실려 있다. 이 그림은 기록된 조정의 세기를 보여 주는 것으로, 자원 자체가 어떻게 분포하는지와는 다르다.</p></div></article>
+<article data-n="anchor"><h3>국지적 거점</h3><p>가중치 맵은 최대 다섯 곳의 국지적 거점을 통해 자원 조건에 작용한다.</p></article>
+<article data-n="gap"><h3>결정과 세계의 어긋남</h3><p>결정이 자원 조건을 바꾸어도 세포 집단은 그 의도와 별개로 움직인다. 세포들은 바뀐 환경에 반응해 예기치 못한 형태와 분포와 관계를 만들어 낸다.</p>
+<div class="memo"><span class="mono">작가 사이트 · ROOM A LAB</span><p>세계 7500011에서 최종 결정 에이전트는 다음 관찰 시점의 개체 수를 11,550~12,200으로 예측했다. 실제로 기록된 개체 수는 4,103이었다. 작가는 이 차이를 다음 실험의 출발점으로 삼는다. 같은 초기 상태와 같은 난수 시드에서 출발해, 채택된 맵을 적용한 세계와 자원 맵을 바꾸지 않은 세계를 나란히 진행하고 개체 수의 변화를 비교하려 한다(해당 비교는 진행 전).</p></div></article>
+<article data-n="loop"><h3>순환</h3><p>선택된 제안, 그 제안이 선택된 이유, 그 뒤에 일어난 변화는 기록되어 다음 결정의 재료가 된다. 시스템은 조직의 판단과 실제로 펼쳐진 상황을 비교하며 배분 방침을 계속 고쳐 간다. 세포 집단의 활동과 자원장의 변동과 조직의 결정은 서로의 조건을 끊임없이 바꾸어 간다. 그렇게 누구도 전체를 설계하지 않은 하나의 복잡한 시스템이 만들어진다.</p></article>
+<article data-n="av"><h3>영상과 소리</h3><p>영상은 세포 집단의 형태와 분포, 내려진 결정, 그리고 세계의 반응을 보여 준다. 소리는 세포 집단의 활동을 변환해 만들어진다.</p>
+<div class="memo"><span class="mono">작가 사이트 · ROOM A, TIME SCALES</span><p>전시장에서는 미리 계산해 만들어 둔 인공생명의 영상과 소리를 상영한다. 화면 속 AI의 대화는 약 20초에 한 번씩 발언이 이어지는 속도로 진행된다. 개체가 태어나고 죽는 일은 1/60초 단위의 한 컷 한 컷으로 진행된다.</p></div>
+<div class="memo"><span class="mono">작가 사이트 · ROOM A, NIGHTS</span><p>전시가 끝난 밤마다 전시장의 컴퓨터가 새로운 인공생명의 세계를 하나 만들고, 그 소리와 영상을 만든다. 제작 과정에서는 AI가 완성된 세계를 돌아보고 다음 세계의 생성 조건을 제안한다. NIGHTS는 이 제작의 기록이다. 전날 밤 만든 세계를 실제 상영에 더하는 방식은 아직 전시장 밖에서 시험 중이다.</p></div>
+<div class="memo"><span class="mono">작가 사이트 · SPATIAL AUDIO</span><p>소리는 개체가 태어난 자리에서 울리고, 거리에 따라 여러 스피커로 나뉘어 퍼진다. 전시실 A에는 스피커 23대와 16개 채널이 쓰였다.</p></div></article>
+</template>
 <template id="notes-manabe-relational-time">
 <article data-n="synes"><h3>공감각과 인공 공감각</h3>
 <p>공감각은 노래를 들으면 색이 보이는 것처럼, 한 감각이 자극을 받을 때 다른 감각까지 저절로 반응하는 현상이다. 뇌 안에서 의도와 상관없이 일어난다.</p>
@@ -634,7 +714,7 @@ function fitTitle(){
 function route(){
   const slug=location.hash.slice(1);
   const SUB={'manabe-room-a':'「생성의 조건」 전시실 A'};
-  if(SUB[slug]){view.replaceChildren(document.getElementById('sub-'+slug).content.cloneNode(true));document.body.className='dark';document.title=SUB[slug];onHome=false;window.scrollTo(0,0);return}
+  if(SUB[slug]){view.replaceChildren(document.getElementById('sub-'+slug).content.cloneNode(true));document.body.className='dark';document.title=SUB[slug];onHome=false;setupNotes(slug);window.scrollTo(0,0);return}
   const rec=RECORDS.find(r=>r.slug===slug);
   if(!rec&&slug==='records'&&onHome){document.getElementById('records').scrollIntoView({behavior:'smooth'});return}
   view.replaceChildren(document.getElementById(rec?'rec-'+rec.slug:'tpl-home').content.cloneNode(true));
