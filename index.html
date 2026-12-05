@@ -353,6 +353,15 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 @media(max-width:820px){.ra-h h1,.ra-h dl{grid-column:1/13}}
 .rsc{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px 16px;padding-block:clamp(44px,6vw,88px);border-top:1px solid var(--rule)}
 .rsc>header{grid-column:1/4}
+.onl>.onl-l{grid-column:1/5}.onl>.onl-r{grid-column:5/13}
+.onl .onl-l header{margin-bottom:28px}
+.onl .lnk a{grid-template-columns:minmax(0,1fr) 1.4em;gap:6px 12px;padding:16px 10px 16px 0}
+.onl .lnk b{font-size:18px}.onl .lnk span{grid-column:1;font-size:13.5px;line-height:1.6}
+.onl .lnk i{grid-row:1;grid-column:2;font-size:16px}
+.onl .lnk li.on a{padding-left:10px}
+.onl .emb{position:sticky;top:16px;margin:0}
+.onl .emb iframe{height:calc(100vh - 80px);min-height:520px}
+@media(max-width:900px){.onl>.onl-l,.onl>.onl-r{grid-column:1/13}.onl .onl-r{order:-1}.onl .emb{position:static}.onl .emb iframe{height:70vh}.onl .onl-l header{order:-2}}
 .rsc>header h2{font-family:"Instrument Serif",serif;font-style:italic;font-size:clamp(32px,3.6vw,48px);line-height:1;text-transform:uppercase}
 .rsc>header .ko{display:block;font-family:"Hahmlet",serif;font-size:17px;color:var(--sub);margin-top:10px}
 .rsc>.body{grid-column:4/13}
@@ -447,10 +456,9 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 </div>
 </section>
 
-<section class="rsc pg" style="padding-bottom:clamp(56px,8vw,112px)">
+<section class="rsc onl pg" style="padding-bottom:clamp(56px,8vw,112px)">
+<div class="onl-l">
 <header><h2>Online</h2><span class="ko">작가 사이트</span></header>
-<div class="body">
-<div class="emb"><div class="emb-bar mono"><span id="embt">ROOM A</span><a id="embo" href="https://projects.daito.ws/relational-time/rooms/room-a/?lang=en" target="_blank" rel="noopener">새 창에서 열기 ↗</a></div><iframe id="embf" title="작가 사이트" loading="lazy" allow="autoplay; fullscreen" src="https://projects.daito.ws/relational-time/rooms/room-a/?lang=en"></iframe></div>
 <ul class="lnk">
 <li class="on"><a href="https://projects.daito.ws/relational-time/rooms/room-a/"><b>ROOM A</b><span>인공생명과 AI의 대화. 인공 개체가 태어나고, 움직이고, 세대를 거듭하는 세계. 그 변화를 벽과 바닥에 펼쳐지는 영상과 공간의 소리로 체험한다.</span><i aria-hidden="true">↗</i></a></li>
 <li><a href="https://projects.daito.ws/relational-time/rooms/room-a-history/"><b>NIGHTS</b><span>전시가 끝난 밤마다 전시장의 컴퓨터가 인공생명의 세계를 하나 새로 만들어 내고, 그 소리와 영상을 만든다. 여기에는 각 세계에서 개체가 가장 많았던 순간의 화면과, 시작부터 끝까지의 기록 요약이 하룻밤에 하나씩 쌓인다. NIGHTS는 제작의 기록이다.</span><i aria-hidden="true">↗</i></a></li>
@@ -460,7 +468,10 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <li><a href="https://projects.daito.ws/relational-time/time-scales/"><b>TIME SCALES</b><span>시간의 창을 1컷(1/60초)부터 14일까지 넓혀 가며, Room A·B·C가 각각 새기는 시간을 1분 동안 보는 웹 작품이다.</span><i aria-hidden="true">↗</i></a></li>
 <li><a href="https://projects.daito.ws/relational-time/spatial-audio/?room=a"><b>SPATIAL AUDIO</b><span>세 개의 방, 71대의 스피커와 57개의 채널. 각 방의 소리와 그 위치의 관계를 바이노럴 음성과 3D로 따라간다. Room A에서는 탄생한 장소에서 소리가 나고, 거리에 따라 스피커로 나뉜다. 23대·16채널로 270초의 세계를 따라간다.</span><i aria-hidden="true">↗</i></a></li>
 </ul>
-<p class="mono" style="color:var(--sub);margin-top:32px">출처 · projects.daito.ws 각 페이지 일본어 원문</p>
+<p class="mono" style="color:var(--sub);margin-top:24px;font-size:12px">출처 · projects.daito.ws 각 페이지 일본어 원문</p>
+</div>
+<div class="onl-r">
+<div class="emb"><div class="emb-bar mono"><span id="embt">ROOM A</span><a id="embo" href="https://projects.daito.ws/relational-time/rooms/room-a/?lang=en" target="_blank" rel="noopener">새 창에서 열기 ↗</a></div><iframe id="embf" title="작가 사이트" loading="lazy" allow="autoplay; fullscreen" src="https://projects.daito.ws/relational-time/rooms/room-a/?lang=en"></iframe></div>
 </div>
 </section>
 </template>
