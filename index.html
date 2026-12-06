@@ -654,7 +654,8 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 }
 
 .st .desc{max-width:none}
-.galb figure.wide{grid-column:1/-1}
+.galb{grid-template-columns:minmax(0,1.78fr) minmax(0,1fr)}
+@media(max-width:700px){.galb{grid-template-columns:minmax(0,1fr)}}
 .vidb{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px 14px}
 .vidb figure{margin:0}
 .vidb figure.wide{grid-column:1/-1}
@@ -684,9 +685,8 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <section class="rsc pg">
 <header><h2>Photos</h2><span class="ko">현장 사진</span></header>
 <div class="body gal galb">
-<figure class="wide"><img src="b/IMG_6116.jpg" alt="전시실 B 전경. 길게 이어진 벽면에 영상이 투사되어 있고 관람객 몇 명이 서 있다." loading="lazy" width="2000" height="1500"><figcaption class="mono">사진 1 · 전경</figcaption></figure>
+<figure><img src="b/IMG_6116.jpg" alt="전시실 B 전경. 길게 이어진 벽면에 영상이 투사되어 있고 관람객 몇 명이 서 있다." loading="lazy" width="2000" height="1500"><figcaption class="mono">사진 1 · 전경</figcaption></figure>
 <figure><img src="b/IMG_6117.jpg" alt="전시실 B 전경을 세로로 찍은 사진." loading="lazy" width="1500" height="2000"><figcaption class="mono">사진 2 · 전경</figcaption></figure>
-<figure><img src="b/IMG_6119.jpg" alt="전시실 B 바닥의 흰 기둥과 그 양옆의 검은 스탠드." loading="lazy" width="1500" height="2000"><figcaption class="mono">사진 3 · 기둥 주변</figcaption></figure>
 </div>
 </section>
 
