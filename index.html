@@ -313,7 +313,7 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <div class="body rooms">
 <div class="room"><span class="mono" style="color:var(--sub)">전시실</span><span class="l">A</span><h3>세포와 자원의 인공 생태</h3><p>AI 에이전트들이 심의하고 판단해 환경 조건을 바꾼다. 세포는 명령을 받지 않고 환경의 변화에만 반응한다.</p><p class="me"><span class="mono">사람의 위치</span>개입하지 않고 바라본다.</p><a class="more mono" href="#manabe-room-a">전시실 A 기록 보기 ↗</a></div>
 <div class="room"><span class="mono" style="color:var(--sub)">전시실</span><span class="l">B</span><h3>관람객이 들어가는 생태</h3><p>사람의 움직임이 생태의 흐름을 교란하고, AI 에이전트 무리가 이에 맞춰 조건을 조정한다. 변화는 즉시, 혹은 시스템 기억에 가라앉았다가 나중에 드러난다.</p><p class="me"><span class="mono">사람의 위치</span>들어가서 영향을 준다. 그 결과를 다음 날 다른 관람객이 볼 수도 있다.</p><a class="more mono" href="#manabe-room-b">전시실 B 기록 보기 ↗</a></div>
-<div class="room"><span class="mono" style="color:var(--sub)">전시실</span><span class="l">C</span><h3>분산형 사운드 필드</h3><p>관람객의 움직임이 초파리 신경 연결체를 바탕으로 만든 신경계를 자극하고, 뉴런 활동이 소리로 공간에 돌아온다. 실시간 인터페이스가 작동 상태를 보여준다.</p><p class="me"><span class="mono">사람의 위치</span>내 움직임이 소리로 되돌아오는 것을 겪는다.</p></div>
+<div class="room"><span class="mono" style="color:var(--sub)">전시실</span><span class="l">C</span><h3>분산형 사운드 필드</h3><p>관람객의 움직임이 초파리 신경 연결체를 바탕으로 만든 신경계를 자극하고, 뉴런 활동이 소리로 공간에 돌아온다. 실시간 인터페이스가 작동 상태를 보여준다.</p><p class="me"><span class="mono">사람의 위치</span>내 움직임이 소리로 되돌아오는 것을 겪는다.</p><a class="more mono" href="#manabe-room-c">전시실 C 기록 보기 ↗</a></div>
 </div>
 </section>
 
@@ -803,6 +803,239 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 </div>
 </section>
 </template>
+<template id="sub-manabe-room-c">
+<style>
+.ra-h{padding-block:clamp(28px,5vw,64px) clamp(28px,4vw,48px)}
+.ra-h .en{font-family:"Noto Serif Display","Noto Serif",serif;font-weight:400;font-size:clamp(44px,7vw,120px);line-height:1;letter-spacing:-.01em;text-transform:uppercase;margin:0}
+.ra-h .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;margin-top:clamp(24px,4vw,44px);border-top:1px solid var(--rule);padding-top:18px}
+.ra-h h1{grid-column:1/8;font-family:"Hahmlet",serif;font-weight:300;font-size:clamp(26px,3.2vw,40px);line-height:1.25;letter-spacing:-.03em}
+.ra-h h1 small{display:block;font-size:.5em;color:var(--sub);margin-top:12px;letter-spacing:-.01em}
+.ra-h dl{grid-column:9/13;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 18px;margin:0}
+.ra-h dt{color:var(--sub)}
+.ra-h dd{margin:0;text-transform:none;letter-spacing:0;font-family:"Pretendard",sans-serif;font-size:14px}
+@media(max-width:820px){.ra-h h1,.ra-h dl{grid-column:1/13}}
+.rsc{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px 16px;padding-block:clamp(44px,6vw,88px);border-top:1px solid var(--rule)}
+.rsc>header{grid-column:1/4}
+.onl>.onl-l{grid-column:1/5}.onl>.onl-r{grid-column:5/13}
+.onl .onl-l header{margin-bottom:28px}
+.onl .lnk a{grid-template-columns:minmax(0,1fr) 1.4em;gap:6px 12px;padding:16px 10px 16px 0}
+.onl .lnk b{font-size:18px}.onl .lnk span{grid-column:1;font-size:13.5px;line-height:1.6}
+.onl .lnk i{grid-row:1;grid-column:2;font-size:16px}
+.onl .lnk li.on a{padding-left:10px}
+.onl .emb{position:sticky;top:16px;margin:0}
+.onl .emb iframe{height:calc(100vh - 80px);min-height:520px}
+@media(max-width:900px){.onl>.onl-l,.onl>.onl-r{grid-column:1/13}.onl .onl-r{order:-1}.onl .emb{position:static}.onl .emb iframe{height:70vh}.onl .onl-l header{order:-2}}
+.rsc>header h2{font-family:"Instrument Serif",serif;font-style:italic;font-size:clamp(32px,3.6vw,48px);line-height:1;text-transform:uppercase}
+.rsc>header .ko{display:block;font-family:"Hahmlet",serif;font-size:17px;color:var(--sub);margin-top:10px}
+.rsc>.body{grid-column:4/13}
+@media(max-width:900px){.rsc>header,.rsc>.body{grid-column:1/13}}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.gal figure{margin:0;display:flex;flex-direction:column;min-height:0}
+.gal figure.tall{grid-row:span 2}
+.gal img{display:block;width:100%;height:auto}
+.gal figure.tall img{flex:1;min-height:0;height:0;object-fit:cover}
+.gal figcaption,.vid figcaption{color:var(--sub);padding-top:8px}
+.vid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}
+.vid figure{margin:0}
+.vid video{display:block;width:100%;aspect-ratio:16/9;background:#05090d}
+@media(max-width:700px){.gal,.vid{grid-template-columns:minmax(0,1fr)}.gal figure.tall{grid-row:auto}.gal figure.tall img{height:auto;flex:none}}
+.desc{font-size:17px;line-height:2.05}
+.desc p{margin:0 0 1.3em}
+.desc .tag{font-family:"Hahmlet",serif;font-size:20px;line-height:1.6;margin-bottom:.6em}
+.desc .media{color:var(--sub);font-size:15px;border-bottom:1px solid var(--rule);padding-bottom:18px;margin-bottom:28px}
+.desc h3{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:28px;text-transform:uppercase;margin:44px 0 6px}
+.desc h3 small{display:block;font-family:"Hahmlet",serif;font-style:normal;font-size:16px;text-transform:none;color:var(--sub);margin-top:6px}
+.emb{border:1px solid var(--rule);margin-bottom:28px;background:#0a121a}
+.emb-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 14px;border-bottom:1px solid var(--rule);font-size:13px}
+.emb-bar a{color:var(--sub);text-decoration:none}.emb-bar a:hover{color:var(--ivory)}
+.emb iframe{display:block;width:100%;height:min(78vh,820px);border:0;background:#000}
+.lnk li.on a{background:#ffffff0d}.lnk li.on b{text-decoration:underline;text-underline-offset:5px}
+.lnk{list-style:none;margin:0;padding:0;border-top:1px solid var(--ivory)}
+.lnk li{border-bottom:1px solid var(--rule)}
+.lnk a{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 2em;gap:6px 24px;padding:18px 0;text-decoration:none;color:inherit;align-items:baseline}
+.lnk a:hover{background:#ffffff08}
+.lnk b{font-family:"Hahmlet",serif;font-weight:400;font-size:19px}
+.lnk span{color:var(--sub);font-size:15px}
+.lnk i{font-style:normal;text-align:right;font-size:20px}
+@media(max-width:700px){.lnk a{grid-template-columns:minmax(0,1fr) 2em}.lnk span{grid-column:1}}
+
+/* notes (shared with statement) */
+.stw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,0fr);column-gap:0;align-items:start;transition:grid-template-columns .55s cubic-bezier(.3,.7,.2,1),column-gap .55s cubic-bezier(.3,.7,.2,1)}
+.st.open .stw{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);column-gap:clamp(28px,4vw,64px)}
+.rail{overflow:hidden}
+.rail-in{width:max(100%,340px)}
+.st .tr{max-width:none}
+.anno{all:unset;cursor:pointer;border-bottom:1px dashed color-mix(in srgb,var(--ivory) 55%,transparent);padding-bottom:1px;transition:background .15s}
+.anno::after{content:attr(data-k);font-family:"IBM Plex Mono",monospace;font-size:.6em;vertical-align:super;margin-left:2px;color:var(--sub)}
+.anno:hover,.anno:focus-visible,.anno.on{background:color-mix(in srgb,var(--ivory) 12%,transparent);border-bottom:1px solid var(--ivory)}
+.anno:focus-visible{outline:1px solid var(--ivory);outline-offset:2px}
+.rail{position:sticky;top:72px;align-self:start;opacity:0;visibility:hidden;transform:translateX(18px);transition:opacity .45s ease,transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s linear .45s}
+.st.open .rail{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s}
+#rail-body.swap{animation:swap .35s ease}
+@keyframes swap{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.rail-in{max-height:calc(100svh - 96px);overflow:auto;border-top:1px solid var(--ivory);padding-top:14px;padding-right:6px}
+.rail-h{display:flex;justify-content:space-between;align-items:center;color:var(--sub);margin-bottom:16px}
+.rail-x{display:inline-block;background:none;border:1px solid var(--rule);color:var(--ivory);font:inherit;padding:6px 12px;cursor:pointer;min-height:36px}
+.rail-list{list-style:none;margin:0;padding:0}
+.rail-list li{border-bottom:1px solid var(--rule)}
+.rail-list button{all:unset;cursor:pointer;display:grid;grid-template-columns:2em minmax(0,1fr);gap:8px;width:100%;padding:11px 0;font-family:"Hahmlet",serif;font-size:17px}
+.rail-list button span{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--sub);padding-top:4px}
+.rail-list button:hover,.rail-list button:focus-visible{color:#fff}
+.rail article{font-size:15px;line-height:1.8}
+.rail article h3{font-family:"Hahmlet",serif;font-weight:300;font-size:23px;line-height:1.3;margin:0 0 14px}
+.rail article h4{font-family:"Hahmlet",serif;font-weight:400;font-size:17px;margin:22px 0 8px;padding-top:14px;border-top:1px solid var(--rule)}
+.rail article ul{margin:0 0 1em;padding-left:1.1em}
+.rail article li{margin-bottom:6px}
+.rail article b{font-weight:600}
+.rail .memo{margin-top:18px;padding:12px 0 0 14px;border-left:1px solid var(--rule);font-size:14px;line-height:1.75;color:var(--sub)}
+.rail .memo .mono{display:block;font-size:11.5px;margin-bottom:6px;color:var(--sub)}
+.rail .memo p{margin:0}
+.rail .back{all:unset;cursor:pointer;color:var(--sub);margin-top:14px;display:inline-block;padding:6px 0}
+.rail .back:hover{color:var(--ivory)}
+.cmp{width:100%;border-collapse:collapse;margin:4px 0 1.2em;font-size:14px}
+.cmp th,.cmp td{text-align:left;padding:8px 8px 8px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.cmp th{color:var(--sub);font-weight:400}
+.loop{margin:0 0 16px;background:#0a131c}
+.dfig3{margin:0 0 14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.dstep .dsvg{background:#0a131c;padding:6px 0}
+.dstep svg{display:block;width:100%;height:auto}
+.dstep .mono{display:block;color:var(--sub);margin-top:8px}
+.dstep b{font-family:"Hahmlet",serif;font-weight:400;font-size:16px}
+.dstep:last-child .dsvg{outline:1px solid var(--ivory);outline-offset:-1px}
+.dlist{border-bottom:1px solid var(--rule);padding-bottom:14px!important;margin-bottom:16px!important}
+.loop svg{display:block;width:100%;height:auto}
+@media(max-width:900px){
+.stw{grid-template-columns:minmax(0,1fr)}
+.rail,.st.open .rail{opacity:1;visibility:visible;transition:transform .3s cubic-bezier(.2,.7,.2,1);position:fixed;left:0;right:0;bottom:0;top:auto;z-index:20;background:var(--char);border-top:1px solid var(--ivory);box-shadow:0 -12px 30px rgba(0,0,0,.45);transform:translateY(105%);transition:transform .25s}
+.st.open .rail{transform:none}
+.stw,.st.open .stw{grid-template-columns:minmax(0,1fr);column-gap:0;transition:none}
+.rail{overflow:visible}
+.rail-in{width:auto}
+.rail-in{max-height:68svh;border-top:0;padding:14px max(4vw,16px) 24px}
+}
+
+.st .desc{max-width:none}
+.galb{grid-template-columns:minmax(0,2.37fr) minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:700px){.galb{grid-template-columns:minmax(0,1fr)}}
+.vidb{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px 14px}
+.vidb figure{margin:0}
+.vidb figure.wide{grid-column:1/-1}
+.vidb video{display:block;width:100%;aspect-ratio:9/16;background:#05090d}
+.vidb figure.wide video{aspect-ratio:16/9}
+.vidb figcaption{color:var(--sub);padding-top:8px}
+@media(max-width:900px){.vidb{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sens-ph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:32px}
+.sens-ph img{display:block;width:100%;height:auto}
+.sens{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 40px}
+.sens dl{display:grid;grid-template-columns:5em minmax(0,1fr);gap:8px 16px;margin:0;align-content:start;border-top:1px solid var(--ivory);padding-top:14px}
+.sens dt{color:var(--sub);font-size:14px}
+.sens dt.sh{grid-column:1/-1;color:var(--ivory);font-family:"Hahmlet",serif;font-size:20px;margin-bottom:6px}
+.sens dd{margin:0;font-size:15px}
+@media(max-width:760px){.sens,.sens-ph{grid-template-columns:minmax(0,1fr)}}
+.desc h4{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:22px;letter-spacing:.02em;margin:38px 0 4px}
+.desc .smemo{font-size:14px;line-height:1.7;color:var(--sub);border-left:1px solid var(--rule);padding-left:12px;margin:0 0 14px}
+.desc h4 .smemo{font-family:"Pretendard",sans-serif;font-style:normal;font-size:13.5px;letter-spacing:0;color:var(--sub);margin-left:14px;vertical-align:middle}
+.sgal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sgal img{display:block;width:100%;height:auto}
+@media(max-width:700px){.sgal{grid-template-columns:minmax(0,1fr)}}
+.galc{grid-template-columns:repeat(2,minmax(0,1fr))}
+.vidc{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:700px){.galc{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="hd pg mono">
+<a class="mark" href="#home" style="text-transform:none;letter-spacing:0">관람 기록</a>
+<nav aria-label="기록"><a href="#manabe-relational-time">← 「관계 시제」</a><span style="color:var(--sub)">No. 001 · 전시실 C</span></nav>
+<span class="r">2026.11.29 관람</span>
+</header>
+<section class="ra-h pg">
+<p class="en">Between Responses</p>
+<div class="grid">
+<h1>전시실 C 「응답과 응답 사이」<small>각각의 응답은 다음 응답의 조건이 된다. 시간은 그 관계들을 통해 생겨난다.</small></h1>
+<dl class="mono">
+<dt>작가</dt><dd>마나베 다이토</dd>
+<dt>장소</dt><dd>타이중시립미술관 전시실 C</dd>
+<dt>매체</dt><dd>초파리 커넥톰에 기반한 신경계 시뮬레이션, 공간 음향, 점 형태의 빛, 4면 영상 디스플레이</dd>
+<dt>관람</dt><dd>2026년 11월 29일 일요일</dd>
+</dl>
+</div>
+</section>
+
+<section class="rsc pg">
+<header><h2>Photos</h2><span class="ko">현장 사진</span></header>
+<div class="body gal galb galc">
+<figure><img src="c/IMG_6141.jpg" alt="전시실 C 전경. 가운데 흰 기둥 모양 구조물이 서 있고 천장에 길쭉한 조명 장치들이 매달려 있다." loading="lazy" width="1500" height="2000"></figure>
+<figure><img src="c/IMG_6374.jpg" alt="세로 화면에 THE MUTED FLY'S GAZE라는 제목과 점과 선으로 그린 형체가 보인다." loading="lazy" width="1144" height="2000"></figure>
+</div>
+</section>
+
+<section class="rsc pg">
+<header><h2>Videos</h2><span class="ko">현장 영상</span></header>
+<div class="body vidb vidc">
+<figure><video controls preload="none" playsinline poster="c/v_IMG_6134.jpg" src="c/IMG_6134.mp4"></video><figcaption class="mono">영상 1 · 1분 21초</figcaption></figure>
+<figure><video controls preload="none" playsinline poster="c/v_IMG_6135.jpg" src="c/IMG_6135.mp4"></video><figcaption class="mono">영상 2 · 21초</figcaption></figure>
+<figure><video controls preload="none" playsinline poster="c/v_IMG_6136.jpg" src="c/IMG_6136.mp4"></video><figcaption class="mono">영상 3 · 33초</figcaption></figure>
+<figure><video controls preload="none" playsinline poster="c/v_IMG_6137.jpg" src="c/IMG_6137.mp4"></video><figcaption class="mono">영상 4 · 21초</figcaption></figure>
+<figure><video controls preload="none" playsinline poster="c/v_IMG_6138.jpg" src="c/IMG_6138.mp4"></video><figcaption class="mono">영상 5 · 29초</figcaption></figure>
+<figure><video controls preload="none" playsinline poster="c/v_IMG_6139.jpg" src="c/IMG_6139.mp4"></video><figcaption class="mono">영상 6 · 1분</figcaption></figure>
+</div>
+</section>
+
+<section class="rsc pg st" style="padding-bottom:clamp(56px,8vw,112px)">
+<header><h2>Work</h2><span class="ko">작품 설명</span></header>
+<div class="body stw"><div class="desc" id="trtext">
+<p class="tag">각각의 응답은 다음 응답의 조건이 된다. 시간은 그 관계들을 통해 생겨난다.</p>
+<p class="media mono">매체 · 초파리 커넥톰에 기반한 신경계 시뮬레이션, 공간 음향, 점 형태의 빛, 4면 영상 디스플레이</p>
+<p>마나베 다이토는 오랫동안 뇌와 신경계를 음악과 이미지를 만들어 내는 시스템으로 다루는 실험을 해 왔다. 자신의 뇌 활동 측정, 쥐에서 얻은 배양 신경세포, 인간 <button type="button" class="anno" data-n="ips">iPS 세포</button>로 만든 <button type="button" class="anno" data-n="organoid">뇌 오가노이드</button>를 이용한 실험이 그 예다.</p>
+<p>이 작품은 살아 있는 신경세포 자체가 아니라, 생물의 뇌에서 읽어 낸 "구조"를 사용한다.</p>
+<p>2026년, Google Research와 HHMI Janelia를 포함한 연구팀이 성체 수컷 초파리의 뇌를 포함한 중추신경계 <button type="button" class="anno" data-n="connectome">커넥톰</button>을 공개했다. 이 커넥톰에는 약 16만 7천 개의 <button type="button" class="anno" data-n="neuron">뉴런</button>과, 그 뉴런들을 잇는 약 1억 2,500만 개의 <button type="button" class="anno" data-n="synapse">시냅스</button> 연결이 기록되어 있다.</p>
+<p>커넥톰이란 어떤 뉴런이 어떤 뉴런과 연결되어 있는지를 기술한, 신경계의 방대한 배선도다.</p>
+<p>마나베는 이 데이터를 바탕으로, 신경계의 연결 구조가 컴퓨터 안에서 작동하게 하는 시스템을 만들었다.</p>
+<p>이 신경계에 들어가는 입력은 전시실 안 관람객의 움직임이다. 관람객의 움직임은 센서로 읽혀 신경계에 주어지는 자극이 된다.</p>
+<p>자극은 수많은 뉴런과 시냅스를 거쳐 전해지고, 그곳에서 일어나는 활동은 소리와 빛과 영상으로 변환된다.</p>
+<p>천장에 배치된 24개의 지점에서 소리와 점 같은 빛이 나오고, 신경계의 활동 그 자체는 중앙의 <button type="button" class="anno" data-n="display">4면 디스플레이</button>에 나타난다.</p>
+<p>관람객이 움직이면 신경계가 자극을 받아 소리가 생겨난다. 그 소리를 들은 관람객이 다시 움직이고, 그것이 다음 소리를 낳는다.</p>
+<p>이곳에서 들리는 소리는 미리 완성된 음악이 아니다. 인간의 행동과, 생물에서 읽어 낸 신경계의 구조 사이의 상호작용을 통해 실시간으로 계속 만들어진다.</p>
+<p>한때 살아 있는 생물 안에 존재했던 신경 연결 구조가 데이터로 추출되어, 컴퓨터 안에서 다시 한번 움직이기 시작한다. 그리고 그 신경계와 인간이 같은 환경 안에 놓인다.</p>
+<p>이 작품은 둘 사이에서 생겨나는 순환을, 음악을 만들어 내는 새로운 메커니즘으로 제시한다.</p>
+<h3>Technology &amp; System<small>기술과 시스템</small></h3>
+<p>전시실에 설치된 센서는 개인을 측정하지 않고 관람객의 움직임만을 읽는다.</p>
+<h4>INPUT<span class="smemo">관람객의 움직임이 신경계에 자극으로 들어가는 단계</span></h4>
+<p>포착된 움직임은 신경계에 자극으로 입력된다.</p>
+<h4>CONNECTOME<span class="smemo">초파리의 배선도대로 컴퓨터 속 신경망을 만드는 단계</span></h4>
+<p>공개된 커넥톰에서 신경세포 사이의 연결과 시냅스 수를 추출하고, 그 구조 위에서 신경 활동을 계산한다.</p>
+<h4>NEURAL ACTIVITY<span class="smemo">자극이 퍼지며 뉴런들이 신호를 쏘는 것을 읽어 내는 단계</span></h4>
+<p>자극은 연결을 따라 퍼져 나가고, <button type="button" class="anno" data-n="firing">발화 활동</button>으로 읽혀 나온다.</p>
+<h4>SOUND<span class="smemo">읽어 낸 활동을 소리로 바꿔 천장의 24곳에 배치하는 단계</span></h4>
+<p>읽혀 나온 활동은 <button type="button" class="anno" data-n="synth">주파수 변조, 공명, 가산 합성</button> 등의 처리를 거쳐 음색으로 변환된다. 이 소리들은 <button type="button" class="anno" data-n="grain">녹음된 소리의 그레인</button>과 <button type="button" class="anno" data-n="delay">딜레이</button>와 겹쳐진 뒤, 24개의 음원을 통해 공간 속에 배치된다.</p>
+<h4>LIGHT / IMAGE<span class="smemo">같은 활동을 빛과 화면으로 보여 주는 단계</span></h4>
+<p>센서의 반응은 빛으로도 나타난다. 중앙의 4면 디스플레이에는 신경세포와 그 연결의 활동이, 어두운 공간에 떠 있는 점과 선으로 네 방향에서 그려진다.</p>
+<p>소리와 영상은 같은 활동 식별자와 시간 정보를 참조한다.</p>
+<h4>LOOP<span class="smemo">사람의 다음 움직임이 다시 새 자극이 되는 순환</span></h4>
+<p>소리를 듣고 빛과 영상을 본 관람객의 다음 움직임은 다시 관찰되어, 신경계에 들어가는 새로운 입력이 된다.</p>
+<p>인간, 신경계, 소리, 빛 사이의 순환이 전시실 안에서 되풀이된다.</p>
+<p class="mono" style="color:var(--sub);margin-top:28px">커넥톰 데이터: MaleCNS v1.0. FlyEM(HHMI Janelia), 케임브리지 대학교, MRC 분자생물학 연구소, Google Research의 공동 연구(Berg et al., Cell, 2026; male-cns.janelia.org). CC BY 4.0(creativecommons.org/licenses/by/4.0)에 따라 이 작품에 맞게 변형해 사용했다.</p>
+<p class="mono" style="color:var(--sub);margin-top:16px">출처 · 『真鍋大度個展「關係時態」展覽手冊』 영문판 17–19쪽, 타이중시립미술관</p>
+</div>
+<aside class="rail" id="rail" aria-live="polite">
+<div class="rail-in">
+<div class="rail-h mono"><span id="rail-t">해석 노트</span><button type="button" class="rail-x" id="rail-x" aria-label="닫기">닫기</button></div>
+<div id="rail-body"></div>
+</div></aside>
+</div>
+</section>
+</template>
+<template id="notes-manabe-room-c">
+<article data-n="ips"><h3>iPS 세포</h3><p>유도만능줄기세포다. 피부나 혈액처럼 이미 역할이 정해진 세포를 처음 상태로 되돌려, 신경세포·심장 세포·혈액 세포 등 여러 종류의 세포로 다시 자랄 수 있게 만든 세포다. 이 작품에서 쓰인 것은 아니고, 작가의 이전 실험을 소개하는 대목에 나온다.</p></article>
+<article data-n="organoid"><h3>뇌 오가노이드</h3><p>줄기세포를 배양 접시에서 키워 만든 작은 입체 뇌 조직 덩어리다. 실제 뇌는 아니지만 뇌 조직의 일부 특징을 흉내 낸다. 역시 작가의 이전 실험이며, 이 작품은 살아 있는 세포가 아니라 커넥톰 데이터를 쓴다.</p></article>
+<article data-n="connectome"><h3>커넥톰</h3><p>어느 뉴런이 어느 뉴런과 시냅스 몇 개로 이어져 있는지를 빠짐없이 적은 신경계의 배선도다. 이 작품은 성체 수컷 초파리의 커넥톰(MaleCNS v1.0)을 바탕으로 컴퓨터 안에 같은 연결망을 만든다.</p></article>
+<article data-n="neuron"><h3>뉴런</h3><p>신경세포다. 전기 신호를 받아 다른 세포로 넘겨 주는 세포로, 뇌와 신경계는 수많은 뉴런이 이어진 덩어리다.</p></article>
+<article data-n="synapse"><h3>시냅스</h3><p>뉴런과 뉴런이 맞닿아 신호를 넘겨주는 접속 지점이다. 두 뉴런 사이에 시냅스가 여러 개 있을 수 있으며, 일반적으로 시냅스가 많을수록 연결이 강하다고 본다.</p></article>
+<article data-n="display"><h3>4면 디스플레이</h3><p>전시실 가운데에 놓인 네 면의 화면이다. 컴퓨터 속 신경망을 뉴런은 점으로, 연결은 선으로 그려, 같은 신경망을 네 방향에서 본 모습으로 보여 준다.</p></article>
+<article data-n="firing"><h3>발화 활동</h3><p>뉴런이 충분한 자극을 받아 신호를 "탁" 하고 한 번 쏘는 것을 발화(firing)라고 한다. 말을 한다는 뜻이 아니다.</p></article>
+<article data-n="synth"><h3>주파수 변조 · 공명 · 가산 합성</h3><p>소리를 만드는 방법들이다. 주파수 변조(FM)는 한 소리의 높낮이를 다른 소리로 빠르게 흔들어 복잡한 음색을 만든다. 공명은 악기 몸통처럼 특정 높이의 소리를 강조한다. 가산 합성은 단순한 음을 여러 개 겹쳐 하나의 음색을 만든다.</p></article>
+<article data-n="grain"><h3>그레인</h3><p>녹음해 둔 소리를 0.01~0.1초 정도의 아주 짧은 조각으로 자른 것이다. 이 조각들을 순서, 간격, 높낮이를 바꿔 다시 겹쳐 이으면 원래 소리의 질감을 지닌 새로운 소리가 된다. 이런 기법을 그래뉼러 합성(입자 합성)이라고 한다.</p></article>
+<article data-n="delay"><h3>딜레이</h3><p>소리를 조금 늦게 다시 들려주는, 메아리 같은 효과다.</p></article>
+</template>
 <template id="notes-manabe-room-b">
 <article data-n="swarm"><h3>에이전트 스웜</h3><p>스웜(swarm)은 벌이나 새처럼 한데 모여 움직이는 무리를 뜻한다. 전시실 B의 에이전트 스웜은 여러 AI 에이전트로 이루어진 무리로, 에이전트들이 세계의 서로 다른 영역을 나누어 맡는다.</p><p>스웜은 일정한 간격으로 관람객의 움직임과 생명체들의 상태를 읽고, 영양, 탄생, 유전적 계승, 짝짓기, 기후 같은 조건을 허용된 범위 안에서 조정한다. 개체를 직접 움직이지는 않는다.</p></article>
 </template>
@@ -977,7 +1210,7 @@ function fitTitle(){
 }
 function route(){
   const slug=location.hash.slice(1);
-  const SUB={'manabe-room-a':'「생성의 조건」 전시실 A','manabe-room-b':'「과거의 지속」 전시실 B'};
+  const SUB={'manabe-room-a':'「생성의 조건」 전시실 A','manabe-room-b':'「과거의 지속」 전시실 B','manabe-room-c':'「응답과 응답 사이」 전시실 C'};
   if(SUB[slug]){view.replaceChildren(document.getElementById('sub-'+slug).content.cloneNode(true));document.body.className='dark';document.title=SUB[slug];onHome=false;setupNotes(slug);window.scrollTo(0,0);return}
   const rec=RECORDS.find(r=>r.slug===slug);
   if(!rec&&slug==='records'&&onHome){document.getElementById('records').scrollIntoView({behavior:'smooth'});return}
