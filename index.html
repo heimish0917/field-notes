@@ -674,6 +674,9 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 .desc h4{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:22px;letter-spacing:.02em;margin:38px 0 4px}
 .desc .smemo{font-size:14px;line-height:1.7;color:var(--sub);border-left:1px solid var(--rule);padding-left:12px;margin:0 0 14px}
 .desc h4 .smemo{font-family:"Pretendard",sans-serif;font-style:normal;font-size:13.5px;letter-spacing:0;color:var(--sub);margin-left:14px;vertical-align:middle}
+.sgal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sgal img{display:block;width:100%;height:auto}
+@media(max-width:700px){.sgal{grid-template-columns:minmax(0,1fr)}}
 </style>
 <header class="hd pg mono">
 <a class="mark" href="#home" style="text-transform:none;letter-spacing:0">관람 기록</a>
@@ -750,7 +753,7 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 </div>
 </section>
 
-<section class="rsc pg" style="padding-bottom:clamp(56px,8vw,112px)">
+<section class="rsc pg">
 <header><h2>Sensors</h2><span class="ko">센서</span></header>
 <div class="body">
 <div class="sens-ph">
@@ -777,6 +780,27 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 </dl>
 </div>
 <p class="mono" style="color:var(--sub);margin-top:28px">깊이 카메라의 역할은 작가 사이트 ROOM B · AGENTS 페이지의 설명이다. 수량·위치·범위는 작가 사이트 LIVE 페이지의 제작 계획 도면 값으로, 현장에서 측정한 값이 아니다. 작가는 모델명을 밝히지 않았으며, 모델은 생김새와 사양으로 확인했다.</p>
+</div>
+</section>
+
+<section class="rsc pg" style="padding-bottom:clamp(56px,8vw,112px)">
+<header><h2>Online</h2><span class="ko">작가 사이트</span></header>
+<div class="body">
+<div class="sgal">
+<img src="b/site_b01.jpg" alt="전시실 B 전경. 벽면에 점 구름과 PREDATOR, PERSON 같은 이름표가 투사되어 있고, 앞에 관람객의 실루엣이 서 있다." loading="lazy" width="806" height="538">
+<img src="b/site_b02.jpg" alt="전시실 B 전경. 긴 벽면 앞에 여러 관람객이 서 있고, 바닥에 영상이 비친다." loading="lazy" width="806" height="538">
+<img src="b/site_b03.jpg" alt="전시실 B. 흐릿하게 움직이는 관람객 실루엣 뒤로 흰 형체와 숫자, 붉은 상자가 겹쳐 있다." loading="lazy" width="806" height="538">
+<img src="b/site_b04.jpg" alt="전시실 B. 벽면에 흰 사람 형체들이 주황 상자에 둘러싸여 있고, 위로 PREDATOR, GRAZER 같은 이름표가 떠 있다." loading="lazy" width="806" height="538">
+</div>
+<p class="mono" style="color:var(--sub);margin:10px 0 36px">「Relational Time — Life Beyond Simulation」 Room B 전시 전경. 사진 제공: 작가·타이중시립미술관. 촬영: 尖蚪映畫工作室.</p>
+<div class="desc">
+<p class="tag">몸과 함께 바뀌는 세계.</p>
+<p>관객의 위치와 움직임이 공유된 가상 세계로 입력된다. 다가가고, 멈춰 서고, 이동한다. 그 몸의 변화가 세 면의 영상과 공간의 소리에 관여한다.</p>
+<p>전시 중에 AI는 관객의 움직임을 집계한 정보를 바탕으로 영상 코드의 후보를 생성하고, 비평과 선택을 한다. 세 면의 영상은 해석·심의, 선택된 셰이더, 야간에 생성한 이펙트의 순서로 진행된다. 폐관 후에는 연구 자료에서 그리는 방법을 찾고, 검증을 통과한 이펙트로 전시의 실험 칸을 갱신한다. 그날의 심의는 날짜별 기록으로 정리한다. 다음 단계에서는 폐관 후 하루의 동선을 집계해, 다음 날 영상이 움직임에 반응하는 세기와 음악 생성의 기준 템포를 조정한다. 이 방식은 전시장 밖에서 검증하고 있다.</p>
+<p>관객은 시스템의 일부로서 이 실험에 참여하고, 자신과 다른 사람의 움직임, 그리고 AI의 개입이 만들어 내는 변화와 진화를 지켜본다.</p>
+<p>11월 30일 폐관 중 시험에서는 세 면의 영상에 「풀리는 섬유」와 「퍼지는 물결」을 더해, 기존의 모습과 번갈아 비교해 볼 수 있게 했다.</p>
+<p class="mono" style="color:var(--sub);margin-top:32px">출처 · <a href="https://projects.daito.ws/relational-time/rooms/room-b/" style="color:inherit">작가 사이트 ROOM B</a> 페이지 일본어 원문 번역</p>
+</div>
 </div>
 </section>
 </template>
