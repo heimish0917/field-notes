@@ -663,6 +663,14 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 .vidb figure.wide video{aspect-ratio:16/9}
 .vidb figcaption{color:var(--sub);padding-top:8px}
 @media(max-width:900px){.vidb{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sens-ph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:32px}
+.sens-ph img{display:block;width:100%;height:auto}
+.sens{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 40px}
+.sens dl{display:grid;grid-template-columns:5em minmax(0,1fr);gap:8px 16px;margin:0;align-content:start;border-top:1px solid var(--ivory);padding-top:14px}
+.sens dt{color:var(--sub);font-size:14px}
+.sens dt.sh{grid-column:1/-1;color:var(--ivory);font-family:"Hahmlet",serif;font-size:20px;margin-bottom:6px}
+.sens dd{margin:0;font-size:15px}
+@media(max-width:760px){.sens,.sens-ph{grid-template-columns:minmax(0,1fr)}}
 </style>
 <header class="hd pg mono">
 <a class="mark" href="#home" style="text-transform:none;letter-spacing:0">관람 기록</a>
@@ -703,7 +711,7 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 </div>
 </section>
 
-<section class="rsc pg" style="padding-bottom:clamp(56px,8vw,112px)">
+<section class="rsc pg">
 <header><h2>Work</h2><span class="ko">작품 설명</span></header>
 <div class="body"><div class="desc">
 <p class="tag">과거는 다음에 일어날 수 있는 일의 조건으로 지속된다.</p>
@@ -726,6 +734,36 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <p>영상은 입자처럼 움직이는 생명체들의 층과, 에이전트 스웜의 관찰과 개입을 보여 주는 또 하나의 층을 함께 보여 준다. 스웜의 상태는 공간 음향 속의 위치, 음색, 밀도, 움직임으로 옮겨진다(STATE TO AV).</p>
 <p class="mono" style="color:var(--sub);margin-top:32px">출처 · 『真鍋大度個展「關係時態」展覽手冊』 영문판 14–18쪽, 타이중시립미술관</p>
 </div></div>
+</section>
+
+<section class="rsc pg" style="padding-bottom:clamp(56px,8vw,112px)">
+<header><h2>Sensors</h2><span class="ko">센서</span></header>
+<div class="body">
+<div class="sens-ph">
+<img src="b/IMG_6128.jpg" alt="흰 상자 모양의 깊이 카메라 앞면. 검은 앞판에 작은 불빛 두 개가 보인다." loading="lazy" width="1125" height="1500">
+<img src="b/IMG_6129.jpg" alt="같은 깊이 카메라의 뒷면. 208이라고 적힌 노란 라벨과 단자, 연결된 케이블이 보인다." loading="lazy" width="1125" height="1500">
+<img src="b/IMG_6130.jpg" alt="바닥 스탠드 위의 작은 LiDAR. 검은 사각 몸체 위에 주황 덮개가 있다." loading="lazy" width="1125" height="1500">
+</div>
+<div class="sens">
+<dl>
+<dt class="sh">깊이 카메라</dt>
+<dt>제조사</dt><dd>Orbbec</dd>
+<dt>모델</dt><dd>Femto Mega로 추정 (뒷면의 이더넷 단자 기준)</dd>
+<dt>수량</dt><dd>12대</dd>
+<dt>위치</dt><dd>바닥에서 0.6m 높이, 북·동·서쪽 벽을 따라 4대씩, 방 안쪽을 향함</dd>
+<dt>역할</dt><dd>몸의 형태를 점들의 모임으로 잡는다</dd>
+</dl>
+<dl>
+<dt class="sh">LiDAR</dt>
+<dt>제조사</dt><dd>Hokuyo</dd>
+<dt>모델</dt><dd>UST-10LX</dd>
+<dt>수량</dt><dd>10대</dd>
+<dt>위치</dt><dd>바닥에서 0.71m 높이, 네 모서리와 네 벽의 가운데, 방 한가운데 쪽</dd>
+<dt>범위</dt><dd>시야 270°, 거리 10m</dd>
+</dl>
+</div>
+<p class="mono" style="color:var(--sub);margin-top:28px">수량·위치·범위는 작가 사이트 LIVE 페이지의 제작 계획 도면 값으로, 현장에서 측정한 값이 아니다. 작가는 모델명을 밝히지 않았으며, 모델은 생김새와 사양으로 확인했다.</p>
+</div>
 </section>
 </template>
 <template id="notes-manabe-room-a">
