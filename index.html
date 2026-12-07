@@ -301,8 +301,11 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 
 
 <style>
-.rooms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.room{border-top:1px solid var(--ivory);padding-top:12px}
+.rooms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:16px;row-gap:0}
+.room{border-top:1px solid var(--ivory);padding-top:12px;display:grid;grid-template-rows:subgrid;grid-row:span 6;align-content:start}
+.room>*{align-self:start}
+.room .more{justify-self:start}
+@media(max-width:900px){.room{margin-bottom:40px}}
 .room .l{font-family:"Instrument Serif",serif;font-style:italic;font-size:clamp(72px,8vw,112px);line-height:.9;display:block;margin:4px 0 18px}
 .room h3{font-family:"Hahmlet",serif;font-weight:400;font-size:19px;margin-bottom:8px}
 .room p{font-size:14.5px;color:var(--sub);margin:0 0 14px}
