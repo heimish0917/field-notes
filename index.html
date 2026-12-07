@@ -732,6 +732,19 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 .sgal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .sgal img{display:block;width:100%;height:auto}
 @media(max-width:700px){.sgal{grid-template-columns:minmax(0,1fr)}}
+.emb{border:1px solid var(--rule);margin-bottom:28px;background:#0a121a}
+.emb-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 14px;border-bottom:1px solid var(--rule);font-size:13px}
+.emb-bar a{color:var(--sub);text-decoration:none}.emb-bar a:hover{color:var(--ivory)}
+.emb iframe{display:block;width:100%;height:min(78vh,820px);border:0;background:#000}
+.lnk li.on a{background:#ffffff0d}.lnk li.on b{text-decoration:underline;text-underline-offset:5px}
+.lnk{list-style:none;margin:0;padding:0;border-top:1px solid var(--ivory)}
+.lnk li{border-bottom:1px solid var(--rule)}
+.lnk a{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 2em;gap:6px 24px;padding:18px 0;text-decoration:none;color:inherit;align-items:baseline}
+.lnk a:hover{background:#ffffff08}
+.lnk b{font-family:"Hahmlet",serif;font-weight:400;font-size:19px}
+.lnk span{color:var(--sub);font-size:15px}
+.lnk i{font-style:normal;text-align:right;font-size:20px}
+@media(max-width:700px){.lnk a{grid-template-columns:minmax(0,1fr) 2em}.lnk span{grid-column:1}}
 </style>
 <header class="hd pg mono">
 <a class="mark" href="#home" style="text-transform:none;letter-spacing:0">관람 기록</a>
@@ -837,8 +850,8 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 </div>
 </section>
 
-<section class="rsc pg" style="padding-bottom:clamp(56px,8vw,112px)">
-<header><h2>Online</h2></header>
+<section class="rsc pg">
+<header><h2>Room B Page</h2></header>
 <div class="body">
 <div class="sgal">
 <img src="b/site_b01.jpg" alt="전시실 B 전경. 벽면에 점 구름과 PREDATOR, PERSON 같은 이름표가 투사되어 있고, 앞에 관람객의 실루엣이 서 있다." loading="lazy" width="806" height="538">
@@ -855,6 +868,23 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <p>11월 30일 폐관 중 시험에서는 세 면의 영상에 「풀리는 섬유」와 「퍼지는 물결」을 더해, 기존의 모습과 번갈아 비교해 볼 수 있게 했다.</p>
 <p class="mono" style="color:var(--sub);margin-top:32px">출처 · <a href="https://projects.daito.ws/relational-time/rooms/room-b/" style="color:inherit">작가 사이트 ROOM B</a> 페이지 일본어 원문 번역</p>
 </div>
+</div>
+</section>
+<section class="rsc onl pg" style="padding-bottom:clamp(56px,8vw,112px)">
+<div class="onl-l">
+<header><h2>Online</h2></header>
+<ul class="lnk">
+<li class="on"><a href="https://projects.daito.ws/relational-time/rooms/room-b/"><b>ROOM B</b><span>몸과 함께 바뀌는 세계. 관객의 위치와 움직임이 공유된 가상 세계로 입력된다. 다가가고, 멈춰 서고, 이동하는 몸의 변화가 세 면의 영상과 공간의 소리에 관여한다.</span><i aria-hidden="true">↗</i></a></li>
+<li><a href="https://projects.daito.ws/relational-time/rooms/room-b-agents/"><b>ROOM B · AGENTS</b><span>연구판: 28개의 AI 에이전트가 관객의 움직임에서 다음 영상을 고르기까지. Room B는 북·동·서 세 벽에 영상을 비추는 설치 작품으로, 장면 사이의 「생성」 장면에서 방의 영상이 새것으로 바뀐다. 연구판에서는 28개의 AI 에이전트가 그 자리에서 심의한다. 관객의 움직임을 읽고, 지시서를 정리하고, 벽에 비출 그리기 프로그램(셰이더)을 쓴 뒤, 기계 관문에서 측정하고 서로 비평해 하나를 고른다. 기록된 세 라운드는 2026년 10월 7일에 오프라인으로, 라이브 시제작은 10월 7~8일에 개발 앱 안에서, 모두 시뮬레이션 관객으로 실행했다. 전시장의 Room B는 같은 흐름을 AI가 미리 써 둔 후보와 말로 상연하고, 방의 값으로 고른다.</span><i aria-hidden="true">↗</i></a></li>
+<li><a href="https://projects.daito.ws/relational-time/rooms/room-b-lab/"><b>ROOM B · LAB</b><span>채택한 영상, 채택하지 않은 영상, AI 에이전트들의 말. Room B의 영상은 AI가 쓴 셰이더(GPU에 그림 그리는 법을 알려 주는 작은 프로그램)를 작가가 하나씩 보고 고른 것이다. 이 페이지에서는 채택한 영상과 채택하지 않은 영상과 그 코드, 판정에서 나온 기준, 벽 위에서 AI 에이전트들이 주고받는 말, 그리고 그 말이 어떻게 만들어지는지를 보여 준다.</span><i aria-hidden="true">↗</i></a></li>
+<li><a href="https://projects.daito.ws/relational-time/playback/?room=b"><b>PLAYBACK</b><span>Room B·C 관객의 움직임과 Room C 뇌 회로(기억)의 변화를, 기록이 있는 날마다 빨리 감기로 재생한다.</span><i aria-hidden="true">↗</i></a></li>
+<li><a href="https://projects.daito.ws/relational-time/time-scales/"><b>TIME SCALES</b><span>한 컷(1/60초)에서 14일까지 시간의 폭을 넓혀 가며, Room A·B·C가 저마다 새겨 가는 시간을 1분 안에 담아 보여 주는 웹 작품이다.</span><i aria-hidden="true">↗</i></a></li>
+<li><a href="https://projects.daito.ws/relational-time/spatial-audio/?room=b"><b>SPATIAL AUDIO</b><span>세 개의 방, 71대의 스피커와 57개의 채널. 방마다 울리는 소리와 그 소리가 놓인 자리를 바이노럴 음향과 3D로 따라가 본다. Room B·C의 관객 위치는 재현을 위한 합성 데이터로, 전시장의 지금 모습이 아니다.</span><i aria-hidden="true">↗</i></a></li>
+</ul>
+<p class="mono" style="color:var(--sub);margin-top:24px;font-size:12px">출처 · projects.daito.ws 각 페이지 일본어 원문</p>
+</div>
+<div class="onl-r">
+<div class="emb"><div class="emb-bar mono"><span id="embt">ROOM B</span><a id="embo" href="https://projects.daito.ws/relational-time/rooms/room-b/?lang=en" target="_blank" rel="noopener">새 창에서 열기 ↗</a></div><iframe id="embf" title="작가 사이트" loading="lazy" allow="autoplay; fullscreen" src="https://projects.daito.ws/relational-time/rooms/room-b/?lang=en"></iframe></div>
 </div>
 </section>
 </template>
@@ -996,6 +1026,19 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 .galc{grid-template-columns:repeat(2,minmax(0,1fr))}
 .vidc{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:700px){.galc{grid-template-columns:minmax(0,1fr)}}
+.emb{border:1px solid var(--rule);margin-bottom:28px;background:#0a121a}
+.emb-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 14px;border-bottom:1px solid var(--rule);font-size:13px}
+.emb-bar a{color:var(--sub);text-decoration:none}.emb-bar a:hover{color:var(--ivory)}
+.emb iframe{display:block;width:100%;height:min(78vh,820px);border:0;background:#000}
+.lnk li.on a{background:#ffffff0d}.lnk li.on b{text-decoration:underline;text-underline-offset:5px}
+.lnk{list-style:none;margin:0;padding:0;border-top:1px solid var(--ivory)}
+.lnk li{border-bottom:1px solid var(--rule)}
+.lnk a{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 2em;gap:6px 24px;padding:18px 0;text-decoration:none;color:inherit;align-items:baseline}
+.lnk a:hover{background:#ffffff08}
+.lnk b{font-family:"Hahmlet",serif;font-weight:400;font-size:19px}
+.lnk span{color:var(--sub);font-size:15px}
+.lnk i{font-style:normal;text-align:right;font-size:20px}
+@media(max-width:700px){.lnk a{grid-template-columns:minmax(0,1fr) 2em}.lnk span{grid-column:1}}
 </style>
 <header class="hd pg mono">
 <a class="mark" href="#home" style="text-transform:none;letter-spacing:0">관람 기록</a>
@@ -1076,6 +1119,23 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <div class="rail-h mono"><span class="rail-tt" id="rail-t">해석 노트</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div>
 <div class="rail-body" id="rail-body"></div>
 </div></aside>
+</div>
+</section>
+<section class="rsc onl pg" style="padding-bottom:clamp(56px,8vw,112px)">
+<div class="onl-l">
+<header><h2>Online</h2></header>
+<ul class="lnk">
+<li class="on"><a href="https://projects.daito.ws/relational-time/rooms/room-c/"><b>ROOM C</b><span>시간·기억·개념. 천장의 카메라 24대가 관객의 위치를 감지해, 초파리 커넥톰을 바탕으로 한 모델에 시각 입력을 보낸다. 모델의 신경 활동은 가운데 네 면의 영상과 공간의 소리로 나타나고, 이를 통해 관객의 동선에 작용한다.</span><i aria-hidden="true">↗</i></a></li>
+<li><a href="https://projects.daito.ws/relational-time/live/room-c/"><b>ROOM C LIVE</b><span>전시장의 위치 정보 등을 쓰는 웹 작품이다. Room C의 관객과 파리 모델의 방향을 평면도 위에 보여 준다.</span><i aria-hidden="true">↗</i></a></li>
+<li><a href="https://projects.daito.ws/relational-time/rooms/room-c-lab/"><b>LAB · 기억의 34일</b><span>Room C 결합 가중치의 요약을, 날마다의 변화와 시간에 따른 지속이라는 관점에서 분석하고 시각화한다. 2026년 9월 29일부터 11월 1일까지 34일분이며, 날짜와 시각은 타이베이 시간(UTC+8)으로 정리했다.</span><i aria-hidden="true">↗</i></a></li>
+<li><a href="https://projects.daito.ws/relational-time/playback/?room=c"><b>PLAYBACK</b><span>Room B·C 관객의 움직임과 Room C 뇌 회로(기억)의 변화를, 기록이 있는 날마다 빨리 감기로 재생한다.</span><i aria-hidden="true">↗</i></a></li>
+<li><a href="https://projects.daito.ws/relational-time/time-scales/"><b>TIME SCALES</b><span>한 컷(1/60초)에서 14일까지 시간의 폭을 넓혀 가며, Room A·B·C가 저마다 새겨 가는 시간을 1분 안에 담아 보여 주는 웹 작품이다.</span><i aria-hidden="true">↗</i></a></li>
+<li><a href="https://projects.daito.ws/relational-time/spatial-audio/?room=c"><b>SPATIAL AUDIO</b><span>세 개의 방, 71대의 스피커와 57개의 채널. 방마다 울리는 소리와 그 소리가 놓인 자리를 바이노럴 음향과 3D로 따라가 본다. Room B·C의 관객 위치는 재현을 위한 합성 데이터로, 전시장의 지금 모습이 아니다.</span><i aria-hidden="true">↗</i></a></li>
+</ul>
+<p class="mono" style="color:var(--sub);margin-top:24px;font-size:12px">출처 · projects.daito.ws 각 페이지 일본어 원문</p>
+</div>
+<div class="onl-r">
+<div class="emb"><div class="emb-bar mono"><span id="embt">ROOM C</span><a id="embo" href="https://projects.daito.ws/relational-time/rooms/room-c/?lang=en" target="_blank" rel="noopener">새 창에서 열기 ↗</a></div><iframe id="embf" title="작가 사이트" loading="lazy" allow="autoplay; fullscreen" src="https://projects.daito.ws/relational-time/rooms/room-c/?lang=en"></iframe></div>
 </div>
 </section>
 </template>
