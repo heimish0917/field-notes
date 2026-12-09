@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>외경 측정값의 흐름</title>
+<style>
+html,body{margin:0;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+.wrap{max-width:640px;padding:4px 0}
+svg{display:block;width:100%;height:auto;overflow:visible}
+.ttl{font-size:13px;fill:#9a978f}
+.ax{stroke:#4a4d50;stroke-width:1}
+.tk{font-size:12px;fill:#9a978f}
+.lim{stroke:#d9705f;stroke-width:1.2;stroke-dasharray:5 4}
+.limt{font-size:13px;fill:#ec8a78;font-weight:600}
+.ln{stroke:#c9c6bd;stroke-width:2;fill:none}
+.pt{fill:#c9c6bd}
+.pt.last{fill:#ec8a78}
+.val{font-size:14px;font-weight:700;fill:#e8e4da}
+.val.last{fill:#ec8a78}
+@media (prefers-color-scheme: light){}
+</style>
+</head>
+<body>
+<div class="wrap">
+<svg viewBox="0 0 560 250" role="img" aria-label="외경 측정값의 흐름: 100번째 25.004, 110번째 25.006, 120번째 25.008 mm. 규격 상한 25.010 mm에 점점 다가간다.">
+  <text class="ttl" x="40" y="16">외경 측정값의 흐름 (mm)</text>
+  <line class="ax" x1="40" y1="40" x2="40" y2="206"/>
+  <line class="ax" x1="40" y1="206" x2="540" y2="206"/>
+  <line class="lim" x1="40" y1="70" x2="540" y2="70"/>
+  <text class="limt" x="48" y="60">규격 상한 25.010</text>
+  <polyline class="ln" points="60,166 280,134 500,102"/>
+  <circle class="pt" cx="60" cy="166" r="5"/>
+  <circle class="pt" cx="280" cy="134" r="5"/>
+  <circle class="pt last" cx="500" cy="102" r="6"/>
+  <text class="val" x="48" y="152">25.004</text>
+  <text class="val" x="262" y="120">25.006</text>
+  <text class="val last" x="472" y="88">25.008</text>
+  <text class="tk" x="60" y="230" text-anchor="middle">100번째</text>
+  <text class="tk" x="280" y="230" text-anchor="middle">110번째</text>
+  <text class="tk" x="500" y="230" text-anchor="middle">120번째</text>
+</svg>
+</div>
+<script>
+const post=()=>parent.postMessage({nframe:Math.ceil(document.querySelector(".wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.querySelector(".wrap"));post();
+</script>
+</body>
+</html>
