@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>도우미 0.1판</title>
+<style>
+html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+.wrap{display:grid;grid-template-columns:1.15fr 1fr 1.1fr;gap:14px;padding:4px 0}
+@media (max-width:760px){.wrap{grid-template-columns:1fr}}
+.pn{border:1px solid #2a3847;border-radius:10px;padding:14px 14px 16px;display:flex;flex-direction:column;gap:10px}
+.hd{display:flex;align-items:baseline;gap:8px}
+.no{font:600 11px/1 ui-monospace,Menlo,monospace;color:#97a1a8;letter-spacing:.06em}
+.tt{font-size:14px;font-weight:700}
+.msg{display:flex;flex-direction:column;gap:3px;max-width:92%}
+.who{font-size:11px;color:#97a1a8}
+.b{font-size:13px;line-height:1.5;padding:7px 10px;border-radius:9px}
+.u{align-self:flex-end;align-items:flex-end}
+.u .b{background:#1d2b38;border-top-right-radius:3px}
+.a .b{border:1px solid #2a3847;border-top-left-radius:3px;color:#c9c6bd}
+.res{margin-top:auto;font-size:12.5px;color:#ec8a78;font-weight:600;border-top:1px dashed #2a3847;padding-top:9px}
+.bars{display:flex;flex-direction:column;gap:12px}
+.row{display:grid;grid-template-columns:44px 1fr;gap:8px;align-items:start}
+.d{font-size:12px;color:#97a1a8;padding-top:2px}
+.bt{display:flex;align-items:center;gap:8px}
+.bar{height:14px;border-radius:3px;background:#c9c6bd}
+.n{font:700 13px/1 ui-monospace,Menlo,monospace}
+.zero .n{color:#ec8a78}
+.nt{font-size:12px;line-height:1.45;color:#97a1a8;margin-top:4px}
+.q{font-size:13px;line-height:1.5;padding:8px 10px;border-radius:8px;background:#1d2b38}
+.lst{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px;counter-reset:c}
+.lst li{font-size:13px;line-height:1.4;display:flex;gap:8px;counter-increment:c}
+.lst li::before{content:counter(c);font:600 11px/1 ui-monospace,Menlo,monospace;color:#0e1822;background:#97a1a8;border-radius:50%;width:17px;height:17px;flex:none;display:grid;place-items:center;margin-top:1px}
+.lb{font-size:11px;color:#97a1a8}
+.fin{margin-top:auto;font-size:13px;font-weight:700;border-top:1px dashed #2a3847;padding-top:9px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="pn">
+    <div class="hd"><span class="no">01</span><span class="tt">배포 첫날 밤, 3호기 경보</span></div>
+    <div class="msg u"><span class="who">작업자</span><span class="b">이 로트 보류할까요?</span></div>
+    <div class="msg a"><span class="who">도우미</span><span class="b">어느 로트를 말하는지 알 수 없음</span></div>
+    <div class="msg u"><span class="who">작업자</span><span class="b">LOT-A07, 3호기인데요?</span></div>
+    <div class="msg a"><span class="who">도우미</span><span class="b">LOT-A07의 정보를 확인할 수 없음. 규정을 확인하고 담당자와 상의하기를 권함</span></div>
+    <div class="res">틀린 말은 없지만, 쓸 수 있는 말도 없다</div>
+  </section>
+
+  <section class="pn">
+    <div class="hd"><span class="no">02</span><span class="tt">사흘 동안 도우미에게 물은 횟수</span></div>
+    <div class="bars">
+      <div class="row"><span class="d">첫째 날</span><div><div class="bt"><span class="bar" style="width:100%;max-width:150px"></span><span class="n">5</span></div><div class="nt">일반적인 답만 나와 예전 방식으로 처리, 40분</div></div></div>
+      <div class="row"><span class="d">둘째 날</span><div><div class="bt"><span class="bar" style="width:30px"></span><span class="n">1</span></div><div class="nt">측정값을 4분 동안 직접 입력, 돌아온 답은 화면 두 쪽</div></div></div>
+      <div class="row zero"><span class="d">셋째 날</span><div><div class="bt"><span class="n">0</span></div><div class="nt">도우미를 열지 않고 바로 반장에게 전화</div></div></div>
+    </div>
+    <div class="res">결국 점점 안 쓰게 된다</div>
+  </section>
+
+  <section class="pn">
+    <div class="hd"><span class="no">03</span><span class="tt">일주일 뒤 회의</span></div>
+    <span class="lb">전산팀의 처방</span>
+    <div class="q">더 비싼 모델로 바꾸죠</div>
+    <span class="lb">현장에서 나온 불편</span>
+    <ol class="lst">
+      <li>"이 로트"를 알아듣지 못한다</li>
+      <li>우리 공장의 규정을 모른다</li>
+      <li>지금 측정값을 모른다</li>
+      <li>답이 길어 현장에서 읽을 수 없다</li>
+    </ol>
+    <div class="fin">모델을 바꾸면 이 네 가지가 사라질까?</div>
+  </section>
+</div>
+<script>
+const post=()=>parent.postMessage({nframe:Math.ceil(document.querySelector(".wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.querySelector(".wrap"));post();
+</script>
+</body>
+</html>
