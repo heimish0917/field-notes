@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>조각 도식</title>
+<style>
+html,body{margin:0;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;word-break:keep-all}
+.wrap{max-width:760px;padding:4px 0}
+.mono{font-family:ui-monospace,Menlo,monospace}
+.f{display:none}
+.lab{font:600 11px/1 ui-monospace,Menlo,monospace;color:#97a1a8;letter-spacing:.05em}
+.bx{border:1px solid #2a3847;border-radius:9px;padding:10px 12px;font-size:13px;line-height:1.5}
+.mdl{border:1.5px solid #e8e4da;background:#1d2b38;border-radius:9px;padding:10px 14px;text-align:center;font-weight:700;font-size:14px}
+.ar{color:#97a1a8;text-align:center;font-size:15px}
+.chip{display:inline-block;border:1px solid #4a6650;color:#e8e4da;border-radius:6px;padding:2px 7px;font-size:12px;margin:3px 4px 0 0}
+.dim{color:#97a1a8}
+/* 입력 */
+.rowf{display:grid;grid-template-columns:64px minmax(0,1fr) 22px minmax(0,1.5fr) 22px 70px;gap:8px;align-items:center}
+.rowf+.rowf{margin-top:14px;padding-top:14px;border-top:1px dashed #2a3847}
+.q{background:#1d2b38;border-radius:8px;padding:7px 10px;font-size:13px;display:inline-block}
+.alert{border-color:#7a4f48}
+.alert b{display:block;color:#ec8a78;font-size:12px}
+/* 맥락 */
+.docs{display:grid;grid-template-columns:1fr 1.6fr;gap:10px}
+.doc{border:1px solid #2a3847;border-radius:9px;padding:11px 12px;font-size:12.5px;line-height:1.55;background:#111d27}
+.doc h4{margin:0 0 7px;font-size:13px}
+.doc .cl{border-left:2px solid #6f9a78;padding:2px 0 2px 8px;margin-top:6px}
+.doc .cl b{display:block;font-size:11.5px;color:#8fc39b}
+.down{display:grid;grid-template-columns:1fr 1.6fr;gap:10px;margin:4px 0}
+.cmd{display:flex;justify-content:center;margin-top:2px}
+.cmd .mdl{width:180px}
+/* 도구 */
+.tl{display:grid;grid-template-columns:minmax(0,1.35fr) 26px 110px 26px minmax(0,1fr);gap:8px;align-items:center}
+.src{display:flex;flex-direction:column;gap:7px}
+.src .bx{padding:7px 10px}
+.src .bx b,.wr .bx b{display:block;font-size:11.5px;color:#97a1a8;font-weight:500}
+.wr{display:flex;flex-direction:column;gap:6px;align-items:stretch}
+.ap{font-size:11.5px;color:#97a1a8;text-align:center}
+.legend{display:grid;grid-template-columns:minmax(0,1.35fr) 26px 110px 26px minmax(0,1fr);gap:8px;margin-bottom:8px}
+/* 출력 */
+.op{display:grid;grid-template-columns:1fr 26px 1fr;gap:8px;align-items:stretch}
+.prose{border:1px solid #2a3847;border-radius:9px;padding:12px;display:flex;flex-direction:column;gap:7px}
+.ln{height:7px;border-radius:3px;background:#2a3847}
+.card{border:1px solid #4a6650;border-radius:9px;padding:12px;font-size:12.5px;line-height:1.5}
+.card .rec{font-size:15px;font-weight:700;margin-bottom:6px}
+.card .k{font-size:11px;color:#97a1a8;margin-top:6px}
+.card .btn{display:inline-block;margin-top:9px;border:1px solid #6f9a78;border-radius:6px;padding:5px 9px;font-size:12px}
+.cap{font-size:12px;color:#97a1a8;margin-top:7px;text-align:center}
+.op .ar{align-self:center}
+@media (max-width:640px){
+ .rowf{grid-template-columns:1fr;text-align:left}.rowf .ar{transform:rotate(90deg);width:20px}
+ .docs,.down{grid-template-columns:1fr}
+ .tl,.legend{grid-template-columns:1fr}.tl .ar{transform:rotate(90deg);justify-self:center}
+ .op{grid-template-columns:1fr}.op .ar{transform:rotate(90deg)}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<section class="f" data-k="I">
+  <div class="rowf">
+    <span class="lab">0.1판</span>
+    <div class="bx dim">작업자가 직접 입력</div>
+    <span class="ar">→</span>
+    <div><span class="q">이 로트 보류할까요?</span></div>
+    <span class="ar">→</span>
+    <div class="mdl">모델</div>
+  </div>
+  <div class="rowf">
+    <span class="lab">1.0판</span>
+    <div class="bx alert"><b>경보 알림</b>CNC-03 진동 경고 02:07</div>
+    <span class="ar">→</span>
+    <div><span class="q">이 로트 보류할까요?</span><br><span class="chip">LOT-A07</span><span class="chip">CNC-03</span><span class="chip">02:07 진동 경고</span><span class="chip">야간조 품질 담당</span></div>
+    <span class="ar">→</span>
+    <div class="mdl">모델</div>
+  </div>
+</section>
+
+<section class="f" data-k="C">
+  <div class="docs">
+    <div class="doc"><h4>역할 및 답변 지침</h4>해맞이정밀 품질 도우미<div class="cl"><b>지침</b>판단에 필요한 근거가 부족하면 이를 명시한다</div></div>
+    <div class="doc"><h4>작업표준서 WS-CNC-014 <span class="dim">개정 3판</span></h4>
+      <div class="cl"><b>3.2항</b>진동 경고 3분 이상 지속 + 외경 3회 연속 같은 방향 변화 → 로트 보류, 직전 20개 전수 검사</div>
+      <div class="cl"><b>4.1항</b>로트 보류 해제는 품질팀장 승인</div></div>
+  </div>
+  <div class="down"><span class="ar">↓</span><span class="ar">↓</span></div>
+  <div class="cmd"><div class="mdl">모델</div></div>
+</section>
+
+<section class="f" data-k="T">
+  <div class="legend"><span class="lab">데이터 조회</span><span></span><span></span><span></span><span class="lab">문서 작성</span></div>
+  <div class="tl">
+    <div class="src">
+      <div class="bx"><b>검사 기록</b>외경 25.004 → 25.006 → 25.008 mm</div>
+      <div class="bx"><b>센서 기록</b>진동 4.8 mm/s, 02:07부터 경고</div>
+      <div class="bx"><b>공구 기록</b>인서트 1,850개째 / 권장 교체 2,000개</div>
+    </div>
+    <span class="ar">→</span>
+    <div class="mdl">모델</div>
+    <span class="ar">→</span>
+    <div class="wr">
+      <div class="bx"><b>요청서 초안</b>로트 보류 요청서</div>
+      <span class="ap">↓ 승인 후</span>
+      <div class="bx"><b>전송</b>품질팀장</div>
+    </div>
+  </div>
+</section>
+
+<section class="f" data-k="O">
+  <div class="op">
+    <div><span class="lab">개선 전</span>
+      <div class="prose" style="margin-top:8px"><div class="ln" style="width:96%"></div><div class="ln" style="width:100%"></div><div class="ln" style="width:92%"></div><div class="ln" style="width:98%"></div><div class="ln" style="width:94%"></div><div class="ln" style="width:100%"></div><div class="ln" style="width:88%"></div><div class="ln" style="width:97%"></div><div class="ln" style="width:60%"></div></div>
+      <div class="cap">줄글 286자. 결론을 찾아 읽어야 하고, 할 일은 맨 끝에 있음</div></div>
+    <span class="ar">→</span>
+    <div><span class="lab">개선 후</span>
+      <div class="card" style="margin-top:8px"><div class="rec">보류 권장</div>
+        <div class="k">근거</div>진동 4.8 mm/s 경고 3분 이상 / 외경 3회 연속 상승 / 3.2항 보류 조건 해당
+        <div class="k">불확실한 점</div>원인 미확정 (공구 1,850개째)
+        <br><span class="btn">팀장에게 보류 승인 요청</span></div>
+      <div class="cap">권고, 근거, 불확실한 점, 승인 요청 버튼</div></div>
+  </div>
+</section>
+
+</div>
+<script>
+const k=new URLSearchParams(location.search).get("k")||"I";
+document.querySelector('.f[data-k="'+k+'"]').style.display="block";
+const post=()=>parent.postMessage({nframe:Math.ceil(document.querySelector(".wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.querySelector(".wrap"));post();
+</script>
+</body>
+</html>
