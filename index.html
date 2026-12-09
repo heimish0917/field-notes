@@ -1429,6 +1429,9 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <template id="notes-physical-ai-c01-s5">
 <article data-n="sai"><h3>분류 체계</h3><ul><li>강의에서는 『Succeeding with AI』의 분류를 바탕으로 설명했다.</li><li>이 분류는 단순하지만 지금도 유효해 개념을 익히기 좋다고 소개되었다. 필요에 따라 더 깊고 복잡하게 만들 수 있다.</li><li>이 분류를 바탕으로 GPT 등을 활용해 더 체계적으로 펼쳐 보기를 권했다.</li></ul></article>
 <article data-n="pivot"><h3>정형 데이터와 피벗 테이블</h3><ul><li>엑셀에 넣고 피벗 테이블로 정리할 수 있으면 정형 데이터다.</li><li>취업을 준비한다면 엑셀 피벗 테이블은 꼭 익혀 두라는 당부가 있었다.</li></ul><ul class="sup"><li>피벗 테이블은 엑셀에서 많은 행을 공장별, 제품별처럼 기준에 따라 묶어 합계나 개수를 자동으로 내 주는 기능이다.</li></ul></article>
+<article data-n="speed"><h3>생산 속도</h3><ul><li>사람이 1분에 50개를 처리하던 공정에 1분에 10개를 검사하는 로봇을 두면 검사 공정이 병목이 된다.</li></ul></article>
+<article data-n="lot"><h3>로트</h3><ul><li>같은 조건에서 한 번에 생산하거나 묶어서 관리하는 제품·자재의 단위다.</li><li>로트 번호로 제조일자와 생산 조건을 추적하고, 불량이나 리콜에 대응한다.</li></ul></article>
+<article data-n="rate"><h3>검출률과 처리 시간</h3><ul><li>처리 시간이 생산 속도에 맞아야 현장에 적용할 수 있다.</li></ul><ul class="sup"><li>검출률은 실제 결함 중 몇 %를 찾아내는지를 나타낸다.</li><li>처리 시간은 사진 한 장을 판정하는 데 걸리는 시간이다.</li></ul></article>
 </template>
 <template id="notes-physical-ai-c01-s3">
 <article data-n="lot"><h3>로트</h3><ul><li>같은 조건에서 한 번에 생산하거나 묶어서 관리하는 제품·자재의 단위다.</li><li>로트 번호로 제조일자와 생산 조건을 추적하고, 불량이나 리콜에 대응한다.</li></ul></article>
@@ -2144,6 +2147,8 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 .smf iframe{display:block;width:100%;border:0;background:transparent;height:300px}
 .taxf{margin:20px 0 22px}
 .taxf iframe{display:block;width:100%;border:0;background:transparent;height:640px}
+.dtab.cmp.w1 th:first-child,.dtab.cmp.w1 td:first-child{width:8em;white-space:nowrap}
+.dtab.cmp.w2 th:first-child,.dtab.cmp.w2 td:first-child{width:14em;white-space:nowrap}
 </style>
 <header class="hd pg mono">
 <a class="mark" href="#home" style="text-transform:none;letter-spacing:0">교육 기록</a>
@@ -2180,6 +2185,36 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <dl class="kb">
 <dt>Know Faster와 Predict의 차이</dt>
 <dd><p>신속한 정보 파악과 예측은 모두 무언가를 일찍 알게 해 주지만 성격이 다르다. 신속한 정보 파악은 시간이 지나면 알게 될 정보를 더 빨리 확인하는 것이고, 예측은 과거의 비슷한 사례를 바탕으로 아직 알 수 없는 결과를 미리 추정하는 것이다.</p></dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>제공 방식과 검수 기준</h2>
+<div class="body stw"><div class="tx">
+<p>같은 AI 기능이라도 사용자와 적용 업무에 따라 제공 방식이 달라지고, 그에 따라 확인해야 할 기준도 달라진다.</p>
+<dl class="kb">
+<dt>같은 검출 기능의 네 가지 제공 방식</dt>
+<dd><table class="dtab cmp w1"><thead><tr><th>제공 방식</th><th>검사 AI에서의 모습</th></tr></thead><tbody>
+<tr><td>의사결정 지원</td><td>검사원이 의심 영역을 검토하고 재검 여부를 결정한다</td></tr>
+<tr><td>제품 기능</td><td>검사기에 검출 기능을 탑재한다</td></tr>
+<tr><td>업무 자동화</td><td>재검 목록을 작성하고 통보한다</td></tr>
+<tr><td>독립 AI 제품</td><td>검출 모델 자체를 공급한다</td></tr>
+</tbody></table>
+<p>의사결정 지원으로 제공한다면, AI의 판단에 대해 누가 어디까지 책임질지 미리 정해 두어야 한다.</p></dd>
+<dt>모델 평가와 현장 인수 시험</dt>
+<dd><p>모델 평가는 모델의 실력을 확인하는 시험이고, 현장 인수 시험은 고객과 맺은 계약을 지켰는지 확인하는 시험이다.</p>
+<p><span class="lbl">모델 평가:</span> 연구실에서 결함 위치가 미리 표시된 시험 영상으로 모델을 채점한다.</p>
+<ul><li>표본 영상에서 결함 위치를 얼마나 정확하게 찾는가</li><li>불량 부품을 얼마나 놓치는가(미검출 비율)</li><li>모델을 고친 뒤 같은 시험 영상으로 다시 채점했을 때, 이전 버전(A, B, C)보다 나아졌는가</li></ul>
+<p><span class="lbl">현장 인수 시험:</span> 실제 현장에 AI를 적용한 뒤, 계약한 결과를 고객이 받았는지 확인한다.</p>
+<ul><li><span class="lbl">무엇을 계약했는가:</span> 로봇만 납품하면 되는지, 좋은 검사 결과까지 내야 하는지 계약상 제공 결과물과 검수 범위를 먼저 확인한다.</li><li><span class="lbl"><span class="anno" role="button" tabindex="0" data-n="speed">생산 속도</span>를 따라가는가:</span> 실제 라인 속도에서도 결함을 찾는지, 표시한 위치가 실제 부품의 결함과 일치하는지 확인한다.</li><li><span class="lbl">결과를 빠짐없이 제때 전달했는가:</span> 보고서에 누락된 <span class="anno" role="button" tabindex="0" data-n="lot">로트</span>는 없는지, 납기를 지켰는지 확인한다. 보고서 내용이 정확해도 납기보다 늦으면 문제가 된다.</li></ul>
+<p>따라서 모델 평가 결과가 좋아도 현장 인수 시험은 통과하지 못할 수 있다.</p></dd>
+<dt>검수 기준: 계약한 결과를 고객에게 제대로 전달했는가</dt>
+<dd><table class="dtab cmp w2"><thead><tr><th>누가</th><th>무엇을 확인하나</th></tr></thead><tbody>
+<tr><td>검사 장비 제조사</td><td>계약에서 정한 카메라와 연산 장비에서의 <span class="anno" role="button" tabindex="0" data-n="rate">검출률과 처리 시간</span></td></tr>
+<tr><td>공장 검사반</td><td>AI가 표시한 위치와 실제 부품의 기공 대조</td></tr>
+<tr><td>검사 서비스를 이용하는 공장</td><td>로트 번호, 보고서 누락, 납기</td></tr>
+</tbody></table></dd>
 </dl>
 </div>
 <aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
