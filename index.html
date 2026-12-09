@@ -1432,6 +1432,8 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <article data-n="speed"><h3>생산 속도</h3><ul><li>사람이 1분에 50개를 처리하던 공정에 1분에 10개를 검사하는 로봇을 두면 검사 공정이 병목이 된다.</li></ul></article>
 <article data-n="lot"><h3>로트</h3><ul><li>같은 조건에서 한 번에 생산하거나 묶어서 관리하는 제품·자재의 단위다.</li><li>로트 번호로 제조일자와 생산 조건을 추적하고, 불량이나 리콜에 대응한다.</li></ul></article>
 <article data-n="rate"><h3>검출률과 처리 시간</h3><ul><li>처리 시간이 생산 속도에 맞아야 현장에 적용할 수 있다.</li></ul><ul class="sup"><li>검출률은 실제 결함 중 몇 %를 찾아내는지를 나타낸다.</li><li>처리 시간은 사진 한 장을 판정하는 데 걸리는 시간이다.</li></ul></article>
+<article data-n="userdec"><h3>사용자 결정</h3><ul><li>사람과 AI, 로봇이 어떻게 함께 일할지를 설계하는 단계다.</li></ul></article>
+<article data-n="miss"><h3>미검출 불량 수</h3><ul><li>사람이 놓쳤지만 AI가 찾아낸 불량의 수다.</li></ul></article>
 </template>
 <template id="notes-physical-ai-c01-s3">
 <article data-n="lot"><h3>로트</h3><ul><li>같은 조건에서 한 번에 생산하거나 묶어서 관리하는 제품·자재의 단위다.</li><li>로트 번호로 제조일자와 생산 조건을 추적하고, 불량이나 리콜에 대응한다.</li></ul></article>
@@ -2149,6 +2151,10 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 .taxf iframe{display:block;width:100%;border:0;background:transparent;height:640px}
 .dtab.cmp.w1 th:first-child,.dtab.cmp.w1 td:first-child{width:8em;white-space:nowrap}
 .dtab.cmp.w2 th:first-child,.dtab.cmp.w2 td:first-child{width:14em;white-space:nowrap}
+.dtab.cmp.st4 th:first-child,.dtab.cmp.st4 td:first-child{width:9em;white-space:nowrap}
+.dtab.cmp.st4 td:nth-child(2){width:auto}
+.ftp{margin:6px 0 16px}
+.ftp iframe{display:block;width:100%;border:0;background:transparent;height:300px}
 </style>
 <header class="hd pg mono">
 <a class="mark" href="#home" style="text-transform:none;letter-spacing:0">교육 기록</a>
@@ -2215,6 +2221,25 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <tr><td>공장 검사반</td><td>AI가 표시한 위치와 실제 부품의 기공 대조</td></tr>
 <tr><td>검사 서비스를 이용하는 공장</td><td>로트 번호, 보고서 누락, 납기</td></tr>
 </tbody></table></dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>적용 후보 정의와 적용 유형</h2>
+<div class="body stw"><div class="tx">
+<p>AI를 업무에 적용하려면 어떤 업무에 어떤 기능을 쓰고, 그 결과로 사람이 무엇을 하며, 어떤 효과가 났는지까지 함께 정해야 한다.</p>
+<dl class="kb">
+<dt>적용 후보 정의 4단계</dt>
+<dd><table class="dtab cmp st4"><thead><tr><th>단계</th><th>묻는 것</th><th>검사 사례</th></tr></thead><tbody>
+<tr><td>01 업무 선택</td><td>AI를 어떤 업무에 적용할 것인가</td><td>출하 전 검사할 부품 선정</td></tr>
+<tr><td>02 기능 선택</td><td>어떤 AI 기능을 쓸 것인가</td><td>결함 의심 위치 표시</td></tr>
+<tr><td>03 <span class="anno" role="button" tabindex="0" data-n="userdec">사용자 결정</span></td><td>그 결과를 보고 사람은 무엇을 할 것인가</td><td>검사원이 표시된 부품을 재검</td></tr>
+<tr><td>04 효과 측정</td><td>AI가 실제로 어떤 효과를 냈는가</td><td><span class="anno" role="button" tabindex="0" data-n="miss">미검출 불량 수</span>와 재검 시간 측정</td></tr>
+</tbody></table></dd>
+<dt>예시: 결함 검출 기술의 네 가지 적용 유형</dt>
+<dd><figure class="ftp"><iframe class="nframe" src="e/four-types.html" title="같은 결함 검출 기술을 의사결정 지원, 기존 제품 기능, 업무 자동화, 독립 AI 제품으로 도입했을 때의 도입 예와 평가 기준 (가상 사례)" loading="lazy" scrolling="no"></iframe></figure>
+<p>평가 기준은 적용 유형에 따라 달라진다. 사람을 돕는 용도라면 불량을 놓치지 않고 결과가 바로 나와야 하고, 기존 제품에 넣는 용도라면 아무리 정확해도 라인 속도를 따라가야 한다.</p></dd>
 </dl>
 </div>
 <aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
