@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>같은 모델, 다른 확인</title>
+<style>
+html,body{margin:0;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;word-break:keep-all}
+.wrap{max-width:860px;padding:4px 0}
+.g{display:grid;grid-template-columns:168px 20px 136px 20px 136px 16px minmax(0,1fr);align-items:center;gap:0}
+.st{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.st .cap{font-size:12px;color:#97a1a8;line-height:1.4}
+.st b{font-size:13.5px}
+.ar{color:#97a1a8;text-align:center;font-size:15px}
+.mdl{border:1.5px solid #e8e4da;background:#1d2b38;border-radius:10px;padding:14px 10px;text-align:center}
+.mdl b{display:block;font-size:15px}
+.mdl span{display:block;font-size:12px;color:#c9c6bd;margin-top:6px}
+.fork{height:100%;display:flex;align-items:center}
+.fork span{display:block;width:100%;height:1.2px;background:#97a1a8}
+.fork svg{width:34px;height:210px}
+.cards{display:flex;flex-direction:column;gap:10px;position:relative;padding-left:18px}
+.cards::before{content:"";position:absolute;left:0;top:26px;bottom:26px;width:1.2px;background:#97a1a8}
+.cards .cd{position:relative;height:52px;box-sizing:border-box}
+.cards .cd::before{content:"";position:absolute;left:-19px;top:50%;width:18px;height:1.2px;background:#97a1a8}
+.cd{display:flex;flex-direction:column;justify-content:center;gap:4px}
+.use{font-size:12.5px;color:#c9c6bd;line-height:1.4}
+.cd b{font-size:14px;white-space:nowrap}
+.pq{font-size:12px;color:#97a1a8;border:1px dashed #4a5560;border-radius:6px;padding:4px 8px;white-space:nowrap}
+.ask{margin-top:18px;padding-top:12px;border-top:1px dashed #2a3847;font-size:14px;font-weight:600;text-align:right}
+@media (max-width:700px){.ask{text-align:left}.pq{white-space:normal}}
+.cd{border:1px solid #2a3847;border-radius:10px;padding:12px 14px}
+.cd .who{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.cd .who b{font-size:14.5px}
+.cd .who i{font-style:normal;font:500 11px/1 ui-monospace,Menlo,monospace;color:#97a1a8;letter-spacing:.05em}
+.cd .q{font-size:13px;line-height:1.5;margin-top:8px;color:#e8e4da}
+.cd .q::before{content:"확인하는 것";display:block;font-size:11px;color:#97a1a8;margin-bottom:2px}
+.cd.a{border-color:#4a6650}
+.cd.b{border-color:#6a5a48}
+.cd.a .tag{color:#8fc39b}.cd.b .tag{color:#d9b48a}
+.tag{font-size:11.5px;font-weight:600}
+svg text{font-family:inherit}
+@media (max-width:700px){
+ .g{grid-template-columns:1fr;gap:6px}
+ .ar{transform:rotate(90deg)}
+ .fork{display:none}
+ .cards{padding-left:0}.cards::before,.cards .cd::before{display:none}
+}
+.right{display:flex;align-items:stretch;gap:10px}
+.right .cards{flex:1}
+.brace{display:flex;align-items:center;gap:8px}
+.br{width:8px;align-self:stretch;margin:6px 0;border:1.5px solid #e8e4da;border-left:0;border-radius:0 8px 8px 0}
+.bt{font-size:13px;font-weight:600;line-height:1.45;white-space:nowrap}
+@media (max-width:700px){.right{flex-direction:column}.br{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="g">
+  <div class="st">
+    <svg viewBox="0 0 170 112" width="160" height="105" aria-hidden="true">
+      <defs>
+        <linearGradient id="melt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb35c"/><stop offset="1" stop-color="#d9622b"/></linearGradient>
+        <pattern id="sand" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#4a5560"/><circle cx="1.5" cy="1.5" r=".6" fill="#5d6973"/><circle cx="3.8" cy="3.6" r=".5" fill="#3d4750"/></pattern>
+      </defs>
+      <!-- ladle -->
+      <g transform="translate(19 10) rotate(-32 46 26)">
+        <path d="M22 10 H66 L62 40 Q44 46 26 40 Z" fill="#2a3847" stroke="#97a1a8" stroke-width="1.2"/>
+        <path d="M25 16 H63 L61 32 Q44 37 27 32 Z" fill="url(#melt)"/>
+        <line x1="66" y1="14" x2="88" y2="10" stroke="#97a1a8" stroke-width="2.5" stroke-linecap="round"/>
+      </g>
+      <!-- stream -->
+      <path d="M36 36 Q39 52 37 66" stroke="url(#melt)" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <!-- mold -->
+      <rect x="14" y="62" width="142" height="46" rx="3" fill="url(#sand)" stroke="#97a1a8" stroke-width="1"/>
+      <line x1="14" y1="85" x2="156" y2="85" stroke="#2a3847" stroke-width="1" stroke-dasharray="3 2"/>
+      <path d="M31 62 L43 62 L40 72 L34 72 Z" fill="#0e1822"/>
+      <rect x="34" y="70" width="6" height="8" fill="url(#melt)"/>
+      <rect x="40" y="73" width="104" height="25" rx="5" fill="url(#melt)"/>
+      <circle cx="70" cy="83" r="3.2" fill="#0e1822" stroke="#ec8a78" stroke-width=".8"/>
+      <circle cx="84" cy="90" r="2" fill="#0e1822" stroke="#ec8a78" stroke-width=".8"/>
+      <circle cx="116" cy="80" r="2.6" fill="#0e1822" stroke="#ec8a78" stroke-width=".8"/>
+      <circle cx="128" cy="91" r="1.6" fill="#0e1822" stroke="#ec8a78" stroke-width=".8"/>
+    </svg>
+    <b>주조</b><span class="cap">쇳물을 틀에 부어 굳힐 때<br>기체가 갇히면 기공이 생긴다</span>
+  </div>
+  <div class="ar">→</div>
+  <div class="st">
+    <svg viewBox="0 0 140 100" width="128" height="92" aria-hidden="true">
+      <rect x="10" y="8" width="120" height="84" rx="4" fill="#05090d" stroke="#4a5560"/>
+      <rect x="30" y="24" width="80" height="52" rx="6" fill="#3b4048"/>
+      <circle cx="58" cy="48" r="5" fill="#cfd3d6"/>
+      <circle cx="70" cy="58" r="3" fill="#cfd3d6"/>
+      <circle cx="92" cy="42" r="4" fill="#cfd3d6"/>
+      <rect x="48" y="38" width="30" height="28" fill="none" stroke="#ec8a78" stroke-width="1.5"/>
+      <rect x="84" y="34" width="16" height="16" fill="none" stroke="#ec8a78" stroke-width="1.5"/>
+    </svg>
+    <b>CT 영상</b><span class="cap">AI가 기공으로 의심되는<br>위치를 표시한다</span>
+  </div>
+  <div class="ar">→</div>
+  <div class="mdl"><b>같은 검출 결과</b><span>기공 의심 위치</span></div>
+  <div class="fork"><span></span></div>
+  <div class="right"><div class="cards">
+    <div class="cd"><b>검사원</b></div>
+    <div class="cd"><b>검사 장비를 만드는 회사</b></div>
+    <div class="cd"><b>검사 서비스를 이용하는 공장</b></div>
+  </div>
+  <div class="brace"><span class="br"></span><span class="bt">같은 결과를<br>쓰는 목적이<br>서로 다르다</span></div></div>
+</div>
+<div class="ask">목적이 다르다면, AI에게 기대되는 역할은 무엇인가?</div>
+</div>
+<script>
+const post=()=>parent.postMessage({nframe:Math.ceil(document.querySelector(".wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.querySelector(".wrap"));post();
+</script>
+</body>
+</html>
