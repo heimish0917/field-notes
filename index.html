@@ -2155,6 +2155,8 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 .dtab.cmp.st4 td:nth-child(2){width:auto}
 .ftp{margin:6px 0 16px}
 .ftp iframe{display:block;width:100%;border:0;background:transparent;height:300px}
+.cdsf{margin:20px 0 24px}
+.cdsf iframe{display:block;width:100%;border:0;background:transparent;height:420px}
 </style>
 <header class="hd pg mono">
 <a class="mark" href="#home" style="text-transform:none;letter-spacing:0">교육 기록</a>
@@ -2240,6 +2242,22 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <dt>예시: 결함 검출 기술의 네 가지 적용 유형</dt>
 <dd><figure class="ftp"><iframe class="nframe" src="e/four-types.html" title="같은 결함 검출 기술을 의사결정 지원, 기존 제품 기능, 업무 자동화, 독립 AI 제품으로 도입했을 때의 도입 예와 평가 기준 (가상 사례)" loading="lazy" scrolling="no"></iframe></figure>
 <p>평가 기준은 적용 유형에 따라 달라진다. 사람을 돕는 용도라면 불량을 놓치지 않고 결과가 바로 나와야 하고, 기존 제품에 넣는 용도라면 아무리 정확해도 라인 속도를 따라가야 한다.</p></dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>분류·검출·분할</h2>
+<div class="body stw"><div class="tx">
+<p>같은 결함 검사라도 AI가 내놓는 답의 형태에 따라 분류, 검출, 분할로 나뉘고, 검사에서 할 수 있는 일도 달라진다.</p>
+<figure class="cdsf"><iframe class="nframe" src="e/cls-det-seg.html" title="같은 CT 단면 영상에 대한 분류(불량 있음), 검출(기공 위치 사각형), 분할(기공 윤곽) 결과와 검사에서 가능한 일" loading="lazy" scrolling="no"></iframe></figure>
+<dl class="kb">
+<dt>검출 결과를 납품할 때 필요한 것</dt>
+<dd><ul><li>검출 결과를 납품할 때는 검사할 부품의 원영상과, 모델이 표시한 후보 위치와 영역을 함께 제공한다.</li><li>이를 부품 식별 정보, 검수 기준과 결합해 재검 대상을 선정한다.</li></ul>
+<p style="margin-top:1.2em">** AI가 불량으로 표시했다고 해서 확인 없이 폐기하지는 않는다. AI가 틀렸을 수 있으므로 검사원이 실제 부품을 확인한다.</p></dd>
+<dt>결함 면적 측정에 필요한 경계와 실제 크기</dt>
+<dd><p>결함의 위치를 찾는 것과 실제 면적을 측정하는 것은 필요한 출력이 다르다.</p>
+<ul><li>검출 사각형에는 정상 영역도 함께 들어가므로, 사각형 넓이를 그대로 쓰면 결함 면적을 실제보다 크게 평가할 수 있다.</li><li>면적이 검수 기준이라면 결함 영역의 경계를 표시하고, 픽셀 크기를 실제 길이 단위로 환산해야 한다.</li></ul></dd>
 </dl>
 </div>
 <aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
