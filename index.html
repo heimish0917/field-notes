@@ -2157,6 +2157,7 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 .ftp iframe{display:block;width:100%;border:0;background:transparent;height:300px}
 .cdsf{margin:20px 0 24px}
 .cdsf iframe{display:block;width:100%;border:0;background:transparent;height:420px}
+.dtab.fac.nw th:first-child,.dtab.fac.nw td:first-child{white-space:nowrap;width:8em}
 </style>
 <header class="hd pg mono">
 <a class="mark" href="#home" style="text-transform:none;letter-spacing:0">교육 기록</a>
@@ -2258,6 +2259,22 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <dt>결함 면적 측정에 필요한 경계와 실제 크기</dt>
 <dd><p>결함의 위치를 찾는 것과 실제 면적을 측정하는 것은 필요한 출력이 다르다.</p>
 <ul><li>검출 사각형에는 정상 영역도 함께 들어가므로, 사각형 넓이를 그대로 쓰면 결함 면적을 실제보다 크게 평가할 수 있다.</li><li>면적이 검수 기준이라면 결함 영역의 경계를 표시하고, 픽셀 크기를 실제 길이 단위로 환산해야 한다.</li></ul></dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>확인 질문</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>질문 1. 같은 카메라를 쓰는 두 고객이 있다. 각 계약에서 납품하는 대상과 사용자는 누구이며, 현장에서 인수 시험을 한다면 무엇을 확인해야 하는가?</dt>
+<dd><ul><li>검사기 업체: 검사 장비에 탑재할 검출 모델을 구매한다.</li><li>공장 품질팀: 교대가 끝나기 전에 재검 대상 로트 목록을 받는다.</li></ul>
+<details class="sol"><summary class="mono">풀이 보기</summary><table class="dtab fac nw"><thead><tr><th>계약</th><th>확인할 것</th></tr></thead><tbody><tr><td>탑재 모델</td><td>계약상 카메라와 연산 장비에서 결함을 검출하는지 확인하고, 생산 속도에 맞는 처리 시간이 나오는지 시험한다</td></tr><tr><td>재검 목록</td><td>재검 목록의 로트 번호를 실물과 대조하고, 누락된 로트는 없는지, 교대 종료 전에 전달되는지 확인한다</td></tr></tbody></table>
+<p>같은 카메라에서 나온 데이터라도 모델을 구매하는 계약과 검사 결과를 받는 계약은 확인하는 내용이 다르다.</p></details></dd>
+<dt>질문 2. 같은 검사 업무에서 다음 세 상황이 있다. 의사결정 지원, 제품 기능, 업무 자동화 후보를 하나씩 정하고, 사용자와 제공할 결과물을 정하라.</dt>
+<dd><ul><li>공장 검사원: CT 영상을 보고 재검 대상을 선정한다.</li><li>검사기 업체: 장비 안에서 위치를 표시하는 기능을 요구한다.</li><li>품질팀: 재검 목록을 작성하는 데 시간이 오래 걸린다.</li></ul>
+<details class="sol"><summary class="mono">풀이 보기</summary><table class="dtab fac nw"><thead><tr><th>적용 유형</th><th>해설</th></tr></thead><tbody><tr><td>의사결정 지원</td><td>검사원에게 의심 위치를 표시한다</td></tr><tr><td>제품 기능</td><td>검사 장비에 위치 표시 기능을 탑재한다</td></tr><tr><td>업무 자동화</td><td>품질팀에 로트별 재검 목록을 제공한다</td></tr></tbody></table>
+<p>사용자와 업무에 따라 효과 지표와 검수 범위를 구분한다. 출하 보류를 승인하는 권한은 품질팀에 있다.</p></details></dd>
 </dl>
 </div>
 <aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
