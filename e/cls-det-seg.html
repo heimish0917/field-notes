@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>분류·검출·분할</title>
+<style>
+html,body{margin:0;background:#0e1822;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;word-break:keep-all}
+.wrap{padding:4px 0}
+.cap{font-size:12px;color:#97a1a8;margin-bottom:10px}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:700px){.row{grid-template-columns:1fr}}
+.cd{border:1px solid #2a3847;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.hd b{font-size:15px}
+.hd span{font-size:12px;color:#ec8a78}
+svg{display:block;width:100%;height:auto}
+svg text{font-family:inherit}
+.k{font-size:11px;color:#97a1a8;margin-bottom:2px}
+.v{font-size:13px;line-height:1.45}
+.ev{border-radius:7px;background:#14212c;padding:8px 10px}
+.ev .k{color:#d9b48a}
+.ev .v{font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="cap">같은 CT 단면 영상, 세 가지 답</div>
+<div class="row"><div class="cd"><div class="hd"><b>분류</b><span>불량이 있다 / 없다</span></div><svg viewBox="0 0 200 150" aria-hidden="true"><rect x="0" y="0" width="200" height="150" rx="6" fill="#05090d"/><path d="M30 40 Q30 22 50 22 H150 Q170 22 170 40 V110 Q170 128 150 128 H50 Q30 128 30 110 Z" fill="#3b4048" stroke="#5d6973" stroke-width="1"/><path d="M44 48 Q44 36 56 36 H144 Q156 36 156 48 V102 Q156 114 144 114 H56 Q44 114 44 102 Z" fill="#454b54"/><path d="M63 62 q2.1 -7.3500000000000005 7 -7 q6.3 1.05 7 6.3 q-1.4000000000000001 6.6499999999999995 -7.3500000000000005 7.3500000000000005 q-5.6000000000000005 -0.7000000000000001 -6.6499999999999995 -6.6499999999999995z" fill="#11161c"/><path d="M93 88 q1.5 -5.25 5 -5 q4.5 0.75 5 4.5 q-1.0 4.75 -5.25 5.25 q-4.0 -0.5 -4.75 -4.75z" fill="#11161c"/><path d="M119 58 q2.6999999999999997 -9.450000000000001 9 -9 q8.1 1.3499999999999999 9 8.1 q-1.8 8.549999999999999 -9.450000000000001 9.450000000000001 q-7.2 -0.9 -8.549999999999999 -8.549999999999999z" fill="#11161c"/><rect x="1.5" y="1.5" width="197" height="147" rx="5" fill="none" stroke="#ec8a78" stroke-width="2"/><rect x="8" y="8" width="56" height="18" rx="4" fill="#ec8a78"/><text x="36" y="21" font-size="10" font-weight="700" fill="#0e1822" text-anchor="middle">불량 있음</text></svg>
+<div class="r"><div class="k">모델이 내는 답</div><div class="v">영상 전체의 범주</div></div>
+<div class="r ev"><div class="k">검사에서 가능한 일</div><div class="v">재검이 필요한 부품 선별</div></div></div><div class="cd"><div class="hd"><b>검출</b><span>어디에 있는가 (사각형)</span></div><svg viewBox="0 0 200 150" aria-hidden="true"><rect x="0" y="0" width="200" height="150" rx="6" fill="#05090d"/><path d="M30 40 Q30 22 50 22 H150 Q170 22 170 40 V110 Q170 128 150 128 H50 Q30 128 30 110 Z" fill="#3b4048" stroke="#5d6973" stroke-width="1"/><path d="M44 48 Q44 36 56 36 H144 Q156 36 156 48 V102 Q156 114 144 114 H56 Q44 114 44 102 Z" fill="#454b54"/><path d="M63 62 q2.1 -7.3500000000000005 7 -7 q6.3 1.05 7 6.3 q-1.4000000000000001 6.6499999999999995 -7.3500000000000005 7.3500000000000005 q-5.6000000000000005 -0.7000000000000001 -6.6499999999999995 -6.6499999999999995z" fill="#11161c"/><rect x="59" y="51" width="22" height="22" fill="none" stroke="#ec8a78" stroke-width="1.5"/><text x="59" y="48" font-size="8" fill="#ec8a78">기공</text><path d="M93 88 q1.5 -5.25 5 -5 q4.5 0.75 5 4.5 q-1.0 4.75 -5.25 5.25 q-4.0 -0.5 -4.75 -4.75z" fill="#11161c"/><rect x="89" y="79" width="18" height="18" fill="none" stroke="#ec8a78" stroke-width="1.5"/><text x="89" y="76" font-size="8" fill="#ec8a78">기공</text><path d="M119 58 q2.6999999999999997 -9.450000000000001 9 -9 q8.1 1.3499999999999999 9 8.1 q-1.8 8.549999999999999 -9.450000000000001 9.450000000000001 q-7.2 -0.9 -8.549999999999999 -8.549999999999999z" fill="#11161c"/><rect x="115" y="45" width="26" height="26" fill="none" stroke="#ec8a78" stroke-width="1.5"/><text x="115" y="42" font-size="8" fill="#ec8a78">기공</text></svg>
+<div class="r"><div class="k">모델이 내는 답</div><div class="v">결함 후보의 위치와 범주</div></div>
+<div class="r ev"><div class="k">검사에서 가능한 일</div><div class="v">검사원이 볼 위치 표시</div></div></div><div class="cd"><div class="hd"><b>분할</b><span>정확히 어디까지인가 (윤곽)</span></div><svg viewBox="0 0 200 150" aria-hidden="true"><rect x="0" y="0" width="200" height="150" rx="6" fill="#05090d"/><path d="M30 40 Q30 22 50 22 H150 Q170 22 170 40 V110 Q170 128 150 128 H50 Q30 128 30 110 Z" fill="#3b4048" stroke="#5d6973" stroke-width="1"/><path d="M44 48 Q44 36 56 36 H144 Q156 36 156 48 V102 Q156 114 144 114 H56 Q44 114 44 102 Z" fill="#454b54"/><path d="M63 62 q2.1 -7.3500000000000005 7 -7 q6.3 1.05 7 6.3 q-1.4000000000000001 6.6499999999999995 -7.3500000000000005 7.3500000000000005 q-5.6000000000000005 -0.7000000000000001 -6.6499999999999995 -6.6499999999999995z" fill="#ec8a78" fill-opacity=".55" stroke="#ec8a78" stroke-width="1.2"/><path d="M93 88 q1.5 -5.25 5 -5 q4.5 0.75 5 4.5 q-1.0 4.75 -5.25 5.25 q-4.0 -0.5 -4.75 -4.75z" fill="#ec8a78" fill-opacity=".55" stroke="#ec8a78" stroke-width="1.2"/><path d="M119 58 q2.6999999999999997 -9.450000000000001 9 -9 q8.1 1.3499999999999999 9 8.1 q-1.8 8.549999999999999 -9.450000000000001 9.450000000000001 q-7.2 -0.9 -8.549999999999999 -8.549999999999999z" fill="#ec8a78" fill-opacity=".55" stroke="#ec8a78" stroke-width="1.2"/></svg>
+<div class="r"><div class="k">모델이 내는 답</div><div class="v">결함 후보에 속한 픽셀</div></div>
+<div class="r ev"><div class="k">검사에서 가능한 일</div><div class="v">결함 영역의 크기 측정</div></div></div></div>
+</div>
+<script>
+const post=()=>parent.postMessage({nframe:Math.ceil(document.querySelector(".wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.querySelector(".wrap"));post();
+</script>
+</body>
+</html>
