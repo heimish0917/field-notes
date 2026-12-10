@@ -1428,6 +1428,7 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 
 <template id="notes-physical-ai-c01-s6">
 <article data-n="dock"><h3>도크</h3><ul><li>하역장.</li></ul><ul class="sup"><li>트럭 짐칸을 대고 물건을 싣고 내리는 곳이다.</li></ul></article>
+<article data-n="evaldata"><h3>평가 목적에 필요한 데이터</h3><ul><li>상자별 작업 시작 시각과 종료 시각만 기록해도 지연 구간을 찾을 수 있다.</li><li>1~10번 상자는 5분씩 걸렸는데 10번대 상자만 13분씩 걸리고 20번대부터 다시 5분으로 돌아왔다면, 10번대 작업에서 지연이 발생했음을 파악할 수 있다.</li></ul></article>
 </template>
 <template id="notes-physical-ai-c01-s5">
 <article data-n="sai"><h3>분류 체계</h3><ul><li>강의에서는 『Succeeding with AI』의 분류를 바탕으로 설명했다.</li><li>이 분류는 단순하지만 지금도 유효해 개념을 익히기 좋다고 소개되었다. 필요에 따라 더 깊고 복잡하게 만들 수 있다.</li><li>이 분류를 바탕으로 GPT 등을 활용해 더 체계적으로 펼쳐 보기를 권했다.</li></ul></article>
@@ -2416,6 +2417,29 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <dd><p>연간 손실이 1억 원, 예방 비율이 30%, 연간 운영비가 2,000만 원일 때 예상 절감액, 순효과, 손익분기 예방 비율은 각각 얼마인가?</p>
 <details class="sol"><summary class="mono">풀이 보기</summary><table class="dtab cmp st4" style="max-width:680px"><thead><tr><th>구분</th><th>산출 방식</th><th>산출 결과</th></tr></thead><tbody><tr><td>예상 절감액</td><td>1억 원 × 30%</td><td>3,000만 원</td></tr><tr><td>순효과</td><td>3,000만 원 − 2,000만 원</td><td>1,000만 원</td></tr><tr><td>손익분기 예방 비율</td><td>2,000만 원 ÷ 1억 원</td><td>20%</td></tr></tbody></table></details></dd>
 </dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>현장 시험의 비교 조건</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>개념</dt>
+<dd><ul><li><span class="lbl">Substitute(대체재):</span> 새롭게 도입하는 기술이 대체하고자 하는 기존 작업 방식이나 수단을 의미</li></ul>
+<p style="margin-top:14px">기술 도입에 따른 효과를 확인하려면 기존 방식과 기술 도입 후의 결과를 비교해야 한다. 현장 시험은 동일한 업무와 조건에서 진행하며, 비교에 필요한 데이터와 측정 범위를 사전에 확인해야 한다.</p></dd>
+<dt>사례</dt>
+<dd><table class="dtab cmp w1"><thead><tr><th>구분</th><th>기록 및 비교 방법</th></tr></thead><tbody><tr><td>하역 작업</td><td>상자별로 하역 시작 시각과 최종 인계 시각을 기록하여 전체 처리 시간과 지연이 발생한 작업을 파악한다.</td></tr><tr><td>전력 사용량</td><td>건물 전체의 전력 사용량만으로는 개별 장비의 절전 효과를 파악하기 어려우므로, 장비의 운전 조건과 전력 측정 범위를 확인한다.</td></tr></tbody></table>
+<p style="margin-top:14px">현장 시험에서 모든 정보를 기록할 필요는 없다. <span class="anno" role="button" tabindex="0" data-n="evaldata">평가 목적에 필요한 데이터</span>를 선정하여 수집하는 것이 중요하다.</p></dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>기록 누락의 해석</h2>
+<div class="body stw"><div class="tx">
+<p>인계 요청 60건 중 완료 시각이 기록된 것은 42건(70%)이며, 나머지 18건은 누락되었다고 가정해 보자. 이때 기록의 확보 비율뿐만 아니라 누락이 발생한 원인을 확인해야 한다.</p>
+<ul><li>작업이 빠르게 완료되어 기록하지 못한 경우</li><li>작업이 지연되어 기록을 생략한 경우</li></ul>
+<p>대기 시간이 긴 작업에서 기록 누락이 집중적으로 발생했다면, 기록이 남아 있는 42건을 기준으로 산출한 평균 대기 시간은 실제보다 짧게 나타날 수 있다. 따라서 기록 누락의 원인을 확인하지 않고 개선 방안을 수립할 경우 실제 현장의 문제를 충분히 반영하기 어렵다.</p>
 </div>
 <aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
 </section>
