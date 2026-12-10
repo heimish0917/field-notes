@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>하역 완료부터 인계까지</title>
+<style>
+html,body{margin:0;background:#0e1822;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;word-break:keep-all}
+.wrap{max-width:860px;padding:6px 0 4px;box-sizing:border-box}
+.tl{position:relative;margin:0 6px}
+/* markers above the bar */
+.mk{position:relative;height:58px}
+.m{position:absolute;bottom:0;transform:translateX(-50%);text-align:center;white-space:nowrap}
+.m b{display:block;font-size:13.5px;font-weight:600}
+.m i{display:inline-block;margin-top:4px;font:500 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.03em;padding:3px 6px;border-radius:4px}
+.m .old{color:#97a1a8;border:1px solid #3a4856}
+.m .new{color:#0e1822;background:#9fb8a3}
+.m::after{content:"";display:block;width:1.5px;height:12px;margin:6px auto 0;background:#97a1a8}
+.m.n::after{background:#9fb8a3}
+.m.l{transform:none;text-align:left}.m.l::after{margin-left:0}
+.m.r{transform:translateX(-100%);text-align:right}.m.r::after{margin-right:0}
+/* the bar */
+.bar{display:grid;grid-template-columns:34% 66%;height:46px}
+.seg{display:flex;align-items:center;justify-content:center;font-size:14px;position:relative}
+.s1{background:#1d2b38;border:1.5px solid #e8e4da;border-radius:6px 0 0 6px}
+.s1 span{font-size:12px;color:#c9c6bd;margin-left:6px}
+.s2{border:1.5px dashed #d9b45a;border-left:0;border-radius:0 6px 6px 0;color:#e3c072;
+  background:repeating-linear-gradient(135deg,rgba(217,180,90,.13) 0 6px,transparent 6px 12px)}
+.s2 span{font-size:12px;color:#c9ab6a;margin-left:6px}
+/* brackets below */
+.br{position:relative;height:34px;margin-top:8px}
+.br div{position:absolute;top:0;height:10px;border:1.5px solid #97a1a8;border-top:0;border-radius:0 0 4px 4px;box-sizing:border-box}
+.br p{position:absolute;top:16px;margin:0;font-size:13px;transform:translateX(-50%);white-space:nowrap}
+.br.w div{border-color:#d9b45a}.br.w p{color:#e3c072}
+.br.t p{color:#c9c6bd}
+@media (max-width:560px){
+  .mk{height:64px}.m b{font-size:12px}.m i{font-size:10px}
+  .seg{font-size:13px;flex-direction:column}.seg span{margin:2px 0 0!important;font-size:11px!important}
+  .bar{height:54px}.br p{font-size:12px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="tl">
+  <div class="mk">
+    <div class="m l" style="left:0"><b>하역 시작</b><i class="old">기존 기록</i></div>
+    <div class="m" style="left:34%"><b>하역 완료</b><i class="old">기존 기록</i></div>
+    <div class="m r n" style="left:100%"><b>인계</b><i class="new">새로 기록</i></div>
+  </div>
+  <div class="bar">
+    <div class="seg s1">하역<span>AI 분류기</span></div>
+    <div class="seg s2">대기<span>기록 없음</span></div>
+  </div>
+  <div class="br w"><div style="left:34%;width:66%"></div><p style="left:67%">대기 시간</p></div>
+  <div class="br t"><div style="left:0;width:100%"></div><p style="left:50%">전체 처리 시간</p></div>
+</div>
+</div>
+<script>
+const __post=()=>parent.postMessage({nframe:Math.ceil(document.querySelector(".wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(__post).observe(document.querySelector(".wrap"));__post();
+</script>
+</body>
+</html>

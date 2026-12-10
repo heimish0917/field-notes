@@ -2354,6 +2354,8 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 .dtab.fac.nw th:first-child,.dtab.fac.nw td:first-child{white-space:nowrap;width:8em}
 .dockf{margin:20px 0 22px}
 .dockf iframe{display:block;width:100%;border:0;background:transparent;height:520px}
+.waitf{margin:16px 0 4px;max-width:860px}
+.waitf iframe{display:block;width:100%;border:0;background:transparent;height:200px}
 </style>
 <header class="hd pg mono">
 <a class="mark" href="#home" style="text-transform:none;letter-spacing:0">교육 기록</a>
@@ -2382,6 +2384,20 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <p>로봇 공급업체는 로봇이 수행한 하역 작업만 기록하기 때문에 하역 완료부터 인계까지 소요된 대기 시간을 파악할 수 없다.</p>
 <figure class="dockf"><iframe class="nframe" src="e/dock-handoff.html" title="하역 후 인계 대기: 트레일러에서 나온 상자가 컨베이어와 AI 분류기를 지나 팔레트에 쌓여 인계 카트를 기다린다. 로봇의 기록기는 분류기를 지난 상자만 기록하고, 인계까지 기다린 시간은 기록되지 않는다." loading="lazy" scrolling="no"></iframe></figure>
 </dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>기록이 없는 구간의 측정</h2>
+<div class="body stw"><div class="tx">
+<p>하역 작업에 AI를 도입하여 작업 속도를 높였지만, 전체 처리 시간은 줄어들지 않았다. 지연 원인을 파악하려면 기존에 기록되지 않았던 하역 완료부터 인계까지의 대기 시간을 측정해야 한다.</p>
+<dl class="kb">
+<dt>측정 방법</dt>
+<dd><ul><li>상자별로 하역 완료 시각과 인계 시각을 기록한다.</li><li>수집된 기록을 바탕으로 대기 시간과 전체 처리 시간을 산출한다.</li></ul>
+<figure class="waitf"><iframe class="nframe" src="e/wait-bar.html" title="하역 시작과 하역 완료는 기존 기록, 인계는 새로 기록한다. 하역 완료부터 인계까지가 기록이 없던 대기 시간이고, 하역 시작부터 인계까지가 전체 처리 시간이다." loading="lazy" scrolling="no"></iframe></figure></dd>
+<dt>원인 분석 및 개선 방향</dt>
+<dd><ul><li>대기 시간과 기록 누락이 특정 시간대, 작업 또는 공정에 집중되어 있는지 확인한다.</li><li>분석 결과를 바탕으로 인력 배치, 도크 배정, 로봇 도입 등의 개선 방향을 결정한다.</li></ul></dd>
 </dl>
 </div>
 <aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
