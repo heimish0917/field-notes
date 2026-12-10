@@ -1429,6 +1429,8 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <template id="notes-physical-ai-c01-s6">
 <article data-n="dock"><h3>도크</h3><ul><li>하역장.</li></ul><ul class="sup"><li>트럭 짐칸을 대고 물건을 싣고 내리는 곳이다.</li></ul></article>
 <article data-n="evaldata"><h3>평가 목적에 필요한 데이터</h3><ul><li>상자별 작업 시작 시각과 종료 시각만 기록해도 지연 구간을 찾을 수 있다.</li><li>1~10번 상자는 5분씩 걸렸는데 10번대 상자만 13분씩 걸리고 20번대부터 다시 5분으로 돌아왔다면, 10번대 작업에서 지연이 발생했음을 파악할 수 있다.</li></ul></article>
+<article data-n="bed"><h3>병상 준비</h3><ul><li>환자가 퇴실한 후 병실을 청소하고 다음 환자가 사용할 수 있도록 준비하는 업무이다.</li><li>감염 위험이 있는 업무이므로 로봇을 활용할 수 있는 분야이다.</li></ul></article>
+<article data-n="poc"><h3>PoC</h3><ul><li>PoC(Proof of Concept, 개념 검증)는 아이디어나 기술이 실제로 구현되고 작동할 수 있는지 확인하는 단계이다.</li><li>일반적으로 실제 운영 환경에서 적용 가능성을 확인하는 파일럿 테스트에 앞서 진행한다.</li></ul></article>
 </template>
 <template id="notes-physical-ai-c01-s5">
 <article data-n="sai"><h3>분류 체계</h3><ul><li>강의에서는 『Succeeding with AI』의 분류를 바탕으로 설명했다.</li><li>이 분류는 단순하지만 지금도 유효해 개념을 익히기 좋다고 소개되었다. 필요에 따라 더 깊고 복잡하게 만들 수 있다.</li><li>이 분류를 바탕으로 GPT 등을 활용해 더 체계적으로 펼쳐 보기를 권했다.</li></ul></article>
@@ -2359,6 +2361,10 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 .waitf iframe{display:block;width:100%;border:0;background:transparent;height:200px}
 .dtab.fac.half th,.dtab.fac.half td{width:50%}
 .dtab.fac.nw th:first-child,.dtab.fac.nw td:first-child{width:auto}
+.candf{margin:16px 0 18px}
+.candf iframe{display:block;width:100%;border:0;background:transparent;height:720px}
+.prechf{margin:18px 0 6px}
+.prechf iframe{display:block;width:100%;border:0;background:transparent;height:460px}
 </style>
 <header class="hd pg mono">
 <a class="mark" href="#home" style="text-transform:none;letter-spacing:0">교육 기록</a>
@@ -2464,6 +2470,56 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <p>현재 발생하는 손실 규모를 파악하고, 기대 효과와 현장 검증 가능성을 고려하여 시험의 우선순위를 결정한다.</p>
 <table class="dtab fac nw"><thead><tr><th>단계</th><th>내용</th></tr></thead><tbody><tr><td>01. 손실 규모 파악</td><td>작업별 손실액과 손실 발생 기간을 확인한다.</td></tr><tr><td>02. 기대 효과 추정</td><td>전체 손실 중 기술 도입을 통해 예방할 수 있는 비율을 추정한다.</td></tr><tr><td>03. 검증 가능성 확인</td><td>필요한 데이터에 접근할 수 있는지, 기업이 업무 방식을 변경할 권한과 역량을 갖추고 있는지 확인한다.</td></tr><tr><td>04. 검증 우선순위 결정</td><td>결과에 가장 큰 영향을 미치는 가정부터 검증한다.</td></tr></tbody></table>
 <p>준비에 시간이 필요한 과제가 있다면, 그동안 기록으로 바로 검증할 수 있는 과제부터 먼저 진행한다. 예를 들어 장비별 전력 측정을 준비하고 운전 승인을 받는 동안, 하역 공정에서는 상자별 작업 기록을 활용하여 먼저 검증을 진행할 수 있다.</p>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>후보 비교</h2>
+<div class="body stw"><div class="tx">
+<p>기대 효과가 비슷한 후보가 여러 개라면 현장에서 효과를 검증할 수 있는 후보부터 시험한다.</p>
+<p>검증 가능성은 효과를 측정하는 데 필요한 데이터와 업무 방식을 변경할 수 있는 권한이 확보되어 있는지를 기준으로 판단한다.</p>
+<dl class="kb">
+<dt>비교 사례</dt>
+<dd><p>하역 작업 개선과 기지국 절전을 통해 비슷한 규모의 비용을 절감할 수 있다고 가정한다.</p>
+<figure class="candf"><iframe class="nframe" src="e/candidates.html" title="비교 사례: 하역 작업 개선과 기지국 절전을 나란히 놓고 개선 대상, 필요 데이터, 현재 조건, 초기 조치, 중단 및 복귀 조건을 비교한다. 하역은 상자별 기록과 시험 승인이 있고, 기지국은 전체 전력만 측정된다." loading="lazy" scrolling="no"></iframe></figure>
+<p>하역 작업은 상자별 기록을 확보할 수 있고 시험 승인도 완료되었으므로 즉시 검증을 진행할 수 있다.</p>
+<p>반면 기지국 절전은 셀별 전력 측정을 위한 설비 변경과 사전 승인 및 신고 절차가 필요할 수 있으므로 검증 준비에 더 많은 시간이 소요된다.</p>
+<p>따라서 기대 효과가 비슷하더라도 검증 조건이 먼저 확보된 과제를 우선적으로 진행한다.</p>
+<p>현장 시험에 앞서 성공 및 실패 기준, 시험 기간, 시험 중단 시 기존 작업 방식으로 복귀하는 절차를 설정해야 한다.</p></dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>후보의 사전 검토</h2>
+<div class="body stw"><div class="tx">
+<p>본격적인 현장 시험에 앞서 일주일 정도의 기간을 두고 후보별 효과 검증에 필요한 데이터가 확보되어 있는지 확인한다.</p>
+<p>이를 바탕으로 시험 진행 여부를 결정한다.</p>
+<figure class="prechf"><iframe class="nframe" src="e/precheck.html" title="후보의 사전 검토: 하역 인계, 병상 준비, 통신망 절전 세 후보의 확인 사항과 판단 기준. 병상 준비 제목을 누르면 메모가 열린다." loading="lazy" scrolling="no"></iframe></figure>
+<span class="anno" data-n="bed" style="display:none"></span>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>반복 시험의 조건</h2>
+<div class="body stw"><div class="tx">
+<p>로봇의 작업 성능을 비교하려면 동일한 조건에서 반복 시험을 진행해야 한다.</p>
+<p>시험 조건이 달라지면 작업 결과의 차이가 로봇의 성능에서 비롯된 것인지, 작업 환경의 차이에서 비롯된 것인지 구분하기 어렵다.</p>
+<table class="dtab cmp st4"><thead><tr><th>비교 조건</th><th>설정 사항</th></tr></thead><tbody><tr><td>부품 및 파지 조건</td><td>시험에 사용할 부품과 파지 위치를 지정한다.</td></tr><tr><td>작업 환경</td><td>부품 공급 위치, 고정 장치, 설비 배치 등의 조건을 설정한다.</td></tr><tr><td>작업 완료 기준</td><td>파지와 적재의 성공 기준을 각각 설정하고 수행 결과를 기록한다.</td></tr></tbody></table>
+<p>동일한 시험 조건에서 정상 적재 횟수, 작업 소요 시간, 재시도 횟수 등을 비교한다.</p>
+<p>다른 제조 현장의 로봇 활용 사례를 조사할 때도 수행하는 작업뿐만 아니라 작업 조건을 함께 살펴봐야 한다.</p>
+<p>사용되는 부품의 종류, 파지 위치와 선정 이유(무게중심, 안정성 등), 부품 공급 방식, 설비 배치 등을 파악하여 시험 조건을 설정할 수 있어야 한다.</p>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>검증에 필요한 자료 확인</h2>
+<div class="body stw"><div class="tx">
+<p><span class="anno" role="button" tabindex="0" data-n="poc">PoC</span>를 진행하기에 앞서 기술 도입에 따른 기대 효과를 검증할 수 있는 자료가 확보되어 있는지 확인해야 한다.</p>
+<p>예를 들어 고장으로 인한 손실 규모가 크더라도 실제 고장 여부와 손실을 확인할 수 있는 자료가 부족하면 예방 효과를 검증하기 어렵다.</p>
+<ol><li>최근 설비 경보 기록과 정비 기록을 비교하여 실제 고장이 발생한 경우와 정상적으로 운전된 경우를 구분한다.</li><li>기록 간의 연계가 어려운 경우 정비 담당자와 함께 일부 사례를 표본으로 선정하여 확인한다.</li></ol>
+<p>이때 자료 수집과 확인에 소요되는 시간도 과제 수행 비용에 반영해야 한다.</p>
+<p>따라서 PoC에서는 기술 도입에 따른 기대 효과뿐만 아니라 검증에 필요한 비용도 함께 계산해야 한다.</p>
 </div>
 <aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
 </section>
