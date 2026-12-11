@@ -1574,6 +1574,14 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 .ntf iframe{display:block;width:100%;border:0;background:transparent;height:340px}
 .tdf{margin:18px 0 14px;max-width:980px}
 .tdf iframe{display:block;width:100%;border:0;background:transparent;height:560px}
+.tgf{margin:6px 0 14px;max-width:980px}
+.tgf iframe{display:block;width:100%;border:0;background:transparent;height:380px}
+.dtab.cmp.tmp th:first-child,.dtab.cmp.tmp td:first-child{width:6.5em;white-space:nowrap}
+.dtab.cmp.tmp td:nth-child(2),.dtab.cmp.tmp th:nth-child(2){width:46%}
+.rail-body table.mt{border-collapse:collapse;width:100%;margin:8px 0 10px;font-size:13px;line-height:1.5}
+.rail-body table.mt th,.rail-body table.mt td{border-bottom:1px solid var(--rule);padding:4px 6px 4px 0;text-align:left;font-weight:400}
+.rail-body table.mt th{color:var(--sub);font-size:12px}
+.rail-body table.mt td+td,.rail-body table.mt th+th{text-align:right}
 </style>
 <header class="hd pg mono">
 <a class="mark" href="#home" style="text-transform:none;letter-spacing:0">교육 기록</a>
@@ -1703,6 +1711,32 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <li>온도를 낮추면 확률이 높은 토큰의 선택 가능성이 커져 일관된 답이 생성될 가능성이 높아진다.</li>
 <li>온도를 높이면 토큰 간 확률 차이가 줄어들어 다양한 답을 생성할 수 있지만, 문맥에 적합하지 않은 토큰이 선택될 가능성도 높아진다.</li>
 <li>온도는 토큰의 확률 순위를 바꾸는 것이 아니라, 토큰 간 확률 차이를 조절하여 생성 결과의 다양성에 영향을 준다.</li>
+</ul></dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>온도 설정과 한계</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>작업에 맞는 온도</dt>
+<dd><ul>
+<li>온도는 작업의 도메인과 목적을 고려해 판단하여 설정해야 한다.</li>
+<li>규칙에 따라 엄격하게 판단해야 하는 작업은 온도를 낮게 설정한다.</li>
+<li>아이디어를 얻는 작업처럼 다양한 결과가 필요한 경우에는 온도를 높게 설정할 수 있다.</li>
+</ul>
+<table class="dtab cmp tmp"><thead><tr><th></th><th>판단을 돕는 작업 (로트 판단 도우미)</th><th>아이디어를 얻는 작업 (안전 구호, 교육 자료 제목)</th></tr></thead><tbody><tr><td>온도</td><td>낮게 고정</td><td>높게</td></tr><tr><td>운영 방식</td><td>같은 상황에는 같은 권고가 나오게 하고, 권고와 함께 근거 조항을 원문 그대로 표시하며, 최종 판단과 승인은 사람이 한다.</td><td>여러 후보를 받아 사람이 고른다.</td></tr></tbody></table>
+<ul>
+<li>온도와 함께 쓰는 설정으로 <button type="button" class="anno" data-n="topp">top-p(Nucleus sampling)</button>가 있다.</li>
+</ul></dd>
+<dt>온도로 해결되지 않는 문제</dt>
+<dd><figure class="tgf"><iframe class="nframe" src="e/targets.html" title="과녁 세 개: 온도가 높으면 답이 흩어지고, 온도가 낮으면 한곳에 모이지만 빗나갈 수 있으며, 온도가 낮고 근거가 있으면 과녁 한가운데에 모인다." loading="lazy" scrolling="no"></iframe></figure>
+<ul>
+<li>온도를 낮추면 답변의 일관성은 높아지지만, 정확성이 보장되는 것은 아니다.</li>
+<li>잘못된 답변으로 이어지는 토큰의 확률이 높다면, 온도를 낮추더라도 동일한 오류가 반복될 수 있다.</li>
+<li>예를 들어 작업표준서가 제공되지 않은 상태에서는 실제 작업 규정과 일치하지 않는 답변이 반복적으로 생성될 수 있다.</li>
+<li>언어 모델은 사실 여부를 직접 확인하는 방식이 아니라, 주어진 맥락을 바탕으로 다음에 올 토큰을 예측하는 방식으로 답변을 생성한다.</li>
 </ul></dd>
 </dl>
 </div>
@@ -1904,6 +1938,7 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <article data-n="greedy"><h3>그리디 디코딩</h3><ul><li>늘 1등만 고르는 방식이다.</li><li>다음 확률표에서도 계속 1등만 고른다.</li></ul></article>
 <article data-n="sampling"><h3>샘플링</h3><ul><li>확률대로 제비를 뽑는 방식이다.</li><li>제비 100장(보류 52장, 추가검사 31장, 계속 12장, 그 밖 5장)이 든 통에서 한 장을 뽑는 것과 같다.</li></ul></article>
 <article data-n="temperature"><h3>온도</h3><ul><li>제비의 비율을 바꾸는 손잡이에 비유할 수 있다.</li></ul></article>
+<article data-n="topp"><h3>top-p</h3><ul><li>확률이 높은 후보부터 차례로 더해 합이 p가 될 때까지만 남기고, 그 안에서 토큰을 뽑는 방식이다.</li><li>남은 후보끼리 확률의 합이 100%가 되도록 다시 나눈 뒤 샘플링한다.</li></ul><table class="mt"><thead><tr><th>후보</th><th>확률</th><th>p = 0.9</th><th>p = 0.8</th></tr></thead><tbody><tr><td>보류</td><td>52%</td><td>54.7%</td><td>62.7%</td></tr><tr><td>추가검사</td><td>31%</td><td>32.6%</td><td>37.3%</td></tr><tr><td>계속</td><td>12%</td><td>12.6%</td><td>잘림</td></tr><tr><td>폐기</td><td>3%</td><td>잘림</td><td>잘림</td></tr><tr><td>재작업</td><td>2%</td><td>잘림</td><td>잘림</td></tr></tbody></table><ul><li>확률이 낮은 꼬리 후보를 잘라 내어, 온도를 높였을 때 엉뚱한 토큰이 뽑히는 것을 막는다.</li><li>비슷한 방식인 top-k는 확률이 높은 상위 k개만 개수로 정해 남긴다.</li><li>top-k는 늘 같은 수의 후보를 남기지만, top-p는 모델이 확신할 때는 적게, 애매할 때는 많이 남긴다.</li><li>Holtzman 외(2020)가 nucleus sampling이라는 이름으로 제안했다.</li></ul></article>
 </template>
 <template id="notes-physical-ai-c01-s6">
 <article data-n="dock"><h3>도크</h3><ul><li>하역장.</li></ul><ul class="sup"><li>트럭 짐칸을 대고 물건을 싣고 내리는 곳이다.</li></ul></article>

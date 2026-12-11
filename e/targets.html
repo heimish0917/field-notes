@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>흔들림은 잡아도 틀림은 남는다</title>
+<style>
+html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box}
+.wrap{padding:4px 0;display:flex;flex-direction:column;gap:12px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:620px){.grid{grid-template-columns:1fr}}
+.pn{border:1px solid #2a3847;border-radius:10px;padding:14px 14px 16px;display:flex;flex-direction:column;gap:10px}
+.pn.best{border-color:#3c5040}
+.hd{display:flex;align-items:baseline;gap:8px}
+.no{font:600 11px/1 ui-monospace,Menlo,monospace;color:#97a1a8;letter-spacing:.06em}
+.tt{font-size:14px;font-weight:700}
+svg{display:block;width:100%;max-width:220px;margin:0 auto;aspect-ratio:1}
+.ring{fill:none;stroke:#2a3847;stroke-width:1.2}
+.ring.c{fill:#17222d}
+.bull{fill:#2a3847}
+.hit{opacity:0;transform-box:fill-box;transform-origin:center;animation:land .45s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes land{from{opacity:0;transform:scale(2.4)}to{opacity:1;transform:none}}
+.s1 .hit{fill:#ec8a78}.s2 .hit{fill:#d0a866}.s3 .hit{fill:#9fb8a3}
+.look{font-size:13.5px;font-weight:700}
+.s1 .look{color:#ec8a78}.s2 .look{color:#d0a866}.s3 .look{color:#9fb8a3}
+.mean{font-size:12.5px;line-height:1.6;color:#c9c6bd}
+.ft{font-size:12.5px;color:#97a1a8;border-top:1px solid #2a3847;padding-top:10px}
+.ft b{color:#e8e4da}
+@media (prefers-reduced-motion:reduce){.hit{animation:none;opacity:1}}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+  <div class="grid">
+    <section class="pn s1"><div class="hd"><span class="no">01</span><span class="tt">온도 높음</span></div><svg viewBox="0 0 200 200" id="t1"></svg><div class="look">답이 흩어짐</div><div class="mean">물을 때마다 권고가 달라진다.</div></section>
+    <section class="pn s2"><div class="hd"><span class="no">02</span><span class="tt">온도 낮음</span></div><svg viewBox="0 0 200 200" id="t2"></svg><div class="look">한곳에 모였지만 빗나감</div><div class="mean">확률표가 틀리면 매번 같은 오답이 나온다.</div></section>
+    <section class="pn s3 best"><div class="hd"><span class="no">03</span><span class="tt">온도 낮음 + 근거</span></div><svg viewBox="0 0 200 200" id="t3"></svg><div class="look">과녁 한가운데에 모임</div><div class="mean">근거가 확률표를 바꾼다.</div></section>
+  </div>
+  <div class="ft">온도는 <b>흩어짐</b>을 줄일 뿐이며, 답이 맞고 틀림은 <b>근거</b>가 정한다.</div>
+</div>
+<script>
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
+const gauss=()=>{let u=0,v=0;while(!u)u=rnd();while(!v)v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);};
+function target(id,cx,cy,sd,n){
+  const s=document.getElementById(id);
+  let h="";[88,68,48,28].forEach((r,i)=>h+=`<circle class="ring${i===0?" c":""}" cx="100" cy="100" r="${r}"/>`);
+  h+=`<circle class="bull" cx="100" cy="100" r="10"/>`;
+  for(let i=0;i<n;i++){
+    let x=cx+gauss()*sd,y=cy+gauss()*sd;
+    const dx=x-100,dy=y-100,d=Math.hypot(dx,dy);if(d>92){x=100+dx/d*92;y=100+dy/d*92;}
+    h+=`<circle class="hit" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" style="animation-delay:${(0.15+i*0.09).toFixed(2)}s"/>`;
+  }
+  s.innerHTML=h;
+}
+target("t1",100,100,38,12);
+target("t2",142,62,6,12);
+target("t3",100,100,5,12);
+const post=()=>parent.postMessage({nframe:Math.ceil(document.getElementById("wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.getElementById("wrap"));post();
+</script>
+</body>
+</html>
