@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>입력 구성을 바꾼 결과</title>
+<style>
+html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box}
+.wrap{padding:4px 0;display:flex;flex-direction:column;gap:12px}
+.pn{border:1px solid #2a3847;border-radius:10px;padding:14px 16px 16px}
+.hd{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.no{font:600 11px/1 ui-monospace,Menlo,monospace;color:#97a1a8;letter-spacing:.06em}
+.tt{font-size:14px;font-weight:700}
+.sub{font-size:12px;color:#97a1a8;margin-left:auto}
+.src2{margin:0;font-size:11px;color:#6b7782}
+.fin{font-size:13.5px;font-weight:700;border-top:1px dashed #2a3847;padding-top:12px;margin-top:14px}
+.cmp{display:grid;grid-template-columns:72px minmax(0,1.3fr) minmax(0,1fr);gap:10px 14px;align-items:center;font-size:13.5px;line-height:1.55}
+.cmp .h{font-size:11.5px;color:#97a1a8}
+.cmp .k{font-weight:700}
+.inp{display:flex;flex-direction:column;gap:6px}
+.bar{position:relative;height:16px;border:1px solid #2a3847;border-radius:4px;background:repeating-linear-gradient(90deg,#16222e 0 3px,#121c26 3px 6px)}
+.bar i{position:absolute;top:-3px;bottom:-3px;width:4px;background:#d0a866;border-radius:2px}
+.one{display:flex;gap:4px;align-items:center}
+.one .pg{height:16px;width:34px;border:1px solid #d0a866;background:#211b10;border-radius:3px}
+.one .q{height:16px;flex:1;border:1px solid #56636e;border-radius:3px;font-size:10.5px;color:#97a1a8;display:flex;align-items:center;padding-left:6px}
+.inp span{font-size:12.5px;color:#c9c6bd}
+.res{border-radius:8px;padding:8px 12px}
+.res.bad{border:1px solid #5a3530;background:#241817}.res.bad b{color:#ec8a78}
+.res.good{border:1px solid #3c5040;background:#16241f}.res.good b{color:#9fb8a3}
+.ln{grid-column:1/-1;border-top:1px dashed #2a3847}
+@media (max-width:560px){.cmp{grid-template-columns:1fr}.cmp .h{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+  <section class="pn">
+    <div class="hd"><span class="no">01</span><span class="tt">입력 구성 변경에 따른 답변의 변화</span><span class="sub">같은 질문, 다른 입력</span></div>
+    <div class="cmp">
+      <span class="h"></span><span class="h">넣은 방법</span><span class="h">도우미의 답변</span>
+      <span class="k">처음</span>
+      <div class="inp"><div class="bar"><i style="left:50%"></i></div><span>문서 300쪽 통째로 · 3.2항은 한가운데</span></div>
+      <div class="res bad"><b>✕</b> 계속 생산 가능<br><span style="font-size:12px;color:#97a1a8">3.2항을 놓친 답</span></div>
+      <span class="ln"></span>
+      <span class="k">고친 뒤</span>
+      <div class="inp"><div class="one"><span class="pg"></span><span class="q">질문</span></div><span>3.2항이 든 한 쪽만 · 질문 바로 앞에</span></div>
+      <div class="res good"><b>✓</b> 로트 보류, 직전 20개 전수 검사<br><span style="font-size:12px;color:#97a1a8">3.2항을 근거로 제시</span></div>
+    </div>
+  </section>
+  <p class="src2">가상 사례. 결과는 강의용 가정.</p>
+</div>
+<script>
+const post=()=>parent.postMessage({nframe:Math.ceil(document.getElementById("wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.getElementById("wrap"));post();
+</script>
+</body>
+</html>
