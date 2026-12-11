@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>다음 토큰의 확률표</title>
+<style>
+html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+.wrap{padding:4px 0;display:flex;flex-direction:column}
+.src{font-size:15px;font-weight:600;padding:10px 14px;border-radius:8px;background:#1d2b38;margin-bottom:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.src span{font-size:11.5px;color:#97a1a8;font-weight:400;margin-right:2px}
+.src i{display:inline-block;width:34px;height:20px;border:1px dashed #9fb8a3;border-radius:4px;vertical-align:middle}
+.hd{display:flex;justify-content:space-between;font-size:11.5px;color:#97a1a8;padding:0 0 8px;border-bottom:1px solid #2a3847}
+.row{display:grid;grid-template-columns:76px minmax(0,1fr) 48px;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid #1f2b37}
+.nm{font-size:14px;font-weight:600;color:#c9c6bd}
+.bar{height:14px;border-radius:3px;background:#3a4652}
+.pc{font:600 13px/1 ui-monospace,Menlo,monospace;text-align:right;color:#c9c6bd}
+.row.top .nm,.row.top .pc{color:#9fb8a3}
+.row.top .bar{background:#9fb8a3}
+.row.rest .nm{font-weight:400;font-size:12.5px;color:#6b7782}
+.row.rest .pc{color:#6b7782}
+.row.rest .rn{font-size:12.5px;color:#6b7782}
+.ft{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:12.5px;color:#97a1a8}
+.ft b{color:#e8e4da}
+.src2{margin:10px 0 0;font-size:11px;color:#6b7782}
+@media (max-width:520px){.row{grid-template-columns:64px minmax(0,1fr) 44px;gap:8px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="src"><span>지금까지의 글</span>진동 경보가 떴으니 이 로트는 <i></i></div>
+  <div class="hd"><span>다음 토큰 후보</span><span>확률</span></div>
+  <div class="row top"><span class="nm">보류</span><span><span class="bar" style="display:block;width:52%"></span></span><span class="pc">52%</span></div>
+  <div class="row"><span class="nm">추가검사</span><span><span class="bar" style="display:block;width:31%"></span></span><span class="pc">31%</span></div>
+  <div class="row"><span class="nm">계속</span><span><span class="bar" style="display:block;width:12%"></span></span><span class="pc">12%</span></div>
+  <div class="row"><span class="nm">폐기</span><span><span class="bar" style="display:block;width:3%"></span></span><span class="pc">3%</span></div>
+  <div class="row"><span class="nm">재작업</span><span><span class="bar" style="display:block;width:2%"></span></span><span class="pc">2%</span></div>
+  <div class="row rest"><span class="nm">그 밖</span><span class="rn">바나나 등 나머지 약 20만 개</span><span class="pc">≈ 0%</span></div>
+  <div class="ft"><span>모델은 정답이 아니라 <b>확률표</b>를 내놓는다.</span></div>
+  <p class="src2">강의에서 설명용으로 만든 수치를 보기 쉽게 낱말 단위로 묶어 나타낸 결과.</p>
+</div>
+<script>
+const post=()=>parent.postMessage({nframe:Math.ceil(document.querySelector(".wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.querySelector(".wrap"));post();
+</script>
+</body>
+</html>

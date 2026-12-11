@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>한 토큰씩 이어 쓰기</title>
+<style>
+html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+.wrap{position:relative;padding:4px 0;display:flex;flex-direction:column;gap:14px}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.st{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:#56636e}
+.st .s{padding:5px 11px;border:1px solid #2a3847;border-radius:999px;color:#6b7782}
+.cnt{margin-left:auto;font:600 11px/1 ui-monospace,Menlo,monospace;color:#97a1a8;letter-spacing:.06em}
+.txt{position:relative;padding:14px 16px;border-radius:8px;background:#1d2b38;min-height:30px;font-size:16px;line-height:30px;overflow:hidden}
+.txt .k{font-size:11.5px;color:#97a1a8;margin-right:10px;vertical-align:middle}
+.txt .in{vertical-align:middle;color:#c9c6bd}
+.txt .w{display:inline-block;line-height:1.2;vertical-align:middle;border-radius:4px;color:#c9c6bd}
+.txt .slot{display:inline-block;width:34px;height:24px;border:1px dashed #56636e;border-radius:4px;vertical-align:middle;margin-left:.3em}
+.txt .slot.nosp{margin-left:3px}
+.sweep{position:absolute;top:0;bottom:0;width:45%;pointer-events:none;background:linear-gradient(90deg,rgba(159,184,163,0),rgba(159,184,163,.2),rgba(159,184,163,0));opacity:0;will-change:transform,opacity}
+.fly{position:absolute;left:0;top:0;line-height:1;padding:6px 9px;border-radius:4px;border:1px solid #3c5040;background:#16241f;color:#e8e4da;font-weight:700;font-size:16px;white-space:nowrap;pointer-events:none;opacity:0;will-change:transform,opacity}
+.tbl{border-top:1px solid #2a3847;padding-top:6px;height:126px}
+.hd{display:flex;justify-content:space-between;font-size:11.5px;color:#97a1a8;padding:4px 0 6px}
+.row{display:grid;grid-template-columns:120px minmax(0,1fr) 44px;gap:12px;align-items:center;padding:6px 0;opacity:0;will-change:opacity}
+.nm{font-size:13.5px;font-weight:600;white-space:nowrap}
+.nm.anon{font-weight:400;font-size:12.5px}
+.bar{display:block;height:12px;border-radius:3px;transform-origin:left center;will-change:transform}
+.pc{font:600 12px/1 ui-monospace,Menlo,monospace;text-align:right}
+.foot{font-size:12.5px;color:#97a1a8}
+.foot b{color:#e8e4da}
+.src2{margin:0;font-size:11px;color:#6b7782}
+@media (max-width:520px){.row{grid-template-columns:96px minmax(0,1fr) 40px;gap:8px}.cnt{margin-left:0}}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+  <div class="top">
+    <div class="st"><span class="s" data-p="0">다시 읽기</span>→<span class="s" data-p="1">확률표 만들기</span>→<span class="s" data-p="2">하나 골라 붙이기</span></div>
+    <span class="cnt" id="cnt">01 / 04</span>
+  </div>
+  <div class="txt" id="txt"><div class="sweep" id="sweep"></div><span class="k">지금까지의 글</span><span class="in" id="in"></span></div>
+  <div class="tbl">
+    <div class="hd"><span>다음 토큰 후보</span><span>확률</span></div>
+    <div id="rows"></div>
+  </div>
+  <div class="foot">골라 붙인 토큰까지 포함해 <b>처음부터 다시 읽고</b>, 답이 끝날 때까지 되풀이한다.</div>
+  <p class="src2">첫 단계는 강의의 설명용 수치이고, 나머지 단계는 고르는 흐름만 나타냈다. 토큰은 보기 쉽게 낱말 단위로 묶었다.</p>
+  <div class="fly" id="fly"></div>
+</div>
+<script>
+const STEPS=[
+  {t:"보류",sp:1,rows:[["보류",52,"52%"],["추가검사",31,"31%"],["계속",12,"12%"]]},
+  {t:"하고",sp:0,rows:[["하고",64,""],["",22,""],["",9,""]]},
+  {t:"직전 20개를",sp:1,rows:[["직전 20개를",64,""],["",22,""],["",9,""]]},
+  {t:"전수 검사해야 함",sp:1,rows:[["전수 검사해야 함",64,""],["",22,""],["",9,""]]}
+];
+const D=4600,HOLD=2800,FADE=700,TOTAL=STEPS.length*D+HOLD+FADE,LAND=3500;
+const $=id=>document.getElementById(id);
+const wrap=$("wrap"),txt=$("txt"),inn=$("in"),sweep=$("sweep"),rows=$("rows"),fly=$("fly"),cnt=$("cnt");
+const pills=[...document.querySelectorAll(".st .s")];
+const cl=x=>Math.max(0,Math.min(1,x));
+const ease=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const out=x=>{x=cl(x);return 1-Math.pow(1-x,3)};
+const seg=(u,a,b)=>cl((u-a)/(b-a));
+const mix=(a,b,k)=>a.map((v,i)=>Math.round(v+(b[i]-v)*k));
+const rgb=a=>`rgb(${a[0]},${a[1]},${a[2]})`;
+const G=[159,184,163],GRAY=[58,70,82],NM=[201,198,189],AN=[107,119,130];
+let key="",rowKey=-1,flyFrom=null,flyTo=null,flyKey="";
+
+function buildText(i,landed){
+  const k=i+":"+landed;if(k===key)return;key=k;
+  const n=landed?i+1:i;
+  let h="이 로트는";
+  for(let j=0;j<n;j++){const s=STEPS[j];h+=(s.sp?" ":"")+`<span class="w" data-j="${j}">${s.t}</span>`;}
+  if(!landed)h+=`<span class="slot${STEPS[i].sp?"":" nosp"}" id="slot"></span>`;
+  inn.innerHTML=h;
+}
+function buildRows(i){
+  if(rowKey===i)return;rowKey=i;
+  rows.innerHTML=STEPS[i].rows.map(r=>`<div class="row"><span class="nm${r[0]?"":" anon"}">${r[0]||"다른 후보"}</span><span><span class="bar" style="width:${r[1]}%"></span></span><span class="pc">${r[2]}</span></div>`).join("");
+}
+function chip(el,a){
+  el.style.background=`rgba(22,36,31,${a})`;
+  el.style.boxShadow=`inset 0 0 0 1px rgba(60,80,64,${a})`;
+  el.style.padding=`${5*a}px ${9*a}px`;
+  el.style.marginLeft=`${3*a}px`;
+  el.style.color=rgb(mix(NM,[232,228,218],a));
+  el.style.fontWeight=a>.5?700:400;
+}
+const PH=[[0,1300],[1300,2600],[2600,4300]];
+function pill(e,a){
+  e.style.background=`rgba(159,184,163,${a})`;
+  e.style.borderColor=rgb(mix([42,56,71],G,a));
+  e.style.color=rgb(mix([107,119,130],[14,24,34],a));
+  e.style.fontWeight=a>.5?600:400;
+}
+function render(t){
+  t=((t%TOTAL)+TOTAL)%TOTAL;
+  const end=STEPS.length*D,holding=t>=end;
+  const i=Math.min(STEPS.length-1,Math.floor(t/D));
+  const u=holding?D:t-i*D;
+  const landed=u>=LAND;
+  buildText(i,landed);buildRows(i);
+  cnt.textContent=String(i+1).padStart(2,"0")+" / 04";
+  pills.forEach((e,k)=>{const [a,b]=PH[k];pill(e,holding?0:ease(seg(u,a,a+300))*(1-ease(seg(u,b,b+300))));});
+  inn.querySelectorAll(".w").forEach(w=>{
+    const j=+w.dataset.j;let a=0;
+    if(j===i)a=holding?1-ease(seg(t,end+HOLD*.5,end+HOLD)):1;
+    else if(j===i-1)a=1-ease(seg(u,0,700));
+    chip(w,a);
+  });
+  const r=seg(u,150,1350),tw=txt.clientWidth;
+  sweep.style.transform=`translateX(${(-0.45+1.45*ease(r))*tw}px)`;
+  sweep.style.opacity=holding?0:Math.sin(Math.PI*r);
+  const fadeOut=1-ease(seg(u,3700,4500));
+  [...rows.children].forEach((row,j)=>{
+    row.style.opacity=holding?0:out(seg(u,1300+j*140,1750+j*140))*fadeOut;
+    const g=out(seg(u,1350+j*140,2250+j*140));
+    const bar=row.querySelector(".bar");bar.style.transform=`scaleX(${g})`;
+    const pk=j===0?ease(seg(u,2650,3150)):0;
+    bar.style.background=rgb(mix(GRAY,G,pk));
+    const nm=row.querySelector(".nm"),anon=nm.classList.contains("anon");
+    nm.style.color=rgb(mix(anon?AN:NM,G,pk));
+    row.querySelector(".pc").style.color=rgb(mix([151,161,168],G,pk));
+  });
+  const f=seg(u,2950,LAND),sl=$("slot");
+  if(!holding&&f>0&&f<1){
+    if(flyKey!==String(i)){
+      flyKey=String(i);fly.textContent=STEPS[i].t;
+      const wr=wrap.getBoundingClientRect(),a=rows.children[0].querySelector(".nm").getBoundingClientRect(),s=sl.getBoundingClientRect();
+      flyFrom=[a.left-wr.left-9,a.top-wr.top+a.height/2];
+      flyTo=[s.left-wr.left+3,s.top-wr.top+s.height/2];
+    }
+    const e=ease(f),x=flyFrom[0]+(flyTo[0]-flyFrom[0])*e,y=flyFrom[1]+(flyTo[1]-flyFrom[1])*e-Math.sin(Math.PI*e)*26;
+    fly.style.transform=`translate(${x}px,${y}px) translateY(-50%)`;
+    fly.style.opacity=Math.min(1,f*6);
+    if(sl)sl.style.opacity=1-ease(seg(f,.55,1));
+  }else{
+    fly.style.opacity=0;
+    if(f===0){flyKey="";if(sl)sl.style.opacity=1;}
+  }
+  inn.style.opacity=t>end+HOLD?1-ease(seg(t,end+HOLD,TOTAL)):(i===0?ease(seg(u,0,500)):1);
+}
+let t0=performance.now(),paused=false;
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function loop(now){if(!paused)render(now-t0);requestAnimationFrame(loop);}
+if(reduce)render(STEPS.length*D+10);else requestAnimationFrame(loop);
+window.__seek=ms=>{paused=true;render(ms);return 1;};
+const post=()=>parent.postMessage({nframe:Math.ceil(wrap.getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(wrap);post();
+</script>
+</body>
+</html>
