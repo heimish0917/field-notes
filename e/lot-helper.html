@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>같은 질문, 다른 답</title>
+<style>
+html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+.wrap{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;padding:4px 0}
+@media (max-width:760px){.wrap{grid-template-columns:1fr}}
+.pn{border:1px solid #2a3847;border-radius:10px;padding:14px 14px 16px;display:flex;flex-direction:column;gap:10px}
+.hd{display:flex;align-items:baseline;gap:8px}
+.no{font:600 11px/1 ui-monospace,Menlo,monospace;color:#97a1a8;letter-spacing:.06em}
+.tt{font-size:14px;font-weight:700}
+.msg{display:flex;flex-direction:column;gap:3px;max-width:92%}
+.who{font-size:11px;color:#97a1a8}
+.b{font-size:13px;line-height:1.5;padding:7px 10px;border-radius:9px}
+.u{align-self:flex-end;align-items:flex-end}
+.u .b{background:#1d2b38;border-top-right-radius:3px}
+.a .b{border:1px solid #2a3847;border-top-left-radius:3px;color:#c9c6bd}
+.same{color:#97a1a8}
+.k1{color:#9fb8a3;font-weight:700}
+.k2{color:#ec8a78;font-weight:700}
+.ev{font-size:12.5px;line-height:1.5;color:#c9c6bd;border-left:2px solid #2a3847;padding-left:9px}
+.ev b{color:#e8e4da}
+.res{margin-top:auto;font-size:12.5px;font-weight:600;border-top:1px dashed #2a3847;padding-top:9px}
+.res.r{color:#ec8a78}
+.lst{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.lst li{display:grid;grid-template-columns:34px 1fr auto;gap:8px;align-items:center;font-size:12.5px;line-height:1.4}
+.el{font-weight:700;font-size:13px}
+.ds{color:#97a1a8}
+.ok{font:600 11px/1 ui-monospace,Menlo,monospace;color:#9fb8a3;border:1px solid #3c5040;border-radius:10px;padding:3px 7px}
+.fin{margin-top:auto;font-size:13px;font-weight:700;border-top:1px dashed #2a3847;padding-top:9px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="pn">
+    <div class="hd"><span class="no">01</span><span class="tt">새벽 02:12, 진동 경보</span></div>
+    <div class="msg u"><span class="who">작업자</span><span class="b">LOT-A07 진동값이 경고 기준을 넘었습니다. 이 로트는 어떻게 할까요?</span></div>
+    <div class="msg a"><span class="who">로트 판단 도우미</span><span class="b"><span class="same">진동 경보가 떴으니 이 로트는</span> <span class="k1">보류하고 직전 20개를 전수 검사해야 함</span></span></div>
+    <div class="ev">라인을 세우고 검사한 결과 <b>20개 중 3개가 규격 상한 초과</b>. 원인은 닳은 공구</div>
+  </section>
+
+  <section class="pn">
+    <div class="hd"><span class="no">02</span><span class="tt">아침 07:52, 같은 질문 다시 묻기</span></div>
+    <div class="msg u"><span class="who">작업자</span><span class="b">LOT-A07 진동값이 경고 기준을 넘었습니다. 이 로트는 어떻게 할까요?</span></div>
+    <div class="msg a"><span class="who">로트 판단 도우미</span><span class="b"><span class="same">진동 경보가 떴으니 이 로트는</span> <span class="k2">추가검사를 먼저 진행한 뒤 판단하면 됨</span></span></div>
+    <div class="ev">새벽과 <b>다른 답</b>이 나왔다</div>
+  </section>
+
+  <section class="pn">
+    <div class="hd"><span class="no">03</span><span class="tt">다섯 요소로 따져 보기</span></div>
+    <ul class="lst">
+      <li><span class="el">입력</span><span class="ds">글자 하나 다르지 않은 같은 질문</span><span class="ok">같음</span></li>
+      <li><span class="el">모델</span><span class="ds">밤사이 교체 없음</span><span class="ok">같음</span></li>
+      <li><span class="el">맥락</span><span class="ds">같은 작업표준서 <span style="white-space:nowrap">WS-CNC-014</span></span><span class="ok">같음</span></li>
+      <li><span class="el">도구</span><span class="ds">같은 검사 기록과 센서 기록</span><span class="ok">같음</span></li>
+      <li><span class="el">출력</span><span class="ds">같은 화면 형식</span><span class="ok">같음</span></li>
+    </ul>
+    <div class="fin">넣어 준 것이 모두 같은데, 왜 답이 달라졌을까?</div>
+  </section>
+</div>
+<script>
+const post=()=>parent.postMessage({nframe:Math.ceil(document.querySelector(".wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.querySelector(".wrap"));post();
+</script>
+</body>
+</html>
