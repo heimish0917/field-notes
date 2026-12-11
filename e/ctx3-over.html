@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>입력 초과로 잘린 내용</title>
+<style>
+html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box}
+.wrap{padding:4px 0;display:flex;flex-direction:column;gap:12px}
+.pn{border:1px solid #2a3847;border-radius:10px;padding:14px 16px 16px}
+.hd{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.no{font:600 11px/1 ui-monospace,Menlo,monospace;color:#97a1a8;letter-spacing:.06em}
+.tt{font-size:14px;font-weight:700}
+.sub{font-size:12px;color:#97a1a8;margin-left:auto}
+.src2{margin:0;font-size:11px;color:#6b7782}
+.fin{font-size:13.5px;font-weight:700;border-top:1px dashed #2a3847;padding-top:12px;margin-top:14px}
+.code{background:#0b1520;border:1px solid #2a3847;border-radius:8px;padding:12px 14px;font:12.5px/1.75 ui-monospace,Menlo,monospace;color:#e8e4da;white-space:pre-wrap}
+.code .ct{font:700 11px/1 "Pretendard",system-ui,sans-serif;color:#97a1a8;margin-bottom:8px;display:block}
+.cap{font-size:11.5px;color:#97a1a8;margin-top:6px}
+.nt2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:14px}
+@media (max-width:560px){.nt2{grid-template-columns:1fr}}
+.nb{border:1px solid #2a3847;border-radius:8px;padding:10px 12px;font-size:12.5px;line-height:1.6;color:#c9c6bd;background:#121c26}
+.nb b{display:block;color:#e8e4da;font-size:13px;margin-bottom:2px}
+.ov{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px}
+@media (max-width:620px){.ov{grid-template-columns:1fr}}
+.k{font-size:12px;color:#97a1a8;margin-bottom:6px;display:flex;justify-content:space-between;gap:8px}
+.k b{color:#e8e4da}
+.win{border:1.5px solid #e8e4da;border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:6px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;border:1px solid #2a3847;border-left-width:3px;border-radius:6px;padding:7px 10px;font-size:12.5px;line-height:1.5;background:#121c26}
+.it .n{font:600 11px/1.6 ui-monospace,Menlo,monospace;color:#97a1a8;white-space:nowrap}
+.it span b{font-size:12.5px}
+.it.sp{border-left-color:#e8e4da}.it.f{border-left-color:#9fb8a3}.it.f b{color:#9fb8a3}.it.m{border-left-color:#d0a866}.it.m b{color:#d0a866}.it.q{border-left-color:#ec8a78}.it.q b{color:#ec8a78}
+.gone{display:flex;flex-direction:column;gap:6px}
+.it.x{background:transparent;border-style:dashed;border-left-style:solid;border-left-color:#ec8a78;color:#97a1a8}
+.it.x b{color:#ec8a78}
+.it.x s{color:#6b7782}
+.res{margin-top:14px;border:1px solid #5a3530;background:#241817;border-radius:8px;padding:9px 12px;font-size:13px;line-height:1.6}
+.res b{color:#ec8a78}
+</style></head><body><div class="wrap" id="wrap"><section class="pn">
+<div class="hd"><span class="no">01</span><span class="tt">매뉴얼 300쪽을 추가로 첨부했을 때의 Context</span><span class="sub">넣으려는 양이 컨텍스트 창의 약 17배</span></div>
+<div class="ov">
+ <div><div class="k"><b>Context에 포함된 내용</b><span>컨텍스트 창 8,000토큰</span></div>
+  <div class="win">
+   <div class="it sp"><span><b>System Prompt</b> 역할과 규칙</span><span class="n">61토큰</span></div>
+   <div class="it f"><span><b>File</b> 작업표준서 3.2항, 3호기 검사 기록, 설비 매뉴얼 앞 17쪽</span><span class="n">7,802토큰</span></div>
+   <div class="it m"><span><b>Memory</b> 야간조 품질 엔지니어, 3호기 담당, 승인은 정 팀장</span><span class="n">39토큰</span></div>
+   <div class="it q"><span><b>질문</b> 이 로트 어떻게 할까요?</span><span class="n">7토큰</span></div>
+  </div></div>
+ <div><div class="k"><b style="color:#ec8a78">잘린 내용</b><span>Context에 포함되지 않음</span></div>
+  <div class="gone">
+   <div class="it x"><span><b>History</b> <s>지금 3호기 LOT-A07 보고 있어요 …</s><br>오래된 대화부터 제외됨</span><span class="n">68토큰</span></div>
+   <div class="it x"><span><b>File</b> 설비 매뉴얼의 나머지 283쪽</span><span class="n">약 12만 8천 토큰</span></div>
+  </div></div>
+</div>
+<div class="res"><b>✕</b> 아직 판단할 수 없음. 검사 기록에 LOT-A06과 LOT-A07이 함께 있어 "이 로트"가 어느 쪽인지 알 수 없음</div>
+</section><p class="src2">컨텍스트 창 8,000토큰과 잘림 방식은 설명용 가정. 실제 처리는 서비스마다 다름.</p></div>
+<script>
+const post=()=>parent.postMessage({nframe:Math.ceil(document.getElementById("wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.getElementById("wrap"));post();
+</script>
+</body>
+</html>

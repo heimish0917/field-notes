@@ -153,6 +153,7 @@ document.addEventListener("click",e=>{
 const post=()=>parent.postMessage({nframe:Math.ceil(document.getElementById("wrap").getBoundingClientRect().height)},"*");
 new ResizeObserver(post).observe(document.getElementById("wrap"));
 window.__set=o=>{Object.assign(S,o);render();};
+if(new URLSearchParams(location.search).get("preset")==="inj")Object.assign(S,{sp:true,h:true,f:true,m:true,inj:true});
 render();
 </script>
 </body>
