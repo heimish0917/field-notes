@@ -39,7 +39,7 @@ html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font
 </head>
 <body>
 <div class="wrap" id="wrap">
-  <section class="pn p1">
+  <section class="pn p1" data-part="1">
     <div class="hd"><span class="no">01</span><span class="tt">예전 방식: 차례로 읽으며 기억을 넘김</span><span class="sub">한 단어를 읽을 때마다 기억을 다음 칸으로 넘긴다</span></div>
     <div class="lg"><span><i style="background:#9fb8a3"></i>로트의 기억</span><span><i style="background:#7fa7c9"></i>공구의 기억</span></div>
     <div class="row" id="r1"></div>
@@ -47,21 +47,23 @@ html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font
     <div class="verdict" id="verdict"></div>
   </section>
 
-  <section class="pn p2">
+  <section class="pn p2" data-part="2">
     <div class="hd"><span class="no">02</span><span class="tt">2017년 이후: 모든 단어가 서로를 직접 봄</span><span class="sub">실선: '그것은'의 연결 · 점선: 다른 단어들 사이의 연결</span></div>
     <div class="stage" id="stage"><svg id="arcs"></svg><div class="row" id="r2"></div></div>
   </section>
 
-  <div class="fin">기억을 차례로 넘기지 말고, 필요한 말을 직접 보게 한다.</div>
-  <p class="src2">막대의 높이는 원리를 보이기 위한 개념도로, 실제 수치는 아님.</p>
+  <div class="fin" data-part="2">기억을 차례로 넘기지 말고, 필요한 말을 직접 보게 한다.</div>
+  <p class="src2" data-part="1">막대의 높이는 원리를 보이기 위한 개념도로, 실제 수치는 아님.</p>
 </div>
 <script>
+const PART=new URLSearchParams(location.search).get("part");
+if(PART)document.querySelectorAll("[data-part]").forEach(e=>{if(e.dataset.part!==PART)e.remove();});
 const W=["3호기에서","A07","로트를","가공하다","진동","경보가","떠서","공구를","교체했고,","그것은","보류함."];
 const LOT=2,TOOL=7,IT=9,K=0.82;
 const $=id=>document.getElementById(id);
 const cls=i=>i===LOT?" lot":i===TOOL?" tool":i===IT?" it":"";
-$("r1").innerHTML=W.map((w,i)=>`<div class="col"><div class="bars"><span class="bar b1" id="l${i}"></span><span class="bar b2" id="t${i}"></span></div><span class="w${cls(i)}" id="a${i}">${w}</span></div>`).join("");
-$("r2").innerHTML=W.map((w,i)=>`<span class="w${cls(i)}" id="c${i}">${w}</span>`).join("");
+if($("r1"))$("r1").innerHTML=W.map((w,i)=>`<div class="col"><div class="bars"><span class="bar b1" id="l${i}"></span><span class="bar b2" id="t${i}"></span></div><span class="w${cls(i)}" id="a${i}">${w}</span></div>`).join("");
+if($("r2"))$("r2").innerHTML=W.map((w,i)=>`<span class="w${cls(i)}" id="c${i}">${w}</span>`).join("");
 const cl=x=>Math.max(0,Math.min(1,x)),seg=(u,a,b)=>cl((u-a)/(b-a));
 const ease=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
 const out=x=>{x=cl(x);return 1-Math.pow(1-x,3)};
@@ -69,6 +71,7 @@ const mem=(i,src)=>i<src?0:Math.pow(K,i-src);
 const STEP=620,A_END=(IT+1)*STEP,B0=A_END+900,B1=B0+1600,HOLD=B1+3200,TOTAL=HOLD+700;
 let paths=[],labelEl=null,arcKey="";
 function buildArcs(){
+  if(!$("stage"))return;
   const st=$("stage").getBoundingClientRect(),svg=$("arcs");
   const c=i=>{const r=$("c"+i).getBoundingClientRect();return{x:r.left-st.left+r.width/2,y:r.top-st.top};};
   const it=c(IT);const all=W.map((_,i)=>c(i));
@@ -93,6 +96,7 @@ function buildArcs(){
 function render(t){
   t=((t%TOTAL)+TOTAL)%TOTAL;
   const fade=1-ease(seg(t,HOLD,TOTAL));
+  if($("r1")){
   // panel 1: cursor walks word by word; bars rise as it passes
   const pos=Math.min(IT,t/STEP);
   W.forEach((_,i)=>{
@@ -112,10 +116,13 @@ function render(t){
   const v=ease(seg(t,A_END-200,A_END+500))*fade;
   $("verdict").style.opacity=v;
   $("verdict").innerHTML=`'그것은'에 닿을 때 로트의 기억은 많이 흐려졌고, 방금 지나온 <b>공구</b>에 끌리기 쉽다.`;
+  }
+  if($("stage")){
   // panel 2: every arc grows at once
   const g2=ease(seg(t,B0,B1))*fade;
   paths.forEach(p=>p.setAttribute("stroke-dashoffset",String(1-g2)));
   if(labelEl)labelEl.setAttribute("opacity",String(ease(seg(t,B1-300,B1+400))*fade));
+  }
 }
 let t0=performance.now(),paused=false;
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;

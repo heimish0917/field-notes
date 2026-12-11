@@ -1848,7 +1848,9 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 .msf{margin:18px 0 6px;max-width:1100px}
 .msf iframe{display:block;width:100%;border:0;background:transparent;height:520px}
 .crf{margin:18px 0 6px;max-width:1100px}
-.crf iframe{display:block;width:100%;border:0;background:transparent;height:560px}
+.crf iframe{display:block;width:100%;border:0;background:transparent;height:260px}
+.crf2{margin:18px 0 6px;max-width:1100px}
+.crf2 iframe{display:block;width:100%;border:0;background:transparent;height:280px}
 </style>
 <header class="hd pg mono">
 <a class="mark" href="#home" style="text-transform:none;letter-spacing:0">교육 기록</a>
@@ -1883,12 +1885,13 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <li><button type="button" class="anno" data-n="rnn">2017년 이전의 언어 모델</button>은 한 단어씩 차례로 읽으며, 지금까지의 내용을 기억에 담아 다음 칸으로 넘겼다.</li>
 <li>칸을 건널 때마다 기억이 조금씩 흐려지기 때문에, 멀리 떨어진 말보다 가까운 말에 끌리기 쉬웠다.</li>
 </ul>
-<figure class="crf"><iframe class="nframe" src="e/context-read.html" title="예전 방식은 한 단어씩 읽으며 기억을 넘겨, '그것은'에 닿을 때 로트의 기억은 흐려지고 가까운 공구의 기억이 더 크다. 2017년 이후 방식은 '그것은'이 모든 단어와 직접 연결되며, 다른 단어들도 서로 모두 연결된다." loading="lazy" scrolling="no"></iframe></figure></dd>
+<figure class="crf"><iframe class="nframe" src="e/context-read.html?part=1" title="예전 방식은 한 단어씩 읽으며 기억을 넘겨, '그것은'에 닿을 때 로트의 기억은 흐려지고 가까운 공구의 기억이 더 크다." loading="lazy" scrolling="no"></iframe></figure></dd>
 <dt>Transformer</dt>
 <dd><ul>
-<li>2017년 논문 <button type="button" class="anno" data-n="aiayn">"Attention Is All You Need"</button>는 모든 단어가 다른 모든 단어를 직접 보게 하는 구조를 제안했다.</li>
-<li>이 구조에서는 거리와 상관없이 필요한 말과 바로 연결될 수 있으며, 이 구조의 이름이 Transformer이다.</li>
-</ul></dd>
+<li>2017년 논문 <button type="button" class="anno" data-n="aiayn">"Attention Is All You Need"</button>는 모든 단어가 다른 모든 단어를 직접 보게 하는 구조인 Transformer를 제안했다.</li>
+<li>이 구조에서는 단어 사이의 거리와 상관없이 필요한 말과 바로 연결될 수 있다.</li>
+</ul>
+<figure class="crf2"><iframe class="nframe" src="e/context-read.html?part=2" title="2017년 이후 방식에서는 '그것은'이 모든 단어와 직접 연결되며, 다른 단어들도 서로 모두 연결된다." loading="lazy" scrolling="no"></iframe></figure></dd>
 </dl>
 </div>
 <aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
