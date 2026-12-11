@@ -1859,6 +1859,12 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 .lsf iframe{display:block;width:100%;border:0;background:transparent;height:680px}
 .axf{margin:18px 0 6px;max-width:1100px}
 .axf iframe{display:block;width:100%;border:0;background:transparent;height:560px}
+.cxf{margin:18px 0 6px;max-width:1100px}
+.cxf iframe{display:block;width:100%;border:0;background:transparent;height:420px}
+.tx table.bt{border-collapse:collapse;width:100%;max-width:760px;margin:6px 0 14px;font-size:16px;line-height:1.6}
+.tx table.bt th,.tx table.bt td{border-bottom:1px solid var(--rule);padding:8px 14px 8px 0;text-align:left;font-weight:400;vertical-align:top}
+.tx table.bt th{color:var(--sub);font-size:13px}
+.tx table.bt td:first-child{white-space:nowrap;color:var(--ivory)}
 .rail-body table.mt.lt td+td,.rail-body table.mt.lt th+th{text-align:left}
 </style>
 <header class="hd pg mono">
@@ -1971,6 +1977,41 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <li>어텐션 가중치는 단어에 붙은 고정값이 아니라, 문장마다 새로 계산되는 값이다.</li>
 </ul>
 <figure class="axf"><iframe class="nframe" src="e/attn-explore.html" title="인터랙티브 교안: 예문 3개, 관점, 메모 길이(1줄·300줄), 맞히기를 골라 기준 단어의 어텐션 가중치를 확인한다." loading="lazy" scrolling="no"></iframe></figure></dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>긴 입력에서 발생하는 문제</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>예시 상황</dt>
+<dd><p>작업자는 3호기 관련 문서 약 300쪽을 로트 판단 도우미에 첨부한 후 대응 방법을 질문하였다.</p>
+<figure class="cxf"><iframe class="nframe" src="e/ctx-case.html" title="첨부한 3호기 문서 300쪽에서 2쪽 기준 요약표와 151쪽 작업표준서 3.2항의 위치, 작업자의 질문과 3.2항을 놓친 도우미의 답." loading="lazy" scrolling="no"></iframe></figure></dd>
+<dt>컨텍스트 창(Context Window)</dt>
+<dd><ul>
+<li>언어 모델이 한 번에 처리할 수 있는 정보의 범위로, 토큰 수를 기준으로 나타낸다.</li>
+<li>컨텍스트 창의 크기는 1년 사이 수천 토큰에서 수십만 토큰 수준으로 확대되었으며(<button type="button" class="anno" data-n="ctxwin">모델별 컨텍스트 창</button>), 예시의 300쪽 문서도 이 범위에 포함된다.</li>
+<li>컨텍스트 창이 크다고 해서 입력된 모든 정보를 효과적으로 활용할 수 있는 것은 아니다.</li>
+</ul></dd>
+<dt>어텐션 가중치의 분산</dt>
+<dd><ul>
+<li>하나의 토큰이 참조하는 다른 토큰들의 어텐션 가중치 합은 100%이다.</li>
+<li>입력이 길어지면 참조해야 할 정보가 많아지므로, 관련 정보에 대한 어텐션 가중치가 분산될 수 있다.</li>
+</ul>
+<figure class="cxf"><iframe class="nframe" src="e/ctx-spread.html" title="메모가 1줄일 때 '그것은'이 '로트를'에 부여하는 가중치는 62%, 300줄일 때는 18%로 감소하며 메모의 다른 줄이 70%를 차지한다. 300쪽 문서에서는 작업표준서 3.2항이 받는 가중치가 작아진다." loading="lazy" scrolling="no"></iframe></figure></dd>
+<dt>정보의 위치</dt>
+<dd><ul>
+<li>언어 모델의 정보 활용 성능은 관련 정보가 입력 내 어느 위치에 있는지에 따라 달라질 수 있다.</li>
+<li>관련 정보가 입력의 처음이나 끝에 있을 때는 상대적으로 높은 성능을 보이지만, 중간에 위치할 경우 성능이 저하되는 경향이 나타난다. 이를 <button type="button" class="anno" data-n="lim">Lost in the Middle</button> 현상이라고 한다.</li>
+<li>이러한 성능 변화는 U자형 곡선으로 나타난다.</li>
+<li>예시에서 작업표준서 3.2항은 전체 300쪽 중 151쪽에 위치하고 있어, 모델의 정보 활용 성능이 상대적으로 낮아질 수 있는 구간에 해당한다.</li>
+</ul>
+<figure class="cxf"><iframe class="nframe" src="e/ctx-u.html" title="관련 정보가 입력의 처음과 끝에 있을 때 성능이 높고 가운데에서 가장 낮은 U자형 곡선. 3.2항은 가운데에 있었다." loading="lazy" scrolling="no"></iframe></figure></dd>
+<dt>입력 구성 방법</dt>
+<dd><table class="bt"><thead><tr><th>구분</th><th>구성 방법</th></tr></thead><tbody><tr><td>정보 선별</td><td>질문과 관련된 정보만 선별하여 입력</td></tr><tr><td>정보 배치</td><td>판단에 필요한 주요 정보를 질문 바로 앞에 배치</td></tr><tr><td>표현의 명확성</td><td>지시어나 모호한 표현 대신 구체적인 대상 명시</td></tr></tbody></table>
+<p>예를 들어 메모에 작성된 '그것은 보류함'을 'A07 로트는 보류함'으로 수정하여 판단 대상을 명확하게 전달할 수 있다.</p>
+<figure class="cxf"><iframe class="nframe" src="e/ctx-fix.html" title="처음에는 문서 300쪽을 통째로 넣어 3.2항을 놓쳤고, 고친 뒤에는 3.2항이 든 한 쪽만 질문 바로 앞에 넣어 로트 보류와 직전 20개 전수 검사라는 답을 얻었다." loading="lazy" scrolling="no"></iframe></figure></dd>
 </dl>
 </div>
 <aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
@@ -2140,6 +2181,8 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <article data-n="ffn"><h3>Feed Forward</h3><ul><li>Multi-head Attention 이후 수행되는 연산</li><li>Attention은 다른 토큰의 정보를 참조하지만, Feed Forward는 각 토큰의 정보를 독립적으로 처리</li><li>Transformer의 각 Layer는 Multi-head Attention과 Feed Forward를 주요 연산으로 구성</li></ul></article>
 <article data-n="ahl"><h3>Attention, Head, Layer의 구분</h3><table class="mt lt"><thead><tr><th>개념</th><th>의미</th></tr></thead><tbody><tr><td>Attention</td><td>토큰 간의 관계와 중요도를 계산하는 방식</td></tr><tr><td>Head</td><td>개별 Attention 연산 단위</td></tr><tr><td>Multi-head Attention</td><td>여러 Head의 연산을 병렬로 수행하고 결과를 결합하는 방식</td></tr><tr><td>Feed Forward</td><td>각 토큰의 정보를 독립적으로 변환하는 연산</td></tr><tr><td>Layer</td><td>Multi-head Attention과 Feed Forward 등을 포함하는 정보 처리 단위</td></tr></tbody></table></article>
 <article data-n="gpt"><h3>GPT</h3><p>GPT는 Generative Pre-trained Transformer의 약자이다.</p><ul><li>Generative: 텍스트 생성</li><li>Pre-trained: 대규모 데이터를 활용한 사전 학습</li><li>Transformer: 모델에 적용된 신경망 구조</li></ul></article>
+<article data-n="ctxwin"><h3>모델별 컨텍스트 창</h3><table class="mt"><thead><tr><th>모델</th><th>발표 시기</th><th>컨텍스트 창</th></tr></thead><tbody><tr><td>GPT-4</td><td>2023.03</td><td>8,192 토큰</td></tr><tr><td>GPT-4 (확장 버전)</td><td>2023.03</td><td>32,768 토큰</td></tr><tr><td>GPT-4 Turbo</td><td>2023.11</td><td>128,000 토큰</td></tr><tr><td>Claude 2.1</td><td>2023.11</td><td>200,000 토큰</td></tr><tr><td>Gemini 1.5 Pro</td><td>2024.02</td><td>128,000 토큰 (일부 최대 100만 토큰)</td></tr></tbody></table><p>※ 출처: OpenAI(2023.03, 2023.11), Anthropic(2023.11), Google(2024.02) 발표 자료</p></article>
+<article data-n="lim"><h3>Lost in the Middle</h3><ul><li><b>논문명:</b> <i>Lost in the Middle: How Language Models Use Long Contexts</i></li><li><b>연구자:</b> Liu 외</li><li><b>발표:</b> 2023년 공개, 2024년 TACL 게재</li><li><b>실험 방법:</b> 여러 문서 중 답변에 필요한 정보가 포함된 문서의 위치를 변경하며 모델의 성능을 측정</li><li><b>연구 결과</b><ul><li>관련 정보가 입력의 처음이나 끝에 위치할 때 상대적으로 높은 성능</li><li>관련 정보가 입력의 중간에 위치할 때 성능 저하</li><li>정보의 위치에 따른 U자형 성능 변화</li><li>긴 컨텍스트 창을 지원하는 모델에서도 유사한 경향 확인</li></ul></li></ul></article>
 </template>
 <template id="notes-physical-ai-c02-s1">
 <article data-n="tokenizer"><h3>토크나이저(Tokenizer)</h3><ul><li>텍스트를 토큰으로 나누고, 각 토큰을 토큰 ID로 바꾸는 역할을 한다.</li><li>모델 세대마다 토크나이저가 다르며, GPT-4o의 토크나이저는 이전 세대보다 같은 문장을 더 적은 토큰으로 나눈다.</li></ul></article>

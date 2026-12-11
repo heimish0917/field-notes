@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>관련 정보의 위치와 성능</title>
+<style>
+html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box}
+.wrap{padding:4px 0;display:flex;flex-direction:column;gap:12px}
+.pn{border:1px solid #2a3847;border-radius:10px;padding:14px 16px 16px}
+.hd{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.no{font:600 11px/1 ui-monospace,Menlo,monospace;color:#97a1a8;letter-spacing:.06em}
+.tt{font-size:14px;font-weight:700}
+.sub{font-size:12px;color:#97a1a8;margin-left:auto}
+.src2{margin:0;font-size:11px;color:#6b7782}
+.fin{font-size:13.5px;font-weight:700;border-top:1px dashed #2a3847;padding-top:12px;margin-top:14px}
+svg{display:block;width:100%;max-width:620px;height:auto;margin:0 auto}
+.t{font-size:12px;fill:#97a1a8}.t2{font-size:12.5px;fill:#d0a866;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+  <section class="pn">
+    <div class="hd"><span class="no">01</span><span class="tt">관련 정보의 위치에 따른 모델의 성능 변화</span><span class="sub">U자형 곡선</span></div>
+    <svg viewBox="0 0 640 250" role="img" aria-label="관련 정보가 입력의 처음과 끝에 있을 때 성능이 높고, 가운데에 있을 때 가장 낮은 U자형 곡선. 3.2항은 가운데에 있었다.">
+      <line x1="70" y1="20" x2="70" y2="200" stroke="#2a3847"/><line x1="70" y1="200" x2="620" y2="200" stroke="#2a3847"/>
+      <text class="t" x="62" y="30" text-anchor="end">성능 높음</text><text class="t" x="62" y="196" text-anchor="end">성능 낮음</text>
+      <text class="t" x="90" y="222" text-anchor="middle">입력의 처음</text><text class="t" x="345" y="222" text-anchor="middle">가운데</text><text class="t" x="600" y="222" text-anchor="middle">입력의 끝</text>
+      <path d="M90 40 C170 130,250 165,345 168 C440 165,520 130,600 40" fill="none" stroke="#9fb8a3" stroke-width="2.2"/>
+      <circle cx="90" cy="40" r="4" fill="#9fb8a3"/><circle cx="600" cy="40" r="4" fill="#9fb8a3"/>
+      <circle cx="345" cy="168" r="6" fill="#d0a866"/>
+      <text class="t2" x="345" y="150" text-anchor="middle">3.2항 · 300쪽 중 151쪽</text>
+    </svg>
+  </section>
+  <p class="src2">출처: Liu 외(2023), "Lost in the Middle". 곡선은 경향을 나타낸 개념도로, 실제 수치는 아님.</p>
+</div>
+<script>
+const post=()=>parent.postMessage({nframe:Math.ceil(document.getElementById("wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.getElementById("wrap"));post();
+</script>
+</body>
+</html>

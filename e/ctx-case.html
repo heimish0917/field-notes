@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>300쪽 문서를 통째로 넣은 경우</title>
+<style>
+html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box}
+.wrap{padding:4px 0;display:flex;flex-direction:column;gap:12px}
+.pn{border:1px solid #2a3847;border-radius:10px;padding:14px 16px 16px}
+.hd{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.no{font:600 11px/1 ui-monospace,Menlo,monospace;color:#97a1a8;letter-spacing:.06em}
+.tt{font-size:14px;font-weight:700}
+.sub{font-size:12px;color:#97a1a8;margin-left:auto}
+.src2{margin:0;font-size:11px;color:#6b7782}
+.fin{font-size:13.5px;font-weight:700;border-top:1px dashed #2a3847;padding-top:12px;margin-top:14px}
+.doc{position:relative;height:34px;border:1px solid #2a3847;border-radius:5px;background:repeating-linear-gradient(90deg,#16222e 0 3px,#121c26 3px 6px);margin:34px 0 26px}
+.mk{position:absolute;top:-6px;bottom:-6px;width:3px;border-radius:2px}
+.mk.a{left:0.4%;background:#7fa7d6}.mk.b{left:50%;background:#d0a866}
+.ml{position:absolute;font-size:12px;white-space:nowrap}
+.ml.a{left:0;top:-26px;color:#7fa7d6}.ml.b{left:50%;transform:translateX(-50%);top:-26px;color:#d0a866;font-weight:700}
+.ax{position:absolute;bottom:-22px;font:11px ui-monospace,Menlo,monospace;color:#6b7782}
+.chat{display:grid;grid-template-columns:auto 1fr;gap:10px 14px;align-items:start;font-size:13.5px;line-height:1.6}
+.chat .who{font-size:11.5px;color:#97a1a8;white-space:nowrap;padding-top:2px}
+.bub{border:1px solid #2a3847;border-radius:8px;padding:8px 12px;background:#121c26}
+.bub.ans{border-color:#5a3530;background:#241817}
+.bub.ans b{color:#ec8a78}
+.miss{margin-top:12px;border:1px solid #6a5634;background:#211b10;border-radius:8px;padding:10px 12px;font-size:13.5px;line-height:1.6}
+.miss .k{font-size:11.5px;color:#d0a866;font-weight:700;margin-bottom:2px}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+  <section class="pn">
+    <div class="hd"><span class="no">01</span><span class="tt">첨부한 3호기 문서</span><span class="sub">설비 매뉴얼과 작업표준서를 묶은 약 300쪽</span></div>
+    <div class="doc">
+      <span class="mk a"></span><span class="ml a">2쪽 · 기준 요약표 (경고 4.5, 정지 7.1)</span>
+      <span class="mk b"></span><span class="ml b">151쪽 · 작업표준서 3.2항</span>
+      <span class="ax" style="left:0">1쪽</span><span class="ax" style="right:0">300쪽</span>
+    </div>
+  </section>
+  <section class="pn">
+    <div class="hd"><span class="no">02</span><span class="tt">로트 판단 도우미에게 물어보기</span></div>
+    <div class="chat">
+      <span class="who">작업자</span><div class="bub">진동 경고가 3분 넘게 이어지고 외경이 3회 연속 올랐는데, 어떻게 해야 하죠?</div>
+      <span class="who">로트 판단 도우미</span><div class="bub ans"><b>✕</b> 정지 기준 7.1 mm/s 미만이므로 계속 생산 가능. 추세 관찰 권장.</div>
+    </div>
+    <div class="miss"><div class="k">도우미가 놓친 조항 · 151쪽 작업표준서 3.2항</div>진동 경고가 3분 이상 지속되고 외경이 3회 연속 같은 방향으로 이동하면, 로트를 보류하고 직전 20개를 전수 검사한다.</div>
+    <div class="fin">한 줄 메모에서는 '그것은'이 가리키는 대상까지 찾은 모델이, 왜 문서 속 조항을 놓쳤을까?</div>
+  </section>
+  <p class="src2">가상 사례. 문서 구성과 도우미의 답은 강의용 가정.</p>
+</div>
+<script>
+const post=()=>parent.postMessage({nframe:Math.ceil(document.getElementById("wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.getElementById("wrap"));post();
+</script>
+</body>
+</html>
