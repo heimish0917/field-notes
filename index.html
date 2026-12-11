@@ -1880,16 +1880,16 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <h2>문맥을 읽는 방법</h2>
 <div class="body stw"><div class="tx">
 <dl class="kb">
-<dt>예전 방식</dt>
+<dt>기존 언어 모델</dt>
 <dd><ul>
-<li><button type="button" class="anno" data-n="rnn">2017년 이전의 언어 모델</button>은 한 단어씩 차례로 읽으며, 지금까지의 내용을 기억에 담아 다음 칸으로 넘겼다.</li>
-<li>칸을 건널 때마다 기억이 조금씩 흐려지기 때문에, 멀리 떨어진 말보다 가까운 말에 끌리기 쉬웠다.</li>
+<li><button type="button" class="anno" data-n="rnn">2017년 이전의 주요 언어 모델</button>은 단어를 순차적으로 처리하며, 앞서 처리한 정보를 다음 단계로 전달하는 방식으로 작동했다.</li>
+<li>이러한 구조에서는 문장이 길어질수록 앞부분의 정보가 충분히 전달되지 않아, 멀리 떨어진 단어 간의 관계를 파악하는 데 어려움이 있었다.</li>
 </ul>
 <figure class="crf"><iframe class="nframe" src="e/context-read.html?part=1" title="예전 방식은 한 단어씩 읽으며 기억을 넘겨, '그것은'에 닿을 때 로트의 기억은 흐려지고 가까운 공구의 기억이 더 크다." loading="lazy" scrolling="no"></iframe></figure></dd>
 <dt>Transformer</dt>
 <dd><ul>
-<li>2017년 논문 <button type="button" class="anno" data-n="aiayn">"Attention Is All You Need"</button>는 모든 단어가 다른 모든 단어를 직접 보게 하는 구조인 Transformer를 제안했다.</li>
-<li>이 구조에서는 단어 사이의 거리와 상관없이 필요한 말과 바로 연결될 수 있다.</li>
+<li>2017년 발표된 논문 <button type="button" class="anno" data-n="aiayn">「Attention Is All You Need」</button>에서는 단어 간의 관계를 직접 파악할 수 있는 Transformer 구조를 제안했다.</li>
+<li>Transformer는 단어 사이의 거리에 관계없이 문맥상 중요한 정보를 참조할 수 있어, 멀리 떨어진 단어 간의 관계도 효과적으로 파악할 수 있다.</li>
 </ul>
 <figure class="crf2"><iframe class="nframe" src="e/context-read.html?part=2" title="2017년 이후 방식에서는 '그것은'이 모든 단어와 직접 연결되며, 다른 단어들도 서로 모두 연결된다." loading="lazy" scrolling="no"></iframe></figure></dd>
 </dl>
