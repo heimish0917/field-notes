@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Context의 크기와 컨텍스트 창</title>
+<style>
+html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box}
+.wrap{padding:4px 0;display:flex;flex-direction:column;gap:12px}
+.pn{border:1px solid #2a3847;border-radius:10px;padding:14px 16px 16px}
+.hd{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.no{font:600 11px/1 ui-monospace,Menlo,monospace;color:#97a1a8;letter-spacing:.06em}
+.tt{font-size:14px;font-weight:700}
+.sub{font-size:12px;color:#97a1a8;margin-left:auto}
+.src2{margin:0;font-size:11px;color:#6b7782}
+.fin{font-size:13.5px;font-weight:700;border-top:1px dashed #2a3847;padding-top:12px;margin-top:14px}
+.row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center;margin:10px 0}
+@media (max-width:560px){.row{grid-template-columns:1fr;gap:4px}}
+.lb{font-size:12.5px;color:#c9c6bd;line-height:1.4}
+.lb b{display:block;font-size:15px;color:#e8e4da}
+.lb.g b{color:#9fb8a3}.lb.r b{color:#ec8a78}
+.track{position:relative;height:26px}
+.win{position:absolute;left:0;top:0;bottom:0;width:5.88%;border:1.5px solid #e8e4da;border-radius:3px}
+.fill{position:absolute;left:0;top:0;bottom:0;border-radius:3px}
+.fill.g{width:.22%;min-width:3px;background:#9fb8a3}
+.fill.r{width:100%;background:repeating-linear-gradient(90deg,#5a3530 0 3px,#3a2420 3px 6px);border:1px solid #ec8a78}
+.tag{position:absolute;top:50%;transform:translateY(-50%);font-size:11.5px;color:#97a1a8;white-space:nowrap}
+.cut{position:absolute;left:5.88%;top:-6px;bottom:-6px;border-left:2px dashed #e8e4da}
+.cutl{position:absolute;left:calc(5.88% + 6px);top:50%;transform:translateY(-50%);font-size:11.5px;font-weight:700;color:#e8e4da;white-space:nowrap;background:#0e1822;padding:0 4px}
+.scale{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;font-size:11px;color:#6b7782}
+@media (max-width:560px){.scale{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+  <section class="pn">
+    <div class="hd"><span class="no">01</span><span class="tt">Context의 크기와 컨텍스트 창</span><span class="sub">같은 축척</span></div>
+    <div class="row"><div class="lb"><b>8,000토큰</b>컨텍스트 창 (설명용 가정)</div><div class="track"><span class="win"></span><span class="tag" style="left:calc(5.88% + 8px)">← 한 번에 처리할 수 있는 최대 크기</span></div></div>
+    <div class="row"><div class="lb g"><b>293토큰</b>네 가지 구성 요소를 모두 채운 Context</div><div class="track"><span class="win"></span><span class="fill g"></span><span class="tag" style="left:calc(5.88% + 8px)">창 안에 여유 있게 들어감</span></div></div>
+    <div class="row"><div class="lb r"><b>약 13만 토큰</b>설비 매뉴얼 300쪽을 첨부한 경우</div><div class="track"><span class="fill r"></span><span class="cut"></span><span class="cutl">컨텍스트 창의 약 17배</span></div></div>
+  </section>
+  <p class="src2">8,000토큰은 설명용 가정(GPT-4의 첫 기본 창은 8,192토큰). 토큰 수는 GPT-4o 계열 토크나이저 실측, 매뉴얼은 표본 한 쪽 452토큰 × 300쪽으로 어림한 값.</p>
+</div>
+<script>
+const post=()=>parent.postMessage({nframe:Math.ceil(document.getElementById("wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.getElementById("wrap"));post();
+</script>
+</body>
+</html>
