@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>외부 서비스로 나가는 정보</title>
+<style>
+html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box}
+.wrap{padding:4px 0;display:flex;flex-direction:column;gap:12px}
+.pn{border:1px solid #2a3847;border-radius:10px;padding:14px 16px 16px}
+.hd{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.no{font:600 11px/1 ui-monospace,Menlo,monospace;color:#97a1a8;letter-spacing:.06em}
+.tt{font-size:14px;font-weight:700}
+.sub{font-size:12px;color:#97a1a8;margin-left:auto}
+.src2{margin:0;font-size:11px;color:#6b7782}
+.fin{font-size:13.5px;font-weight:700;border-top:1px dashed #2a3847;padding-top:12px;margin-top:14px}
+.code{background:#0b1520;border:1px solid #2a3847;border-radius:8px;padding:12px 14px;font:12.5px/1.75 ui-monospace,Menlo,monospace;color:#e8e4da;white-space:pre-wrap}
+.code .ct{font:700 11px/1 "Pretendard",system-ui,sans-serif;color:#97a1a8;margin-bottom:8px;display:block}
+.cap{font-size:11.5px;color:#97a1a8;margin-top:6px}
+.nt2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:14px}
+@media (max-width:560px){.nt2{grid-template-columns:1fr}}
+.nb{border:1px solid #2a3847;border-radius:8px;padding:10px 12px;font-size:12.5px;line-height:1.6;color:#c9c6bd;background:#121c26}
+.nb b{display:block;color:#e8e4da;font-size:13px;margin-bottom:2px}
+.fl{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:stretch}
+.bx{border:1px solid #2a3847;border-radius:8px;padding:10px 12px;background:#121c26;font-size:13px;font-weight:700;display:flex;flex-direction:column;justify-content:center}
+.bx span{display:block;font-weight:400;font-size:12px;color:#97a1a8;margin-top:3px;line-height:1.5}
+.bx.in{border-color:#4f6b58}.bx.in b{color:#9fb8a3}
+.bx.out{border-color:#7a6440;background:#1a1810}.bx.out b{color:#d0a866}
+.ar{align-self:center;font:600 18px/1 system-ui,sans-serif;color:#97a1a8}
+.zone{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);margin-top:8px;font-size:11.5px;color:#97a1a8}
+.zone div{border-top:2px solid #4f6b58;padding-top:5px}.zone div+div{border-top-color:#d0a866;margin-left:22px}
+@media (max-width:620px){.fl{grid-template-columns:1fr}.ar{transform:rotate(90deg);justify-self:center}.zone{display:none}}
+.tl{margin-top:16px;border:1px solid #2a3847;border-radius:8px;padding:12px 14px;background:#121c26}
+.tl .ct{font-size:12px;font-weight:700;color:#d0a866;margin-bottom:8px}
+.ev{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;font-size:13px;line-height:1.6;padding:4px 0}
+.ev+.ev{border-top:1px dashed #2a3847;padding-top:8px;margin-top:4px}
+.dt{font:600 12px/1.6 ui-monospace,Menlo,monospace;color:#e8e4da}
+</style></head><body><div class="wrap" id="wrap"><section class="pn">
+<div class="hd"><span class="no">01</span><span class="tt">사내 자료를 외부 AI 서비스에 첨부했을 때 정보가 이동하는 경로</span></div>
+<div class="fl">
+ <div class="bx in"><b>사내 문서와 기록</b><span>작업표준서, 3호기 검사 기록</span></div>
+ <div class="ar">→</div>
+ <div class="bx"><b>외부 서비스의 File</b><span>휴대폰 앱에 붙여 넣음</span></div>
+ <div class="ar">→</div>
+ <div class="bx out"><b>서비스 운영사의 서버</b><span>Context 전체가 이곳으로 전송됨</span></div>
+</div>
+<div class="zone"><div>회사 안</div><div>회사 밖</div></div>
+<div class="tl"><div class="ct">실제로 있었던 일 (보도 기준)</div>
+ <div class="ev"><span class="dt">2023년 3월 말</span><span>삼성전자 DS(반도체) 부문에서 ChatGPT 사용을 허용한 지 20일도 안 되어, 소스코드 등 사내 정보를 입력한 사고가 3건 발생</span></div>
+ <div class="ev"><span class="dt">2023년 5월 초</span><span>삼성전자가 회사 기기와 내부망에서 생성형 AI 사용을 일시적으로 제한한다고 확인</span></div>
+</div>
+</section><p class="src2">출처: 이코노미스트(2023.3.30), Bloomberg와 CNBC(2023.5.2) 보도.</p></div>
+<script>
+const post=()=>parent.postMessage({nframe:Math.ceil(document.getElementById("wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.getElementById("wrap"));post();
+</script>
+</body>
+</html>
