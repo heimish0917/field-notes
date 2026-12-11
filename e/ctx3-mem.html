@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Memory</title>
+<style>
+html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box}
+.wrap{padding:4px 0;display:flex;flex-direction:column;gap:12px}
+.pn{border:1px solid #2a3847;border-radius:10px;padding:14px 16px 16px}
+.hd{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.no{font:600 11px/1 ui-monospace,Menlo,monospace;color:#97a1a8;letter-spacing:.06em}
+.tt{font-size:14px;font-weight:700}
+.sub{font-size:12px;color:#97a1a8;margin-left:auto}
+.src2{margin:0;font-size:11px;color:#6b7782}
+.fin{font-size:13.5px;font-weight:700;border-top:1px dashed #2a3847;padding-top:12px;margin-top:14px}
+.code{background:#0b1520;border:1px solid #2a3847;border-radius:8px;padding:12px 14px;font:12.5px/1.75 ui-monospace,Menlo,monospace;color:#e8e4da;white-space:pre-wrap}
+.code .ct{font:700 11px/1 "Pretendard",system-ui,sans-serif;color:#97a1a8;margin-bottom:8px;display:block}
+.cap{font-size:11.5px;color:#97a1a8;margin-top:6px}
+.nt2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:14px}
+@media (max-width:560px){.nt2{grid-template-columns:1fr}}
+.nb{border:1px solid #2a3847;border-radius:8px;padding:10px 12px;font-size:12.5px;line-height:1.6;color:#c9c6bd;background:#121c26}
+.nb b{display:block;color:#e8e4da;font-size:13px;margin-bottom:2px}
+.mm{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,.9fr);gap:10px;align-items:center}
+@media (max-width:680px){.mm{grid-template-columns:1fr}.mm .ar{transform:rotate(90deg);justify-self:center}}
+.k{font-size:11.5px;color:#97a1a8;margin-bottom:6px}
+.bub{border:1px solid #2a3847;border-radius:8px;padding:8px 10px;font-size:12.5px;line-height:1.55;background:#121c26;margin-bottom:6px}
+.bub.a{border-color:#5a3530;background:#241817}
+.bub i{font-style:normal;font-size:11px;color:#97a1a8;display:block}
+.st{border:1px solid #6a5634;background:#211b10;border-radius:8px;padding:10px 12px;font-size:12.5px;line-height:1.7}
+.st .k{color:#d0a866;font-weight:700}
+.ar{font:600 11.5px/1.3 ui-monospace,Menlo,monospace;color:#97a1a8;text-align:center}
+.cx{display:flex;flex-direction:column;gap:5px}
+.cx span{border:1px solid #2a3847;border-radius:5px;padding:6px 8px;font-size:12px;text-align:center}
+.cx .e{border-style:dashed;color:#56636e}
+.cx .me{border-color:#6a5634;color:#d0a866;font-weight:700;background:#211b10}
+.cx .q{border-color:#5a3530;color:#ec8a78;font-weight:700}
+</style></head><body><div class="wrap" id="wrap"><section class="pn">
+<div class="hd"><span class="no">01</span><span class="tt">Memory: 서비스가 저장해 두었다가 다시 넣는 정보</span></div>
+<div class="mm">
+ <div><div class="k">지난주의 대화 (이미 끝남)</div><div class="bub"><i>작업자</i>야간조 품질 담당인데요, 3호기 진동 경고 기준이 얼마죠?</div><div class="bub a"><i>도우미</i>경고 기준은 4.5 mm/s</div></div>
+ <div class="ar">골라서<br>저장 →</div>
+ <div class="st"><div class="k">서비스의 저장소</div>야간조 품질 엔지니어<br>CNC 3호기 담당<br>보류 승인 요청은 정 팀장에게 보냄</div>
+ <div class="ar">다시<br>넣음 →</div>
+ <div><div class="k">오늘, 새 대화의 Context</div><div class="cx"><span>System Prompt</span><span class="e">&nbsp;</span><span class="e">&nbsp;</span><span class="me">Memory</span><span class="q">오늘의 새 질문</span></div></div>
+</div>
+<div class="nt2"><div class="nb"><b>모델은 지난주를 기억하지 못함</b>기억하는 것처럼 보이는 까닭은 서비스가 저장해 둔 정보를 Context에 다시 넣어 주기 때문</div><div class="nb"><b>저장된 정보가 오래되면 오래된 정보가 들어감</b>주간조로 옮겼는데 저장소에 야간조로 남아 있으면, 모델은 그대로 믿고 답함</div></div>
+<div class="fin">모델에게는 Memory도 Context에 들어온 텍스트일 뿐</div>
+</section><p class="src2">가상 사례.</p></div>
+<script>
+const post=()=>parent.postMessage({nframe:Math.ceil(document.getElementById("wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.getElementById("wrap"));post();
+</script>
+</body>
+</html>

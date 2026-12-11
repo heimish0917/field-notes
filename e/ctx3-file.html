@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>File</title>
+<style>
+html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box}
+.wrap{padding:4px 0;display:flex;flex-direction:column;gap:12px}
+.pn{border:1px solid #2a3847;border-radius:10px;padding:14px 16px 16px}
+.hd{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.no{font:600 11px/1 ui-monospace,Menlo,monospace;color:#97a1a8;letter-spacing:.06em}
+.tt{font-size:14px;font-weight:700}
+.sub{font-size:12px;color:#97a1a8;margin-left:auto}
+.src2{margin:0;font-size:11px;color:#6b7782}
+.fin{font-size:13.5px;font-weight:700;border-top:1px dashed #2a3847;padding-top:12px;margin-top:14px}
+.code{background:#0b1520;border:1px solid #2a3847;border-radius:8px;padding:12px 14px;font:12.5px/1.75 ui-monospace,Menlo,monospace;color:#e8e4da;white-space:pre-wrap}
+.code .ct{font:700 11px/1 "Pretendard",system-ui,sans-serif;color:#97a1a8;margin-bottom:8px;display:block}
+.cap{font-size:11.5px;color:#97a1a8;margin-top:6px}
+.nt2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:14px}
+@media (max-width:560px){.nt2{grid-template-columns:1fr}}
+.nb{border:1px solid #2a3847;border-radius:8px;padding:10px 12px;font-size:12.5px;line-height:1.6;color:#c9c6bd;background:#121c26}
+.nb b{display:block;color:#e8e4da;font-size:13px;margin-bottom:2px}
+.f{display:grid;grid-template-columns:minmax(0,.8fr) auto minmax(0,1.3fr);gap:12px;align-items:center}
+@media (max-width:620px){.f{grid-template-columns:1fr}.f .ar{transform:rotate(90deg);justify-self:center}}
+.docs{display:flex;flex-direction:column;gap:10px}
+.dc{border:1px solid #2a3847;border-radius:8px;padding:9px 12px;background:#121c26;font-size:13px;font-weight:700}
+.dc span{display:block;font-weight:400;font-size:12px;color:#97a1a8}
+.ar{font:600 12px/1 ui-monospace,Menlo,monospace;color:#97a1a8;white-space:nowrap}
+</style></head><body><div class="wrap" id="wrap"><section class="pn">
+<div class="hd"><span class="no">01</span><span class="tt">File: 문서의 내용이 텍스트로 변환되어 들어감</span></div>
+<div class="f">
+ <div class="docs"><div class="dc">작업표준서 WS-CNC-014<span>개정 3판에서 3.2항을 발췌</span></div><div class="dc">3호기 검사 기록<span>오늘 야간, 최근 4건</span></div></div>
+ <div class="ar">텍스트로 변환 →</div>
+ <div class="code"><span class="ct">모델이 받는 텍스트 (118토큰)</span>작업표준서 WS-CNC-014 3.2항:
+진동 경고가 3분 이상 지속되고 외경이 3회 연속
+같은 방향으로 이동하면 로트를 보류하고
+직전 20개를 전수 검사
+3호기 검사 기록 (로트, 순번, 외경 mm)
+LOT-A06, 200, 25.001
+LOT-A07, 100, 25.004
+LOT-A07, 110, 25.006
+LOT-A07, 120, 25.008</div>
+</div>
+<div class="nt2"><div class="nb"><b>학습한 내용이 아니라 지금 입력된 내용</b>모델은 이 문서로 학습한 적이 없음. Context에 들어 있어서 읽을 수 있을 뿐</div><div class="nb"><b>첨부하는 방법 두 가지</b>사용자가 직접 첨부하거나, 서비스가 찾아서 첨부함. 서비스가 찾는 방법은 39차시에서 다룸</div></div>
+</section><p class="src2">가상 문서와 가상 기록. 토큰 수는 GPT-4o 계열 토크나이저 실측.</p></div>
+<script>
+const post=()=>parent.postMessage({nframe:Math.ceil(document.getElementById("wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.getElementById("wrap"));post();
+</script>
+</body>
+</html>

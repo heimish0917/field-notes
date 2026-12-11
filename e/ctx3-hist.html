@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>History</title>
+<style>
+html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box}
+.wrap{padding:4px 0;display:flex;flex-direction:column;gap:12px}
+.pn{border:1px solid #2a3847;border-radius:10px;padding:14px 16px 16px}
+.hd{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.no{font:600 11px/1 ui-monospace,Menlo,monospace;color:#97a1a8;letter-spacing:.06em}
+.tt{font-size:14px;font-weight:700}
+.sub{font-size:12px;color:#97a1a8;margin-left:auto}
+.src2{margin:0;font-size:11px;color:#6b7782}
+.fin{font-size:13.5px;font-weight:700;border-top:1px dashed #2a3847;padding-top:12px;margin-top:14px}
+.code{background:#0b1520;border:1px solid #2a3847;border-radius:8px;padding:12px 14px;font:12.5px/1.75 ui-monospace,Menlo,monospace;color:#e8e4da;white-space:pre-wrap}
+.code .ct{font:700 11px/1 "Pretendard",system-ui,sans-serif;color:#97a1a8;margin-bottom:8px;display:block}
+.cap{font-size:11.5px;color:#97a1a8;margin-top:6px}
+.nt2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:14px}
+@media (max-width:560px){.nt2{grid-template-columns:1fr}}
+.nb{border:1px solid #2a3847;border-radius:8px;padding:10px 12px;font-size:12.5px;line-height:1.6;color:#c9c6bd;background:#121c26}
+.nb b{display:block;color:#e8e4da;font-size:13px;margin-bottom:2px}
+.h{display:grid;grid-template-columns:minmax(0,1.9fr) repeat(3,minmax(0,.62fr));gap:6px 8px;align-items:stretch;font-size:12.5px}
+.h .th{font-size:12px;color:#c9c6bd;text-align:center;line-height:1.35;font-weight:700}
+.h .th span{display:block;font-weight:400;color:#97a1a8;font-size:11px}
+.h .th.l{text-align:left;align-self:end;font-weight:400;color:#97a1a8}
+.h .m{border:1px solid #2a3847;border-radius:6px;padding:7px 10px;background:#121c26;line-height:1.5}
+.h .m b{margin-right:6px}
+.h .c{border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px}
+.h .c.q{border:1px solid #5a3530;background:#241817;color:#ec8a78}
+.h .c.hi{border:1px solid #2f4a66;background:#142233;color:#7fa7d6}
+.h .c.e{border:1px dashed #2a3847}
+.h .len{font-size:11.5px;color:#97a1a8;text-align:right;align-self:center}
+.h .tk{text-align:center;font-weight:700;font-size:14px;align-self:center}
+@media (max-width:560px){.h{grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,.5fr));font-size:11.5px}.h .c{font-size:10.5px}}
+</style></head><body><div class="wrap" id="wrap"><section class="pn">
+<div class="hd"><span class="no">01</span><span class="tt">History: 질문할 때마다 Context에 함께 들어간 대화</span></div>
+<div class="h">
+ <span class="th l">새벽, 태블릿에서 주고받은 대화</span><span class="th">첫 질문<span>보낸 Context</span></span><span class="th">둘째 질문<span>보낸 Context</span></span><span class="th">셋째 질문<span>보낸 Context</span></span>
+ <div class="m"><b>작업자</b>지금 3호기 LOT-A07 보고 있어요.</div><span class="c q">질문</span><span class="c hi">History</span><span class="c hi">History</span>
+ <div class="m"><b>도우미</b>LOT-A07 확인. 상황을 더 알려 주기 바람.</div><span class="c e"></span><span class="c hi">History</span><span class="c hi">History</span>
+ <div class="m"><b>작업자</b>진동 경보가 3분 넘게 이어지고 있어요.</div><span class="c e"></span><span class="c q">질문</span><span class="c hi">History</span>
+ <div class="m"><b>도우미</b>확인. 기준과 측정값이 있으면 판단 가능.</div><span class="c e"></span><span class="c e"></span><span class="c hi">History</span>
+ <div class="m"><b>작업자</b>이 로트 어떻게 할까요?</div><span class="c e"></span><span class="c e"></span><span class="c q">질문</span>
+ <span class="len">Context 길이 (GPT-4o 계열 토크나이저 실측)</span><span class="tk">13토큰</span><span class="tk">48토큰</span><span class="tk">75토큰</span>
+</div>
+<div class="fin">모델이 기억하는 것이 아니라, 서비스가 지금까지의 대화를 매번 통째로 다시 넣어 보냄</div>
+</section><p class="src2">가상 사례.</p></div>
+<script>
+const post=()=>parent.postMessage({nframe:Math.ceil(document.getElementById("wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.getElementById("wrap"));post();
+</script>
+</body>
+</html>

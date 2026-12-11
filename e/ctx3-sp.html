@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>System Prompt</title>
+<style>
+html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box}
+.wrap{padding:4px 0;display:flex;flex-direction:column;gap:12px}
+.pn{border:1px solid #2a3847;border-radius:10px;padding:14px 16px 16px}
+.hd{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.no{font:600 11px/1 ui-monospace,Menlo,monospace;color:#97a1a8;letter-spacing:.06em}
+.tt{font-size:14px;font-weight:700}
+.sub{font-size:12px;color:#97a1a8;margin-left:auto}
+.src2{margin:0;font-size:11px;color:#6b7782}
+.fin{font-size:13.5px;font-weight:700;border-top:1px dashed #2a3847;padding-top:12px;margin-top:14px}
+.code{background:#0b1520;border:1px solid #2a3847;border-radius:8px;padding:12px 14px;font:12.5px/1.75 ui-monospace,Menlo,monospace;color:#e8e4da;white-space:pre-wrap}
+.code .ct{font:700 11px/1 "Pretendard",system-ui,sans-serif;color:#97a1a8;margin-bottom:8px;display:block}
+.cap{font-size:11.5px;color:#97a1a8;margin-top:6px}
+.nt2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:14px}
+@media (max-width:560px){.nt2{grid-template-columns:1fr}}
+.nb{border:1px solid #2a3847;border-radius:8px;padding:10px 12px;font-size:12.5px;line-height:1.6;color:#c9c6bd;background:#121c26}
+.nb b{display:block;color:#e8e4da;font-size:13px;margin-bottom:2px}
+.sp{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:620px){.sp{grid-template-columns:1fr}}
+.ft{display:flex;flex-direction:column;gap:12px}
+.ft div{border-left:2px solid #56636e;padding:2px 0 2px 12px;font-size:12.5px;color:#97a1a8;line-height:1.55}
+.ft b{display:block;color:#e8e4da;font-size:13.5px}
+</style></head><body><div class="wrap" id="wrap"><section class="pn">
+<div class="hd"><span class="no">01</span><span class="tt">System Prompt: 운영자가 미리 작성한 역할과 규칙</span></div>
+<div class="sp">
+ <div><div class="code"><span class="ct">로트 판단 도우미의 System Prompt</span>역할: 해맞이정밀 품질 도우미
+
+규칙 1. 근거가 없으면 모른다고 답함
+규칙 2. 답은 권고, 근거, 불확실한 점
+        순서로, 짧은 개조식으로 씀</div><div class="cap">61토큰. GPT-4o 계열 토크나이저 실측</div></div>
+ <div class="ft">
+  <div><b>사용자 화면에는 보이지 않음</b>작업자는 이 내용을 본 적이 없음</div>
+  <div><b>모든 대화의 맨 앞에 똑같이 들어감</b>누가 무엇을 묻든 Context는 이 내용으로 시작함</div>
+  <div><b>정보가 아니라 태도와 형식을 정함</b>무엇을 아는지가 아니라 어떻게 답하는지를 정함</div>
+ </div>
+</div>
+<div class="fin">역할과 규칙은 생겼지만, 어느 로트에 무슨 일이 생겼는지는 아직 Context에 없음</div>
+</section><p class="src2">가상 사례.</p></div>
+<script>
+const post=()=>parent.postMessage({nframe:Math.ceil(document.getElementById("wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.getElementById("wrap"));post();
+</script>
+</body>
+</html>
