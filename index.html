@@ -1279,7 +1279,8 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <style>
 .cr{padding-block:clamp(28px,5vw,64px) 0}
 .cr .en{font-family:"Noto Serif Display","Noto Serif",serif;font-weight:400;font-size:7.4vw;line-height:1;letter-spacing:-.01em;text-transform:uppercase;white-space:nowrap;display:inline-block;margin:0}
-.cr .enw{overflow:hidden}
+.cr .enw{overflow:hidden;max-width:60%}
+@media(max-width:820px){.cr .enw{max-width:100%}}
 .cr .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;margin-top:clamp(24px,4vw,44px);border-top:1px solid var(--rule);padding-top:18px}
 .cr h1{grid-column:1/8;font-family:"Hahmlet",serif;font-weight:300;font-size:clamp(26px,3.2vw,40px);line-height:1.25;letter-spacing:-.03em}
 .cr h1 small{display:block;font-size:.55em;color:var(--sub);margin-top:10px;letter-spacing:-.01em}
