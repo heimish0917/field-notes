@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>차례로 넘기는 기억과 직접 보는 눈길</title>
+<style>
+html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box}
+.wrap{padding:4px 0;display:flex;flex-direction:column;gap:14px}
+.pn{border:1px solid #2a3847;border-radius:10px;padding:14px 16px 16px}
+.hd{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.no{font:600 11px/1 ui-monospace,Menlo,monospace;color:#97a1a8;letter-spacing:.06em}
+.tt{font-size:14px;font-weight:700}
+.sub{font-size:12px;color:#97a1a8;margin-left:auto}
+.lg{display:flex;gap:14px;font-size:12px;color:#97a1a8;margin-bottom:8px}
+.lg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.row{display:flex;flex-wrap:wrap;gap:4px;align-items:flex-end}
+.col{display:flex;flex-direction:column;align-items:center;gap:6px}
+.bars{display:flex;gap:3px;align-items:flex-end;height:64px}
+.bar{width:9px;border-radius:2px 2px 0 0;height:0}
+.flow{display:none!important}
+.b1{background:#9fb8a3}.b2{background:#7fa7c9}
+.w{font-size:13.5px;line-height:1.35;padding:6px 7px;border:1px solid #2a3847;border-radius:5px;color:#c9c6bd;background:#121c26;white-space:nowrap}
+.w.lot{color:#9fb8a3;border-color:#3c5040}
+.w.tool{color:#7fa7c9;border-color:#34485c}
+.w.it{border-color:#ec8a78;background:#2a1b19;color:#ec8a78;font-weight:700}
+.flow{position:relative;height:14px;margin-top:6px}
+.cur{position:absolute;top:0;height:3px;border-radius:2px;background:#e8e4da;opacity:.85}
+.verdict{margin-top:10px;font-size:13px;color:#c9c6bd;min-height:20px}
+.verdict b{color:#7fa7c9}
+.p2{position:relative}
+.p2 .stage{position:relative;padding-top:120px}
+.p2 svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.lab{font-size:12px;fill:#9fb8a3;font-weight:700;paint-order:stroke;stroke:#0e1822;stroke-width:5px;stroke-linejoin:round}
+.fin{font-size:13.5px;font-weight:700;border-top:1px dashed #2a3847;padding-top:12px}
+.src2{margin:0;font-size:11px;color:#6b7782}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+  <section class="pn p1">
+    <div class="hd"><span class="no">01</span><span class="tt">예전 방식: 차례로 읽으며 기억을 넘김</span><span class="sub">한 단어를 읽을 때마다 기억을 다음 칸으로 넘긴다</span></div>
+    <div class="lg"><span><i style="background:#9fb8a3"></i>로트의 기억</span><span><i style="background:#7fa7c9"></i>공구의 기억</span></div>
+    <div class="row" id="r1"></div>
+    <div class="flow" id="flow"><div class="cur" id="cur"></div></div>
+    <div class="verdict" id="verdict"></div>
+  </section>
+
+  <section class="pn p2">
+    <div class="hd"><span class="no">02</span><span class="tt">2017년 이후: 모든 단어가 서로를 직접 봄</span><span class="sub">실선: '그것은'의 연결 · 점선: 다른 단어들 사이의 연결</span></div>
+    <div class="stage" id="stage"><svg id="arcs"></svg><div class="row" id="r2"></div></div>
+  </section>
+
+  <div class="fin">기억을 차례로 넘기지 말고, 필요한 말을 직접 보게 한다.</div>
+  <p class="src2">막대의 높이는 원리를 보이기 위한 개념도로, 실제 수치는 아님.</p>
+</div>
+<script>
+const W=["3호기에서","A07","로트를","가공하다","진동","경보가","떠서","공구를","교체했고,","그것은","보류함."];
+const LOT=2,TOOL=7,IT=9,K=0.82;
+const $=id=>document.getElementById(id);
+const cls=i=>i===LOT?" lot":i===TOOL?" tool":i===IT?" it":"";
+$("r1").innerHTML=W.map((w,i)=>`<div class="col"><div class="bars"><span class="bar b1" id="l${i}"></span><span class="bar b2" id="t${i}"></span></div><span class="w${cls(i)}" id="a${i}">${w}</span></div>`).join("");
+$("r2").innerHTML=W.map((w,i)=>`<span class="w${cls(i)}" id="c${i}">${w}</span>`).join("");
+const cl=x=>Math.max(0,Math.min(1,x)),seg=(u,a,b)=>cl((u-a)/(b-a));
+const ease=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const out=x=>{x=cl(x);return 1-Math.pow(1-x,3)};
+const mem=(i,src)=>i<src?0:Math.pow(K,i-src);
+const STEP=620,A_END=(IT+1)*STEP,B0=A_END+900,B1=B0+1600,HOLD=B1+3200,TOTAL=HOLD+700;
+let paths=[],labelEl=null,arcKey="";
+function buildArcs(){
+  const st=$("stage").getBoundingClientRect(),svg=$("arcs");
+  const c=i=>{const r=$("c"+i).getBoundingClientRect();return{x:r.left-st.left+r.width/2,y:r.top-st.top};};
+  const it=c(IT);const all=W.map((_,i)=>c(i));
+  const oneRow=all.every(p=>Math.abs(p.y-it.y)<12);
+  $("stage").style.paddingTop=oneRow?"120px":"0px";
+  if(!oneRow){svg.innerHTML="";paths=[];labelEl=null;return;}
+  let h="";
+  for(let i=0;i<W.length;i++)for(let j=i+1;j<W.length;j++){
+    if(i===IT||j===IT)continue;
+    const p=all[i],q=all[j],lift=14+(j-i)*8,top=Math.min(p.y,q.y)-lift;
+    h+=`<path class="ap" d="M${p.x+3} ${p.y} C${p.x+3} ${top},${q.x-3} ${top},${q.x-3} ${q.y}" fill="none" stroke="#3a4652" stroke-width=".8" stroke-dasharray="3 3" opacity=".8"/>`;
+  }
+  W.forEach((_,i)=>{
+    if(i===IT)return;
+    const b=all[i],d=Math.abs(i-IT),lift=26+d*9;
+    const sx=it.x+(i<IT?-6:6),top=Math.min(it.y,b.y)-lift;
+    const col=i===LOT?"#9fb8a3":i===TOOL?"#7fa7c9":"#56636e",w=i===LOT?2.6:i===TOOL?1.6:1;
+    h+=`<path class="ap" data-i="${i}" d="M${sx} ${it.y} C${sx} ${top},${b.x} ${top},${b.x} ${b.y-5}" fill="none" stroke="${col}" stroke-width="${w}" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>`;
+  });
+  svg.innerHTML=h;paths=[...svg.querySelectorAll(".ap[data-i]")];labelEl=$("lab");
+}
+function render(t){
+  t=((t%TOTAL)+TOTAL)%TOTAL;
+  const fade=1-ease(seg(t,HOLD,TOTAL));
+  // panel 1: cursor walks word by word; bars rise as it passes
+  const pos=Math.min(IT,t/STEP);
+  W.forEach((_,i)=>{
+    const g=out(seg(t,i*STEP,i*STEP+420))*fade;
+    $("l"+i).style.height=(mem(i,LOT)*60*g)+"px";
+    $("t"+i).style.height=(mem(i,TOOL)*60*g)+"px";
+    const on=i===Math.floor(pos)&&t<A_END+300;
+    $("a"+i).style.boxShadow=on?"0 0 0 2px rgba(232,228,218,.55)":"none";
+  });
+  const a0=$("a0").getBoundingClientRect(),fl=$("flow").getBoundingClientRect();
+  const ai=$("a"+Math.floor(pos)).getBoundingClientRect(),an=$("a"+Math.min(IT,Math.floor(pos)+1)).getBoundingClientRect();
+  const f=pos-Math.floor(pos),x=ai.left+(an.left-ai.left)*ease(f),wv=ai.width+(an.width-ai.width)*ease(f);
+  const sameLine=Math.abs(ai.top-an.top)<12;
+  $("cur").style.left=(sameLine?x:ai.left)-fl.left+"px";$("cur").style.width=(sameLine?wv:ai.width)+"px";
+  $("cur").style.opacity=(t<A_END+300?.85:0)*fade;
+  $("flow").style.display=Math.abs(a0.top-$("a"+IT).getBoundingClientRect().top)<4?"block":"none";
+  const v=ease(seg(t,A_END-200,A_END+500))*fade;
+  $("verdict").style.opacity=v;
+  $("verdict").innerHTML=`'그것은'에 닿을 때 로트의 기억은 많이 흐려졌고, 방금 지나온 <b>공구</b>에 끌리기 쉽다.`;
+  // panel 2: every arc grows at once
+  const g2=ease(seg(t,B0,B1))*fade;
+  paths.forEach(p=>p.setAttribute("stroke-dashoffset",String(1-g2)));
+  if(labelEl)labelEl.setAttribute("opacity",String(ease(seg(t,B1-300,B1+400))*fade));
+}
+let t0=performance.now(),paused=false;
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function loop(now){if(!paused)render(now-t0);requestAnimationFrame(loop);}
+window.__seek=ms=>{paused=true;render(ms);return 1;};
+const post=()=>parent.postMessage({nframe:Math.ceil($("wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(()=>{buildArcs();render(HOLD-10);post();}).observe($("wrap"));
+const redo=()=>{buildArcs();render(HOLD-10);post();};
+redo();addEventListener("resize",redo);if(document.fonts)document.fonts.ready.then(redo);
+let n=0;const iv=setInterval(()=>{redo();if(++n>8)clearInterval(iv);},350);
+post();
+</script>
+</body>
+</html>
