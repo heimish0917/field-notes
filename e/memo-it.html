@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>인수인계 메모의 '그것'</title>
+<style>
+html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box}
+.wrap{padding:4px 0;display:flex;flex-direction:column;gap:14px}
+.pn{border:1px solid #2a3847;border-radius:10px;padding:14px 16px 16px}
+.hd{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}
+.no{font:600 11px/1 ui-monospace,Menlo,monospace;color:#97a1a8;letter-spacing:.06em}
+.tt{font-size:14px;font-weight:700}
+.sub{font-size:12px;color:#97a1a8;margin-left:auto}
+.memo{position:relative;padding-top:92px}
+.memo svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.toks{display:flex;flex-wrap:wrap;gap:6px;position:relative}
+.w{font-size:15px;padding:7px 10px;border:1px solid #2a3847;border-radius:5px;color:#c9c6bd;background:#121c26;white-space:nowrap}
+.w.it{border-color:#ec8a78;background:#2a1b19;color:#ec8a78;font-weight:700}
+.w.near{border-color:#56636e;color:#e8e4da}
+.w.far{border-color:#9fb8a3;color:#9fb8a3;font-weight:700}
+.w.clue{border-color:#d0a866;color:#d0a866;font-weight:700;background:#241e12}
+.lab{font-size:11.5px;fill:#97a1a8;paint-order:stroke;stroke:#0e1822;stroke-width:5px;stroke-linejoin:round}
+.lab.far{fill:#9fb8a3}.lab.clue{fill:#d0a866}
+.q{font:700 11px/1 ui-monospace,Menlo,monospace}
+.cands{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;font-size:12.5px;color:#97a1a8}
+.cands span b{color:#e8e4da;font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:620px){.two{grid-template-columns:1fr}}
+.c{border:1px solid #2a3847;border-radius:10px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+.c .mk{font:700 18px/1 system-ui;flex:none;margin-top:2px}
+.c.bad .mk{color:#ec8a78}.c.good .mk{color:#9fb8a3}
+.c.good{border-color:#3c5040}
+.c .k{font-size:11.5px;color:#97a1a8;margin-bottom:4px}
+.c .s{font-size:15px;font-weight:700;margin-bottom:4px}
+.c .e{font-size:12.5px;line-height:1.6;color:#c9c6bd}
+.chat{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;align-items:center;font-size:13.5px}
+.chat .who{font-size:11.5px;color:#97a1a8;white-space:nowrap}
+.chat .ans{color:#9fb8a3;font-weight:700}
+.fin{font-size:13.5px;font-weight:700;border-top:1px dashed #2a3847;padding-top:12px;margin-top:2px}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+  <section class="pn">
+    <div class="hd"><span class="no">01</span><span class="tt">야간 작업자의 인수인계 메모</span><span class="sub">'그것'은 무엇을 가리킬까?</span></div>
+    <div class="memo" id="memo">
+      <svg id="arc"></svg>
+      <div class="toks" id="toks">
+        <span class="w">3호기에서</span><span class="w">A07</span><span class="w far" id="far">로트를</span><span class="w">가공하다</span><span class="w">진동</span><span class="w">경보가</span><span class="w">떠서</span><span class="w near" id="near">공구를</span><span class="w">교체했고,</span><span class="w it" id="it">그것은</span><span class="w clue" id="clue">보류함.</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="two">
+    <div class="c bad"><span class="mk">✕</span><div><div class="k">'그것' 자리에 공구를 넣으면</div><div class="s">공구를 보류함</div><div class="e">어색하다. 공구는 갈아 끼우는 것이지 보류하는 것이 아니다.</div></div></div>
+    <div class="c good"><span class="mk">✓</span><div><div class="k">'그것' 자리에 로트를 넣으면</div><div class="s">로트를 보류함</div><div class="e">자연스럽다. 로트는 검사 결과가 나올 때까지 묶어 둔다.</div></div></div>
+  </div>
+
+  <section class="pn">
+    <div class="hd"><span class="no">02</span><span class="tt">로트 판단 도우미에게 물어보기</span></div>
+    <div class="chat">
+      <span class="who">작업자</span><span>이 메모에서 보류한 것이 무엇이죠?</span>
+      <span class="who">로트 판단 도우미</span><span class="ans">보류한 것은 LOT-A07. 공구는 교체 대상임.</span>
+    </div>
+    <div class="fin">다음 토큰을 예측할 뿐인 언어 모델은 '그것'이 로트라는 것을 어떻게 알았을까?</div>
+  </section>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+function draw(){
+  const m=$("memo").getBoundingClientRect(),svg=$("arc");
+  const c=el=>{const r=$(el).getBoundingClientRect();return{x:r.left-m.left+r.width/2,y:r.top-m.top,w:r.width,h:r.height};};
+  const it=c("it"),near=c("near"),far=c("far"),clue=c("clue");
+  const sameRow=(a,b)=>Math.abs(a.y-b.y)<4;
+  let h="";
+  const arc=(a,b,lift,col,dash,label,cls)=>{
+    const top=Math.min(a.y,b.y)-lift;
+    if(sameRow(a,b)){
+      h+=`<path d="M${a.x} ${a.y} C${a.x} ${top},${b.x} ${top},${b.x} ${b.y-6}" fill="none" stroke="${col}" stroke-width="1.6" ${dash?'stroke-dasharray="4 4"':''}/>`;
+      h+=`<path d="M${b.x-4} ${b.y-11} L${b.x} ${b.y-4} L${b.x+4} ${b.y-11}" fill="none" stroke="${col}" stroke-width="1.6"/>`;
+      const mx=(a.x+b.x)/2,my=top+lift*0.25-1;
+      h+=`<circle cx="${mx}" cy="${my}" r="8" fill="#0e1822" stroke="${col}"/><text class="q" x="${mx}" y="${my+4}" text-anchor="middle" fill="${col}">?</text>`;
+    }
+  };
+  if(!sameRow(it,far)){svg.innerHTML="";$("memo").style.paddingTop="0px";$("memo").style.paddingBottom="0px";return;}
+  arc({x:it.x+10,y:it.y},far,82,"#9fb8a3",false,"먼 후보","far");
+  arc({x:it.x-12,y:it.y},near,44,"#56636e",true,"가까운 후보","");
+  if(sameRow(it,clue)) h+=`<text class="lab clue" x="${clue.x}" y="${clue.y-8}" text-anchor="middle">단서</text>`;
+  svg.innerHTML=h;
+  const one=sameRow(it,far);$("memo").style.paddingTop=one?"92px":"30px";
+}
+new ResizeObserver(()=>{draw();post();}).observe($("wrap"));
+const post=()=>parent.postMessage({nframe:Math.ceil($("wrap").getBoundingClientRect().height)},"*");
+draw();post();
+</script>
+</body>
+</html>
