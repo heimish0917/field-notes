@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Multi-head Attention</title>
+<style>
+html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box}
+.wrap{padding:4px 0;display:flex;flex-direction:column;gap:14px}
+.pn{border:1px solid #2a3847;border-radius:10px;padding:14px 16px 16px}
+.hd{display:flex;align-items:baseline;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.no{font:600 11px/1 ui-monospace,Menlo,monospace;color:#97a1a8;letter-spacing:.06em}
+.tt{font-size:14px;font-weight:700}
+.sub{font-size:12px;color:#97a1a8;margin-left:auto}
+.head{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;align-items:end;padding:10px 0;border-top:1px dashed #2a3847}
+.head:first-of-type{border-top:0}
+.hn{font:600 11px/1.4 ui-monospace,Menlo,monospace;color:#97a1a8;padding-bottom:7px}
+.hn b{display:block;font:700 13px/1.4 "Pretendard",system-ui,sans-serif;color:var(--c)}
+.row{position:relative;padding-top:40px}
+.row svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.toks{display:flex;flex-wrap:wrap;gap:3px}
+.w{font-size:12.5px;padding:5px 6px;border:1px solid #2a3847;border-radius:5px;color:#6f7a83;background:#121c26;white-space:nowrap}
+.w.on{color:var(--c);border-color:var(--c);font-weight:700}
+.join{margin-top:12px;display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;align-items:center}
+.join .ar{font:600 11px/1 ui-monospace,Menlo,monospace;color:#97a1a8}
+.join .bx{border:1px solid #e8e4da;border-radius:6px;padding:9px 12px;text-align:center;font-size:13.5px;font-weight:700}
+.join .bx span{display:block;font-size:12px;font-weight:400;color:#97a1a8;margin-top:2px}
+.wrap.cmp .head,.wrap.cmp .join{grid-template-columns:1fr;gap:4px}.wrap.cmp .hn{padding-bottom:0}.wrap.cmp .hn b{display:inline;margin-left:6px}.wrap.cmp .w{font-size:11.5px;padding:4px 5px}.wrap.cmp .toks{gap:2px}
+.src2{margin:0;font-size:11px;color:#6b7782}
+@media (max-width:560px){.head,.join{grid-template-columns:1fr;gap:4px}.hn{padding-bottom:0}}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+  <section class="pn">
+    <div class="hd"><span class="no">01</span><span class="tt">Head별로 계산한 관계</span><span class="sub">같은 문장을 Head마다 따로 계산</span></div>
+    <div id="heads"></div>
+    <div class="join"><span class="ar">↓ 결합</span><div class="bx">각 Head의 결과를 하나로 결합<span>결합한 결과가 다음 Layer로 전달된다</span></div></div>
+  </section>
+  <p class="src2">Head별 관계는 이해를 돕기 위한 예시로, 실제 Head의 역할은 사전에 정해지지 않고 학습 과정에서 형성됨.</p>
+</div>
+<script>
+const W=["3호기에서","A07","로트를","가공하다","진동","경보가","떠서","공구를","교체했고,","그것은","보류함."];
+const H=[
+ {n:"Head 1",t:"지시 대상",c:"#9fb8a3",a:9,b:2},
+ {n:"Head 2",t:"행동과 대상",c:"#7fa7d6",a:10,b:2},
+ {n:"Head 3",t:"행동과 장소",c:"#d0a866",a:3,b:0}
+];
+const root=document.getElementById("heads");
+H.forEach((h,i)=>{
+  const d=document.createElement("div");d.className="head";d.style.setProperty("--c",h.c);
+  d.innerHTML=`<div class="hn">${h.n}<b>${h.t}</b></div><div class="row"><svg></svg><div class="toks">${W.map((w,j)=>`<span class="w${j===h.a||j===h.b?" on":""}">${w}</span>`).join("")}</div></div>`;
+  root.appendChild(d);
+});
+function wrapped(){const ws=document.querySelector(".head").querySelectorAll(".w");return Math.abs(ws[0].getBoundingClientRect().top-ws[ws.length-1].getBoundingClientRect().top)>12;}
+function draw(){
+  const wr=document.getElementById("wrap");wr.classList.remove("cmp");
+  if(wrapped())wr.classList.add("cmp");
+  document.querySelectorAll(".head").forEach((d,i)=>{
+    const h=H[i],row=d.querySelector(".row"),svg=d.querySelector("svg"),ws=d.querySelectorAll(".w");
+    const R=row.getBoundingClientRect(),c=el=>{const r=el.getBoundingClientRect();return{x:r.left-R.left+r.width/2,y:r.top-R.top};};
+    const a=c(ws[h.a]),b=c(ws[h.b]);
+    if(Math.abs(a.y-b.y)>12){svg.innerHTML="";row.style.paddingTop="0";return;}
+    row.style.paddingTop="40px";
+    const A=c(ws[h.a]),B=c(ws[h.b]),top=Math.min(A.y,B.y)-32;
+    svg.innerHTML=`<path d="M${A.x} ${A.y} C${A.x} ${top},${B.x} ${top},${B.x} ${B.y-5}" fill="none" stroke="${h.c}" stroke-width="1.8"/><path d="M${B.x-4} ${B.y-10} L${B.x} ${B.y-3} L${B.x+4} ${B.y-10}" fill="none" stroke="${h.c}" stroke-width="1.8"/>`;
+  });
+}
+const post=()=>parent.postMessage({nframe:Math.ceil(document.getElementById("wrap").getBoundingClientRect().height)},"*");
+const redo=()=>{draw();post();};
+new ResizeObserver(redo).observe(document.getElementById("wrap"));
+document.fonts&&document.fonts.ready.then(redo);redo();
+</script>
+</body>
+</html>
