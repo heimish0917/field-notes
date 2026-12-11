@@ -1851,6 +1851,9 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 .crf iframe{display:block;width:100%;border:0;background:transparent;height:260px}
 .crf2{margin:18px 0 6px;max-width:1100px}
 .crf2 iframe{display:block;width:100%;border:0;background:transparent;height:280px}
+.awf,.alf{margin:18px 0 6px;max-width:1100px}
+.awf iframe{display:block;width:100%;border:0;background:transparent;height:460px}
+.alf iframe{display:block;width:100%;border:0;background:transparent;height:440px}
 </style>
 <header class="hd pg mono">
 <a class="mark" href="#home" style="text-transform:none;letter-spacing:0">교육 기록</a>
@@ -1892,6 +1895,30 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <li>Transformer는 단어 사이의 거리에 관계없이 문맥상 중요한 정보를 참조할 수 있어, 멀리 떨어진 단어 간의 관계도 효과적으로 파악할 수 있다.</li>
 </ul>
 <figure class="crf2"><iframe class="nframe" src="e/context-read.html?part=2" title="2017년 이후 방식에서는 '그것은'이 모든 단어와 직접 연결되며, 다른 단어들도 서로 모두 연결된다." loading="lazy" scrolling="no"></iframe></figure></dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>Self-Attention</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>Self-Attention</dt>
+<dd><ul>
+<li>Transformer에서는 모든 단어가 서로 연결되므로, 각 단어가 다른 단어를 얼마나 참고할지 정해야 한다.</li>
+<li><button type="button" class="anno" data-n="selfattn">Self-Attention</button>은 문장 안의 각 단어가 다른 단어들과의 관계를 계산하여, 어떤 단어를 얼마나 참고할지 정하는 방식이다.</li>
+<li>각 단어를 참고하는 비율을 어텐션 가중치라고 하며, 한 단어의 가중치를 모두 더하면 항상 100%가 된다.</li>
+</ul>
+<figure class="awf"><iframe class="nframe" src="e/attn-weights.html" title="'그것은'의 어텐션 가중치: 로트를 62%, 공구를 21%, 3호기에서 9%, A07 3%, 경보가 3%, 보류함 2%. 합계 100%." loading="lazy" scrolling="no"></iframe></figure>
+<ul>
+<li>예시 메모에서 '그것은'은 '로트를'에 가장 높은 가중치를 두며, 모델은 이를 바탕으로 '그것은'이 A07 로트를 가리킨다고 판단한다.</li>
+</ul></dd>
+<dt>어텐션 가중치의 학습</dt>
+<dd><ul>
+<li>어텐션 가중치는 사람이 규칙으로 정하지 않고, 모델이 학습을 통해 스스로 정한다.</li>
+<li>모델은 대량의 문장에서 앞의 단어들로 다음 단어를 예측하고, 정답과 비교해 오차만큼 가중치를 조정하는 과정을 반복한다.</li>
+</ul>
+<figure class="alf"><iframe class="nframe" src="e/attn-learn.html" title="학습 데이터 예시(불량이 의심되는 로트는 보류함 등)와 학습 과정: 다음 단어 예측, 정답 비교, 가중치 수정을 다음 문장으로 넘어가며 대량의 문장으로 반복한다." loading="lazy" scrolling="no"></iframe></figure></dd>
 </dl>
 </div>
 <aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
@@ -2057,6 +2084,7 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <template id="notes-physical-ai-c02-s2">
 <article data-n="rnn"><h3>RNN과 LSTM</h3><ul><li>RNN(Recurrent Neural Network, 순환 신경망)은 단어를 하나씩 차례로 읽으며, 앞에서 읽은 내용을 작은 기억에 담아 다음 단계로 넘기는 구조다.</li><li>문장이 길어질수록 앞쪽 정보가 흐려져, 멀리 떨어진 말을 잇기 어렵다.</li><li>LSTM(Long Short-Term Memory)은 RNN에 무엇을 기억하고 무엇을 잊을지 정하는 장치를 더해, 오래된 정보를 더 잘 지키도록 고친 구조다.</li><li>그래도 단어를 하나씩 차례로 계산해야 해서, 여러 장비에 나눠 동시에 계산하기 어렵다.</li></ul></article>
 <article data-n="aiayn"><h3>Attention Is All You Need</h3><ul><li>2017년 6월에 공개되어 같은 해 NIPS(현재 NeurIPS) 학회에서 발표된 논문이다.</li><li>그때까지 주류였던 RNN·LSTM처럼 단어를 차례로 계산하는 방식을 버리고, 어텐션만으로 문장을 처리하는 구조를 제안했다.</li><li>성능은 기계 번역으로 검증했으며, 영어→독일어 번역에서 기존 최고 기록을 2 BLEU 넘게 앞섰다.</li><li>이 논문에서 제안한 구조가 지금의 ChatGPT까지 이어진다.</li><li>출처: Vaswani 외(2017), "Attention Is All You Need"</li></ul></article>
+<article data-n="selfattn"><h3>Self-Attention</h3><ul><li>'Self'는 같은 문장 안의 단어들끼리 관계를 계산한다는 뜻이다.</li><li>번역처럼 서로 다른 두 문장 사이에서 계산하는 어텐션과 구분하기 위한 이름이다.</li></ul></article>
 </template>
 <template id="notes-physical-ai-c02-s1">
 <article data-n="tokenizer"><h3>토크나이저(Tokenizer)</h3><ul><li>텍스트를 토큰으로 나누고, 각 토큰을 토큰 ID로 바꾸는 역할을 한다.</li><li>모델 세대마다 토크나이저가 다르며, GPT-4o의 토크나이저는 이전 세대보다 같은 문장을 더 적은 토큰으로 나눈다.</li></ul></article>
