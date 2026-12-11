@@ -1637,7 +1637,11 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <li>영어는 일반적으로 토큰 1개가 약 4개의 문자에 해당한다.</li>
 <li>한국어는 같은 내용이라도 영어보다 많은 토큰이 사용될 수 있으며, 그 정도는 모델과 토크나이저에 따라 다르다.</li>
 </ul>
-<table class="dtab"><thead><tr><th>같은 뜻의 두 문장</th><th>글자 수</th><th>토큰 수</th></tr></thead><tbody><tr><td>LOT-A07 진동값이 경고 기준을 넘었습니다</td><td>25</td><td>13</td></tr><tr><td>The vibration of LOT-A07 exceeded the warning limit</td><td>51</td><td>10</td></tr></tbody></table></dd>
+<table class="dtab"><thead><tr><th>같은 뜻의 한국어·영어 문장</th><th>글자 수</th><th>토큰 수</th></tr></thead><tbody><tr><td>LOT-A07 진동값이 경고 기준을 넘었습니다</td><td>25</td><td>13</td></tr><tr><td>The vibration of LOT-A07 exceeded the warning limit</td><td>51</td><td>10</td></tr><tr><td>로트를 보류하고 직전 20개를 전수 검사</td><td>22</td><td>14</td></tr><tr><td>Hold the lot and inspect the last 20 parts</td><td>42</td><td>10</td></tr></tbody></table>
+<ul>
+<li>숫자 25.008은 하나의 수가 아니라 "25", ".", "008"의 세 토큰으로 나뉜다.</li>
+<li>띄어쓰기가 앞에 붙은 조각과 붙지 않은 조각은 서로 다른 토큰이다.</li>
+</ul></dd>
 </dl>
 </div>
 <aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
