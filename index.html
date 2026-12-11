@@ -2198,6 +2198,8 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 .c3f{margin:18px 0 6px;max-width:1100px}
 .c3f iframe{display:block;width:100%;border:0;background:transparent;height:440px}
 .tx>figure+.kb{margin-top:2.2em}
+.kb ul.how{font-size:14.5px;line-height:1.7;color:var(--sub)}
+.kb ul.how li{margin:.15em 0}
 .c3c{margin:18px 0 6px;max-width:1100px}
 .c3c iframe{display:block;width:100%;border:0;background:transparent;height:600px}
 </style>
@@ -2314,6 +2316,21 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <li>최근 언어 모델은 컨텍스트 창의 크기가 확대되었으나, 입력이 길어질수록 처리 시간과 비용이 증가하고 정보 활용 성능이 저하될 수 있다.</li>
 <li>따라서 Context를 구성할 때는 정보의 양을 늘리기보다 작업 목적에 필요한 정보를 선별하여 포함하는 것이 중요하다.</li>
 </ul></dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>Context 조립기</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>구성 요소에 따른 답변의 변화</dt>
+<dd><ul class="how">
+<li>System Prompt, History, File, Memory를 하나씩 포함하거나 제외하면서, 같은 질문에 대한 답변이 어떻게 달라지는지 확인할 수 있다.</li>
+<li>답변의 밑줄 색은 해당 내용이 어느 구성 요소에서 왔는지를 나타내며, 점선은 Context에 없는 내용이다.</li>
+<li>네 가지 구성 요소를 모두 포함하면 매뉴얼 300쪽 첨부와 지시 끼워 넣기의 결과도 확인할 수 있다.</li>
+</ul>
+<figure class="c3c"><iframe class="nframe" src="e/ctx3-asm.html" title="Context 조립기: System Prompt, History, File, Memory를 켜고 끄며 '이 로트 어떻게 할까요?'에 대한 도우미의 답이 어떻게 달라지는지 보여 주는 인터랙티브 교안. 매뉴얼 300쪽 통째로, 지시 끼워 넣기 실험 포함." loading="lazy" scrolling="no"></iframe></figure></dd>
 </dl>
 </div>
 <aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
