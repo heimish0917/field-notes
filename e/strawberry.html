@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>사람의 눈과 모델의 눈</title>
+<style>
+html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+.wrap{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:4px 0}
+@media (max-width:700px){.wrap{grid-template-columns:1fr}}
+.pn{border:1px solid #2a3847;border-radius:10px;padding:14px 16px 16px;display:flex;flex-direction:column;gap:12px}
+.hd{display:flex;align-items:baseline;gap:8px}
+.no{font:600 11px/1 ui-monospace,Menlo,monospace;color:#97a1a8;letter-spacing:.06em}
+.tt{font-size:14px;font-weight:700}
+.sub{font-size:12px;color:#97a1a8;margin-left:auto}
+.letters{display:flex;gap:4px;flex-wrap:wrap}
+.l{font:600 16px/1 ui-monospace,Menlo,monospace;width:26px;padding:9px 0;text-align:center;border:1px solid #2a3847;border-radius:4px;color:#c9c6bd}
+.l.r{border-color:#ec8a78;color:#ec8a78;background:#2a1b19}
+.big{font-size:13px;color:#c9c6bd}
+.big b{color:#ec8a78;font-size:15px}
+.toks{display:flex;gap:6px;flex-wrap:wrap}
+.tk{display:flex;flex-direction:column;align-items:center;gap:4px}
+.tk .c{font:600 16px/1 ui-monospace,Menlo,monospace;padding:9px 14px;border:1px solid #3c5040;background:#16241f;border-radius:4px}
+.tk .ar{font-size:10px;color:#56636e;line-height:1}
+.tk .n{font:600 12px/1 ui-monospace,Menlo,monospace;color:#0e1822;background:#c9c6bd;border-radius:3px;padding:6px 8px}
+.note{font-size:13px;color:#c9c6bd}
+.note b{color:#e8e4da}
+.qa{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:center;border-top:1px dashed #2a3847;padding-top:12px;font-size:13px}
+.qa .k{font-size:11.5px;color:#97a1a8}
+.qa .a{color:#ec8a78;font-weight:700}
+.fin{grid-column:1/-1;font-size:13.5px;font-weight:700}
+.src2{grid-column:1/-1;margin:0;font-size:11px;color:#6b7782}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="pn">
+    <div class="hd"><span class="no">01</span><span class="tt">사람의 눈</span><span class="sub">글자 10개</span></div>
+    <div class="letters">
+      <span class="l">s</span><span class="l">t</span><span class="l r">r</span><span class="l">a</span><span class="l">w</span><span class="l">b</span><span class="l">e</span><span class="l r">r</span><span class="l r">r</span><span class="l">y</span>
+    </div>
+    <div class="big">r은 <b>3개</b></div>
+  </section>
+
+  <section class="pn">
+    <div class="hd"><span class="no">02</span><span class="tt">모델의 눈</span><span class="sub">토큰 3개</span></div>
+    <div class="toks">
+      <span class="tk"><span class="c">st</span><span class="ar">↓</span><span class="n">302</span></span>
+      <span class="tk"><span class="c">raw</span><span class="ar">↓</span><span class="n">1618</span></span>
+      <span class="tk"><span class="c">berry</span><span class="ar">↓</span><span class="n">19772</span></span>
+    </div>
+    <div class="note">토큰 ID 어디에도 <b>r이 몇 개인지</b>는 적혀 있지 않다</div>
+  </section>
+
+  <div class="qa">
+    <span class="k">질문</span><span>strawberry에 r이 몇 개 들어 있어?</span>
+    <span class="k">언어모델</span><span class="a">r은 2개</span>
+  </div>
+  <p class="src2">토큰과 토큰 ID는 GPT-4o 계열 토크나이저(o200k_base)로 실제로 잘라 본 결과.</p>
+</div>
+<script>
+const post=()=>parent.postMessage({nframe:Math.ceil(document.querySelector(".wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.querySelector(".wrap"));post();
+</script>
+</body>
+</html>

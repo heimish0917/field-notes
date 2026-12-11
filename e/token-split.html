@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>같은 문장, 세 가지로 나누기</title>
+<style>
+html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+.wrap{padding:4px 0;display:flex;flex-direction:column;gap:0}
+.src{font-size:15px;font-weight:600;padding:10px 14px;border-radius:8px;background:#1d2b38;margin-bottom:16px}
+.src span{font-size:11.5px;color:#97a1a8;font-weight:400;margin-right:10px}
+.row{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;align-items:start;padding:14px 0;border-top:1px solid #2a3847}
+.lb b{display:block;font-size:13.5px}
+.lb span{font-size:12px;color:#97a1a8}
+.lb.m b{color:#9fb8a3}
+.cells{display:flex;flex-wrap:wrap;gap:3px;align-items:flex-start}
+.c{font-size:13px;line-height:1;padding:7px 0;min-width:19px;text-align:center;border:1px solid #2a3847;border-radius:4px;color:#c9c6bd}
+.c.sp{border-style:dashed;color:#56636e;min-width:14px}
+.w{padding:7px 10px}
+.tk{display:flex;flex-direction:column;align-items:center;gap:3px}
+.tk .c{border-color:#3c5040;color:#e8e4da;background:#16241f;padding:7px 6px;font-weight:600}
+.tk .ar{font-size:10px;color:#56636e;line-height:1}
+.tk .n{font:600 11px/1 ui-monospace,Menlo,monospace;color:#0e1822;background:#c9c6bd;border-radius:3px;padding:5px 3px}
+.ft{margin-top:6px;padding-top:12px;border-top:1px solid #2a3847;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:12.5px;color:#97a1a8}
+.ft b{color:#e8e4da}
+@media (max-width:600px){.row{grid-template-columns:1fr;gap:8px}}
+.src2{margin:10px 0 0;font-size:11px;color:#6b7782}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="src"><span>질문의 첫 문장</span>LOT-A07 진동값이 경고 기준을 넘었습니다</div>
+
+  <div class="row">
+    <div class="lb"><b>글자로 나누면</b><span>25칸 (빈칸 포함)</span></div>
+    <div class="cells" id="chars"></div>
+  </div>
+
+  <div class="row">
+    <div class="lb"><b>띄어쓰기로 나누면</b><span>5마디</span></div>
+    <div class="cells">
+      <span class="c w">LOT-A07</span><span class="c w">진동값이</span><span class="c w">경고</span><span class="c w">기준을</span><span class="c w">넘었습니다</span>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="lb m"><b>모델이 나누면</b><span>토큰 13개 →<br>토큰 ID 13개</span></div>
+    <div class="cells" id="toks"></div>
+  </div>
+
+  <div class="ft">
+    <span><b>"었습니다"</b>처럼 자주 붙어 다니는 글자 묶음은 한 조각이 된다.</span>
+    <span>모델은 문장을 글자가 아니라 <b>숫자 형태</b>로 받는다.</span>
+  </div>
+  <p class="src2">GPT-4o 계열 토크나이저(o200k_base)로 실제로 잘라 본 결과.</p>
+</div>
+<script>
+const s="LOT-A07 진동값이 경고 기준을 넘었습니다";
+document.getElementById("chars").innerHTML=[...s].map(ch=>ch===" "?'<span class="c sp">␣</span>':'<span class="c">'+ch+'</span>').join("");
+const T=[["LOT",32836],["-A",9406],["07",3173],["진",31172],["동",11803],["값",83260],["이",2186],["경",17357],["고",3956],["기준",96986],["을",3281],["넘",78385],["었습니다",62232]];
+document.getElementById("toks").innerHTML=T.map(([t,n])=>'<span class="tk"><span class="c">'+t+'</span><span class="ar">↓</span><span class="n">'+n+'</span></span>').join("");
+const post=()=>parent.postMessage({nframe:Math.ceil(document.querySelector(".wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.querySelector(".wrap"));post();
+</script>
+</body>
+</html>
