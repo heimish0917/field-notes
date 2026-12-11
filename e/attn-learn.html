@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>어텐션 가중치의 학습</title>
+<style>
+html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box}
+.wrap{padding:4px 0;display:flex;flex-direction:column;gap:14px}
+.pn{border:1px solid #2a3847;border-radius:10px;padding:14px 16px 16px}
+.hd{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.no{font:600 11px/1 ui-monospace,Menlo,monospace;color:#97a1a8;letter-spacing:.06em}
+.tt{font-size:14px;font-weight:700}
+.sub{font-size:12px;color:#97a1a8;margin-left:auto}
+.q{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:560px){.q{grid-template-columns:1fr}}
+.qi{display:flex;align-items:center;gap:8px;border:1px solid #2a3847;border-radius:8px;padding:10px 12px;background:#121c26;font-size:13.5px;color:#c9c6bd}
+.qi .bl{display:inline-block;min-width:56px;text-align:center;border:1px dashed #56636e;border-radius:5px;padding:3px 8px;color:#56636e;font-weight:700}
+.qi .ar{color:#56636e}
+.qi .a{color:#9fb8a3;font-weight:700;border:1px solid #3c5040;background:#16241f;border-radius:5px;padding:3px 8px}
+.cyc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch;position:relative}
+
+.st{position:relative;margin:0;border:1px solid #2a3847;border-radius:8px;padding:12px 12px 12px;background:#121c26}
+.st .n{font:600 11px/1 ui-monospace,Menlo,monospace;color:#97a1a8;margin-bottom:6px}
+.st b{display:block;font-size:14px;margin-bottom:4px}
+.st span{font-size:12px;color:#97a1a8;line-height:1.5}
+.st.k{border-color:#9fb8a3}.st.k b{color:#9fb8a3}
+.st:after{content:"→";position:absolute;right:-17px;top:50%;transform:translateY(-50%);color:#56636e;font-size:14px}
+.st:last-child:after{content:""}
+.loopb{position:relative;height:44px;margin-top:10px}
+.loopb .ln{position:absolute;left:calc((100% - 44px)/6);right:calc((100% - 44px)/6);top:0;height:24px;border:1.5px solid #56636e;border-top:none;border-radius:0 0 10px 10px}
+.loopb .hd2{position:absolute;left:-5.75px;top:-8px;width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:8px solid #56636e;font-size:0}
+.loopb .ln:before,.loopb .ln:after{content:"";position:absolute;top:-10px;height:10px;border-left:1.5px solid #56636e}.loopb .ln:before{left:-1.5px;display:none}.loopb .ln:after{right:-1.5px}
+.loopb .lb{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);background:#0e1822;padding:0 10px;font-size:12.5px;font-weight:700;color:#e8e4da;white-space:nowrap}
+.back{margin-top:10px;display:flex;align-items:center;gap:8px;font-size:12.5px;color:#97a1a8}
+.back .ln{flex:1;border-top:1px dashed #56636e;position:relative}
+.back b{color:#e8e4da}
+.fin{font-size:13.5px;font-weight:700;border-top:1px dashed #2a3847;padding-top:12px}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+  <section class="pn">
+    <div class="hd"><span class="no">01</span><span class="tt">학습 데이터 예시</span><span class="sub">앞의 단어들로 다음 단어를 예측한다</span></div>
+    <div class="q">
+      <div class="qi">불량이 의심되는 로트는 <span class="ar">→</span><span class="a">보류함</span></div>
+      <div class="qi">날이 닳은 공구는 <span class="ar">→</span><span class="a">교체함</span></div>
+      <div class="qi">검사를 통과한 로트는 <span class="ar">→</span><span class="a">출하함</span></div>
+      <div class="qi">경보가 뜬 설비는 <span class="ar">→</span><span class="a">점검함</span></div>
+    </div>
+  </section>
+  <section class="pn">
+    <div class="hd"><span class="no">02</span><span class="tt">학습 과정</span></div>
+    <div class="cyc">
+      <div class="st"><div class="n">1</div><b>다음 단어 예측</b><span>앞의 단어들로 다음에 올 단어를 예측한다</span></div>
+      <div class="st"><div class="n">2</div><b>정답 비교</b><span>예측한 단어와 실제 다음 단어를 비교한다</span></div>
+      <div class="st k"><div class="n">3</div><b>가중치 수정</b><span>오차만큼 어텐션 가중치를 조정한다</span></div>
+    </div>
+    <div class="loopb"><div class="ln"><span class="hd2"></span><span class="lb">다음 문장으로 넘어가 1부터 반복 · 대량의 문장으로 되풀이</span></div></div>
+  </section>
+</div>
+<script>
+const post=()=>parent.postMessage({nframe:Math.ceil(document.getElementById("wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.getElementById("wrap"));post();
+</script>
+</body>
+</html>

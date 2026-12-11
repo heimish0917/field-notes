@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>'그것은'의 어텐션 가중치</title>
+<style>
+html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box}
+.wrap{padding:4px 0;display:flex;flex-direction:column;gap:14px}
+.pn{border:1px solid #2a3847;border-radius:10px;padding:14px 16px 16px}
+.hd{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.no{font:600 11px/1 ui-monospace,Menlo,monospace;color:#97a1a8;letter-spacing:.06em}
+.tt{font-size:14px;font-weight:700}
+.sub{font-size:12px;color:#97a1a8;margin-left:auto}
+.stage{position:relative;padding-top:96px}
+.stage svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.row{display:flex;flex-wrap:wrap;gap:4px;align-items:flex-start}
+.col{display:flex;flex-direction:column;align-items:center;gap:5px}
+.w{font-size:13.5px;line-height:1.35;padding:6px 7px;border:1px solid #2a3847;border-radius:5px;color:#c9c6bd;background:#121c26;white-space:nowrap}
+.w.lot{color:#9fb8a3;border-color:#3c5040;font-weight:700}
+.w.tool{color:#7fa7c9;border-color:#34485c}
+.w.it{border-color:#ec8a78;background:#2a1b19;color:#ec8a78;font-weight:700}
+.pc{font:600 11.5px/1 ui-monospace,Menlo,monospace;color:#97a1a8;min-height:12px}
+.pc.lot{color:#9fb8a3}.pc.tool{color:#7fa7c9}.pc.it{color:#ec8a78;font:600 11px/1 "Pretendard",sans-serif}
+.one{display:block}
+@media (max-width:620px){.two{grid-template-columns:1fr}}
+.bl .r{display:grid;grid-template-columns:64px minmax(0,1fr) 40px;gap:10px;align-items:center;padding:4px 0;font-size:13px}
+.bl .r .tr{height:10px;border-radius:3px;background:#17222d;overflow:hidden}
+.bl .r .tr i{display:block;height:100%;border-radius:3px}
+.bl .r .v{font:600 12px/1 ui-monospace,Menlo,monospace;text-align:right;color:#c9c6bd}
+.bl .sum{border-top:1px solid #2a3847;margin-top:6px;padding-top:6px;font-weight:700}
+.fl{display:flex;flex-direction:column;align-items:stretch;gap:6px}
+.box{border-radius:8px;padding:9px 12px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.box b{font-size:14.5px}
+.box span{font-size:11.5px}
+.box.empty{border:1px dashed #ec8a78;color:#ec8a78}
+.box.full{background:#16241f;border:1px solid #3c5040;color:#9fb8a3}
+.mid{display:flex;align-items:center;gap:10px;padding-left:14px;font:600 11.5px/1.4 ui-monospace,Menlo,monospace;color:#97a1a8}
+.mid .ar{font-size:16px;color:#56636e}
+.fin{font-size:13.5px;font-weight:700;border-top:1px dashed #2a3847;padding-top:12px}
+.src2{margin:0;font-size:11px;color:#6b7782}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+  <section class="pn">
+    <div class="hd"><span class="no">01</span><span class="tt">'그것은'의 어텐션 가중치</span><span class="sub">선 굵기: 가중치 크기</span></div>
+    <div class="stage" id="stage"><svg id="arcs"></svg><div class="row" id="row"></div></div>
+  </section>
+  
+  <section class="pn bl">
+    <div class="hd"><span class="no">02</span><span class="tt">'그것은'의 어텐션 가중치 분포</span></div>
+    <div id="bars"></div>
+    <div class="r sum"><span>합계</span><span></span><span class="v">100%</span></div>
+  </section>
+  <p class="src2">가중치는 원리를 보이기 위한 설명용 수치로, 실제 수치는 아님. 실제 모델은 토큰 단위로 계산하며, 값은 문장과 모델에 따라 달라짐.</p>
+</div>
+<script>
+const W=["3호기에서","A07","로트를","가공하다","진동","경보가","떠서","공구를","교체했고,","그것은","보류함."];
+const P={0:9,1:3,2:62,5:3,7:21,10:2};
+const IT=9,LOT=2,TOOL=7;
+const $=id=>document.getElementById(id);
+const k=i=>i===LOT?"lot":i===TOOL?"tool":i===IT?"it":"";
+$("row").innerHTML=W.map((w,i)=>`<div class="col"><span class="w ${k(i)}" id="c${i}">${w}</span><span class="pc ${k(i)}">${i===IT?"기준 단어":(P[i]!=null?P[i]+"%":"")}</span></div>`).join("");
+const BL=[["로트",62,"#9fb8a3"],["공구",21,"#7fa7c9"],["3호기",9,"#6b7782"],["기타",8,"#3a4652"]];
+if($("bars"))$("bars").innerHTML=BL.map(b=>`<div class="r"><span>${b[0]}</span><span class="tr"><i style="width:${b[1]}%;background:${b[2]}"></i></span><span class="v">${b[1]}%</span></div>`).join("");
+function draw(){
+  const st=$("stage").getBoundingClientRect(),svg=$("arcs");
+  const c=i=>{const r=$("c"+i).getBoundingClientRect();return{x:r.left-st.left+r.width/2,y:r.top-st.top};};
+  const it=c(IT),all=W.map((_,i)=>c(i));
+  const one=all.every(p=>Math.abs(p.y-it.y)<12);
+  $("stage").style.paddingTop=one?"96px":"0px";
+  if(!one){svg.innerHTML="";return;}
+  let h="";
+  Object.keys(P).map(Number).sort((a,b)=>P[a]-P[b]).forEach(i=>{
+    const b=all[i],d=Math.abs(i-IT),lift=22+d*8,sx=it.x+(i<IT?-5:5),top=Math.min(it.y,b.y)-lift;
+    const col=i===LOT?"#9fb8a3":i===TOOL?"#7fa7c9":"#56636e",w=Math.max(1,P[i]/7);
+    h+=`<path d="M${sx} ${it.y} C${sx} ${top},${b.x} ${top},${b.x} ${b.y-3}" fill="none" stroke="${col}" stroke-width="${w.toFixed(1)}" stroke-linecap="round" opacity="${i===LOT||i===TOOL?1:.8}"/>`;
+  });
+  svg.innerHTML=h;
+}
+const post=()=>parent.postMessage({nframe:Math.ceil($("wrap").getBoundingClientRect().height)},"*");
+const redo=()=>{draw();post();};
+new ResizeObserver(redo).observe($("wrap"));addEventListener("resize",redo);if(document.fonts)document.fonts.ready.then(redo);
+let n=0;const iv=setInterval(()=>{redo();if(++n>8)clearInterval(iv);},350);redo();
+</script>
+</body>
+</html>
