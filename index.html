@@ -1861,6 +1861,14 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 .axf iframe{display:block;width:100%;border:0;background:transparent;height:560px}
 .cxf{margin:18px 0 6px;max-width:1100px}
 .cxf iframe{display:block;width:100%;border:0;background:transparent;height:420px}
+.tx details.qa{margin:6px 0 14px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.tx details.qa>summary{cursor:pointer;list-style:none;padding:10px 0;font-size:15px;color:var(--sub);display:flex;align-items:center;gap:8px}
+.tx details.qa>summary::-webkit-details-marker{display:none}
+.tx details.qa>summary::before{content:"+";font-family:"IBM Plex Mono",monospace;width:1em;color:var(--ivory)}
+.tx details.qa[open]>summary::before{content:"−"}
+.tx details.qa>summary:hover,.tx details.qa>summary:focus-visible{color:var(--ivory)}
+.tx details.qa .qa-b{padding:4px 0 12px}
+.tx .qx{margin:.2em 0 .6em}
 .tx table.bt{border-collapse:collapse;width:100%;max-width:760px;margin:6px 0 14px;font-size:16px;line-height:1.6}
 .tx table.bt th,.tx table.bt td{border-bottom:1px solid var(--rule);padding:8px 14px 8px 0;text-align:left;font-weight:400;vertical-align:top}
 .tx table.bt th{color:var(--sub);font-size:13px}
@@ -2012,6 +2020,56 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <dd><table class="bt"><thead><tr><th>구분</th><th>구성 방법</th></tr></thead><tbody><tr><td>정보 선별</td><td>질문과 관련된 정보만 선별하여 입력</td></tr><tr><td>정보 배치</td><td>판단에 필요한 주요 정보를 질문 바로 앞에 배치</td></tr><tr><td>표현의 명확성</td><td>지시어나 모호한 표현 대신 구체적인 대상 명시</td></tr></tbody></table>
 <p>예를 들어 메모에 작성된 '그것은 보류함'을 'A07 로트는 보류함'으로 수정하여 판단 대상을 명확하게 전달할 수 있다.</p>
 <figure class="cxf"><iframe class="nframe" src="e/ctx-fix.html" title="처음에는 문서 300쪽을 통째로 넣어 3.2항을 놓쳤고, 고친 뒤에는 3.2항이 든 한 쪽만 질문 바로 앞에 넣어 로트 보류와 직전 20개 전수 검사라는 답을 얻었다." loading="lazy" scrolling="no"></iframe></figure></dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>확인 질문</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>'그것'이 가리키는 말</dt>
+<dd><p class="qx">공구를 교체한 뒤 남긴 메모: "인서트를 새것으로 바꾼 뒤 로트를 다시 돌렸더니 그것의 외경이 안정됨."</p>
+<ul>
+<li>'그것의'가 가리키는 말은 무엇인가?</li>
+<li>그렇게 판단한 단서는 어느 단어인가?</li>
+</ul>
+<details class="qa"><summary>답 보기</summary><div class="qa-b">
+<table class="bt"><thead><tr><th>질문</th><th>답</th><th>이유</th></tr></thead><tbody><tr><td>'그것의'가 가리키는 말</td><td>로트</td><td>'로트의 외경이 안정됨'은 자연스럽고, '인서트의 외경이 안정됨'은 어색함</td></tr><tr><td>판단의 단서</td><td>외경</td><td>외경은 깎아 낸 제품에서 재는 치수이며, 깎는 날에서 재는 값이 아님</td></tr></tbody></table>
+<ul>
+<li>예시 상황의 메모에서는 멀리 있는 단어가, 이 메모에서는 가까이 있는 단어가 '그것'이 가리키는 대상이다.</li>
+<li>모델은 단어 사이의 거리가 아니라 문맥상의 관계를 기준으로 가리키는 대상을 판단한다.</li>
+</ul></div></details></dd>
+<dt>긴 문서의 가운데</dt>
+<dd><p class="qx">설비 매뉴얼 400쪽을 통째로 입력하고 에러 E-407의 조치 방법을 질문하자, 문서 가운데에 있는 5.2절의 조치 절차가 빠진 답변이 나왔다.</p>
+<ul>
+<li>5.2절을 놓쳤을 가능성이 큰 이유는 무엇인가?</li>
+<li>놓칠 위험을 줄이는 방법 두 가지는 무엇인가?</li>
+</ul>
+<details class="qa"><summary>답 보기</summary><div class="qa-b">
+<table class="bt"><thead><tr><th>놓친 이유</th><th>줄이는 방법</th></tr></thead><tbody><tr><td>어텐션 가중치의 분산: 400쪽이 가중치를 나눠 가져 5.2절의 몫이 작아짐</td><td>정보 선별: 5.2절이 포함된 부분만 입력</td></tr><tr><td>정보의 위치: 5.2절이 U자형 곡선에서 성능이 가장 낮은 가운데에 위치</td><td>정보 배치: 5.2절을 질문 바로 앞에 배치</td></tr></tbody></table>
+<ul>
+<li>입력을 구성한 뒤에도 답변에 근거 조항을 함께 제시하게 하고, 사람이 확인해야 한다.</li>
+</ul></div></details></dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>정리</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>질문을 작성하는 습관</dt>
+<dd><table class="bt"><thead><tr><th>습관</th><th>이렇게 말고</th><th>이렇게</th></tr></thead><tbody><tr><td>가리키는 말을 분명히</td><td>그것 좀 고쳐 줘</td><td>둘째 문단의 지원 동기를 고쳐 줘</td></tr><tr><td>필요한 부분만 골라서</td><td>매뉴얼 400쪽 전체</td><td>E-407 조치가 적힌 5.2절</td></tr><tr><td>중요한 것은 앞이나 끝에</td><td>긴 자료 한가운데의 질문</td><td>자료를 붙인 뒤 맨 끝에 질문</td></tr></tbody></table>
+<ul>
+<li>사람이 읽기 쉬운 글이 모델도 읽기 쉬운 글이다.</li>
+</ul></dd>
+<dt>핵심 내용</dt>
+<dd><ul>
+<li>Transformer에서는 모든 토큰이 서로를 직접 참조하므로, 멀리 떨어진 단어 간의 관계도 파악할 수 있다.</li>
+<li>어떤 토큰을 얼마나 참조할지는 학습으로 정해진 어텐션 가중치가 결정하며, 그 합은 항상 100%이다.</li>
+<li>입력이 길어지면 가운데의 정보를 놓치기 쉬우므로, 필요한 정보만 골라 넣고 중요한 정보는 앞이나 끝에 둔다.</li>
+</ul></dd>
 </dl>
 </div>
 <aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
