@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>새벽과 아침의 Context 비교</title>
+<style>
+html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box}
+.wrap{padding:4px 0;display:flex;flex-direction:column;gap:12px}
+.pn{border:1px solid #2a3847;border-radius:10px;padding:14px 16px 16px}
+.hd{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.no{font:600 11px/1 ui-monospace,Menlo,monospace;color:#97a1a8;letter-spacing:.06em}
+.tt{font-size:14px;font-weight:700}
+.sub{font-size:12px;color:#97a1a8;margin-left:auto}
+.src2{margin:0;font-size:11px;color:#6b7782}
+.fin{font-size:13.5px;font-weight:700;border-top:1px dashed #2a3847;padding-top:12px;margin-top:14px}
+.mem{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center}
+@media (max-width:620px){.mem{grid-template-columns:1fr}.mem .ar{transform:rotate(90deg);justify-self:center}}
+.bx{border:1px solid #2a3847;border-radius:8px;padding:10px 12px;background:#121c26;font-size:13px;line-height:1.6}
+.bx .k{font-size:11.5px;color:#97a1a8;margin-bottom:4px}
+.bx.m{border-color:#6a5634;background:#211b10}.bx.m .k{color:#d0a866;font-weight:700}
+.ar{font:600 12px/1 ui-monospace,Menlo,monospace;color:#97a1a8;white-space:nowrap;text-align:center}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media (max-width:620px){.two{grid-template-columns:1fr}}
+.col{display:flex;flex-direction:column;gap:6px}
+.ch{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#c9c6bd;margin-bottom:4px;flex-wrap:wrap}
+.tm{font:700 11.5px/1 ui-monospace,Menlo,monospace;background:#e8e4da;color:#0e1822;border-radius:4px;padding:4px 6px}
+.r{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px;align-items:start;border:1px solid #2a3847;border-radius:6px;padding:7px 10px;font-size:12.5px;line-height:1.55;background:#121c26}
+.r .n{font-weight:700;font-size:12px}
+.r.sp .n{color:#c9c6bd}.r.hi .n{color:#7fa7d6}.r.fi .n{color:#9fb8a3}.r.me .n{color:#d0a866}.r.q .n{color:#ec8a78}
+.r.q{border-color:#5a3530}
+.r.me.on{border-color:#6a5634}
+.r.off{background:transparent;border-style:dashed;color:#56636e}.r.off .n{color:#56636e}
+.res{margin-top:6px;border-radius:8px;padding:8px 12px;font-size:13px;line-height:1.6}
+.res.ok{border:1px solid #3c5040;background:#16241f}.res.ok b{color:#9fb8a3}
+.res.ng{border:1px solid #5a3530;background:#241817}.res.ng b{color:#ec8a78}
+.g{display:grid;grid-template-columns:96px minmax(0,1fr) minmax(0,1fr);gap:6px 10px;align-items:stretch}
+.g .ch{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#c9c6bd;flex-wrap:wrap;margin-bottom:2px}
+.g .n{font-weight:700;font-size:12px;align-self:center}
+.n.sp{color:#c9c6bd}.n.hi{color:#7fa7d6}.n.fi{color:#9fb8a3}.n.me{color:#d0a866}.n.q{color:#ec8a78}
+.g .c{border:1px solid #2a3847;border-radius:6px;padding:7px 10px;font-size:12.5px;line-height:1.55;background:#121c26;display:flex;align-items:center}
+.g .c.off{background:transparent;border-style:dashed;color:#56636e}
+.g .c.mon{border-color:#6a5634}
+.g .c.qq{border-color:#5a3530}
+.g .res{margin-top:0}
+@media (max-width:620px){.g{grid-template-columns:72px minmax(0,1fr) minmax(0,1fr);gap:5px 6px}.g .c,.g .res{font-size:11.5px;padding:6px 7px}}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+  <section class="pn">
+    <div class="hd"><span class="no">01</span><span class="tt">새벽과 아침, 모델이 받은 Context 비교</span><span class="sub">같은 모델, 같은 질문</span></div>
+    <div class="g">
+      <span></span>
+      <div class="ch"><span class="tm">새벽 02:12</span>라인 태블릿의 도우미 · 같은 대화 안</div>
+      <div class="ch"><span class="tm">아침 07:50</span>휴대폰 챗봇 앱 · 새 대화</div>
+      <span class="n sp">System Prompt</span><div class="c">품질 도우미. 근거가 없으면 모른다고 답함</div><div class="c off">비어 있음</div>
+      <span class="n hi">History</span><div class="c">지금 3호기 LOT-A07 보고 있어요 / 진동 경보가 3분 넘게 이어지고 있어요 …</div><div class="c off">비어 있음 · 새 대화</div>
+      <span class="n fi">File</span><div class="c">작업표준서 3.2항, 3호기 검사 기록</div><div class="c off">비어 있음 · 첨부 없음</div>
+      <span class="n me">Memory</span><div class="c mon">야간조 품질 엔지니어, 3호기 담당, 승인은 정 팀장</div><div class="c off">비어 있음 · 저장된 정보 없음</div>
+      <span class="n q">질문</span><div class="c qq">이 로트 어떻게 할까요?</div><div class="c qq">이 로트 어떻게 할까요?</div>
+      <span class="n">답</span><div class="res ok"><b>✓</b> LOT-A07 보류, 직전 20개 전수 검사 권고</div><div class="res ng"><b>?</b> 어떤 로트를 말씀하시는지 알려 주시겠어요?</div>
+    </div>
+  </section>
+  <p class="src2">가상 사례. 구성 요소의 이름과 순서는 서비스마다 다름.</p>
+</div>
+<script>
+const post=()=>parent.postMessage({nframe:Math.ceil(document.getElementById("wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.getElementById("wrap"));post();
+</script>
+</body>
+</html>
