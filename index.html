@@ -1857,6 +1857,8 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 .mhf,.lsf{margin:18px 0 6px;max-width:1100px}
 .mhf iframe{display:block;width:100%;border:0;background:transparent;height:480px}
 .lsf iframe{display:block;width:100%;border:0;background:transparent;height:680px}
+.axf{margin:18px 0 6px;max-width:1100px}
+.axf iframe{display:block;width:100%;border:0;background:transparent;height:560px}
 .rail-body table.mt.lt td+td,.rail-body table.mt.lt th+th{text-align:left}
 </style>
 <header class="hd pg mono">
@@ -1954,6 +1956,21 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <li>이러한 구조는 학습 데이터와 모델 규모의 확대를 가능하게 하였으며, Foundation Model 발전의 기반이 되었다.</li>
 <li>ChatGPT의 <button type="button" class="anno" data-n="gpt">GPT</button> 역시 Transformer 구조를 기반으로 한다.</li>
 </ul></dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>인터랙티브 교안</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>단어별 어텐션 가중치</dt>
+<dd><ul>
+<li>예문과 관점을 고르고 기준 단어를 누르면, 그 단어가 문장 안의 다른 단어들에 두는 어텐션 가중치를 확인할 수 있다.</li>
+<li>같은 '그것은'도 예문 1에서는 '로트를', 예문 2에서는 '베어링을'에 가장 높은 가중치를 둔다.</li>
+<li>어텐션 가중치는 단어에 붙은 고정값이 아니라, 문장마다 새로 계산되는 값이다.</li>
+</ul>
+<figure class="axf"><iframe class="nframe" src="e/attn-explore.html" title="인터랙티브 교안: 예문 3개, 관점, 메모 길이(1줄·300줄), 맞히기를 골라 기준 단어의 어텐션 가중치를 확인한다." loading="lazy" scrolling="no"></iframe></figure></dd>
 </dl>
 </div>
 <aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>

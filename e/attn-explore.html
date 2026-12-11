@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>단어별 어텐션 가중치 확인하기</title>
+<style>
+html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box}
+button{font:inherit;color:inherit}
+.wrap{padding:4px 0;display:flex;flex-direction:column;gap:12px}
+.pn{border:1px solid #2a3847;border-radius:10px;padding:14px 16px 16px}
+.bar1{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.seg{display:inline-flex;border:1px solid #2a3847;border-radius:6px;overflow:hidden}
+.seg button{background:#121c26;border:0;border-right:1px solid #2a3847;padding:7px 11px;font-size:12.5px;color:#c9c6bd;cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button.on{background:#e8e4da;color:#0e1822;font-weight:700}
+.seg button:disabled{color:#3d4a56;cursor:not-allowed}
+.seg button:focus-visible,.w:focus-visible,.qz:focus-visible{outline:2px solid #e8e4da;outline-offset:2px}
+.row2{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:10px}
+.lb{font-size:11.5px;color:#97a1a8;margin-right:6px}
+.qz{background:#121c26;border:1px solid #56636e;border-radius:6px;padding:7px 12px;font-size:12.5px;cursor:pointer}
+.qz.on{background:#ec8a78;border-color:#ec8a78;color:#0e1822;font-weight:700}
+.hint{font-size:12px;color:#97a1a8;margin:14px 0 0;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.hint b{color:#ec8a78}
+.hint .more{color:#d0a866}
+.stage{position:relative;padding-top:96px;margin-top:4px}
+.stage svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.toks{display:flex;flex-wrap:wrap;gap:5px;position:relative;justify-content:center}
+.tk{display:flex;flex-direction:column;align-items:center;gap:4px}
+.w{position:relative;font-size:14px;padding:6px 9px;border:1px solid #2a3847;border-radius:5px;color:#c9c6bd;background:#121c26;white-space:nowrap;cursor:default}
+.w.pick{cursor:pointer}
+.w.pick:after{content:"";position:absolute;right:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:#9fb8a3}
+.w.focus{border-color:#ec8a78;background:#2a1b19;color:#ec8a78;font-weight:700}
+.w.focus:after{display:none}
+.w.guess{cursor:pointer}
+.w.guess:hover{border-color:#e8e4da}
+.w.mine{outline:2px dashed #e8e4da;outline-offset:2px}
+.pc{font:600 11px/1 ui-monospace,Menlo,monospace;color:#9fb8a3;min-height:11px}
+.pc.f{color:#ec8a78;font-family:inherit;font-weight:700}
+.low{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px;margin-top:16px}
+@media (max-width:620px){.low{grid-template-columns:1fr}}
+.box{border:1px solid #2a3847;border-radius:8px;padding:12px 14px;background:#121c26}
+.box h4{margin:0 0 8px;font-size:12.5px;font-weight:700}
+.dist{display:grid;grid-template-columns:auto minmax(60px,1fr) 42px;gap:5px 10px;align-items:center;font-size:12.5px}
+.dist .tr{height:7px;background:#1b2834;border-radius:4px;overflow:hidden}
+.dist .tr i{display:block;height:100%;background:#9fb8a3;border-radius:4px;transition:width .35s ease}
+.dist .tr i.o{background:#56636e}.dist .tr i.l{background:#d0a866}
+.dist .v{text-align:right;font:600 11.5px/1 ui-monospace,Menlo,monospace}
+.dist .oth{color:#d0a866}
+.dist .sum{font-weight:700;border-top:1px solid #2a3847;padding-top:6px}
+.read{font-size:13px;line-height:1.65;color:#c9c6bd}
+.read .res{display:block;font-weight:700;margin-bottom:4px}
+.read .res.ok{color:#9fb8a3}.read .res.ng{color:#ec8a78}
+.read .add{display:block;margin-top:6px;color:#d0a866}
+.src2{margin:0;font-size:11px;color:#6b7782}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+<section class="pn">
+  <div class="bar1">
+    <div class="seg" id="exs" role="tablist" aria-label="예문"></div>
+    <button type="button" class="qz" id="qz">맞히기</button>
+  </div>
+  <div class="row2">
+    <div><span class="lb">관점</span><span class="seg" id="pvs" role="tablist" aria-label="관점"></span></div>
+    <div><span class="lb">메모 길이</span><span class="seg" id="lns" aria-label="메모 길이"></span></div>
+  </div>
+  <p class="hint" id="hint"></p>
+  <div class="stage" id="stage"><svg id="arc"></svg><div class="toks" id="toks"></div></div>
+  <div class="low">
+    <div class="box"><h4 id="dh"></h4><div class="dist" id="dist"></div></div>
+    <div class="box"><h4 id="rh">읽는 법</h4><div class="read" id="read"></div></div>
+  </div>
+</section>
+<p class="src2">원리를 보이기 위해 단순화한 설명용 수치로, 실제 수치는 아님. 강의 화면에 수치가 나온 경우만 선택할 수 있으며, 점이 찍힌 단어를 누르면 기준 단어가 바뀜.</p>
+</div>
+<script>
+const PV=["가리키는 대상","행동과 대상","때와 곳"];
+const EX=[
+ {n:"예문 1 인수인계 메모",w:["3호기에서","A07","로트를","가공하다","진동","경보가","떠서","공구를","교체했고,","그것은","보류함."],
+  d:{
+   "0|9|1":{p:[9,3,62,0,0,3,0,21,0,null,2],o:0,r:"'그것은'은 멀리 있는 '로트를'에 가장 높은 가중치를 둠. 가까운 '공구를'도 후보여서 가중치가 조금 남아 있음."},
+   "0|9|300":{p:[3,1,18,0,0,1,0,6,0,null,1],o:70,r:"'그것은'은 멀리 있는 '로트를'에 가장 높은 가중치를 둠. 가까운 '공구를'도 후보여서 가중치가 조금 남아 있음.",a:"볼 단어가 늘어 '로트를'의 가중치가 62%에서 18%로 줄어듦. 합계는 그대로 100%."},
+   "1|10|1":{p:[3,0,27,0,0,3,0,6,5,56,null],o:0,r:"'보류함'은 무엇을 보류했는지 찾아 '그것은'을 보고, 그 너머의 '로트를'까지 봄. 이 단서로 '그것은'이 로트를 가리킨다는 판단이 굳어짐."},
+   "1|8|1":{p:[5,0,3,0,0,9,8,72,null,3,0],o:0,r:"'교체했고'는 교체한 대상인 '공구를'을 봄. 공구는 이미 교체의 대상으로 짝지어짐."}
+  }},
+ {n:"예문 2 점검 기록",w:["3호기","주축","베어링을","점검했는데","그것은","정상이었음."],
+  d:{"0|4|1":{p:[12,14,68,4,null,2],o:0,r:"같은 '그것은'인데 이번에는 '베어링을'에 가장 높은 가중치를 둠. 가중치는 단어에 붙은 고정값이 아니라 문장마다 새로 계산됨."}}},
+ {n:"예문 3 경보 기록",w:["진동이","4.8로","올라","경고","기준","4.5를","넘음."],
+  d:{
+   "0|6|1":{p:[10,12,14,16,21,27,null],o:0,r:"이 관점에서는 뚜렷한 짝이 없어 가중치가 여러 단어에 고르게 퍼짐."},
+   "0|5|1":{p:[6,6,0,30,58,null,0],o:0,r:"'4.5를'은 무엇의 숫자인지 찾아 '기준'과 '경고'를 봄. 4.5는 경고 기준값임."},
+   "1|6|1":{p:[10,38,3,0,5,44,null],o:0,r:"'넘음'은 넘어선 값 '4.8로'와 넘긴 기준 '4.5를'을 함께 봄. 두 숫자를 이어야 초과라는 뜻이 완성됨."}
+  }}
+];
+const S={e:0,v:0,f:9,l:1,quiz:false,guess:null};
+const $=id=>document.getElementById(id);
+const keys=(e)=>Object.keys(EX[e].d).map(k=>k.split("|").map(Number));
+const focusesFor=(e,v)=>[...new Set(keys(e).filter(k=>k[0]===v).map(k=>k[1]))];
+const linesFor=(e,v,f)=>keys(e).filter(k=>k[0]===v&&k[1]===f).map(k=>k[2]);
+const cur=()=>EX[S.e].d[`${S.v}|${S.f}|${S.l}`];
+const clean=w=>w.replace(/[.,]$/,"");
+function setEx(e){S.e=e;const vs=[0,1,2].filter(v=>focusesFor(e,v).length);S.v=vs[0];S.f=focusesFor(e,S.v)[0];S.l=1;S.guess=null;render();}
+function setPv(v){S.v=v;S.f=focusesFor(S.e,v)[0];S.l=1;S.guess=null;render();}
+function render(){
+  const E=EX[S.e];
+  $("exs").innerHTML=EX.map((x,i)=>`<button type="button" role="tab" aria-selected="${i===S.e}" class="${i===S.e?"on":""}" data-e="${i}">${x.n}</button>`).join("");
+  $("pvs").innerHTML=PV.map((p,i)=>{const ok=focusesFor(S.e,i).length>0;return `<button type="button" role="tab" aria-selected="${i===S.v}" class="${i===S.v?"on":""}" data-v="${i}" ${ok?"":"disabled title=\"강의 화면에 수치 없음\""}>${p}</button>`}).join("");
+  const ls=linesFor(S.e,S.v,S.f);
+  $("lns").innerHTML=[1,300].map(l=>`<button type="button" class="${l===S.l?"on":""}" data-l="${l}" ${ls.includes(l)?"":"disabled title=\"강의 화면에 수치 없음\""}>${l}줄</button>`).join("");
+  $("qz").textContent=S.quiz?"맞히기 끝내기":"맞히기";$("qz").classList.toggle("on",S.quiz);
+  const D=cur(),fw=clean(E.w[S.f]),hide=S.quiz&&S.guess===null;
+  const picks=focusesFor(S.e,S.v);
+  $("hint").innerHTML=(S.quiz&&S.guess===null?`<span>예상해 보기: <b>'${fw}'</b>의 가중치가 가장 높을 단어를 눌러 고름</span>`:`<span>기준 단어 <b>${fw}</b> · 선이 굵을수록 가중치가 큰 단어</span>`)+(S.l===300?`<span class="more">이 문장 앞뒤로 다른 줄 299개가 더 있음</span>`:"");
+  $("toks").innerHTML=E.w.map((w,i)=>{
+    const isF=i===S.f,cls=["w"];
+    if(isF)cls.push("focus");
+    else if(S.quiz&&S.guess===null)cls.push("guess");
+    else if(!S.quiz&&picks.includes(i))cls.push("pick");
+    if(S.guess===i)cls.push("mine");
+    const v=D.p[i];const pc=isF?`<span class="pc f">기준 단어</span>`:`<span class="pc">${hide||!v?"":v+"%"}</span>`;
+    const clickable=!isF&&((S.quiz&&S.guess===null)||(!S.quiz&&picks.includes(i)));
+    return `<span class="tk"><span class="${cls.join(" ")}" data-i="${i}" ${clickable?'tabindex="0" role="button"':""}>${w}</span>${pc}</span>`;
+  }).join("");
+  // distribution
+  const idx=D.p.map((v,i)=>[v,i]).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]);
+  const top=idx.slice(0,3),rest=idx.slice(3).reduce((s,x)=>s+x[0],0);
+  $("dh").textContent=`'${fw}'의 어텐션 가중치 분포`;
+  const row=(name,v,c="",cls="")=>`<span class="${cls}">${name}</span><span class="tr"><i class="${c}" style="width:${hide?0:v}%"></i></span><span class="v ${cls}">${hide?"?":v+"%"}</span>`;
+  $("dist").innerHTML=top.map(([v,i])=>row(hide?"?":clean(E.w[i]),v)).join("")+row("그 밖의 단어",rest,"o")+row("메모의 다른 줄",D.o,"l","oth")+`<span class="sum">합계</span><span class="sum"></span><span class="v sum">100%</span>`;
+  // reading
+  if(S.quiz&&S.guess===null){$("rh").textContent="맞히기";$("read").innerHTML=`위 문장에서 '${fw}'의 가중치가 가장 높을 단어를 예상해 누르면 가중치가 공개됨.`;}
+  else{
+    $("rh").textContent="읽는 법";
+    let res="";
+    if(S.quiz){const best=top[0][1];res=S.guess===best?`<span class="res ok">예상 적중</span>`:`<span class="res ng">예상과 다름 · 가장 높은 단어는 '${clean(E.w[best])}'</span>`;}
+    $("read").innerHTML=res+D.r+(D.a?`<span class="add">${D.a}</span>`:"");
+  }
+  requestAnimationFrame(draw);
+}
+function draw(){
+  const st=$("stage"),R=st.getBoundingClientRect(),ws=[...document.querySelectorAll("#toks .w")],D=cur();
+  const c=el=>{const r=el.getBoundingClientRect();return{x:r.left-R.left+r.width/2,y:r.top-R.top};};
+  const F=c(ws[S.f]);
+  const one=ws.every(w=>Math.abs(w.getBoundingClientRect().top-ws[0].getBoundingClientRect().top)<6);
+  st.style.paddingTop=one?"96px":"6px";
+  if(!one||(S.quiz&&S.guess===null)){$("arc").innerHTML="";post();return;}
+  const G=c(ws[S.f]);let h="";
+  D.p.forEach((v,i)=>{if(!v||i===S.f)return;const T=c(ws[i]);const span=Math.abs(T.x-G.x);const lift=Math.min(84,24+span*0.18);
+    const top=G.y-lift,sx=G.x+(T.x<G.x?-6:6);
+    const wdt=Math.max(1,v/62*7),op=Math.min(1,.28+v/62*.8);
+    h+=`<path d="M${sx} ${G.y} C${sx} ${top},${T.x} ${top},${T.x} ${T.y-2}" fill="none" stroke="#9fb8a3" stroke-opacity="${op}" stroke-width="${wdt}" stroke-linecap="round"/>`;});
+  $("arc").innerHTML=h;post();
+}
+const post=()=>parent.postMessage({nframe:Math.ceil($("wrap").getBoundingClientRect().height)},"*");
+document.addEventListener("click",ev=>{
+  const b=ev.target.closest("button,[data-i]");if(!b)return;
+  if(b.dataset.e!==undefined&&!b.disabled)return setEx(+b.dataset.e);
+  if(b.dataset.v!==undefined&&!b.disabled)return setPv(+b.dataset.v);
+  if(b.dataset.l!==undefined&&!b.disabled){S.l=+b.dataset.l;return render();}
+  if(b.id==="qz"){S.quiz=!S.quiz;S.guess=null;S.l=1;return render();}
+  if(b.dataset.i!==undefined){const i=+b.dataset.i;if(i===S.f)return;
+    if(S.quiz&&S.guess===null){S.guess=i;return render();}
+    if(!S.quiz&&focusesFor(S.e,S.v).includes(i)){S.f=i;S.l=1;return render();}}
+});
+document.addEventListener("keydown",ev=>{if((ev.key==="Enter"||ev.key===" ")&&ev.target.dataset&&ev.target.dataset.i!==undefined){ev.preventDefault();ev.target.click();}});
+new ResizeObserver(()=>draw()).observe($("wrap"));
+document.fonts&&document.fonts.ready.then(draw);
+window.__set=(o)=>{Object.assign(S,o);render();};
+render();
+</script>
+</body>
+</html>
