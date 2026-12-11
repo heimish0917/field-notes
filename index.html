@@ -1572,6 +1572,8 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 .ptf iframe{display:block;width:100%;border:0;background:transparent;height:380px}
 .ntf{margin:18px 0 14px;max-width:980px}
 .ntf iframe{display:block;width:100%;border:0;background:transparent;height:340px}
+.tdf{margin:18px 0 14px;max-width:980px}
+.tdf iframe{display:block;width:100%;border:0;background:transparent;height:560px}
 </style>
 <header class="hd pg mono">
 <a class="mark" href="#home" style="text-transform:none;letter-spacing:0">교육 기록</a>
@@ -1666,6 +1668,35 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <li>이를 바탕으로 다음 토큰을 하나씩 생성하며 문장을 구성한다.</li>
 <li>동일한 모델과 계산 조건에서 같은 토큰 ID 배열을 입력하면 다음 토큰에 대한 확률표도 동일하게 나타난다.</li>
 <li>따라서 새벽과 아침의 답 차이는 토큰의 확률을 계산하는 과정에서 발생한 것이 아니다.</li>
+</ul></dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>토큰 선택 방식</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt><button type="button" class="anno" data-n="decoding">디코딩(Decoding)</button></dt>
+<dd><ul>
+<li>디코딩은 확률표에서 실제로 내보낼 토큰을 고르는 단계이다.</li>
+<li>대표적인 방식으로 <button type="button" class="anno" data-n="greedy">그리디 디코딩(Greedy decoding)</button>과 <button type="button" class="anno" data-n="sampling">샘플링(Sampling)</button>이 있다.</li>
+</ul>
+<table class="dtab cmp w1"><thead><tr><th>방식</th><th>고르는 방법</th><th>같은 질문을 열 번 하면</th></tr></thead><tbody><tr><td>그리디 디코딩</td><td>매번 확률이 가장 높은 토큰을 고른다.</td><td>열 번 모두 같은 답이 나온다.</td></tr><tr><td>샘플링</td><td>확률 비율에 따라 무작위로 하나를 고른다.</td><td>할 때마다 답이 달라질 수 있다.</td></tr></tbody></table>
+<ul>
+<li>대화형 AI 서비스는 대개 샘플링 방식을 쓴다.</li>
+<li>앞의 확률표에서 "보류"는 52%, "추가검사"는 31%이므로, 세 번에 한 번꼴로 "추가검사"가 뽑힐 수 있다.</li>
+<li>따라서 새벽과 아침의 답은 이 단계에서 갈렸으며, 새벽에는 "보류"가, 아침에는 "추가검사"가 뽑혔을 뿐이다.</li>
+</ul></dd>
+<dt><button type="button" class="anno" data-n="temperature">온도(Temperature)</button></dt>
+<dd><ul>
+<li>온도는 샘플링 전에 확률표의 모양을 바꾸는 설정값이다.</li>
+</ul>
+<figure class="tdf"><iframe class="nframe" src="e/temp-draw.html" title="온도를 0.1에서 2.0까지 바꾸며 확률표가 달라지는 모습을 보고, 제비 통에서 다음 토큰을 한 번, 10번, 100번 뽑아 기록을 비교하는 인터랙티브 도식." loading="lazy" scrolling="no"></iframe></figure>
+<ul>
+<li>온도를 낮추면 확률이 1위 후보에 몰려 매번 같은 답이 나온다.</li>
+<li>온도를 높이면 확률이 고르게 퍼져 다양한 답이 나오지만, 엉뚱한 후보가 뽑힐 가능성도 커진다.</li>
+<li>온도는 후보의 순위를 바꾸지 않으며, 뽑기가 얼마나 흔들리는지만 정한다.</li>
 </ul></dd>
 </dl>
 </div>
@@ -1863,6 +1894,10 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <template id="notes-physical-ai-c02-s1">
 <article data-n="tokenizer"><h3>토크나이저(Tokenizer)</h3><ul><li>텍스트를 토큰으로 나누고, 각 토큰을 토큰 ID로 바꾸는 역할을 한다.</li><li>모델 세대마다 토크나이저가 다르며, GPT-4o의 토크나이저는 이전 세대보다 같은 문장을 더 적은 토큰으로 나눈다.</li></ul></article>
 <article data-n="probtable"><h3>확률표</h3><ul><li>확률 분포를 쉽게 부르는 말이다.</li><li>후보마다 매긴 확률을 모두 더하면 100%가 된다.</li></ul></article>
+<article data-n="decoding"><h3>디코딩</h3><ul><li>앞에서 본 읽기, 예측, 뽑기 가운데 뽑기 단계이다.</li></ul></article>
+<article data-n="greedy"><h3>그리디 디코딩</h3><ul><li>늘 1등만 고르는 방식이다.</li><li>다음 확률표에서도 계속 1등만 고른다.</li></ul></article>
+<article data-n="sampling"><h3>샘플링</h3><ul><li>확률대로 제비를 뽑는 방식이다.</li><li>제비 100장(보류 52장, 추가검사 31장, 계속 12장, 그 밖 5장)이 든 통에서 한 장을 뽑는 것과 같다.</li></ul></article>
+<article data-n="temperature"><h3>온도</h3><ul><li>제비의 비율을 바꾸는 손잡이에 비유할 수 있다.</li></ul></article>
 </template>
 <template id="notes-physical-ai-c01-s6">
 <article data-n="dock"><h3>도크</h3><ul><li>하역장.</li></ul><ul class="sup"><li>트럭 짐칸을 대고 물건을 싣고 내리는 곳이다.</li></ul></article>

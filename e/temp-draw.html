@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>온도와 다음 토큰 뽑기</title>
+<style>
+html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box}
+.wrap{padding:4px 0;display:flex;flex-direction:column;gap:14px}
+.src{font-size:15px;font-weight:600;padding:12px 14px;border-radius:8px;background:#1d2b38;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.src .k{font-size:11.5px;color:#97a1a8;font-weight:400;margin-right:2px}
+.slot{display:inline-flex;align-items:center;justify-content:center;min-width:40px;height:26px;padding:0 9px;border:1px dashed #56636e;border-radius:4px;color:#56636e;font-weight:600;transition:background-color .35s,border-color .35s,color .35s}
+.slot.on{border-style:solid;color:#0e1822}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px}
+@media (max-width:640px){.grid{grid-template-columns:1fr}}
+.pn{border:1px solid #2a3847;border-radius:10px;padding:14px 16px}
+.hd{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:#97a1a8;margin-bottom:8px}
+.hd b{font-size:13.5px;color:#e8e4da}
+.row{display:grid;grid-template-columns:64px minmax(0,1fr) 52px;gap:10px;align-items:center;padding:5px 0}
+.nm{font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:2px;flex:none}
+.track{height:12px;border-radius:3px;background:#17222d;overflow:hidden}
+.bar{display:block;height:100%;border-radius:3px;transform-origin:left center;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+.pc{font:600 12.5px/1 ui-monospace,Menlo,monospace;text-align:right;color:#c9c6bd}
+.urn{margin-top:12px}
+.urn .cap{font-size:11.5px;color:#97a1a8;margin-bottom:6px}
+.strip{position:relative;display:flex;height:22px;border-radius:4px;overflow:hidden;background:#17222d}
+.seg{height:100%;transition:flex-basis .55s cubic-bezier(.2,.7,.2,1);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#0e1822;overflow:hidden;white-space:nowrap}
+.needle{position:absolute;top:-4px;bottom:-4px;width:2px;background:#e8e4da;box-shadow:0 0 0 1px #0e1822;left:0;opacity:0;transform:translateX(-1px)}
+.tp .val{display:flex;align-items:baseline;gap:8px;margin-bottom:10px}
+.tp .val b{font:700 26px/1 ui-monospace,Menlo,monospace;color:#9fb8a3}
+.tp .val span{font-size:12px;color:#97a1a8}
+input[type=range]{width:100%;accent-color:#9fb8a3;margin:0 0 10px}
+.pre{display:flex;gap:6px;margin-bottom:10px}
+.pre button{flex:1}
+.desc{font-size:12.5px;line-height:1.6;color:#c9c6bd;min-height:40px}
+button{font:inherit;font-size:13px;cursor:pointer;border-radius:6px;border:1px solid #2a3847;background:transparent;color:#c9c6bd;padding:8px 10px;transition:background-color .2s,border-color .2s,color .2s}
+button:hover{border-color:#56636e;color:#e8e4da}
+button.on{border-color:#9fb8a3;color:#9fb8a3}
+button.pri{background:#9fb8a3;border-color:#9fb8a3;color:#0e1822;font-weight:700}
+button.pri:hover{background:#b3c9b6}
+button:disabled{opacity:.45;cursor:default}
+.acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media (max-width:520px){.acts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rec .lines{display:flex;flex-direction:column;gap:10px}
+.line{display:grid;grid-template-columns:70px minmax(0,1fr);gap:10px;align-items:start}
+.tag{font:600 11.5px/1 ui-monospace,Menlo,monospace;color:#97a1a8;border:1px solid #2a3847;border-radius:999px;padding:5px 8px;text-align:center}
+.line.cur .tag{border-color:#9fb8a3;color:#9fb8a3}
+.sq{display:flex;flex-wrap:wrap;gap:3px;min-height:12px}
+.sq i{width:9px;height:9px;border-radius:2px;display:block;animation:in .25s ease-out}
+@keyframes in{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+.tally{grid-column:2;display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:#97a1a8;margin-top:6px}
+.tally b{color:#e8e4da;font-weight:600}
+.empty{font-size:12.5px;color:#6b7782}
+.src2{margin:0;font-size:11px;color:#6b7782}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+  <div class="src"><span class="k">지금까지의 글</span>진동 경보가 떴으니 이 로트는 <span class="slot" id="slot">?</span></div>
+
+  <div class="grid">
+    <section class="pn">
+      <div class="hd"><b>다음 토큰의 확률표</b><span>설명용 수치</span></div>
+      <div id="rows"></div>
+      <div class="urn">
+        <div class="cap">제비 통: 확률만큼 칸을 차지한다. 바늘이 멈춘 칸의 토큰이 뽑힌다.</div>
+        <div class="strip" id="strip"><div class="needle" id="needle"></div></div>
+      </div>
+    </section>
+
+    <section class="pn tp">
+      <div class="hd"><b>온도</b><span>Temperature</span></div>
+      <div class="val"><b id="tv">1.0</b><span id="tl">기본</span></div>
+      <input type="range" id="t" min="0.1" max="2" step="0.1" value="1" aria-label="온도">
+      <div class="pre"><button data-t="0.1">0.1</button><button data-t="1">1.0</button><button data-t="2">2.0</button></div>
+      <div class="desc" id="desc"></div>
+    </section>
+  </div>
+
+  <div class="acts">
+    <button class="pri" id="one">한 번 뽑기</button>
+    <button id="ten">10번 뽑기</button>
+    <button id="hun">100번 뽑기</button>
+    <button id="clr">기록 지우기</button>
+  </div>
+
+  <section class="pn rec">
+    <div class="hd"><b>뽑은 기록</b><span id="legend"></span></div>
+    <div class="lines" id="lines"><div class="empty">뽑기를 누르면 뽑힌 토큰이 색깔 칸으로 쌓인다. 온도를 바꾸면 새 줄에 기록한다.</div></div>
+  </section>
+
+  <p class="src2">확률은 강의의 설명용 수치이며, 온도를 바꾼 확률은 각 확률을 (1/온도)제곱한 뒤 합이 100%가 되도록 맞춰 계산한 결과.</p>
+</div>
+<script>
+const C=[
+  {n:"보류",p:.52,c:"#9fb8a3"},
+  {n:"추가검사",p:.31,c:"#7fa7c9"},
+  {n:"계속",p:.12,c:"#a9b2bb"},
+  {n:"폐기",p:.03,c:"#d0a866"},
+  {n:"재작업",p:.02,c:"#c48fb8"}
+];
+const $=id=>document.getElementById(id);
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let T=1,probs=[],busy=false,lines=[];
+const fmt=v=>(v*100).toFixed(1)+"%";
+function dist(t){const w=C.map(c=>Math.pow(c.p,1/t));const s=w.reduce((a,b)=>a+b,0);return w.map(x=>x/s);}
+function label(t){return t<=0.35?"낮음":t>=1.6?"높음":Math.abs(t-1)<.05?"기본":t<1?"조금 낮음":"조금 높음";}
+function descr(t){
+  if(t<=0.35)return "확률이 1등 후보에 몰린다. 몇 번을 뽑아도 거의 같은 토큰이 나온다.";
+  if(t>=1.6)return "확률이 고르게 펴진다. 확률이 낮던 후보도 자주 뽑힌다.";
+  if(Math.abs(t-1)<.05)return "확률표 그대로 뽑는다. 뽑을 때마다 답이 달라질 수 있다.";
+  return t<1?"1등 후보 쪽으로 확률이 모이기 시작한다.":"후보들 사이의 확률 차이가 줄어들기 시작한다.";
+}
+// build static parts
+$("rows").innerHTML=C.map((c,i)=>`<div class="row"><span class="nm"><span class="dot" style="background:${c.c}"></span>${c.n}</span><span class="track"><span class="bar" id="b${i}" style="background:${c.c}"></span></span><span class="pc" id="p${i}"></span></div>`).join("");
+$("strip").insertAdjacentHTML("afterbegin",C.map((c,i)=>`<div class="seg" id="s${i}" style="background:${c.c}">${i<2?c.n:""}</div>`).join(""));
+$("legend").innerHTML=C.map(c=>`<span style="margin-left:10px;white-space:nowrap"><span class="dot" style="display:inline-block;background:${c.c};margin-right:4px"></span>${c.n}</span>`).join("");
+function setT(t,fromUser){
+  T=Math.round(t*10)/10;probs=dist(T);
+  $("t").value=T;$("tv").textContent=T.toFixed(1);$("tl").textContent=label(T);$("desc").textContent=descr(T);
+  document.querySelectorAll(".pre button").forEach(b=>b.classList.toggle("on",Math.abs(+b.dataset.t-T)<.01));
+  probs.forEach((p,i)=>{$("b"+i).style.transform=`scaleX(${p})`;$("p"+i).textContent=fmt(p);const s=$("s"+i);s.style.flex=`0 0 ${p*100}%`;s.textContent=(p>.12)?C[i].n:"";});
+  renderLines();
+}
+function pick(r){let a=0;for(let i=0;i<probs.length;i++){a+=probs[i];if(r<a)return i;}return probs.length-1;}
+function curLine(){let l=lines[lines.length-1];if(!l||l.t!==T){l={t:T,d:[]};lines.push(l);if(lines.length>3)lines.shift();}return l;}
+function renderLines(){
+  const box=$("lines");
+  if(!lines.length){box.innerHTML='<div class="empty">뽑기를 누르면 뽑힌 토큰이 색깔 칸으로 쌓인다. 온도를 바꾸면 새 줄에 기록한다.</div>';post();return;}
+  box.innerHTML=lines.map((l,k)=>{
+    const cnt=C.map(()=>0);l.d.forEach(i=>cnt[i]++);
+    const kinds=cnt.filter(x=>x).length;
+    const cur=l.t===T&&k===lines.length-1;
+    return `<div class="line${cur?" cur":""}"><span class="tag">온도 ${l.t.toFixed(1)}</span><div><div class="sq">${l.d.map(i=>`<i style="background:${C[i].c}"></i>`).join("")}</div>
+    <div class="tally">${C.map((c,i)=>cnt[i]?`<span>${c.n} <b>${cnt[i]}</b></span>`:"").join("")}<span>${l.d.length}번 가운데 서로 다른 토큰 <b>${kinds}가지</b></span></div></div></div>`;
+  }).join("");
+  post();
+}
+function showSlot(i){const s=$("slot");s.textContent=C[i].n;s.classList.add("on");s.style.background=C[i].c;s.style.borderColor=C[i].c;}
+function clearSlot(){const s=$("slot");s.textContent="?";s.classList.remove("on");s.style.background="";s.style.borderColor="";}
+function lock(v){busy=v;["one","ten","hun","clr"].forEach(id=>$(id).disabled=v);$("t").disabled=v;document.querySelectorAll(".pre button").forEach(b=>b.disabled=v);}
+function drawOne(){
+  if(busy)return;const r=Math.random(),i=pick(r);const l=curLine();
+  const nd=$("needle");
+  if(reduce){l.d.push(i);showSlot(i);renderLines();return;}
+  lock(true);clearSlot();
+  const start=performance.now(),dur=900,w=$("strip").clientWidth,laps=1;
+  nd.style.opacity=1;
+  (function step(now){
+    const k=Math.min(1,(now-start)/dur),e=1-Math.pow(1-k,3);
+    const pos=((laps+r)*e)%1;
+    nd.style.transform=`translateX(${pos*w-1}px)`;
+    if(k<1)requestAnimationFrame(step);
+    else{l.d.push(i);showSlot(i);renderLines();setTimeout(()=>{nd.style.opacity=0;lock(false);},500);}
+  })(start);
+}
+function drawMany(n){
+  if(busy)return;lock(true);const l=curLine();let k=0;
+  const gap=reduce?0:Math.max(12,Math.round(700/n));
+  (function next(){
+    const i=pick(Math.random());l.d.push(i);showSlot(i);k++;
+    if(k%5===0||k===n)renderLines();
+    if(k<n){gap?setTimeout(next,gap):next();}else{renderLines();lock(false);}
+  })();
+}
+$("t").addEventListener("input",e=>setT(+e.target.value));
+document.querySelectorAll(".pre button").forEach(b=>b.addEventListener("click",()=>setT(+b.dataset.t)));
+$("one").onclick=drawOne;$("ten").onclick=()=>drawMany(10);$("hun").onclick=()=>drawMany(100);
+$("clr").onclick=()=>{lines=[];clearSlot();renderLines();};
+const post=()=>parent.postMessage({nframe:Math.ceil($("wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe($("wrap"));
+setT(1);
+</script>
+</body>
+</html>
