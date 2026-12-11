@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Transformer의 Layer</title>
+<style>
+html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box}
+.wrap{padding:4px 0;display:flex;flex-direction:column;gap:14px}
+.pn{border:1px solid #2a3847;border-radius:10px;padding:14px 16px 16px}
+.hd{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.no{font:600 11px/1 ui-monospace,Menlo,monospace;color:#97a1a8;letter-spacing:.06em}
+.tt{font-size:14px;font-weight:700}
+.sub{font-size:12px;color:#97a1a8;margin-left:auto}
+.st{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:0 14px}
+.io{border:1px solid #56636e;border-radius:6px;padding:9px 12px;text-align:center;font-size:13.5px;font-weight:700}
+.io span{display:block;font-size:12px;font-weight:400;color:#97a1a8}
+.ly{border:1px solid #2a3847;border-radius:8px;padding:10px 12px 12px;background:#121c26}
+.ly .ln{font:600 11px/1 ui-monospace,Menlo,monospace;color:#97a1a8;margin-bottom:8px}
+.ly .ln b{font:700 13px/1 "Pretendard",system-ui,sans-serif;color:#e8e4da;margin-right:6px}
+.hs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.hs span{border:1px solid #2a3847;border-radius:5px;padding:6px 4px;text-align:center;font-size:12.5px;color:#c9c6bd;background:#0e1822}
+.op{margin-top:6px;border:1px solid #2a3847;border-radius:5px;padding:6px 4px;text-align:center;font-size:12.5px;color:#c9c6bd;background:#0e1822}
+.op.j{border-color:#56636e;color:#e8e4da}
+.dn{height:30px;position:relative}
+.dn:before{content:"";position:absolute;left:50%;top:4px;bottom:9px;border-left:1px solid #56636e}
+.dn:after{content:"";position:absolute;left:calc(50% - 4.5px);bottom:3px;border-left:4.5px solid transparent;border-right:4.5px solid transparent;border-top:7px solid #56636e}
+.dots{text-align:center;color:#56636e;font-size:16px;line-height:1;padding:6px 0}
+.side{position:relative;font-size:12px;color:#97a1a8;line-height:1.5;display:flex;align-items:center}
+.side.v b{color:#9fb8a3;font-weight:700}
+.side.v:before{content:"";position:absolute;left:-10px;top:50%;width:6px;border-top:1px dashed #56636e}
+.src2{margin:0;font-size:11px;color:#6b7782}
+@media (max-width:560px){.st{grid-template-columns:minmax(0,1fr)}.side{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+  <section class="pn">
+    <div class="hd"><span class="no">01</span><span class="tt">Transformer의 Layer 구조</span><span class="sub">같은 구조의 Layer를 여러 개 쌓아 처리</span></div>
+    <div class="st">
+      <div class="io">입력 토큰<span>각 토큰을 나타내는 값</span></div><div class="side"></div>
+      <div class="dn"></div><div class="side v"><span>토큰의 값 <b>전달</b></span></div>
+      <div class="ly"><div class="ln"><b>Layer 1</b></div><div class="hs"><span>Head 1</span><span>Head 2</span><span>Head 3</span></div><div class="op j">결과 결합</div><div class="op">Feed Forward</div></div>
+      <div class="side">Layer 1의 가중치로 계산</div>
+      <div class="dn"></div><div class="side v"><span>고쳐진 값 <b>전달</b></span></div>
+      <div class="ly"><div class="ln"><b>Layer 2</b></div><div class="hs"><span>Head 1</span><span>Head 2</span><span>Head 3</span></div><div class="op j">결과 결합</div><div class="op">Feed Forward</div></div>
+      <div class="side">Layer 2의 가중치로 계산</div>
+      <div class="dots">⋮</div><div class="side"></div>
+      <div class="ly"><div class="ln"><b>Layer N</b></div><div class="hs"><span>Head 1</span><span>Head 2</span><span>Head 3</span></div><div class="op j">결과 결합</div><div class="op">Feed Forward</div></div>
+      <div class="side">Layer N의 가중치로 계산</div>
+      <div class="dn"></div><div class="side"></div>
+      <div class="io">다음 토큰의 확률 분포</div><div class="side"></div>
+    </div>
+  </section>
+  <p class="src2">Transformer 구조를 단순화한 도식. 실제 모델의 Layer와 Head의 수는 모델마다 다름.</p>
+</div>
+<script>
+const post=()=>parent.postMessage({nframe:Math.ceil(document.getElementById("wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.getElementById("wrap"));post();
+</script>
+</body>
+</html>
