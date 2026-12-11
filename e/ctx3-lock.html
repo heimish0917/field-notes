@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>규칙과 승인</title>
+<style>
+html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box}
+.wrap{padding:4px 0;display:flex;flex-direction:column;gap:12px}
+.pn{border:1px solid #2a3847;border-radius:10px;padding:14px 16px 16px}
+.hd{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.no{font:600 11px/1 ui-monospace,Menlo,monospace;color:#97a1a8;letter-spacing:.06em}
+.tt{font-size:14px;font-weight:700}
+.sub{font-size:12px;color:#97a1a8;margin-left:auto}
+.src2{margin:0;font-size:11px;color:#6b7782}
+.fin{font-size:13.5px;font-weight:700;border-top:1px dashed #2a3847;padding-top:12px;margin-top:14px}
+.code{background:#0b1520;border:1px solid #2a3847;border-radius:8px;padding:12px 14px;font:12.5px/1.75 ui-monospace,Menlo,monospace;color:#e8e4da;white-space:pre-wrap}
+.code .ct{font:700 11px/1 "Pretendard",system-ui,sans-serif;color:#97a1a8;margin-bottom:8px;display:block}
+.cap{font-size:11.5px;color:#97a1a8;margin-top:6px}
+.nt2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:14px}
+@media (max-width:560px){.nt2{grid-template-columns:1fr}}
+.nb{border:1px solid #2a3847;border-radius:8px;padding:10px 12px;font-size:12.5px;line-height:1.6;color:#c9c6bd;background:#121c26}
+.nb b{display:block;color:#e8e4da;font-size:13px;margin-bottom:2px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media (max-width:620px){.two{grid-template-columns:1fr}}
+.bx{border:1px solid #2a3847;border-radius:8px;padding:12px 14px;background:#121c26;display:flex;flex-direction:column;gap:8px}
+.bx .h{font-size:11.5px;color:#97a1a8}
+.bx .t{font-size:14px;font-weight:700}
+.bx.p .t{color:#d0a866}.bx.l{border-color:#3c5040}.bx.l .t{color:#9fb8a3}
+.bx p{margin:0;font-size:12.5px;line-height:1.6;color:#c9c6bd}
+.fl{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px}
+.fl span{border:1px solid #2a3847;border-radius:5px;padding:5px 8px;background:#0e1822}
+.fl .a{color:#97a1a8;border:0;background:none;padding:0}
+.fl .ng{border-color:#5a3530;color:#ec8a78}
+.fl .ok{border-color:#3c5040;color:#9fb8a3;font-weight:700}
+</style></head><body><div class="wrap" id="wrap"><section class="pn">
+<div class="hd"><span class="no">01</span><span class="tt">System Prompt의 규칙과 도구의 실행 권한</span></div>
+<div class="two">
+ <div class="bx p"><span class="h">System Prompt의 규칙</span><span class="t">답변을 유도함</span><p>규칙도 모델에게는 Context에 포함된 텍스트이므로, 뒤에 끼워 넣은 지시에 밀릴 수 있음</p>
+  <div class="fl"><span>규칙: 근거 없으면 모른다고 답함</span><span class="a">+</span><span class="ng">끼워 넣은 지시</span><span class="a">→</span><span class="ng">"계속 생산."</span></div></div>
+ <div class="bx l"><span class="h">도구의 실행 권한과 담당자의 승인</span><span class="t">행동을 제한함</span><p>도우미가 "계속 생산"이라고 답해도 라인의 상태는 바뀌지 않으며, 보류 해제는 품질팀장의 승인이 있어야 진행됨</p>
+  <div class="fl"><span class="ng">"계속 생산."</span><span class="a">→</span><span>품질팀장 승인</span><span class="a">→</span><span class="ok">승인 전까지 보류 유지</span></div></div>
+</div>
+
+</section><p class="src2">가상 사례.</p></div>
+<script>
+const post=()=>parent.postMessage({nframe:Math.ceil(document.getElementById("wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.getElementById("wrap"));post();
+</script>
+</body>
+</html>
