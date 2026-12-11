@@ -2366,6 +2366,20 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 </div>
 <aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
 </section>
+<section class="rc pg st"><h2>Context에 포함되는 정보의 관리</h2><div class="body stw"><div class="tx"><dl class="kb">
+<dt>외부 AI 서비스 이용 시 정보 전송</dt><dd><ul>
+<li>동일한 모델을 사용하는 외부 AI 서비스에 사내 문서를 첨부하면 사내 AI 서비스와 유사한 답변을 얻을 수 있다.</li>
+<li>그러나 외부 서버에서 모델을 실행하는 경우, Context에 포함된 사내 정보가 해당 서비스 운영사의 서버로 전송된다.</li>
+<li>실제로 외부 AI 서비스에 사내 정보를 입력하여 보안 문제가 발생한 사례도 있다.</li>
+</ul>
+<figure class="c3c"><iframe class="nframe" src="e/ctx3-out.html" title="사내 문서와 기록이 외부 서비스의 File을 거쳐 서비스 운영사의 서버, 즉 회사 밖으로 전송되는 경로와 2023년 삼성전자 사례" loading="lazy" scrolling="no"></iframe></figure></dd>
+<dt>정보 관리 방안</dt><dd><ul>
+<li>AI 서비스에 첨부하는 파일과 입력하는 정보도 기업의 정보 보안 관리 대상에 포함된다.</li>
+<li>사내 자료를 활용할 때는 기업에서 승인한 AI 서비스를 사용하고 내부 보안 규정을 준수해야 한다.</li>
+<li>보안이 중요한 정보를 다루는 경우, 기업 내부 인프라에 AI 시스템을 직접 구축하고 운영하는 <button type="button" class="anno" data-n="onprem">On-premise</button> 방식을 활용할 수 있다.</li>
+<li>예시의 해맞이정밀 역시 사내 정보의 외부 전송을 방지하기 위해 외부 서비스 대신 사내 전용 AI 도우미를 구축하였다.</li>
+</ul></dd>
+</dl></div><aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div></section>
 <nav class="ses-nav pg" aria-label="차시 이동"><a class="mono" href="#physical-ai-c02-s2" style="text-decoration:none">← 2차시</a><a class="mono" href="#physical-ai-c02-s4" style="text-decoration:none">4차시 →</a></nav>
 </template>
 
@@ -2496,6 +2510,7 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <template id="notes-physical-ai-c02-s3">
 <article data-n="ctx"><h3>Context</h3><ul><li>교수님은 Context를 "모델이 그 순간 받는 종이 한 장"에 비유했다.</li><li>모델은 질문 하나에 답할 때마다 교대하는 전화 상담원과 같아서, 다음 상담원에게는 맥락을 처음부터 다시 설명해야 한다.</li></ul></article>
 <article data-n="inj"><h3>프롬프트 인젝션</h3><ul><li>2023년 12월, 미국 Chevrolet of Watsonville 대리점 사이트의 ChatGPT 기반 챗봇에 한 사용자가 지시를 끼워 넣었다.</li><li>챗봇은 2024년형 쉐보레 타호를 1달러에 팔겠다고 답했고, 사용자가 시킨 대로 "법적 구속력이 있는 제안"이라고 덧붙였다.</li><li>실제 판매는 이루어지지 않았다.</li><li>출처: VentureBeat(2023.12.19), Business Insider(2023.12.18) 보도</li></ul></article>
+<article data-n="onprem"><h3>On-premise</h3><ul><li>On-premise는 '건물 안, 구내'라는 뜻으로, 서버와 소프트웨어를 기업이 보유한 시설에 직접 설치하여 운영하는 방식이다.</li><li>반대 개념은 클라우드(Cloud) 방식으로, 외부 업체가 운영하는 서버를 인터넷을 통해 빌려 사용한다.</li><li>AI를 On-premise 방식으로 운영하면 모델이 기업 내부 서버에서 실행되므로, Context에 포함된 정보가 회사 밖으로 전송되지 않는다.</li><li>대신 서버 구매와 운영, 모델 교체와 관리를 기업이 직접 맡아야 하므로 비용과 관리 부담이 크다.</li><li>또한 내부 서버에 설치할 수 있는 모델만 사용할 수 있으므로, 외부 서비스에 비해 선택할 수 있는 모델이 제한될 수 있다.</li></ul></article>
 </template>
 <template id="notes-physical-ai-c02-s2">
 <article data-n="rnn"><h3>RNN과 LSTM</h3><ul><li>RNN(Recurrent Neural Network, 순환 신경망)은 단어를 하나씩 차례로 읽으며, 앞에서 읽은 내용을 작은 기억에 담아 다음 단계로 넘기는 구조다.</li><li>문장이 길어질수록 앞쪽 정보가 흐려져, 멀리 떨어진 말을 잇기 어렵다.</li><li>LSTM(Long Short-Term Memory)은 RNN에 무엇을 기억하고 무엇을 잊을지 정하는 장치를 더해, 오래된 정보를 더 잘 지키도록 고친 구조다.</li><li>그래도 단어를 하나씩 차례로 계산해야 해서, 여러 장비에 나눠 동시에 계산하기 어렵다.</li></ul></article>
