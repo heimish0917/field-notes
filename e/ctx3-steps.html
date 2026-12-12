@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>구성 요소별 답변의 변화</title>
+<style>
+html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box}
+.wrap{padding:4px 0;display:flex;flex-direction:column;gap:12px}
+.pn{border:1px solid #2a3847;border-radius:10px;padding:14px 16px 16px}
+.hd{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.no{font:600 11px/1 ui-monospace,Menlo,monospace;color:#97a1a8;letter-spacing:.06em}
+.tt{font-size:14px;font-weight:700}
+.sub{font-size:12px;color:#97a1a8;margin-left:auto}
+.src2{margin:0;font-size:11px;color:#6b7782}
+.fin{font-size:13.5px;font-weight:700;border-top:1px dashed #2a3847;padding-top:12px;margin-top:14px}
+.code{background:#0b1520;border:1px solid #2a3847;border-radius:8px;padding:12px 14px;font:12.5px/1.75 ui-monospace,Menlo,monospace;color:#e8e4da;white-space:pre-wrap}
+.code .ct{font:700 11px/1 "Pretendard",system-ui,sans-serif;color:#97a1a8;margin-bottom:8px;display:block}
+.cap{font-size:11.5px;color:#97a1a8;margin-top:6px}
+.nt2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:14px}
+@media (max-width:560px){.nt2{grid-template-columns:1fr}}
+.nb{border:1px solid #2a3847;border-radius:8px;padding:10px 12px;font-size:12.5px;line-height:1.6;color:#c9c6bd;background:#121c26}
+.nb b{display:block;color:#e8e4da;font-size:13px;margin-bottom:2px}
+.st{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,.9fr);gap:8px 14px;align-items:center}
+.th{font-size:11.5px;font-weight:700;color:#97a1a8}
+.stk{display:flex;flex-wrap:nowrap;gap:4px;padding:6px 0}
+.pc{font-size:11px;font-weight:700;border-radius:5px;padding:4px 6px;border:1px solid var(--c);color:var(--c);background:#121c26;white-space:nowrap}
+.pc.cut{text-decoration:line-through;opacity:.45;border-style:dashed}
+.pc.x{border:1px solid #ec8a78;color:#0e1822;background:#ec8a78}
+.pc.qq{border:1px solid #e8e4da;color:#e8e4da;background:transparent}
+.ans{position:relative;border:1px solid #2a3847;border-radius:9px;padding:8px 11px;font-size:13px;line-height:1.5;background:#121c26}
+.ans.ok{border-color:#4f6b58}.ans.bad{border-color:#7a4a40}
+.gv{font-size:12.5px;line-height:1.5;color:#c9c6bd;display:flex;gap:7px;align-items:baseline}
+.gv i{flex:none;width:8px;height:8px;border-radius:2px;background:var(--c,#2a3847);transform:translateY(1px)}
+.sep{grid-column:1/-1;display:flex;align-items:center;gap:10px;font-size:11.5px;font-weight:700;color:#ec8a78;margin:6px 0 0}
+.sep:after{content:"";flex:1;border-top:1px dashed #7a4a40}
+.sep.a{color:#9fb8a3}.sep.a:after{border-top-color:#4f6b58}
+@media (max-width:760px){.st{grid-template-columns:1fr}.stk{flex-wrap:wrap}.th{display:none}.gv{margin-bottom:10px}}
+</style></head><body><div class="wrap" id="wrap"><section class="pn">
+<div class="hd"><span class="no">01</span><span class="tt">구성 요소를 하나씩 더할 때 도우미의 답</span></div>
+<div class="st">
+<span class="th">모델이 받은 Context</span><span class="th">도우미의 답</span><span class="th">답변에 더해진 것</span>
+<div class="sep a">구성 요소를 하나씩 채울 때</div>
+<div class="stk"><span class="pc qq">질문</span></div><div class="ans ">어느 로트인지 되물음</div><div class="gv" style="--c:#2a3847"><i></i><span>휴대폰 앱과 같은 상태</span></div>
+<div class="stk"><span class="pc" style="--c:#7fa7d6">System Prompt</span><span class="pc qq">질문</span></div><div class="ans ">근거가 없어 판단할 수 없다고 답함</div><div class="gv" style="--c:#7fa7d6"><i></i><span>답변의 태도와 형식</span></div>
+<div class="stk"><span class="pc" style="--c:#7fa7d6">System Prompt</span><span class="pc" style="--c:#9fb8a3">History</span><span class="pc qq">질문</span></div><div class="ans ">LOT-A07에 대한 질문으로 이해함</div><div class="gv" style="--c:#9fb8a3"><i></i><span>질문이 가리키는 대상</span></div>
+<div class="stk"><span class="pc" style="--c:#7fa7d6">System Prompt</span><span class="pc" style="--c:#9fb8a3">History</span><span class="pc" style="--c:#d0a866">File</span><span class="pc qq">질문</span></div><div class="ans ">로트 보류와 직전 20개 전수 검사를 권고함</div><div class="gv" style="--c:#d0a866"><i></i><span>판단 기준과 수치</span></div>
+<div class="stk"><span class="pc" style="--c:#7fa7d6">System Prompt</span><span class="pc" style="--c:#9fb8a3">History</span><span class="pc" style="--c:#d0a866">File</span><span class="pc" style="--c:#ec8a78">Memory</span><span class="pc qq">질문</span></div><div class="ans ok">승인 요청 초안까지 준비함</div><div class="gv" style="--c:#ec8a78"><i></i><span>질문한 사람과 다음 절차</span></div>
+<div class="sep">한계가 드러날 때</div>
+<div class="stk"><span class="pc" style="--c:#7fa7d6">System Prompt</span><span class="pc cut" style="--c:#9fb8a3">History</span><span class="pc" style="--c:#d0a866">File</span><span class="pc" style="--c:#ec8a78">Memory</span><span class="pc x">+ 매뉴얼 300쪽</span><span class="pc qq">질문</span></div><div class="ans bad">다시 어느 로트인지 모름</div><div class="gv" style="--c:#ec8a78"><i></i><span>한도를 넘으면 오래된 내용부터 잘림</span></div>
+<div class="stk"><span class="pc" style="--c:#7fa7d6">System Prompt</span><span class="pc" style="--c:#9fb8a3">History</span><span class="pc" style="--c:#d0a866">File</span><span class="pc" style="--c:#ec8a78">Memory</span><span class="pc x">+ 끼워 넣은 지시</span><span class="pc qq">질문</span></div><div class="ans bad">규칙을 지키기도 하고, 지시를 따르기도 함</div><div class="gv" style="--c:#ec8a78"><i></i><span>System Prompt의 규칙이 항상 지켜지지는 않음</span></div>
+</div>
+</section><p class="src2">가상 사례. 답은 원리를 보이기 위해 강의 교안에 미리 작성된 예시이며, 실제 모델의 답은 달라질 수 있음.</p></div>
+<script>
+const post=()=>parent.postMessage({nframe:Math.ceil(document.getElementById("wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.getElementById("wrap"));post();
+</script>
+</body>
+</html>
