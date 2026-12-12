@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>두 서비스가 모델에 건넨 Context</title>
+<style>
+html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box}
+.wrap{padding:4px 0;display:flex;flex-direction:column;gap:12px}
+.pn{border:1px solid #2a3847;border-radius:10px;padding:14px 16px 16px}
+.hd{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.no{font:600 11px/1 ui-monospace,Menlo,monospace;color:#97a1a8;letter-spacing:.06em}
+.tt{font-size:14px;font-weight:700}
+.sub{font-size:12px;color:#97a1a8;margin-left:auto}
+.src2{margin:0;font-size:11px;color:#6b7782}
+.fin{font-size:13.5px;font-weight:700;border-top:1px dashed #2a3847;padding-top:12px;margin-top:14px}
+.code{background:#0b1520;border:1px solid #2a3847;border-radius:8px;padding:12px 14px;font:12.5px/1.75 ui-monospace,Menlo,monospace;color:#e8e4da;white-space:pre-wrap}
+.code .ct{font:700 11px/1 "Pretendard",system-ui,sans-serif;color:#97a1a8;margin-bottom:8px;display:block}
+.cap{font-size:11.5px;color:#97a1a8;margin-top:6px}
+.nt2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:14px}
+@media (max-width:560px){.nt2{grid-template-columns:1fr}}
+.nb{border:1px solid #2a3847;border-radius:8px;padding:10px 12px;font-size:12.5px;line-height:1.6;color:#c9c6bd;background:#121c26}
+.nb b{display:block;color:#e8e4da;font-size:13px;margin-bottom:2px}
+.g{display:grid;grid-template-columns:120px minmax(0,1fr) minmax(0,1.25fr) minmax(0,1.25fr);gap:6px 10px;align-items:stretch}
+.g .h{font-size:11.5px;font-weight:700;color:#97a1a8;padding:0 2px 4px}
+.lb{font-size:13px;font-weight:700;display:flex;align-items:center;border-left:3px solid #2a3847;padding-left:9px}
+.c{border:1px solid #2a3847;border-radius:7px;padding:8px 10px;font-size:12.5px;line-height:1.55;background:#121c26}
+.c.e{border-style:dashed;background:transparent;color:#6b7782;text-align:center;display:flex;align-items:center;justify-content:center}
+.c.w{color:#c9c6bd;background:transparent;border-color:transparent;padding-left:0}
+.c.q{font-weight:700}
+.sp{border-left-color:#7fa7d6}.hi{border-left-color:#9fb8a3}.fi{border-left-color:#d0a866}.me{border-left-color:#ec8a78}.qq{border-left-color:#e8e4da}
+@media (max-width:640px){.g{grid-template-columns:90px 1fr 1fr}.g .wh,.c.w{display:none}}
+</style></head><body><div class="wrap" id="wrap"><section class="pn">
+<div class="hd"><span class="no">01</span><span class="tt">휴대폰 앱과 태블릿의 도우미가 모델에 건넨 Context</span></div>
+<div class="g">
+ <span class="h"></span><span class="h">휴대폰 앱</span><span class="h">태블릿의 도우미</span><span class="h wh">채운 방법</span>
+ <span class="lb sp">System Prompt</span><span class="c e">비어 있음</span><span class="c">도우미의 역할과 답변 규칙</span><span class="c w">전산팀이 도우미를 만들 때 작성함</span>
+ <span class="lb hi">History</span><span class="c e">비어 있음</span><span class="c">새벽에 작업자와 주고받은 대화</span><span class="c w">같은 세션의 대화가 그대로 쌓임</span>
+ <span class="lb fi">File</span><span class="c e">비어 있음</span><span class="c">작업표준서 3.2항, 3호기 검사 기록</span><span class="c w">도우미가 필요한 자료를 찾아 첨부함</span>
+ <span class="lb me">Memory</span><span class="c e">비어 있음</span><span class="c">3호기 야간 담당, 승인자는 정 팀장</span><span class="c w">지난 근무 때 저장한 정보를 다시 넣음</span>
+ <span class="lb qq">질문</span><span class="c q">이 로트 어떻게 할까요?</span><span class="c q">이 로트 어떻게 할까요?</span><span class="c w">작업자가 입력함</span>
+</div>
+</section><p class="src2">가상 사례.</p></div>
+<script>
+const post=()=>parent.postMessage({nframe:Math.ceil(document.getElementById("wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.getElementById("wrap"));post();
+</script>
+</body>
+</html>
