@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>필요한 부분만 골라 넣기</title>
+<style>
+html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box}
+.wrap{padding:4px 0;display:flex;flex-direction:column;gap:12px}
+.pn{border:1px solid #2a3847;border-radius:10px;padding:14px 16px 16px}
+.hd{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.no{font:600 11px/1 ui-monospace,Menlo,monospace;color:#97a1a8;letter-spacing:.06em}
+.tt{font-size:14px;font-weight:700}
+.sub{font-size:12px;color:#97a1a8;margin-left:auto}
+.src2{margin:0;font-size:11px;color:#6b7782}
+.fin{font-size:13.5px;font-weight:700;border-top:1px dashed #2a3847;padding-top:12px;margin-top:14px}
+.code{background:#0b1520;border:1px solid #2a3847;border-radius:8px;padding:12px 14px;font:12.5px/1.75 ui-monospace,Menlo,monospace;color:#e8e4da;white-space:pre-wrap}
+.code .ct{font:700 11px/1 "Pretendard",system-ui,sans-serif;color:#97a1a8;margin-bottom:8px;display:block}
+.cap{font-size:11.5px;color:#97a1a8;margin-top:6px}
+.nt2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:14px}
+@media (max-width:560px){.nt2{grid-template-columns:1fr}}
+.nb{border:1px solid #2a3847;border-radius:8px;padding:10px 12px;font-size:12.5px;line-height:1.6;color:#c9c6bd;background:#121c26}
+.nb b{display:block;color:#e8e4da;font-size:13px;margin-bottom:2px}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:stretch}
+@media (max-width:620px){.cmp{grid-template-columns:1fr}.cmp .ar{transform:rotate(90deg);justify-self:center}}
+.bx{border:1px solid #2a3847;border-radius:8px;padding:12px 14px;background:#121c26}
+.bx .lb{font-size:12px;font-weight:700;color:#97a1a8}
+.bx .big{font:700 24px/1.2 ui-monospace,Menlo,monospace;margin:6px 0 4px}
+.bx .ds{font-size:12.5px;color:#c9c6bd;line-height:1.6}
+.bx.bad{border-color:#7a4a40}.bx.bad .big{color:#ec8a78}
+.bx.ok{border-color:#4f6b58}.bx.ok .big{color:#9fb8a3}
+.ar{align-self:center;font:600 18px/1 system-ui,sans-serif;color:#97a1a8}
+.bar{position:relative;height:8px;border-radius:4px;background:#0b1520;border:1px solid #2a3847;margin-top:10px;overflow:hidden}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:3px}
+.bar+.bl{font-size:11px;color:#6b7782;margin-top:4px}
+.q{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.grp{display:flex;flex-direction:column;gap:6px}
+.grp .lb{font-size:11.5px;color:#97a1a8}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid #2a3847;border-radius:999px;padding:5px 12px;font-size:13px;background:#121c26}
+.chip.key{border-color:#d0a866;color:#d0a866;font-weight:700}
+.ne{font:700 20px/1 system-ui,sans-serif;color:#97a1a8;margin-top:16px}
+.res{margin-top:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+@media (max-width:560px){.res{grid-template-columns:1fr}}
+.rb{border:1px solid #2a3847;border-radius:8px;padding:10px 12px;font-size:12.5px;line-height:1.6;color:#c9c6bd;background:#121c26}
+.rb b{display:block;font-size:13px;margin-bottom:2px}
+.rb.x b{color:#ec8a78}.rb.o b{color:#9fb8a3}
+</style></head><body><div class="wrap" id="wrap">
+<section class="pn">
+<div class="hd"><span class="no">01</span><span class="tt">매뉴얼 전체를 입력한 경우와 필요한 부분만 입력한 경우의 비교</span><span class="sub">컨텍스트 창 8,000토큰</span></div>
+<div class="cmp">
+ <div class="bx bad"><div class="lb">매뉴얼 300쪽을 통째로 넣기</div><div class="big">135,600토큰</div><div class="ds">300쪽 가운데 17쪽만 들어가고, 대화 기록이 밀려남</div><div class="bar"><i style="width:100%;background:#ec8a78"></i></div><div class="bl">컨텍스트 창의 약 17배</div></div>
+ <div class="ar">→</div>
+ <div class="bx ok"><div class="lb">필요한 한 쪽만 골라 넣기</div><div class="big">452토큰</div><div class="ds">주축 점검 절차 한 쪽이면 컨텍스트 창에 충분히 들어감</div><div class="bar"><i style="width:5.65%;background:#9fb8a3"></i></div><div class="bl">컨텍스트 창의 약 6%</div></div>
+</div>
+</section>
+<p class="src2">가상 사례. 매뉴얼의 토큰 수는 표본 한 쪽으로 어림한 값.</p>
+</div>
+<script>
+const post=()=>parent.postMessage({nframe:Math.ceil(document.getElementById("wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.getElementById("wrap"));post();
+</script>
+</body>
+</html>
