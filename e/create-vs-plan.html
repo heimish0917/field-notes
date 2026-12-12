@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>예술의 창작과 콘텐츠의 기획개발</title>
+<style>
+html,body{margin:0;background:#0e1822;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;word-break:keep-all}
+.wrap{padding:4px 0}
+.tb{display:grid;grid-template-columns:76px minmax(0,1fr) minmax(0,1fr);gap:0 10px}
+.h{font-size:14px;font-weight:600;text-align:center;padding:10px 8px;border:1.5px solid #e8e4da;border-radius:8px;background:#1d2b38;margin-bottom:8px}
+.k{font-size:11.5px;color:#97a1a8;display:flex;align-items:center;border-top:1px solid #2a3847;padding:10px 0}
+.v{font-size:13px;text-align:center;border-top:1px solid #2a3847;padding:10px 6px;line-height:1.45}
+.ev{background:#14212c;border-top:0;border-radius:7px;margin-top:6px}
+.k.ev{background:none;color:#d9b48a;margin-top:6px}
+.v.ev b{display:block;font-weight:600}
+.v.ev span{display:block;font-size:11.5px;color:#97a1a8;margin-top:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="tb">
+  <div></div><div class="h">예술의 창작</div><div class="h">콘텐츠의 기획개발</div>
+  <div class="k">지향</div><div class="v">예술성</div><div class="v">대중성, 경제적 가치</div>
+  <div class="k">주체</div><div class="v">개인</div><div class="v">여러 사람</div>
+  <div class="k">결과</div><div class="v">완결된 결과물</div><div class="v">만드는 과정과 결과물</div>
+  <div class="k">역량</div><div class="v">상상력</div><div class="v">기획력</div>
+  <div class="k ev">판단 기준</div><div class="v ev"><b>독창성, 예술성, 역사성</b><span>정성 평가</span></div><div class="v ev"><b>관객 수, 다운로드 수</b><span>정량 평가</span></div>
+</div>
+</div>
+<script>
+const post=()=>parent.postMessage({nframe:Math.ceil(document.querySelector(".wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.querySelector(".wrap"));post();
+</script>
+</body>
+</html>
