@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Embedding 모델의 내부 처리 과정</title>
+<style>
+html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box}
+.wrap{padding:4px 0;display:flex;flex-direction:column;gap:12px}
+.pn{border:1px solid #2a3847;border-radius:10px;padding:14px 16px 16px}
+.hd{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.no{font:600 11px/1 ui-monospace,Menlo,monospace;color:#97a1a8;letter-spacing:.06em}
+.tt{font-size:14px;font-weight:700}
+.sub{font-size:12px;color:#97a1a8;margin-left:auto}
+.src2{margin:0;font-size:11px;color:#6b7782}
+.fin{font-size:13.5px;font-weight:700;border-top:1px dashed #2a3847;padding-top:12px;margin-top:14px}
+.hl{color:#d0a866;font-weight:700}
+
+.box{border:1px solid #2a3847;border-radius:8px;padding:12px 14px;background:#121c26}
+.bt{font-size:12.5px;font-weight:700;margin-bottom:8px}.bt span{font-weight:400;color:#97a1a8;margin-left:6px}
+
+.fl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;align-items:stretch}
+@media (max-width:760px){.fl{grid-template-columns:1fr}}
+.c{border:1px solid #2a3847;border-radius:8px;padding:10px;background:#121c26;font-size:12.5px;display:flex;flex-direction:column;gap:6px}
+.c .n{font:700 11px ui-monospace,Menlo,monospace;color:#d0a866}
+.c .h{font-weight:700;font-size:13px}
+.tk{display:flex;flex-wrap:wrap;gap:4px}.tk span{border:1px solid #56636e;border-radius:4px;padding:2px 6px;font-size:12px}
+.id span{font:12px ui-monospace,Menlo,monospace;color:#c9c6bd}
+.vv{font:11px ui-monospace,Menlo,monospace;color:#97a1a8;line-height:1.6}
+.c.k{border-color:#ec8a78}.c.k .h{color:#ec8a78}
+.nt{font-size:11.5px;color:#97a1a8}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+<section class="pn">
+<div class="hd"><span class="no">01</span><span class="tt">문장이 문장 Embedding이 되기까지</span></div>
+<div class="fl">
+<div class="c"><span class="n">1 토큰화</span><span class="h">토큰</span><div class="tk"><span>주축</span><span>진</span><span>동</span><span>경보</span><span>…</span></div><span class="nt">문장을 토큰으로 나눔</span></div>
+<div class="c"><span class="n">2 번호 변환</span><span class="h">토큰 ID</span><div class="tk id"><span>#5821</span><span>#1374</span><span>#2290</span><span>…</span></div><span class="nt">토큰마다 정해진 번호</span></div>
+<div class="c"><span class="n">3 벡터 조회</span><span class="h">토큰 Embedding</span><div class="vv">#5821 → [0.12, −0.40, …]<br>#1374 → [−0.08, 0.33, …]</div><span class="nt">번호마다 저장된 벡터를 꺼냄</span></div>
+<div class="c"><span class="n">4 문맥 반영</span><span class="h">문맥이 반영된 토큰 벡터</span><div class="vv">주축 → [0.05, −0.21, …]<br>진 → [0.09, −0.17, …]</div><span class="nt">Transformer가 토큰 사이의 관계를 반영</span></div>
+<div class="c k"><span class="n">5 평균</span><span class="h">문장 Embedding</span><div class="vv">[0.03, −0.01, …]<br>768차원 벡터 1개</div><span class="nt">토큰 벡터들을 평균해 하나로</span></div>
+</div>
+</section>
+<p class="src2">토큰 분할, 번호, 벡터 값은 처리 순서를 보이기 위한 예시. 실제 값은 모델의 토크나이저와 학습 결과에 따라 다르다.</p>
+</div>
+<script>
+const post=()=>parent.postMessage({nframe:Math.ceil(document.getElementById("wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.getElementById("wrap"));post();
+</script>
+</body>
+</html>

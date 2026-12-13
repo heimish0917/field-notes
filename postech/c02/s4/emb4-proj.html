@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>차원 축소</title>
+<style>
+html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box}
+.wrap{padding:4px 0;display:flex;flex-direction:column;gap:12px}
+.pn{border:1px solid #2a3847;border-radius:10px;padding:14px 16px 16px}
+.hd{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.no{font:600 11px/1 ui-monospace,Menlo,monospace;color:#97a1a8;letter-spacing:.06em}
+.tt{font-size:14px;font-weight:700}
+.sub{font-size:12px;color:#97a1a8;margin-left:auto}
+.src2{margin:0;font-size:11px;color:#6b7782}
+.fin{font-size:13.5px;font-weight:700;border-top:1px dashed #2a3847;padding-top:12px;margin-top:14px}
+.hl{color:#d0a866;font-weight:700}
+
+.box{border:1px solid #2a3847;border-radius:8px;padding:12px 14px;background:#121c26}
+.bt{font-size:12.5px;font-weight:700;margin-bottom:8px}.bt span{font-weight:400;color:#97a1a8;margin-left:6px}
+
+.two{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.2fr);gap:12px;align-items:center}
+@media (max-width:640px){.two{grid-template-columns:1fr}.two .ar{display:none}}
+.vec{font:11.5px ui-monospace,Menlo,monospace;color:#c9c6bd;line-height:1.7}
+.vec span{color:#97a1a8}
+.ar{color:#97a1a8;font-size:12px;text-align:center}
+.nt{font-size:11.5px;color:#97a1a8;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+<section class="pn">
+<div class="hd"><span class="no">01</span><span class="tt">768차원 벡터를 2차원으로 줄여 그리기</span></div>
+<div class="two">
+<div class="box"><div class="bt">768차원 벡터<span>그대로는 그릴 수 없음</span></div>
+<div class="vec">문장 1 → [0.03, −0.01, … <span>768개</span>]<br>문장 2 → [0.02, −0.02, … <span>768개</span>]<br>문장 3 → [−0.04, 0.05, … <span>768개</span>]<br><span>⋮ 문장 16개</span></div></div>
+<div class="ar">차원 축소<br>→</div>
+<div class="box"><div class="bt">2차원 지도<span>점 하나가 문장 하나</span></div>
+<svg viewBox="0 0 320 220" width="100%" style="display:block;max-width:360px"><rect x="10" y="10" width="300" height="200" fill="none" stroke="#2a3847"/><circle cx="96" cy="72" r="4.5" fill="#ec8a78"/><circle cx="103" cy="74" r="4.5" fill="#ec8a78"/><circle cx="117" cy="53" r="4.5" fill="#ec8a78"/><circle cx="85" cy="83" r="4.5" fill="#ec8a78"/><circle cx="97" cy="59" r="4.5" fill="#ec8a78"/><circle cx="136" cy="69" r="4.5" fill="#ec8a78"/><circle cx="247" cy="79" r="4.5" fill="#7fa7d6"/><circle cx="237" cy="66" r="4.5" fill="#7fa7d6"/><circle cx="237" cy="95" r="4.5" fill="#7fa7d6"/><circle cx="231" cy="90" r="4.5" fill="#7fa7d6"/><circle cx="239" cy="63" r="4.5" fill="#7fa7d6"/><circle cx="243" cy="84" r="4.5" fill="#7fa7d6"/><circle cx="170" cy="151" r="4.5" fill="#97a1a8"/><circle cx="199" cy="169" r="4.5" fill="#97a1a8"/><circle cx="191" cy="185" r="4.5" fill="#97a1a8"/><circle cx="191" cy="187" r="4.5" fill="#97a1a8"/><circle cx="175" cy="182" r="4.5" fill="#97a1a8"/><circle cx="177" cy="187" r="4.5" fill="#97a1a8"/></svg>
+<div class="nt">대략적인 모임은 보이지만, 점 사이의 거리는 원래 벡터의 거리와 조금씩 어긋남</div></div>
+</div>
+</section>
+<p class="src2">점의 위치는 개념을 보이기 위한 예시.</p>
+</div>
+<script>
+const post=()=>parent.postMessage({nframe:Math.ceil(document.getElementById("wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.getElementById("wrap"));post();
+</script>
+</body>
+</html>

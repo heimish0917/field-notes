@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>벡터 공간에 놓인 단어</title>
+<style>
+html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box}
+.wrap{padding:4px 0;display:flex;flex-direction:column;gap:12px}
+.pn{border:1px solid #2a3847;border-radius:10px;padding:14px 16px 16px}
+.hd{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.no{font:600 11px/1 ui-monospace,Menlo,monospace;color:#97a1a8;letter-spacing:.06em}
+.tt{font-size:14px;font-weight:700}
+.sub{font-size:12px;color:#97a1a8;margin-left:auto}
+.src2{margin:0;font-size:11px;color:#6b7782}
+.fin{font-size:13.5px;font-weight:700;border-top:1px dashed #2a3847;padding-top:12px;margin-top:14px}
+.hl{color:#d0a866;font-weight:700}
+
+.box{border:1px solid #2a3847;border-radius:8px;padding:12px 14px;background:#121c26}
+.bt{font-size:12.5px;font-weight:700;margin-bottom:8px}.bt span{font-weight:400;color:#97a1a8;margin-left:6px}
+
+.lg{display:flex;gap:16px;justify-content:center;font-size:12px;color:#97a1a8;margin-top:8px;flex-wrap:wrap}
+.lg i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+<section class="pn">
+<div class="hd"><span class="no">01</span><span class="tt">벡터 공간에 놓인 단어</span><span class="sub">각 단어를 수 2개로 나타낸 예시</span></div>
+<svg viewBox="0 0 420 280" width="100%" style="display:block;max-width:520px;margin:0 auto"><line x1="24.0" y1="256.0" x2="24.0" y2="24.0" stroke="#1d2a36"/><line x1="24.0" y1="256.0" x2="396.0" y2="256.0" stroke="#1d2a36"/><line x1="98.4" y1="256.0" x2="98.4" y2="24.0" stroke="#1d2a36"/><line x1="24.0" y1="209.6" x2="396.0" y2="209.6" stroke="#1d2a36"/><line x1="172.8" y1="256.0" x2="172.8" y2="24.0" stroke="#1d2a36"/><line x1="24.0" y1="163.2" x2="396.0" y2="163.2" stroke="#1d2a36"/><line x1="247.2" y1="256.0" x2="247.2" y2="24.0" stroke="#1d2a36"/><line x1="24.0" y1="116.80000000000001" x2="396.0" y2="116.80000000000001" stroke="#1d2a36"/><line x1="321.6" y1="256.0" x2="321.6" y2="24.0" stroke="#1d2a36"/><line x1="24.0" y1="70.39999999999998" x2="396.0" y2="70.39999999999998" stroke="#1d2a36"/><line x1="396.0" y1="256.0" x2="396.0" y2="24.0" stroke="#1d2a36"/><line x1="24.0" y1="24.0" x2="396.0" y2="24.0" stroke="#1d2a36"/><line x1="98.4" y1="82.0" x2="329.03999999999996" y2="214.24" stroke="#56636e" stroke-dasharray="4 4"/><text x="223.71999999999997" y="144.12" fill="#c9c6bd" font-size="12.5" font-weight="700">8.4칸</text><line x1="98.4" y1="82.0" x2="120.72" y2="93.60000000000002" stroke="#ec8a78" stroke-width="2"/><circle cx="98.4" cy="82.0" r="5" fill="#ec8a78"/><text x="90.4" y="86.0" fill="#e8e4da" font-size="12.5" text-anchor="end">진동</text><circle cx="120.7" cy="93.6" r="5" fill="#ec8a78"/><text x="128.7" y="97.6" fill="#e8e4da" font-size="12.5" text-anchor="start">떨림</text><circle cx="79.8" cy="100.6" r="5" fill="#ec8a78"/><text x="71.8" y="104.6" fill="#e8e4da" font-size="12.5" text-anchor="end">채터</text><circle cx="131.9" cy="61.1" r="5" fill="#ec8a78"/><text x="139.9" y="65.1" fill="#e8e4da" font-size="12.5" text-anchor="start">덜덜거림</text><circle cx="258.4" cy="91.3" r="5" fill="#7fa7d6"/><text x="266.4" y="95.3" fill="#e8e4da" font-size="12.5" text-anchor="start">외경</text><circle cx="299.3" cy="95.9" r="5" fill="#7fa7d6"/><text x="307.3" y="99.9" fill="#e8e4da" font-size="12.5" text-anchor="start">지름</text><circle cx="277.0" cy="114.5" r="5" fill="#7fa7d6"/><text x="285.0" y="118.5" fill="#e8e4da" font-size="12.5" text-anchor="start">치수</text><circle cx="224.9" cy="198.0" r="5" fill="#97a1a8"/><text x="232.9" y="202.0" fill="#e8e4da" font-size="12.5" text-anchor="start">점심</text><circle cx="265.8" cy="184.1" r="5" fill="#97a1a8"/><text x="273.8" y="188.1" fill="#e8e4da" font-size="12.5" text-anchor="start">식당</text><circle cx="329.0" cy="214.2" r="5" fill="#97a1a8"/><text x="337.0" y="218.2" fill="#e8e4da" font-size="12.5" text-anchor="start">비빔밥</text><text x="126.72" y="111.60000000000002" fill="#ec8a78" font-size="12.5" font-weight="700">0.8칸</text></svg>
+<div class="lg"><span><i style="background:#ec8a78"></i>진동 (2.0, 7.5)</span><span><i style="background:#ec8a78"></i>떨림 (2.6, 7.0)</span><span><i style="background:#97a1a8"></i>비빔밥 (8.2, 1.8)</span></div>
+</section>
+<p class="src2">설명을 위해 그린 예시. 실제 Embedding은 수 768개로 이루어져 그림으로 나타낼 수 없다.</p>
+</div>
+<script>
+const post=()=>parent.postMessage({nframe:Math.ceil(document.getElementById("wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.getElementById("wrap"));post();
+</script>
+</body>
+</html>
