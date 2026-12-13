@@ -2773,6 +2773,10 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 .kb ul.how li{margin:.15em 0}
 .c3c{margin:18px 0 6px;max-width:1100px}
 .c3c iframe{display:block;width:100%;border:0;background:transparent;height:600px}
+.kb dd>p.lbl{font-size:13px;color:var(--sub);margin:1.1em 0 .3em}
+.kb dd>p.fm{font-family:"IBM Plex Mono",monospace;font-size:16px;margin:.6em 0;padding:10px 14px;border-left:2px solid var(--rule)}
+.kb dd>p.fm sub{font-size:.7em}
+.kb dd>p.src{font-size:13px;color:var(--sub)}
 </style>
 <header class="hd pg mono">
 <a class="mark" href="#home" style="text-transform:none;letter-spacing:0">교육 기록</a>
@@ -2812,6 +2816,65 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <li>유사한 의미의 단어를 사전에 등록하여 검색 범위를 넓힐 수 있지만, 새로운 표현이 등장할 때마다 추가로 등록해야 한다.</li>
 <li>그렇다면 사람이 유사한 표현을 일일이 등록하지 않아도, 의미가 비슷한 정보를 검색할 수 있는 방법은 무엇일까?</li>
 </ul></dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>Embedding</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>Embedding의 개념</dt>
+<dd><ul>
+<li>단어, 문장, 문서 등의 의미적 특성을 수치화하여 벡터로 표현하는 방식이다.</li>
+<li>벡터(Vector)는 순서가 정해진 여러 수로 구성되며, 이를 구성하는 수의 개수를 <button type="button" class="anno" data-n="dim">차원(Dimension)</button>이라고 한다.</li>
+<li>Embedding을 활용하면 서로 다른 표현이라도 벡터 간의 유사도를 계산하여 의미적 관계를 파악할 수 있다.</li>
+</ul></dd>
+<dt>토큰 ID와 벡터</dt>
+<dd><ul><li>언어 모델은 입력된 텍스트를 토큰 단위로 분리한 후 각 토큰에 대응하는 <button type="button" class="anno" data-n="tokid">토큰 ID</button>로 변환한다.</li>
+<li>그러나 토큰 ID는 토큰을 구분하기 위한 식별 번호이므로 의미적 관계를 나타내지는 않는다.</li></ul>
+<table class="bt"><thead><tr><th>구분</th><th>토큰 ID</th><th>Embedding 벡터</th></tr></thead><tbody>
+<tr><td>목적</td><td>토큰 식별</td><td>의미적 특성 표현</td></tr>
+<tr><td>표현 방식</td><td>고유 식별 번호</td><td>여러 수로 구성된 벡터</td></tr>
+<tr><td>의미 비교</td><td>불가능</td><td>벡터 간 유사도를 통해 비교 가능</td></tr>
+</tbody></table>
+<figure class="c3c"><iframe class="nframe" src="postech/c02/s4/emb4-addr.html" title="같은 단어를 나타내는 두 가지 숫자: 진동, 떨림, 채터의 토큰 ID는 서로 관계가 없지만, 2차원으로 단순화한 Embedding 벡터에서는 진동과 떨림이 0.8칸, 진동과 비빔밥이 8.4칸 떨어져 있다." loading="lazy" scrolling="no"></iframe></figure>
+<ul><li>예를 들어 ‘진동’과 ‘떨림’은 토큰 ID만으로 의미적 관계를 파악할 수 없지만, Embedding을 통해 벡터로 변환하면 두 단어의 의미적 유사성을 비교할 수 있다.</li></ul></dd>
+<dt>벡터를 통한 의미 비교</dt>
+<dd><ul><li>Embedding 모델은 입력된 텍스트를 일정한 차원의 벡터로 변환한다.</li></ul>
+<p class="lbl">예시 모델</p>
+<table class="bt"><thead><tr><th>구분</th><th>내용</th></tr></thead><tbody>
+<tr><td>모델명</td><td>paraphrase-multilingual-mpnet-base-v2</td></tr>
+<tr><td>모델 유형</td><td><button type="button" class="anno" data-n="multi">다국어 문장 Embedding 모델</button></td></tr>
+<tr><td>출력</td><td>768차원 벡터</td></tr>
+</tbody></table>
+<p class="lbl">처리 과정</p>
+<ul><li>입력 문장 → Embedding 모델 → 768차원 벡터</li></ul>
+<figure class="c3c"><iframe class="nframe" src="postech/c02/s4/emb4-vec.html" title="문장을 벡터로 변환하는 Embedding: 주축 진동 경보가 발생함을 Embedding 모델에 넣으면 768차원 벡터가 나온다. 스핀들 떨림 알람이 뜸은 막대 무늬가 닮았고, 오늘 점심 메뉴는 비빔밥은 무늬가 다르다." loading="lazy" scrolling="no"></iframe></figure>
+<ul><li>변환된 벡터 간의 <button type="button" class="anno" data-n="sim">유사도</button>를 계산하면 문장에 사용된 단어가 서로 다르더라도 의미가 얼마나 유사한지 파악할 수 있다.</li></ul>
+<table class="bt"><thead><tr><th>비교 기준 문장</th><th>비교 대상 문장</th><th>유사도</th></tr></thead><tbody>
+<tr><td>주축 진동 경보가 발생함</td><td>스핀들 떨림 알람이 뜸</td><td>0.74</td></tr>
+<tr><td>주축 진동 경보가 발생함</td><td>오늘 점심 메뉴는 비빔밥</td><td>0.21</td></tr>
+</tbody></table>
+<ul><li>‘주축 진동 경보가 발생함’과 ‘스핀들 떨림 알람이 뜸’은 서로 다른 단어로 구성되어 있지만, 의미적으로 관련성이 높아 상대적으로 높은 유사도를 보인다.</li></ul></dd>
+<dt>Embedding의 학습 원리</dt>
+<dd><p class="lbl"><button type="button" class="anno" data-n="dist">분포 가설(Distributional Hypothesis)</button></p>
+<ul>
+<li>유사한 문맥에서 사용되는 단어는 의미적으로도 유사할 가능성이 높다는 가설이다.</li>
+<li>대량의 텍스트 데이터를 활용하여 단어가 사용되는 문맥과 관계를 학습한다.</li>
+<li>유사한 문맥에서 사용되는 단어의 의미적 관계가 벡터에 반영된다.</li>
+</ul>
+<figure class="c3c"><iframe class="nframe" src="postech/c02/s4/emb4-ctx.html" title="유사한 문맥에서 사용되는 단어: 절삭 중 빈칸이 심해 이송을 낮춤 같은 문장의 빈칸에는 진동, 떨림, 채터가 들어가고 비빔밥은 어울리지 않는다. 모델은 쓰이는 자리가 비슷한 단어를 가까운 벡터로 배치한다." loading="lazy" scrolling="no"></iframe></figure>
+<ul><li>예를 들어 ‘진동’, ‘떨림’, ‘채터’는 설비 이상이나 가공 문제와 관련된 문맥에서 공통적으로 사용될 수 있다.</li>
+<li>모델은 이러한 문맥적 특성을 학습하여 단어 간의 의미적 관계를 벡터에 반영할 수 있다.</li>
+<li><button type="button" class="anno" data-n="sent">문장 Embedding 모델</button>에서는 단어의 관계뿐만 아니라 문장 전체의 의미적 관계도 학습한다.</li></ul></dd>
+<dt>벡터에 반영되는 의미적 관계</dt>
+<dd><ul><li>학습된 단어 벡터에는 단어 간의 유사성뿐만 아니라 의미적 관계가 방향으로 나타나기도 한다.</li>
+<li>대표적인 사례로 <button type="button" class="anno" data-n="w2v">Word2Vec</button>의 벡터 연산이 있다.</li></ul>
+<p class="fm"><b>v</b><sub>King</sub> − <b>v</b><sub>Man</sub> + <b>v</b><sub>Woman</sub> ≈ <b>v</b><sub>Queen</sub></p>
+<ul><li>Man과 Woman 사이의 벡터 차이를 King의 벡터에 적용했을 때 Queen과 가까운 벡터를 얻은 사례이다.</li>
+<li>이는 단어 간의 의미적 관계가 벡터 공간에서 거리뿐만 아니라 방향으로도 표현될 수 있음을 보여준다.</li></ul>
+<p class="src">※ 출처: Mikolov 외(2013)</p></dd>
 </dl>
 </div>
 <aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
@@ -2914,6 +2977,13 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 
 <template id="notes-physical-ai-c02-s4">
 <article data-n="chatter"><h3>채터(chatter)</h3><ul><li>채터는 절삭 가공 중 공구나 주축이 떨리는 현상이다.</li><li>이 떨림이 가공면에 남긴 물결 모양의 자국을 채터 마크(chatter mark)라고 한다.</li><li>따라서 진동, 떨림, 채터, 물결무늬는 모두 같은 현상을 서로 다른 측면에서 부르는 말이다.</li></ul></article>
+<article data-n="dim"><h3>차원(Dimension)</h3><ul><li>벡터를 이루는 수의 개수이다.</li><li>차원이 높을수록 의미의 여러 측면을 세밀하게 나타낼 수 있지만, 저장 공간과 계산량도 늘어난다.</li></ul><table class="mt lt"><thead><tr><th>모델</th><th>기본 출력 차원</th></tr></thead><tbody><tr><td>예시 모델(paraphrase-multilingual-mpnet-base-v2)</td><td>768</td></tr><tr><td>OpenAI text-embedding-3-small</td><td>1,536</td></tr><tr><td>OpenAI text-embedding-3-large</td><td>3,072</td></tr></tbody></table></article>
+<article data-n="tokid"><h3>토큰 ID</h3><ul><li>토크나이저가 어휘 목록의 토큰마다 부여한 고유 번호이다.</li><li>번호는 어휘 목록 안에서 토큰의 위치를 나타낼 뿐이므로, 번호가 가깝다고 의미가 가까운 것은 아니다.</li></ul></article>
+<article data-n="multi"><h3>다국어 문장 Embedding 모델</h3><ul><li>여러 언어의 문장을 하나의 벡터 공간에 배치하도록 학습한 모델이다.</li><li>의미가 같은 문장은 언어가 달라도 가까운 벡터로 변환된다.</li><li>예시 모델은 50개 이상의 언어를 지원한다.</li></ul></article>
+<article data-n="sim"><h3>코사인 유사도(Cosine Similarity)</h3><ul><li>예시의 유사도는 두 벡터가 가리키는 방향이 얼마나 같은지를 나타내는 코사인 유사도이다.</li><li>방향이 같으면 1, 직각이면 0이며, 1에 가까울수록 의미가 비슷하다.</li><li>벡터의 길이는 고려하지 않고 방향만 비교한다.</li></ul></article>
+<article data-n="dist"><h3>분포 가설(Distributional Hypothesis)</h3><ul><li>1950년대 언어학에서 제안된 가설로, 단어의 의미는 그 단어와 함께 쓰이는 단어들로 알 수 있다는 관점이다.</li><li>언어학자 J. R. Firth(1957)의 "You shall know a word by the company it keeps."라는 말로 잘 알려져 있다.</li><li>Word2Vec을 비롯한 Embedding 학습 방법의 이론적 바탕이 되었다.</li></ul></article>
+<article data-n="sent"><h3>단어 Embedding과 문장 Embedding</h3><table class="mt lt"><thead><tr><th>구분</th><th>단어 Embedding</th><th>문장 Embedding</th></tr></thead><tbody><tr><td>변환 단위</td><td>단어</td><td>문장 전체</td></tr><tr><td>결과</td><td>단어마다 하나의 벡터</td><td>문장마다 하나의 벡터</td></tr><tr><td>반영하는 정보</td><td>단어가 쓰이는 문맥</td><td>단어의 순서와 문장 전체의 의미</td></tr><tr><td>예</td><td>Word2Vec</td><td>예시 모델(paraphrase-multilingual-mpnet-base-v2)</td></tr></tbody></table></article>
+<article data-n="w2v"><h3>Word2Vec</h3><ul><li>2013년 Google의 Mikolov 등이 발표한 단어 Embedding 학습 방법이다.</li><li>주변 단어로 가운데 단어를 예측하는 CBOW와, 가운데 단어로 주변 단어를 예측하는 Skip-gram의 두 방식이 있다.</li><li>이렇게 학습한 단어 벡터에서 King − Man + Woman ≈ Queen과 같은 관계가 나타났다.</li><li>출처: Mikolov 외(2013), "Efficient Estimation of Word Representations in Vector Space"</li></ul></article>
 </template>
 <template id="notes-physical-ai-c02-s3">
 <article data-n="ctx"><h3>Context</h3><ul><li>교수님은 Context를 "모델이 그 순간 받는 종이 한 장"에 비유했다.</li><li>모델은 질문 하나에 답할 때마다 교대하는 전화 상담원과 같아서, 다음 상담원에게는 맥락을 처음부터 다시 설명해야 한다.</li></ul></article>
