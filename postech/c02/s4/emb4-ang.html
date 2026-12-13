@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>코사인 유사도: 방향이 얼마나 같은가</title>
+<style>
+html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box}
+.wrap{padding:4px 0;display:flex;flex-direction:column;gap:12px}
+.pn{border:1px solid #2a3847;border-radius:10px;padding:14px 16px 16px}
+.hd{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.no{font:600 11px/1 ui-monospace,Menlo,monospace;color:#97a1a8;letter-spacing:.06em}
+.tt{font-size:14px;font-weight:700}
+.sub{font-size:12px;color:#97a1a8;margin-left:auto}
+.src2{margin:0;font-size:11px;color:#6b7782}
+.fin{font-size:13.5px;font-weight:700;border-top:1px dashed #2a3847;padding-top:12px;margin-top:14px}
+.hl{color:#d0a866;font-weight:700}
+
+
+.g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:620px){.g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cd{border:1px solid #2a3847;border-radius:8px;padding:10px;background:#121c26;text-align:center}
+.cd svg{display:block;margin:4px auto}
+.ct{font-size:12px;color:#97a1a8}.v{font-size:20px;font-weight:700}.d{font-size:11.5px;color:#97a1a8;margin-top:2px}
+.ax{display:flex;justify-content:space-between;font-size:11.5px;color:#97a1a8;margin-top:10px;border-top:1px solid #2a3847;padding-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+<section class="pn">
+<div class="hd"><span class="no">01</span><span class="tt">두 벡터 사이의 각도와 코사인 유사도</span><span class="sub">흰 화살표가 기준 벡터</span></div>
+<div class="g"><div class="cd"><div class="ct">같은 방향</div><svg viewBox="0 0 110 100" width="110" height="100"><line x1="20" y1="90" x2="90" y2="90" stroke="#e8e4da" stroke-width="2.5"/><polygon points="90.0,90.0 82.6,93.1 82.6,86.9" fill="#e8e4da"/><line x1="20" y1="86" x2="90.0" y2="86.0" stroke="#ec8a78" stroke-width="2.5"/><polygon points="90.0,86.0 82.6,89.1 82.6,82.9" fill="#ec8a78"/></svg><div class="v">1.00</div><div class="d">완전히 같은 뜻</div></div><div class="cd"><div class="ct">42도</div><svg viewBox="0 0 110 100" width="110" height="100"><line x1="20" y1="90" x2="90" y2="90" stroke="#e8e4da" stroke-width="2.5"/><polygon points="90.0,90.0 82.6,93.1 82.6,86.9" fill="#e8e4da"/><line x1="20" y1="90" x2="72.0" y2="43.2" stroke="#ec8a78" stroke-width="2.5"/><polygon points="72.0,43.2 68.6,50.4 64.5,45.8" fill="#ec8a78"/><path d="M48,90 A28,28 0 0 0 40.8,71.3" fill="none" stroke="#56636e"/></svg><div class="v">0.74</div><div class="d">진동 경보 / 떨림 알람</div></div><div class="cd"><div class="ct">78도</div><svg viewBox="0 0 110 100" width="110" height="100"><line x1="20" y1="90" x2="90" y2="90" stroke="#e8e4da" stroke-width="2.5"/><polygon points="90.0,90.0 82.6,93.1 82.6,86.9" fill="#e8e4da"/><line x1="20" y1="90" x2="34.6" y2="21.5" stroke="#97a1a8" stroke-width="2.5"/><polygon points="34.6,21.5 36.1,29.4 30.0,28.1" fill="#97a1a8"/><path d="M48,90 A28,28 0 0 0 25.8,62.6" fill="none" stroke="#56636e"/></svg><div class="v">0.21</div><div class="d">진동 경보 / 점심 비빔밥</div></div><div class="cd"><div class="ct">직각</div><svg viewBox="0 0 110 100" width="110" height="100"><line x1="20" y1="90" x2="90" y2="90" stroke="#e8e4da" stroke-width="2.5"/><polygon points="90.0,90.0 82.6,93.1 82.6,86.9" fill="#e8e4da"/><line x1="20" y1="90" x2="20.0" y2="20.0" stroke="#97a1a8" stroke-width="2.5"/><polygon points="20.0,20.0 23.1,27.4 16.9,27.4" fill="#97a1a8"/><path d="M32,90 L32,78 L20,78" fill="none" stroke="#56636e"/></svg><div class="v">0.00</div><div class="d">관련 없는 뜻</div></div></div>
+<div class="ax"><span>← 방향이 같을수록 1</span><span>직각에 가까울수록 0 →</span></div>
+</section>
+<p class="src2">가운데 두 칸의 각도는 실측 유사도 0.74, 0.21을 각도로 옮긴 값. 다국어 Embedding 모델 실측.</p>
+</div>
+<script>
+const post=()=>parent.postMessage({nframe:Math.ceil(document.getElementById("wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.getElementById("wrap"));post();
+</script>
+</body>
+</html>
