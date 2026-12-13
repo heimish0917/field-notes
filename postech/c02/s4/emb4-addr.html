@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>토큰 번호와 의미의 좌표</title>
+<style>
+html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box}
+.wrap{padding:4px 0;display:flex;flex-direction:column;gap:12px}
+.pn{border:1px solid #2a3847;border-radius:10px;padding:14px 16px 16px}
+.hd{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.no{font:600 11px/1 ui-monospace,Menlo,monospace;color:#97a1a8;letter-spacing:.06em}
+.tt{font-size:14px;font-weight:700}
+.sub{font-size:12px;color:#97a1a8;margin-left:auto}
+.src2{margin:0;font-size:11px;color:#6b7782}
+.fin{font-size:13.5px;font-weight:700;border-top:1px dashed #2a3847;padding-top:12px;margin-top:14px}
+.hl{color:#d0a866;font-weight:700}
+
+
+.two{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:14px;align-items:stretch}
+@media (max-width:640px){.two{grid-template-columns:1fr}}
+.box{border:1px solid #2a3847;border-radius:8px;padding:12px 14px;background:#121c26;display:flex;flex-direction:column}
+.box.id table{flex:1}.box.id th{height:30px}.box.id td{padding:0 8px 0 0;font-size:15px}.box.id td+td{font-size:14px}.box.id .nt{margin-top:12px}
+.bt{font-size:12.5px;font-weight:700;margin-bottom:8px}.bt span{font-weight:400;color:#97a1a8;margin-left:6px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th{text-align:left;font-size:11.5px;color:#97a1a8;font-weight:400;border-bottom:1px solid #2a3847;padding:5px 8px 5px 0}
+td{border-bottom:1px solid #1d2a36;padding:7px 8px 7px 0}
+td+td{font:12.5px ui-monospace,Menlo,monospace;color:#c9c6bd}
+.nt{font-size:12px;color:#97a1a8;margin-top:10px;line-height:1.55}
+.nt b{color:#ec8a78}.ok b{color:#9fb8a3}
+.lg{display:flex;gap:12px;font-size:11.5px;color:#97a1a8;margin-top:4px;flex-wrap:wrap}
+.lg i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+<section class="pn">
+<div class="hd"><span class="no">01</span><span class="tt">같은 단어를 나타내는 두 가지 숫자</span></div>
+<div class="two">
+<div class="box id"><div class="bt">토큰 ID<span>토큰을 구분하는 식별 번호</span></div>
+<table><tr><th>단어</th><th>토큰 ID</th></tr>
+<tr><td>진동</td><td>13774, 11803</td></tr><tr><td>떨림</td><td>33854, 101, 38931</td></tr><tr><td>채터</td><td>64527, 11834</td></tr></table>
+<div class="nt"><b>✕</b> ID를 비교해도 진동과 떨림의 의미적 관계를 알 수 없음</div></div>
+<div class="box"><div class="bt">Embedding 벡터<span>2차원으로 단순화한 예시</span></div>
+<svg viewBox="0 0 360 250" width="100%" style="display:block;max-width:400px"><line x1="22.0" y1="228.0" x2="22.0" y2="22.0" stroke="#1d2a36"/><line x1="22.0" y1="228.0" x2="338.0" y2="228.0" stroke="#1d2a36"/><line x1="85.2" y1="228.0" x2="85.2" y2="22.0" stroke="#1d2a36"/><line x1="22.0" y1="186.8" x2="338.0" y2="186.8" stroke="#1d2a36"/><line x1="148.4" y1="228.0" x2="148.4" y2="22.0" stroke="#1d2a36"/><line x1="22.0" y1="145.6" x2="338.0" y2="145.6" stroke="#1d2a36"/><line x1="211.6" y1="228.0" x2="211.6" y2="22.0" stroke="#1d2a36"/><line x1="22.0" y1="104.4" x2="338.0" y2="104.4" stroke="#1d2a36"/><line x1="274.8" y1="228.0" x2="274.8" y2="22.0" stroke="#1d2a36"/><line x1="22.0" y1="63.19999999999999" x2="338.0" y2="63.19999999999999" stroke="#1d2a36"/><line x1="338.0" y1="228.0" x2="338.0" y2="22.0" stroke="#1d2a36"/><line x1="22.0" y1="22.0" x2="338.0" y2="22.0" stroke="#1d2a36"/><line x1="85.2" y1="73.5" x2="281.12" y2="190.92000000000002" stroke="#56636e" stroke-dasharray="4 4"/><text x="193.16" y="128.21" fill="#c9c6bd" font-size="12" font-weight="700">8.4칸</text><line x1="85.2" y1="73.5" x2="104.16" y2="83.80000000000001" stroke="#ec8a78" stroke-width="2"/><circle cx="85.2" cy="73.5" r="4.5" fill="#ec8a78"/><text x="77.2" y="77.5" fill="#e8e4da" font-size="12" text-anchor="end">진동</text><circle cx="104.2" cy="83.8" r="4.5" fill="#ec8a78"/><text x="112.2" y="87.8" fill="#e8e4da" font-size="12" text-anchor="start">떨림</text><circle cx="69.4" cy="90.0" r="4.5" fill="#ec8a78"/><text x="61.4" y="94.0" fill="#e8e4da" font-size="12" text-anchor="end">채터</text><circle cx="113.6" cy="55.0" r="4.5" fill="#ec8a78"/><text x="121.6" y="59.0" fill="#e8e4da" font-size="12" text-anchor="start">덜덜거림</text><circle cx="221.1" cy="81.7" r="4.5" fill="#7fa7d6"/><text x="229.1" y="85.7" fill="#e8e4da" font-size="12" text-anchor="start">외경</text><circle cx="255.8" cy="85.9" r="4.5" fill="#7fa7d6"/><text x="263.8" y="89.9" fill="#e8e4da" font-size="12" text-anchor="start">지름</text><circle cx="236.9" cy="102.3" r="4.5" fill="#7fa7d6"/><text x="244.9" y="106.3" fill="#e8e4da" font-size="12" text-anchor="start">치수</text><circle cx="192.6" cy="176.5" r="4.5" fill="#97a1a8"/><text x="200.6" y="180.5" fill="#e8e4da" font-size="12" text-anchor="start">점심</text><circle cx="227.4" cy="164.1" r="4.5" fill="#97a1a8"/><text x="235.4" y="168.1" fill="#e8e4da" font-size="12" text-anchor="start">식당</text><circle cx="281.1" cy="190.9" r="4.5" fill="#97a1a8"/><text x="289.1" y="194.9" fill="#e8e4da" font-size="12" text-anchor="start">비빔밥</text><text x="110.16" y="101.80000000000001" fill="#ec8a78" font-size="12" font-weight="700">0.8칸</text></svg>
+<div class="lg"><span><i style="background:#ec8a78"></i>진동 (2.0, 7.5) · 떨림 (2.6, 7.0)</span><span><i style="background:#97a1a8"></i>비빔밥 (8.2, 1.8)</span></div>
+<div class="nt ok"><b>✓</b> 벡터 사이의 거리로 의미가 얼마나 가까운지 비교할 수 있음</div></div>
+</div>
+</section>
+<p class="src2">토큰 ID는 GPT-4o 계열 토크나이저(o200k_base) 실측. 오른쪽은 768차원 벡터를 설명하기 위해 2차원으로 그린 예시.</p>
+</div>
+<script>
+const post=()=>parent.postMessage({nframe:Math.ceil(document.getElementById("wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.getElementById("wrap"));post();
+</script>
+</body>
+</html>
