@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>같은 일을 사람마다 다르게 적음</title>
+<style>
+html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box}
+.wrap{padding:4px 0;display:flex;flex-direction:column;gap:12px}
+.pn{border:1px solid #2a3847;border-radius:10px;padding:14px 16px 16px}
+.hd{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.no{font:600 11px/1 ui-monospace,Menlo,monospace;color:#97a1a8;letter-spacing:.06em}
+.tt{font-size:14px;font-weight:700}
+.sub{font-size:12px;color:#97a1a8;margin-left:auto}
+.src2{margin:0;font-size:11px;color:#6b7782}
+.fin{font-size:13.5px;font-weight:700;border-top:1px dashed #2a3847;padding-top:12px;margin-top:14px}
+.hl{color:#d0a866;font-weight:700}
+
+.lay{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:14px;align-items:start}
+@media (max-width:640px){.lay{grid-template-columns:1fr}}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th{text-align:left;font-size:11.5px;color:#97a1a8;font-weight:400;border-bottom:1px solid #2a3847;padding:5px 10px 5px 0}
+td{border-bottom:1px solid #1d2a36;padding:7px 10px 7px 0}
+td:first-child{color:#97a1a8;white-space:nowrap;font-size:12.5px}
+td:last-child{white-space:nowrap;font-size:12.5px;color:#ec8a78}
+tr.ok td:last-child{color:#9fb8a3}
+.cnt{border:1px solid #2a3847;border-radius:8px;padding:12px;background:#121c26;text-align:center}
+.cnt .l{font-size:11.5px;color:#97a1a8}
+.cnt .n{font-size:22px;font-weight:700;margin:4px 0}.cnt .n b{color:#9fb8a3}
+
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+<section class="pn">
+<div class="hd"><span class="no">01</span><span class="tt">3호기의 떨림을 기록한 보고서들</span></div>
+<div class="lay">
+<table><tr><th>적은 사람</th><th>보고서에 적힌 말</th><th>'진동' 검색</th></tr><tr class="ok"><td>품질 담당</td><td>주축 <span class="hl">진동</span> 경보가 발생함</td><td>찾음</td></tr><tr class=""><td>야간조 작업자</td><td>스핀들 떨림 알람이 뜸</td><td>못 찾음</td></tr><tr class=""><td>주간조 작업자</td><td>절삭 중 떨림이 심함</td><td>못 찾음</td></tr><tr class=""><td>가공 12년 차</td><td>채터가 심해 가공을 멈춤</td><td>못 찾음</td></tr><tr class=""><td>입사 1년 차</td><td>기계가 덜덜거림</td><td>못 찾음</td></tr><tr class=""><td>검사 담당</td><td>가공면에 물결무늬가 생김</td><td>못 찾음</td></tr><tr class=""><td>제조사 기사</td><td>chatter mark on the surface</td><td>못 찾음</td></tr></table>
+<div class="cnt"><div class="l">'진동'이 든 줄</div><div class="n">7줄 중 <b>1줄</b></div><div class="l">나머지 6줄은 검색되지 않음</div></div>
+</div>
+</section>
+<p class="src2">가상 사례.</p>
+</div>
+<script>
+const post=()=>parent.postMessage({nframe:Math.ceil(document.getElementById("wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.getElementById("wrap"));post();
+</script>
+</body>
+</html>
