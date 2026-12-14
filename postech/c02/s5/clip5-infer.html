@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>학습(Training)과 추론(Inference)</title>
+<style>
+html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box}
+.wrap{padding:4px 0;display:flex;flex-direction:column;gap:12px}
+.pn{border:1px solid #2a3847;border-radius:10px;padding:14px 16px 16px}
+.hd{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.no{font:600 11px/1 ui-monospace,Menlo,monospace;color:#97a1a8;letter-spacing:.06em}
+.tt{font-size:14px;font-weight:700}
+.sub{font-size:12px;color:#97a1a8;margin-left:auto}
+.src2{margin:0;font-size:11px;color:#6b7782}
+.fin{font-size:13.5px;font-weight:700;border-top:1px dashed #2a3847;padding-top:12px;margin-top:14px}
+.hl{color:#d0a866;font-weight:700}
+
+
+
+
+.pp{border:1px solid #2a3847;border-radius:8px;background:#121c26;padding:12px 14px 12px;display:flex;flex-direction:column;gap:10px}
+.pp+.pp{margin-top:12px}
+.ph{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700}
+.ph .sb{font-size:11.5px;font-weight:400;color:#97a1a8}
+.g{display:grid;gap:5px;align-items:center}
+.in{display:flex;flex-direction:column;gap:3px}
+.in span{font-size:11px;color:#c9c4b9;border:1px solid #2a3847;border-radius:4px;padding:2px 6px;background:#0e1822;white-space:nowrap}
+.im{display:flex;gap:3px}.im i{flex:1;height:24px;border-radius:3px;background:#2a3a2f;border:1px solid #3e5a46;font:normal 10px ui-monospace,Menlo,monospace;color:#b5dcc0;display:flex;align-items:center;justify-content:center}
+.metal{height:52px;border-radius:4px;background:linear-gradient(170deg,transparent 40%,#2b333a 41%,transparent 43%),linear-gradient(155deg,transparent 62%,#2b333a 63%,transparent 65%),linear-gradient(180deg,#8d969c,#c9cfd3 45%,#7d878e)}
+.ar{color:#6b7782;text-align:center;font-size:12px}
+.ew{display:flex;flex-direction:column;align-items:center;gap:4px;align-self:stretch}
+.en{flex:1;width:100%;min-height:36px;display:flex;align-items:center;justify-content:center;border-radius:5px;font-size:11px;font-weight:700;text-align:center;line-height:1.25}
+.en.t{background:#3a2f52;color:#cfc4ee}.en.i{background:#24412f;color:#b5dcc0}
+.st{font-size:10px;font-weight:600;padding:0 7px;border-radius:9px;border:1px solid;white-space:nowrap}
+.st.ad{color:#d0a866;border-color:#7a6338}.st.fz{color:#97a1a8;border-color:#3a4a5a}
+.k{display:flex;align-items:center;justify-content:center;height:24px;border-radius:4px;font:700 11px ui-monospace,Menlo,monospace}
+.k.t{background:#3a2f52;color:#cfc4ee}.k.i{background:#24412f;color:#b5dcc0}
+.c{display:flex;align-items:center;justify-content:center;height:24px;border:1px solid #2a3847;border-radius:4px;font:10.5px ui-monospace,Menlo,monospace;color:#6b7782;background:#0e1822}
+.c.p{background:#1e3550;border-color:#4a7bb0;color:#cfe0f5;font-weight:700}
+.nt{font-size:11.5px;color:#97a1a8;line-height:1.6;border-top:1px dashed #2a3847;padding-top:8px}
+.nt b{color:#e8e4da;font-weight:600}
+.vec{font:11px ui-monospace,Menlo,monospace;border-radius:4px;padding:3px 7px;white-space:nowrap}
+.vec.t{background:#2b2440;color:#cfc4ee;border:1px solid #4a3d6b}.vec.i{background:#1d3325;color:#b5dcc0;border:1px solid #3e5a46}
+.calc{display:flex;flex-direction:column;gap:5px;border-left:1px dashed #2a3847;padding-left:12px;align-self:stretch;justify-content:center}
+.cl{display:grid;grid-template-columns:auto 1fr 40px;gap:8px;align-items:center;font:11px ui-monospace,Menlo,monospace;color:#c9c4b9;border:1px solid #2a3847;border-radius:5px;padding:4px 8px;background:#0e1822;transition:border-color .4s,background .4s}
+.cl .bar{height:6px;border-radius:3px;background:#1a2632;overflow:hidden}.cl .bar i{display:block;height:100%;background:#4a7bb0}
+.cl b{text-align:right;color:#e8e4da}
+.cl.win{border-color:#6f9c7a;background:#1a2e22}.cl.win .bar i{background:#6f9c7a}
+.pred{font-size:12px;color:#d6ecd9;border:1px solid #6f9c7a;background:#1a2e22;border-radius:5px;padding:5px 9px;text-align:center}
+[data-s]{transition:opacity .45s}
+.dim{opacity:.16}
+.now{animation:pulse 1.6s ease-in-out}
+@keyframes pulse{0%{filter:brightness(1.6)}100%{filter:none}}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.steps button{all:unset;cursor:pointer;font-size:11.5px;color:#6b7782;border-top:2px solid #2a3847;padding-top:6px;line-height:1.45}
+.steps button.on{color:#e8e4da;border-color:#d0a866}
+.steps button.done{color:#97a1a8;border-color:#5a4c30}
+.lg{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:11.5px;color:#97a1a8}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+@media(max-width:760px){.inf{grid-template-columns:1fr!important}.calc{border-left:0;padding-left:0}}
+
+
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.pp+.pp{margin-top:0}
+.c.pr{background:#1a2e22;border-color:#6f9c7a;color:#d6ecd9;font-weight:700}
+.photo{height:56px;border-radius:4px;border:1px solid #3e5a46;background:#1d3325;display:flex;align-items:center;justify-content:center;font-size:10.5px;color:#b5dcc0}
+
+</style></head><body><div class="wrap" id="wrap"><section class="pn">
+<div class="hd"><span class="no">01</span><span class="tt">학습(Training)과 추론(Inference)</span></div>
+<div class="two"><div class="pp"><div class="ph">학습(Training)</div><div class="g" style="grid-template-columns:128px 12px 66px 12px 28px repeat(3,minmax(0,1fr))"><div class="in"><span>이미지 1의 설명 글</span><span>이미지 2의 설명 글</span><span>이미지 3의 설명 글</span></div><div class="ar">→</div><div class="ew"><div class="en t">Text<br>Encoder</div><span class="st ad">파라미터 조정</span></div><div class="ar">→</div><div></div><div class="k t">T₁</div><div class="k t">T₂</div><div class="k t">T₃</div></div><div class="g" style="grid-template-columns:128px 12px 66px 12px 28px repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,24px)"><div style="grid-row:1/span 3"><div class="im"><i>이미지1</i><i>이미지2</i><i>이미지3</i></div></div><div class="ar" style="grid-row:1/span 3">→</div><div class="ew" style="grid-row:1/span 3"><div class="en i">Image<br>Encoder</div><span class="st ad">파라미터 조정</span></div><div class="ar" style="grid-row:1/span 3">→</div><div class="k i" style="grid-column:5">I₁</div><div class="c p">I₁·T₁</div><div class="c">I₁·T₂</div><div class="c">I₁·T₃</div><div class="k i" style="grid-column:5">I₂</div><div class="c">I₂·T₁</div><div class="c p">I₂·T₂</div><div class="c">I₂·T₃</div><div class="k i" style="grid-column:5">I₃</div><div class="c">I₃·T₁</div><div class="c">I₃·T₂</div><div class="c p">I₃·T₃</div></div><div class="nt"><b>입력:</b> 대응 관계가 주어진 이미지–텍스트 쌍<br><b>처리:</b> 배치 안 모든 조합의 유사도와 손실 계산<br><b>결과:</b> 손실을 줄이는 방향으로 파라미터 조정</div></div><div class="pp"><div class="ph">추론(Inference)</div><div class="g" style="grid-template-columns:128px 12px 66px 12px 28px repeat(3,minmax(0,1fr))"><div class="in"><span>후보 텍스트 1</span><span>후보 텍스트 2</span><span>후보 텍스트 3</span></div><div class="ar">→</div><div class="ew"><div class="en t">Text<br>Encoder</div><span class="st fz">파라미터 고정</span></div><div class="ar">→</div><div></div><div class="k t">T₁</div><div class="k t">T₂</div><div class="k t">T₃</div></div><div class="g" style="grid-template-columns:128px 12px 66px 12px 28px repeat(3,minmax(0,1fr));grid-template-rows:82px"><div><div class="photo">새로운 이미지</div></div><div class="ar">→</div><div class="ew"><div class="en i">Image<br>Encoder</div><span class="st fz">파라미터 고정</span></div><div class="ar">→</div><div class="k i">I</div><div class="c">I·T₁</div><div class="c pr">I·T₂</div><div class="c">I·T₃</div></div><div class="nt"><b>입력:</b> 새로운 이미지와 후보 텍스트<br><b>처리:</b> 이미지 벡터와 각 후보 벡터의 유사도 계산<br><b>결과:</b> 유사도가 가장 높은 후보를 예측으로 선택</div></div></div>
+<div class="lg"><span><i style="background:#1e3550;border:1px solid #4a7bb0"></i>양성 쌍(Positive Pair)</span><span><i style="background:#0e1822;border:1px solid #2a3847"></i>음성 쌍(Negative Pair) / 선택되지 않은 후보</span><span><i style="background:#1a2e22;border:1px solid #6f9c7a"></i>예측(Prediction)</span></div>
+</section>
+<p class="src2">슬라이드 12에 인용된 CLIP 원논문 그림(Radford et al., 2021)의 구조를 다시 그림. 추론에서 선택된 위치는 설명용 예시.</p>
+</div><script>
+const post=()=>parent.postMessage({nframe:Math.ceil(document.getElementById("wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.getElementById("wrap"));post();
+</script></body></html>
