@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VLM과 VLA의 출력</title>
+<style>
+html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box}
+.wrap{padding:4px 0;display:flex;flex-direction:column;gap:12px}
+.pn{border:1px solid #2a3847;border-radius:10px;padding:14px 16px 16px}
+.hd{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.no{font:600 11px/1 ui-monospace,Menlo,monospace;color:#97a1a8;letter-spacing:.06em}
+.tt{font-size:14px;font-weight:700}
+.sub{font-size:12px;color:#97a1a8;margin-left:auto}
+.src2{margin:0;font-size:11px;color:#6b7782}
+.fin{font-size:13.5px;font-weight:700;border-top:1px dashed #2a3847;padding-top:12px;margin-top:14px}
+.hl{color:#d0a866;font-weight:700}
+
+
+
+
+.lay{display:grid;grid-template-columns:230px 22px minmax(0,1fr);gap:12px;align-items:center}
+@media(max-width:720px){.lay{grid-template-columns:1fr}}
+.pc{border:1px solid #2a3847;border-radius:8px;background:#121c26;padding:10px;display:flex;flex-direction:column;gap:8px}
+.pc h4{margin:0;font-size:11px;color:#97a1a8;font-weight:600}
+.sc{width:100%;height:auto;display:block;border-radius:5px}
+.ins{font-size:12.5px;border:1px dashed #3a4a5a;border-radius:5px;padding:6px 9px;color:#e8e4da}
+.ar{color:#6b7782;text-align:center}
+.rows{display:flex;flex-direction:column;gap:12px}
+.row{display:grid;grid-template-columns:110px 22px minmax(0,1fr);gap:10px;align-items:center;border:1px solid #2a3847;border-radius:8px;padding:10px 12px;background:#121c26;transition:opacity .4s,border-color .4s}
+.row.dim{opacity:.3}.row.on{border-color:#d0a866}
+.md{border-radius:6px;font-weight:700;font-size:12.5px;text-align:center;padding:12px 6px}
+.md.vlm{background:#1d3b5c;color:#cfe0f5}.md.vla{background:#4a3524;color:#f3d6bb}
+.out .lb{font-size:10.5px;color:#97a1a8;margin-bottom:5px}
+.sent{font-size:13px;color:#e8e4da;border-left:3px solid #7fa7d6;padding-left:10px;line-height:1.6}
+.act{display:flex;gap:6px;flex-wrap:wrap}
+.act span{font:12px ui-monospace,Menlo,monospace;border:1px solid #7a6338;background:#2a2214;color:#f0d8a8;border-radius:5px;padding:5px 9px;text-align:center;line-height:1.35}
+.act span small{display:block;font:10.5px system-ui;color:#c9b58a}
+.tabs{display:flex;gap:6px;margin-bottom:10px}
+.tabs button{all:unset;cursor:pointer;font-size:12px;padding:3px 11px;border-radius:12px;border:1px solid #2a3847;color:#97a1a8}
+.tabs button.on{border-color:#d0a866;color:#e8e4da;background:#2a2214}
+
+</style></head><body><div class="wrap" id="wrap"><section class="pn">
+<div class="hd"><span class="no">01</span><span class="tt">같은 입력에 대한 VLM과 VLA의 출력</span></div>
+<div class="tabs" id="tabs"><button type="button" data-t="0" class="on">VLM</button><button type="button" data-t="1">VLA</button></div>
+<div class="lay">
+<div class="pc"><h4>입력 1: 카메라 이미지</h4><svg viewBox="0 0 220 130" class="sc"><rect width="220" height="130" fill="#2b3a33"/><rect x="0" y="92" width="220" height="38" fill="#6e5a43"/>
+<ellipse cx="150" cy="98" rx="38" ry="12" fill="#cfd6da"/><path d="M112 96 q38 30 76 0" fill="#aab3b8"/><ellipse cx="150" cy="96" rx="34" ry="8" fill="#8d969c"/>
+<g transform="rotate(-18 60 92)"><ellipse cx="60" cy="96" rx="26" ry="10" fill="#6b3d8a"/><path d="M84 92 l10 -4 l-2 6 z" fill="#4f7a3a"/></g>
+<rect x="38" y="20" width="20" height="40" rx="4" fill="#bfc6ca"/><rect x="34" y="56" width="8" height="16" fill="#9aa3a9"/><rect x="54" y="56" width="8" height="16" fill="#9aa3a9"/></svg><h4>입력 2: 언어 지시</h4><div class="ins">가지를 그릇에 넣어라</div></div>
+<div class="ar">→</div>
+<div class="rows">
+<div class="row" id="r0"><div class="md vlm">VLM</div><div class="ar">→</div><div class="out"><div class="lb">출력: 텍스트 응답</div><div class="sent">그릇 옆의 가지를 집어 그릇 안에 넣으면 됩니다.</div></div></div>
+<div class="row" id="r1"><div class="md vla">VLA</div><div class="ar">→</div><div class="out"><div class="lb">출력: 로봇 행동</div><div class="act"><span>Δx<small>손의 이동</small></span><span>Δθ<small>손의 회전</small></span><span>ΔGrip<small>그리퍼 열고 닫기</small></span></div></div></div>
+</div></div>
+</section>
+<p class="src2">슬라이드 4에 인용된 OpenVLA 원논문 그림(Kim et al., 2024)의 입력 예시(Put eggplant in bowl)와 출력 기호(Δx, Δθ, ΔGrip)를 바탕으로 구성. VLM의 응답 문장은 출력 형태를 보여 주기 위한 가상 예시이며, 이미지는 설명을 위한 그림.</p>
+</div><script>
+const T=[...document.querySelectorAll("#tabs button")];let cur=0,timer=0,hold=0;
+function set(n){cur=n;T.forEach((b,i)=>b.classList.toggle("on",i===n));[0,1].forEach(i=>{const r=document.getElementById("r"+i);r.classList.toggle("dim",i!==n);r.classList.toggle("on",i===n)})}
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function loop(){clearTimeout(timer);timer=setTimeout(()=>{set(1-cur);loop()},3200)}
+T.forEach(b=>b.onclick=()=>{clearTimeout(timer);clearTimeout(hold);set(+b.dataset.t);if(!still)hold=setTimeout(loop,8000)});
+set(0);if(!still)loop();
+
+const post=()=>parent.postMessage({nframe:Math.ceil(document.getElementById("wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.getElementById("wrap"));post();
+</script></body></html>
