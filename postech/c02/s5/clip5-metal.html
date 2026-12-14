@@ -54,7 +54,7 @@ html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font
 .now{animation:pulse 1.6s ease-in-out}
 @keyframes pulse{0%{filter:brightness(1.6)}100%{filter:none}}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.steps button{all:unset;cursor:pointer;font-size:11.5px;color:#6b7782;border-top:2px solid #2a3847;padding-top:6px;line-height:1.45}
+.steps button{all:unset;cursor:pointer;white-space:nowrap;font-size:11.5px;color:#6b7782;border-top:2px solid #2a3847;padding-top:6px;line-height:1.45}
 .steps button.on{color:#e8e4da;border-color:#d0a866}
 .steps button.done{color:#97a1a8;border-color:#5a4c30}
 .lg{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:11.5px;color:#97a1a8}
@@ -66,7 +66,7 @@ html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font
 <div class="hd"><span class="no">04</span><span class="tt">금속 표면 이미지의 제로샷 분류</span></div>
 <div class="pp">
 <div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center" class="inf"><div style="display:flex;flex-direction:column;gap:10px"><div class="g" style="grid-template-columns:190px 14px 80px 14px 128px"><div class="in" data-s="1"><span>정상인 금속 표면 사진</span><span>흠집이 있는 금속 표면 사진</span><span>오염된 금속 표면 사진</span></div><div class="ar" data-s="1">→</div><div class="ew" data-s="1"><div class="en t">Text<br>Encoder</div><span class="st fz">파라미터 고정</span></div><div class="ar" data-s="1">→</div><div class="in" data-s="1"><span class="vec t">T₁ = [0.20, 0.98]</span><span class="vec t">T₂ = [0.70, 0.71]</span><span class="vec t">T₃ = [0.10, 0.99]</span></div></div><div class="g" style="grid-template-columns:190px 14px 80px 14px 128px"><div data-s="2"><div class="metal"></div></div><div class="ar" data-s="2">→</div><div class="ew" data-s="2"><div class="en i">Image<br>Encoder</div><span class="st fz">파라미터 고정</span></div><div class="ar" data-s="2">→</div><div data-s="2"><span class="vec i">I = [1.00, 0.00]</span></div></div></div><div class="calc"><div class="cl" data-s="3"><span>I·T₁ = 1.00×0.20 + 0.00×0.98</span><span class="bar"><i style="width:20%"></i></span><b>0.20</b></div><div class="cl w" data-s="3"><span>I·T₂ = 1.00×0.70 + 0.00×0.71</span><span class="bar"><i style="width:70%"></i></span><b>0.70</b></div><div class="cl" data-s="3"><span>I·T₃ = 1.00×0.10 + 0.00×0.99</span><span class="bar"><i style="width:10%"></i></span><b>0.10</b></div><div class="pred" data-s="4">예측(Prediction): 유사도가 가장 높은 <b>흠집이 있는 금속 표면 사진</b></div></div></div>
-<div class="steps" id="steps"><button type="button" data-k="1">① 후보 텍스트를 Text Encoder로 벡터 변환</button><button type="button" data-k="2">② 새 이미지를 Image Encoder로 벡터 변환</button><button type="button" data-k="3">③ 이미지 벡터와 후보 벡터마다 유사도 계산</button><button type="button" data-k="4">④ 유사도가 가장 높은 후보를 예측으로 선택</button></div></div>
+<div class="steps" id="steps"><button type="button" data-k="1">① 후보 텍스트 → 텍스트 벡터</button><button type="button" data-k="2">② 이미지 → 이미지 벡터</button><button type="button" data-k="3">③ 후보마다 유사도 계산</button><button type="button" data-k="4">④ 가장 높은 후보를 예측으로 선택</button></div></div>
 </section>
 <p class="src2">슬라이드 15의 예시를 다시 그림. 벡터와 유사도는 강의의 설명용 가상 점수(0.2 / 0.7 / 0.1)에 맞춘 2차원 예시이며, 벡터의 길이가 1이므로 내적이 곧 코사인 유사도이다. 단계를 누르면 그 단계에서 멈춤.</p>
 </div><script>
