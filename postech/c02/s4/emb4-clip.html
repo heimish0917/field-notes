@@ -47,26 +47,29 @@ html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font
 <div class="ar">→</div>
 <div class="clip"><span class="t">CLIP</span><div class="md i">이미지를 벡터로<br>바꾸는 모델</div><span class="jt">두 모델을 함께 학습</span><div class="md w">텍스트를 벡터로<br>바꾸는 모델</div></div>
 <div class="ar">→</div>
-<div class="sp"><span class="cap">하나의 벡터 공간</span><svg viewBox="20 10 315 240">
+<div class="sp"><span class="cap">하나의 벡터 공간</span><svg id="sv" viewBox="20 10 315 240">
 <defs>
 <pattern id="pw" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(25)"><rect width="10" height="10" fill="#4a5866"/><rect width="4" height="10" fill="#b9c1c7"/></pattern>
 <linearGradient id="pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d969c"/><stop offset=".45" stop-color="#c9cfd3"/><stop offset="1" stop-color="#7d878e"/></linearGradient>
 </defs>
 <rect x="232" y="18" width="78" height="44" rx="4" fill="url(#pf)" stroke="#2a3847"/>
-<text x="271" y="80" text-anchor="middle" font-size="15" fill="#97a1a8">매끈한 면: 멂</text>
+<text x="271" y="80" text-anchor="middle" data-px="12" fill="#97a1a8">매끈한 면: 멂</text>
 <rect x="236" y="180" width="78" height="44" rx="4" fill="url(#pf)" stroke="#2a3847"/>
 <line x1="246" y1="190" x2="296" y2="206" stroke="#2b333a" stroke-width="1.4"/><line x1="270" y1="186" x2="306" y2="214" stroke="#2b333a" stroke-width="1.2"/>
-<text x="275" y="242" text-anchor="middle" font-size="15" fill="#97a1a8">긁힌 면: 멂</text>
+<text x="275" y="242" text-anchor="middle" data-px="12" fill="#97a1a8">긁힌 면: 멂</text>
 <rect x="128" y="104" width="78" height="44" rx="4" fill="url(#pw)" stroke="#2a3847"/>
-<text x="212" y="131" font-size="15" font-weight="700" fill="#ec8a78">가까움: 찾아냄</text>
+<text x="212" y="131" data-px="13" font-weight="700" fill="#ec8a78">가까움: 찾아냄</text>
 <line x1="112" y1="168" x2="126" y2="146" stroke="#ec8a78" stroke-width="1.4" stroke-dasharray="4 3"/>
 <circle cx="108" cy="172" r="6" fill="#ec8a78"/>
-<text x="112" y="197" text-anchor="middle" font-size="15" font-weight="700" fill="#ec8a78">검색어: 표면 물결무늬</text>
+<text x="112" y="197" text-anchor="middle" data-px="13" font-weight="700" fill="#ec8a78">검색어: 표면 물결무늬</text>
 </svg></div>
 </div>
 </section>
 <p class="src2">이미지는 설명을 위한 그림. 벡터 공간 속 위치는 개념을 보이기 위한 예시.</p>
 </div>
+<script>
+(()=>{const sv=document.getElementById("sv");const f=()=>{const k=sv.getBoundingClientRect().width/315;if(!k)return;sv.querySelectorAll("text[data-px]").forEach(t=>t.setAttribute("font-size",(+t.dataset.px/k).toFixed(2)))};new ResizeObserver(f).observe(sv);f()})();
+</script>
 <script>
 const post=()=>parent.postMessage({nframe:Math.ceil(document.getElementById("wrap").getBoundingClientRect().height)},"*");
 new ResizeObserver(post).observe(document.getElementById("wrap"));post();
