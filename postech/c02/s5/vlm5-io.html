@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VLM의 입력과 출력</title>
+<style>
+html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box}
+.wrap{padding:4px 0;display:flex;flex-direction:column;gap:12px}
+.pn{border:1px solid #2a3847;border-radius:10px;padding:14px 16px 16px}
+.hd{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.no{font:600 11px/1 ui-monospace,Menlo,monospace;color:#97a1a8;letter-spacing:.06em}
+.tt{font-size:14px;font-weight:700}
+.sub{font-size:12px;color:#97a1a8;margin-left:auto}
+.src2{margin:0;font-size:11px;color:#6b7782}
+.fin{font-size:13.5px;font-weight:700;border-top:1px dashed #2a3847;padding-top:12px;margin-top:14px}
+.hl{color:#d0a866;font-weight:700}
+
+
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:620px){.two{grid-template-columns:1fr}}
+.cd{border:1px solid #2a3847;border-radius:8px;background:#121c26;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.nm{font-size:14px;font-weight:700}.nm small{font-weight:400;color:#97a1a8;margin-left:6px;font-size:12px}
+.lb{font-size:11.5px;color:#97a1a8;margin-top:2px}
+.row{display:flex;gap:8px;align-items:stretch}
+.ph{width:76px;min-height:52px;border-radius:5px;border:1px solid #2a3847;flex:none}
+.metal{background:linear-gradient(170deg,transparent 40%,#2b333a 41%,transparent 43%),linear-gradient(155deg,transparent 62%,#2b333a 63%,transparent 65%),linear-gradient(180deg,#8d969c,#c9cfd3 45%,#7d878e)}
+.fridge{background:linear-gradient(90deg,#d9534f 0 18%,#e8e4da 18% 30%,#5b7fc0 30% 48%,#e09b3d 48% 64%,#e8e4da 64% 100%);opacity:.75}
+.tx{flex:1;display:flex;flex-direction:column;gap:5px}
+.c{border:1px solid #2a3847;border-radius:5px;padding:5px 8px;font-size:12.5px;display:flex;justify-content:space-between;gap:8px;background:#0e1822}
+.c b{font:700 12.5px ui-monospace,Menlo,monospace;color:#97a1a8}
+.c.on{border-color:#ec8a78}.c.on b{color:#ec8a78}
+.q{border:1px solid #2a3847;border-radius:5px;padding:7px 9px;font-size:12.5px;background:#0e1822;flex:1;display:flex;align-items:center}
+.out{border:1px solid #3d5244;border-radius:6px;padding:9px 12px;font-size:14px;line-height:1.55;color:#9fb8a3;background:#141f1a;flex:1;display:flex;align-items:center}
+.out.s{border-color:#5c3a33;color:#ec8a78;background:#24191a}
+.ft{font-size:12px;color:#97a1a8;border-top:1px dashed #2a3847;padding-top:8px;margin-top:auto}
+.ft b{color:#e8e4da;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+<section class="pn">
+<div class="hd"><span class="no">01</span><span class="tt">VLM의 입력과 출력</span></div>
+<div class="two">
+<div class="cd"><div class="nm">CLIP<small>이미지·텍스트의 짝 비교</small></div>
+<div class="lb">입력: 이미지와 후보 문장</div>
+<div class="row"><div class="ph metal"></div><div class="tx"><div class="c">정상인 금속 표면 사진<b>0.2</b></div><div class="c on">흠집이 있는 금속 표면 사진<b>0.7</b></div><div class="c">오염된 금속 표면 사진<b>0.1</b></div></div></div>
+<div class="lb">출력: 각 짝의 유사도 점수</div>
+<div class="out s">점수가 가장 높은 후보: 흠집이 있는 금속 표면 사진</div>
+<div class="ft">주어진 후보 가운데에서 <b>고른다</b></div></div>
+<div class="cd"><div class="nm">LLaVA<small>이미지를 보고 답 생성</small></div>
+<div class="lb">입력: 이미지와 질문</div>
+<div class="row"><div class="ph fridge"></div><div class="q">이 재료로 어떤 음식을 만들 수 있나?</div></div>
+<div class="lb">출력: 새로 생성한 응답 문장</div>
+<div class="out">딸기, 블루베리, 당근으로 과일 샐러드를 만들 수 있다.</div>
+<div class="ft">질문에 맞는 문장을 새로 <b>만든다</b></div></div>
+</div>
+</section>
+<p class="src2">CLIP의 점수는 설명용 가상 점수. LLaVA의 응답은 원논문 부록 예시의 요약(Liu et al., 2023). 이미지는 설명을 위한 그림.</p>
+</div>
+<script>
+const post=()=>parent.postMessage({nframe:Math.ceil(document.getElementById("wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.getElementById("wrap"));post();
+</script>
+</body>
+</html>
