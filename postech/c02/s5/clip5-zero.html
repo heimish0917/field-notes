@@ -26,8 +26,8 @@ html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font
 .tabs{display:flex;gap:6px}
 .tabs button{all:unset;cursor:pointer;font-size:12px;padding:3px 10px;border-radius:12px;border:1px solid #2a3847;color:#97a1a8}
 .tabs button.on{border-color:#d0a866;color:#e8e4da;background:#2a2214}
-.g{display:grid;grid-template-columns:118px 12px 118px 12px 66px 12px repeat(3,minmax(0,1fr));gap:6px;align-items:center}
-.lab{font-size:10.5px;color:#97a1a8;text-align:center;margin-top:4px}
+.g{display:grid;grid-template-columns:150px 12px 104px 12px 66px 12px repeat(3,minmax(0,1fr));gap:6px;align-items:center}
+.lab{font-size:10.5px;color:#97a1a8;text-align:center;margin-top:4px;white-space:nowrap}
 .cand{display:flex;flex-direction:column;gap:3px}
 .cand span{font-size:12px;color:#f0d8a8;border:1px solid #7a6338;background:#2a2214;border-radius:4px;padding:2px 7px;text-align:center}
 .pr{display:flex;flex-direction:column;gap:3px}
@@ -66,7 +66,7 @@ html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font
 <div class="k t">T₁</div><div class="k t">T₂</div><div class="k t">T₃</div>
 </div>
 <div class="g" style="grid-template-rows:72px">
-<div style="grid-column:1/span 3;display:flex;justify-content:flex-end;align-items:center;gap:8px"><span class="lab" style="margin:0">분류할 이미지</span><div class="pic" data-sw id="pic" style="width:118px"></div></div><div class="ar">→</div>
+<div style="grid-column:1/span 3;display:flex;justify-content:flex-end;align-items:center;gap:8px"><span class="lab" style="margin:0">분류할 이미지</span><div class="pic" data-sw id="pic" style="width:104px"></div></div><div class="ar">→</div>
 <div class="ew"><div class="en i">Image<br>Encoder</div><span class="st">파라미터 고정</span></div><div class="ar">→</div>
 <div class="c" id="c0">I·T₁</div><div class="c" id="c1">I·T₂</div><div class="c" id="c2">I·T₃</div>
 </div>
