@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>학습 단계별 조정되는 모델의 구성 요소</title>
+<style>
+html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box}
+.wrap{padding:4px 0;display:flex;flex-direction:column;gap:12px}
+.pn{border:1px solid #2a3847;border-radius:10px;padding:14px 16px 16px}
+.hd{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.no{font:600 11px/1 ui-monospace,Menlo,monospace;color:#97a1a8;letter-spacing:.06em}
+.tt{font-size:14px;font-weight:700}
+.sub{font-size:12px;color:#97a1a8;margin-left:auto}
+.src2{margin:0;font-size:11px;color:#6b7782}
+.fin{font-size:13.5px;font-weight:700;border-top:1px dashed #2a3847;padding-top:12px;margin-top:14px}
+.hl{color:#d0a866;font-weight:700}
+
+
+
+
+.pp{border:1px solid #2a3847;border-radius:8px;background:#121c26;padding:14px;display:flex;flex-direction:column;gap:10px}
+.box{border-radius:6px;padding:8px 10px;font-size:12px;font-weight:700;text-align:center;line-height:1.3}
+.ve{background:#1d3b5c;color:#cfe0f5}.pw{background:#4a3524;color:#f3d6bb}.lm{background:#24412f;color:#d6ecd9}
+.inp{border:1px solid #2a3847;background:#0e1822;color:#c9c4b9;font-weight:500}
+.tk{display:flex;gap:5px;justify-content:center}
+.tk i{width:30px;height:22px;border-radius:4px 4px 2px 2px;display:block}
+.tk.v i{background:#e8e4da}.tk.q i{background:#6c7b88}.tk.a i{background:#6f9c7a}
+.up{color:#6b7782;text-align:center;font-size:13px;line-height:1}
+.sy{font:italic 600 12px Georgia,serif;color:#97a1a8}
+.st{font-size:10px;font-weight:600;padding:0 7px;border-radius:9px;border:1px solid;white-space:nowrap;display:inline-block}
+.st.fz{color:#97a1a8;border-color:#3a4a5a}.st.ad{color:#d0a866;border-color:#7a6338;background:#2a2214}
+[data-s]{transition:opacity .45s,filter .45s}.dim{opacity:.18}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.steps button{all:unset;cursor:pointer;font-size:11.5px;color:#6b7782;border-top:2px solid #2a3847;padding-top:6px;line-height:1.45;white-space:nowrap}
+.steps button.on{color:#e8e4da;border-color:#d0a866}.steps button.done{color:#97a1a8;border-color:#5a4c30}
+
+.lay{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:14px;align-items:stretch}
+@media(max-width:720px){.lay{grid-template-columns:1fr}}
+.tabs{display:flex;gap:6px}
+.tabs button{all:unset;cursor:pointer;font-size:12px;padding:3px 11px;border-radius:12px;border:1px solid #2a3847;color:#97a1a8}
+.tabs button.on{border-color:#d0a866;color:#e8e4da;background:#2a2214}
+.m{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:6px 10px;align-items:center}
+.m .box{transition:box-shadow .4s,opacity .4s}
+.m .box.tr{box-shadow:0 0 0 2px #d0a866}
+.m .box.fr{opacity:.55}
+.card{border:1px solid #2a3847;border-radius:8px;background:#0e1822;padding:12px;display:flex;flex-direction:column;gap:7px;font-size:12px;color:#c9c4b9;justify-content:center}
+.card h4{margin:0;font-size:12.5px;color:#e8e4da}
+.card .q{border:1px solid #2a3847;border-radius:5px;padding:5px 8px;background:#121c26}
+.card .a{border:1px solid #6f9c7a;border-radius:5px;padding:5px 8px;background:#1a2e22;color:#d6ecd9}
+.card small{color:#97a1a8;line-height:1.55;font-size:11px}
+.loss{font-size:11.5px;color:#97a1a8;border-top:1px dashed #2a3847;padding-top:8px;line-height:1.6}
+.loss b{color:#d0a866;font-weight:600}
+
+</style></head><body><div class="wrap" id="wrap"><section class="pn">
+<div class="hd"><span class="no">03</span><span class="tt">학습 단계별 조정되는 모델의 구성 요소</span></div>
+<div class="lay"><div class="pp">
+<div class="tabs"><button type="button" data-t="1" class="on">1단계: 연결부 정렬</button><button type="button" data-t="2">2단계: 시각적 지시 학습</button></div>
+<div class="m">
+<div class="box lm" id="mLM">Language Model</div><span id="sLM"></span>
+<div class="box pw" id="mW">Projection W</div><span id="sW"></span>
+<div class="box ve" id="mVE">Vision Encoder</div><span id="sVE"></span>
+</div>
+<div class="loss" id="loss"></div>
+</div>
+<div class="card" id="card"></div></div>
+</section>
+<p class="src2">슬라이드 21~22와 강의 내용(19:18~21:16)을 바탕으로 구성. 2단계 예시는 원논문 Table 1의 질문과 응답을 한국어로 요약한 것.</p>
+</div><script>
+
+const D={1:{tr:["mW"],card:'<h4>학습 자료: 이미지–설명 글</h4><div class="q">이미지</div><div class="a">정답 설명: 개가 풀밭 위에 앉아 있다</div><small>언어 모델이 설명 글의 단어를 순서대로 예측하고, 실제 설명 글과 다른 단어를 예측하면 손실이 커진다.</small>',loss:'예측한 단어와 정답 설명의 차이(손실)로 <b>연결부 W만</b> 조정'},
+2:{tr:["mW","mLM"],card:'<h4>학습 자료: 이미지–질문–정답 응답</h4><div class="q">이미지</div><div class="q">질문: 사진 속 차는 어떤 종류인가?</div><div class="a">정답 응답: 검은 SUV</div><small>질문이 요청한 내용으로 응답하는 방법을 학습한다.</small>',loss:'생성한 응답과 정답 응답의 차이(손실)로 <b>연결부 W와 언어 모델</b>을 조정'}};
+const T=[...document.querySelectorAll(".tabs button")];let cur=1,timer=0,hold=0;
+function set(n){cur=n;T.forEach(b=>b.classList.toggle("on",+b.dataset.t===n));["mLM","mW","mVE"].forEach(id=>{const t=D[n].tr.includes(id);document.getElementById(id).classList.toggle("tr",t);document.getElementById(id).classList.toggle("fr",!t);
+document.getElementById("s"+id.slice(1)).innerHTML=t?'<span class="st ad">파라미터 조정</span>':'<span class="st fz">파라미터 고정</span>'});
+document.getElementById("card").innerHTML=D[n].card;document.getElementById("loss").innerHTML=D[n].loss}
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function loop(){clearTimeout(timer);timer=setTimeout(()=>{set(cur===1?2:1);loop()},5000)}
+T.forEach(b=>b.onclick=()=>{clearTimeout(timer);clearTimeout(hold);set(+b.dataset.t);if(!still)hold=setTimeout(loop,9000)});
+set(1);if(!still)loop();
+
+const post=()=>parent.postMessage({nframe:Math.ceil(document.getElementById("wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.getElementById("wrap"));post();
+</script></body></html>
