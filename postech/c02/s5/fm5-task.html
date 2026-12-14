@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>과제별 모델과 기반 모델의 학습 방식</title>
+<style>
+html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box}
+.wrap{padding:4px 0;display:flex;flex-direction:column;gap:12px}
+.pn{border:1px solid #2a3847;border-radius:10px;padding:14px 16px 16px}
+.hd{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.no{font:600 11px/1 ui-monospace,Menlo,monospace;color:#97a1a8;letter-spacing:.06em}
+.tt{font-size:14px;font-weight:700}
+.sub{font-size:12px;color:#97a1a8;margin-left:auto}
+.src2{margin:0;font-size:11px;color:#6b7782}
+.fin{font-size:13.5px;font-weight:700;border-top:1px dashed #2a3847;padding-top:12px;margin-top:14px}
+.hl{color:#d0a866;font-weight:700}
+
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:620px){.two{grid-template-columns:1fr}}
+.cd{border:1px solid #2a3847;border-radius:8px;background:#121c26;padding:12px 12px 10px;display:flex;flex-direction:column}
+.cd.fm{border-color:#5c3a33}
+.lb{font-size:13px;font-weight:700;margin-bottom:10px}.cd.fm .lb{color:#ec8a78}
+.rows{display:grid;grid-template-columns:1fr 14px 1fr 14px 1fr;gap:6px 0;align-items:center;font-size:12px;flex:1}
+.b{border:1px solid #2a3847;border-radius:5px;padding:6px 4px;text-align:center;background:#0e1822}
+.b.d{color:#97a1a8}.b.m{color:#e8e4da}.b.t{color:#9fb8a3;border-color:#3d5244}
+.a{color:#56636e;text-align:center;font-size:11px}
+.fmg{display:grid;grid-template-columns:1fr 18px 1fr 18px 1fr;align-items:stretch;flex:1;font-size:12px}
+.big{display:flex;align-items:center;justify-content:center;text-align:center;border-radius:6px;padding:8px}
+.big.d{border:1px solid #2a3847;color:#97a1a8;background:#0e1822}
+.big.f{border:1px solid #ec8a78;color:#ec8a78;background:#24191a;font-weight:700;font-size:13px}
+.tk{display:flex;flex-direction:column;gap:6px;justify-content:space-between}
+.ft{margin-top:10px;padding-top:9px;border-top:1px dashed #2a3847;font-size:12px;color:#97a1a8}
+.ft b{color:#e8e4da;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+<section class="pn">
+<div class="hd"><span class="no">01</span><span class="tt">과제별 모델과 기반 모델의 학습 방식</span></div>
+<div class="two">
+<div class="cd"><div class="lb">과제별 모델</div><div class="rows"><div class="b d">정답을 단 자료</div><div class="a">→</div><div class="b m">모델 A</div><div class="a">→</div><div class="b t">분류</div><div class="b d">정답을 단 자료</div><div class="a">→</div><div class="b m">모델 B</div><div class="a">→</div><div class="b t">요약</div><div class="b d">정답을 단 자료</div><div class="a">→</div><div class="b m">모델 C</div><div class="a">→</div><div class="b t">정보 추출</div><div class="b d">정답을 단 자료</div><div class="a">→</div><div class="b m">모델 D</div><div class="a">→</div><div class="b t">질의응답</div><div class="b d">정답을 단 자료</div><div class="a">→</div><div class="b m">모델 E</div><div class="a">→</div><div class="b t">문장 생성</div></div>
+<div class="ft">새 과제가 생기면 <b>정답을 단 자료를 준비해 모델을 새로 학습</b></div></div>
+<div class="cd fm"><div class="lb">기반 모델</div><div class="fmg"><div class="big d">사람이 정답을<br>달지 않은<br>대량의 자료</div><div class="a" style="display:flex;align-items:center;justify-content:center">→</div><div class="big f">기반 모델</div><div class="a" style="display:flex;align-items:center;justify-content:center">→</div><div class="tk"><div class="b t">분류</div><div class="b t">요약</div><div class="b t">정보 추출</div><div class="b t">질의응답</div><div class="b t">문장 생성</div></div></div>
+<div class="ft">새 과제가 생기면 <b>같은 모델에 입력과 요구를 줌</b></div></div>
+</div>
+</section>
+<p class="src2">강의 슬라이드의 Peter Leong(2025) 그림을 다시 그림.</p>
+</div>
+<script>
+const post=()=>parent.postMessage({nframe:Math.ceil(document.getElementById("wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.getElementById("wrap"));post();
+</script>
+</body>
+</html>
