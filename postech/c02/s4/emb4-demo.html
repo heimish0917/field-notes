@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>뜻의 지도에서 다시 찾기</title>
+<style>
+html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box}
+button{font:inherit;color:inherit}
+.wrap{padding:4px 0;display:flex;flex-direction:column;gap:10px}
+.pn{border:1px solid #2a3847;border-radius:10px;padding:14px 16px 16px}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.tabs{display:inline-flex;border:1px solid #2a3847;border-radius:8px;overflow:hidden}
+.tabs button{background:none;border:0;padding:7px 14px;font-size:13px;font-weight:600;color:#97a1a8;cursor:pointer}
+.tabs button.on{background:#e8e4da;color:#0e1822}
+.note{font-size:11.5px;color:#97a1a8;margin-left:auto}
+.grid{display:grid;grid-template-columns:minmax(0,44fr) minmax(0,56fr);gap:14px;align-items:stretch}
+@media (max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+.box{background:#121c26;border:1px solid #2a3847;border-radius:8px;padding:10px 12px;display:flex;flex-direction:column}
+.box.base{flex-direction:row}
+.box svg{flex:1}
+.leg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:#c9c5bb;align-items:center}
+.leg i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:0}
+.leg .h{margin-left:auto;color:#6b7782;font-size:11px}
+.map{display:block;width:100%;height:auto;margin-top:6px;touch-action:manipulation}
+.map .pt{cursor:pointer}
+.map .pt text{font-size:12px;fill:#c9c5bb}
+.map .pt.dim text{fill:#56636e}
+.map .pt:hover text{fill:#e8e4da}
+.cap{font-size:11px;color:#6b7782;margin-top:4px}
+.base{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700}
+.tag{font-size:11px;font-weight:700;background:#e8e4da;color:#0e1822;border-radius:5px;padding:3px 7px}
+.ctl{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0 8px}
+.seg{display:inline-flex;border:1px solid #2a3847;border-radius:7px;overflow:hidden}
+.seg button{background:none;border:0;padding:6px 12px;font-size:12.5px;font-weight:600;color:#97a1a8;cursor:pointer}
+.seg button.on{background:#2a3847;color:#e8e4da}
+.thr{display:flex;align-items:center;gap:8px;flex:1;min-width:180px;font-size:12.5px}
+.thr b{font:700 13px ui-monospace,Menlo,monospace;color:#d0a866;width:34px}
+.thr.off{opacity:.35}
+input[type=range]{flex:1;accent-color:#d0a866}
+.sum{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;margin-bottom:6px}
+.sum .n{font-weight:700}
+.chip{font-size:11.5px;border:1px solid;border-radius:20px;padding:2px 9px}
+.c-same{color:#9fb8a3;border-color:#3d5244}.c-diff{color:#d0a866;border-color:#5a4a2c}.c-miss{color:#ec8a78;border-color:#5c3a33}
+.lh{display:grid;grid-template-columns:minmax(0,1fr) 70px 40px 52px;gap:8px;font-size:11px;color:#6b7782;padding:2px 6px}
+.lh span:nth-child(n+3){text-align:right}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 70px 40px 52px;gap:8px;align-items:center;padding:4px 6px;border-radius:5px;font-size:12.5px;cursor:pointer;border-left:2px solid transparent}
+.row:hover{background:#18242f}
+.row .s{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#6b7782}
+.row.hit .s{color:#e8e4da;font-weight:600}
+.row.hit{background:#16222c}
+.row.diff{border-left-color:#d0a866}
+.row.miss .s{color:#ec8a78}
+.row .d{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;vertical-align:1px}
+.bar{position:relative;height:7px;background:#0b1520;border-radius:4px}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
+.bar u{position:absolute;top:-3px;bottom:-3px;border-left:1px dashed #d0a866}
+.row .v,.row .w{font:600 12px ui-monospace,Menlo,monospace;text-align:right}
+.row .w{color:#97a1a8}
+/* angle tab */
+.ang{display:block;width:100%;height:auto;touch-action:none}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{border:1px solid #2a3847;border-radius:8px;padding:10px 12px;background:#121c26}
+.card small{font-size:11.5px;color:#97a1a8}
+.card div{font:700 30px/1.15 ui-monospace,Menlo,monospace;margin-top:4px}
+.card.cs{border-color:#5c3a33}.card.cs div{color:#ec8a78}
+.btns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 12px}
+.btns button{background:#121c26;border:1px solid #2a3847;border-radius:7px;padding:7px 0;font-size:12.5px;font-weight:600;cursor:pointer}
+.btns button:hover{border-color:#56636e}
+.ph{font-size:12px;color:#97a1a8;margin:0 0 6px}
+.pair{display:flex;justify-content:space-between;align-items:center;border:1px solid #2a3847;border-radius:7px;padding:7px 11px;margin-bottom:6px;font-size:12.5px;cursor:pointer;background:#121c26}
+.pair b{font:700 12.5px ui-monospace,Menlo,monospace}
+.pair.on{border-color:#ec8a78;background:#24191a}.pair.on b{color:#ec8a78}
+.src2{margin:0;font-size:11px;color:#6b7782}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+<section class="pn">
+<div class="top">
+<div class="tabs" role="tablist"><button class="on" data-tab="map" role="tab">뜻의 지도</button><button data-tab="ang" role="tab">각도와 유사도</button></div>
+<span class="note">다국어 Embedding 모델 실측(문장마다 수 768개). 지도는 2차원으로 줄인 그림</span>
+</div>
+
+<div class="grid" id="tab-map">
+<div class="box">
+<div class="leg"><span><i style="background:#ec8a78"></i>진동</span><span><i style="background:#7fa7d6"></i>치수</span><span><i style="background:#9fb8a3"></i>공구</span><span><i style="background:#97a1a8"></i>공장 밖</span><span class="h">점을 누르면 기준 문장이 바뀜</span></div>
+<svg class="map" id="map" viewBox="0 0 400 470"></svg>
+<div class="cap">색은 사람이 붙인 이야기 종류, 위치는 모델이 정한 것</div>
+</div>
+<div>
+<div class="box base"><span class="tag">기준 문장</span><span class="d" id="bdot" style="width:8px;height:8px;border-radius:50%;display:inline-block"></span><span id="btxt"></span></div>
+<div class="ctl">
+<div class="seg"><button data-mode="word">글자로 찾기</button><button data-mode="mean" class="on">뜻으로 찾기</button></div>
+<label class="thr" id="thr">문턱 <b id="tv">0.50</b><input type="range" id="tr" min="0.20" max="0.80" step="0.01" value="0.50"></label>
+</div>
+<div class="sum"><span>찾은 문장 <span class="n" id="nf"></span>개</span><span class="chip c-same" id="ns"></span><span class="chip c-diff" id="nd"></span><span class="chip c-miss" id="nm"></span></div>
+<div class="lh"><span>나머지 15문장</span><span></span><span>유사도</span><span>같은 낱말</span></div>
+<div id="list"></div>
+</div>
+</div>
+
+<div class="grid" id="tab-ang" hidden>
+<div class="box">
+<div class="leg"><span><i style="background:#e8e4da"></i>기준 문장의 벡터</span><span><i style="background:#ec8a78"></i>비교할 문장의 벡터</span></div>
+<svg class="ang" id="ang" viewBox="0 0 400 330"></svg>
+<div class="cap" id="acap"></div>
+</div>
+<div>
+<div class="cards"><div class="card"><small>두 화살표 사이의 각도</small><div id="adeg"></div></div><div class="card cs"><small>코사인 유사도</small><div id="acos"></div></div></div>
+<input type="range" id="ar" min="0" max="180" step="1" value="42" style="width:100%;margin-top:12px;accent-color:#ec8a78">
+<div class="btns"><button data-a="0">같은 방향</button><button data-a="90">직각</button><button data-a="180">반대 방향</button></div>
+<p class="ph">실측한 문장 쌍을 각도로 놓아 보기</p>
+<div id="pairs"></div>
+<p class="src2" style="margin-top:8px">분홍 화살표 끝을 끌어서 움직인다. 실제 벡터는 수가 768개라 그릴 수 없지만, 두 벡터 사이의 각도는 같은 방식으로 잰다.</p>
+</div>
+</div>
+</section>
+<p class="src2" id="src"></p>
+</div>
+<script>
+const SIM=[[1.0, 0.739, 0.638, 0.605, 0.566, 0.542, 0.509, 0.403, 0.393, 0.392, 0.384, 0.374, 0.324, 0.298, 0.214, 0.205], [0.739, 1.0, 0.619, 0.713, 0.613, 0.596, 0.661, 0.329, 0.526, 0.388, 0.47, 0.333, 0.48, 0.351, 0.19, 0.201], [0.638, 0.619, 1.0, 0.689, 0.279, 0.427, 0.657, 0.233, 0.553, 0.39, 0.461, 0.32, 0.534, 0.273, 0.303, 0.236], [0.605, 0.713, 0.689, 1.0, 0.331, 0.477, 0.53, 0.282, 0.515, 0.334, 0.413, 0.351, 0.455, 0.299, 0.253, 0.201], [0.566, 0.613, 0.279, 0.331, 1.0, 0.46, 0.336, 0.274, 0.293, 0.258, 0.264, 0.179, 0.239, 0.184, 0.126, 0.104], [0.542, 0.596, 0.427, 0.477, 0.46, 1.0, 0.481, 0.344, 0.704, 0.331, 0.407, 0.292, 0.388, 0.323, 0.233, 0.224], [0.509, 0.661, 0.657, 0.53, 0.336, 0.481, 1.0, 0.322, 0.488, 0.533, 0.528, 0.347, 0.614, 0.34, 0.263, 0.303], [0.403, 0.329, 0.233, 0.282, 0.274, 0.344, 0.322, 1.0, 0.401, 0.434, 0.332, 0.7, 0.265, 0.497, 0.128, 0.203], [0.393, 0.526, 0.553, 0.515, 0.293, 0.704, 0.488, 0.401, 1.0, 0.323, 0.511, 0.471, 0.498, 0.397, 0.316, 0.278], [0.392, 0.388, 0.39, 0.334, 0.258, 0.331, 0.533, 0.434, 0.323, 1.0, 0.472, 0.434, 0.624, 0.306, 0.21, 0.287], [0.384, 0.47, 0.461, 0.413, 0.264, 0.407, 0.528, 0.332, 0.511, 0.472, 1.0, 0.492, 0.687, 0.317, 0.327, 0.418], [0.374, 0.333, 0.32, 0.351, 0.179, 0.292, 0.347, 0.7, 0.471, 0.434, 0.492, 1.0, 0.407, 0.428, 0.231, 0.321], [0.324, 0.48, 0.534, 0.455, 0.239, 0.388, 0.614, 0.265, 0.498, 0.624, 0.687, 0.407, 1.0, 0.225, 0.29, 0.361], [0.298, 0.351, 0.273, 0.299, 0.184, 0.323, 0.34, 0.497, 0.397, 0.306, 0.317, 0.428, 0.225, 1.0, 0.138, 0.098], [0.214, 0.19, 0.303, 0.253, 0.126, 0.233, 0.263, 0.128, 0.316, 0.21, 0.327, 0.231, 0.29, 0.138, 1.0, 0.649], [0.205, 0.201, 0.236, 0.201, 0.104, 0.224, 0.303, 0.203, 0.278, 0.287, 0.418, 0.321, 0.361, 0.098, 0.649, 1.0]];
+const MODEL="paraphrase-multilingual-mpnet-base-v2";
+const C={v:"#ec8a78",d:"#7fa7d6",t:"#9fb8a3",o:"#97a1a8"};
+// 문장, 지도 라벨, 분류, 지도 좌표(강의 교안 화면에서 옮김, 0~100), 라벨 방향, 낱말(조사 뺀 형태)
+const S=[
+["주축 진동 경보가 발생함","진동 경보","v",20,41,"l",["주축","진동","경보","발생"]],
+["스핀들 떨림 알람이 뜸","떨림 알람","v",30,46,"r",["스핀들","떨림","알람","뜸"]],
+["채터가 심해 가공을 멈춤","채터","v",40,23,"r",["채터","심하다","가공","멈춤"]],
+["절삭 중 떨림이 심함","떨림이 심함","v",28,27,"l",["절삭","중","떨림","심하다"]],
+["휴대폰 진동 벨이 울림","휴대폰 진동","o",10,60,"r",["휴대폰","진동","벨","울림"]],
+["chatter mark on the surface","chatter mark","v",29,67,"l",["chatter","mark","on","the","surface"]],
+["기계가 덜덜거림","덜덜거림","v",49,36,"r",["기계","덜덜거림"]],
+["외경 측정값이 계속 올라감","계속 올라감","d",62,85,"r",["외경","측정값","계속","올라감"]],
+["가공면에 물결무늬가 생김","물결무늬","v",45,64,"r",["가공면","물결무늬","생김"]],
+["인서트 사용 횟수가 교체 기준에 가까움","교체 기준 근접","t",82,57,"l",["인서트","사용","횟수","교체","기준","가까움"]],
+["공구 마모로 인서트 교체","공구 마모","t",67,51,"r",["공구","마모","인서트","교체"]],
+["외경이 3회 연속 커짐","3회 연속 커짐","d",72,75,"r",["외경","3회","연속","커짐"]],
+["인서트가 닳아 새것으로 교체함","인서트 닳음","t",68,38,"r",["인서트","닳음","새것","교체"]],
+["외경 25.008 mm로 측정됨","외경 25.008","d",42,89,"l",["외경","25.008","mm","측정"]],
+["오늘 점심 메뉴는 비빔밥","점심 비빔밥","o",67,10,"r",["오늘","점심","메뉴","비빔밥"]],
+["구내식당 메뉴가 바뀜","구내식당 메뉴","o",84,26,"l",["구내식당","메뉴","바뀜"]]
+];
+const N=S.length;
+const sim=(i,j)=>SIM[i][j];
+const same=(i,j)=>S[i][6].filter(w=>S[j][6].includes(w)).length;
+let base=0,mode="mean",thr=0.5;
+const $=id=>document.getElementById(id);
+const NS="http://www.w3.org/2000/svg";
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
+const X=v=>20+v*3.6, Y=v=>16+v*4.38;
+
+function result(){
+  const rows=[];for(let j=0;j<N;j++){if(j===base)continue;
+    const s=sim(base,j),w=same(base,j),hit=mode==="word"?w>0:s>=thr,sm=S[j][2]===S[base][2];
+    rows.push({j,s,w,hit,sm});}
+  rows.sort((a,b)=>b.s-a.s);return rows;
+}
+function draw(){
+  const rows=result(),b=S[base];
+  $("bdot").style.background=C[b[2]];$("btxt").textContent=b[0];
+  $("thr").classList.toggle("off",mode==="word");
+  const f=rows.filter(r=>r.hit);
+  $("nf").textContent=f.length;
+  $("ns").textContent="같은 이야기 "+f.filter(r=>r.sm).length;
+  $("nd").textContent="다른 이야기 "+f.filter(r=>!r.sm).length;
+  $("nm").textContent="놓침 "+rows.filter(r=>!r.hit&&r.sm).length;
+  const L=$("list");L.innerHTML="";
+  for(const r of rows){const d=document.createElement("div");
+    d.className="row"+(r.hit?" hit":"")+(r.hit&&!r.sm?" diff":"")+(!r.hit&&r.sm?" miss":"");
+    const col=C[S[r.j][2]];
+    d.innerHTML=`<span class="s"><span class="d" style="background:${col}"></span>${S[r.j][0]}</span><span class="bar"><i style="width:${Math.max(0,r.s)*100}%;background:${col};opacity:${r.hit?1:.45}"></i>${mode==="mean"?`<u style="left:${thr*100}%"></u>`:""}</span><span class="v">${r.s.toFixed(2)}</span><span class="w">${r.w}</span>`;
+    d.onclick=()=>{base=r.j;draw()};L.appendChild(d);}
+  // map
+  const M=$("map");M.innerHTML="";
+  for(let x=0;x<=8;x++)el("line",{x1:X(x*12.5),y1:Y(0),x2:X(x*12.5),y2:Y(100),stroke:"#1c2935"},M);
+  for(let y=0;y<=8;y++)el("line",{x1:X(0),y1:Y(y*12.5),x2:X(100),y2:Y(y*12.5),stroke:"#1c2935"},M);
+  const hitSet=new Set(f.map(r=>r.j));
+  for(const r of f){el("line",{x1:X(b[3]),y1:Y(b[4]),x2:X(S[r.j][3]),y2:Y(S[r.j][4]),stroke:r.sm?C[b[2]]:"#d0a866","stroke-width":1.4,"stroke-dasharray":r.sm?"":"4 3",opacity:.85},M)}
+  S.forEach((s,i)=>{const on=i===base||hitSet.has(i);
+    const g=el("g",{class:"pt"+(on?"":" dim")},M);
+    el("circle",{cx:X(s[3]),cy:Y(s[4]),r:12,fill:"transparent"},g);
+    el("circle",{cx:X(s[3]),cy:Y(s[4]),r:i===base?5.5:4.5,fill:C[s[2]],opacity:on?1:.4},g);
+    if(i===base)el("circle",{cx:X(s[3]),cy:Y(s[4]),r:9.5,fill:"none",stroke:"#e8e4da","stroke-width":1.6},g);
+    const t=el("text",{x:X(s[3])+(s[5]==="l"?-12:12),y:Y(s[4])+4,"text-anchor":s[5]==="l"?"end":"start","font-weight":on?700:400},g);
+    t.textContent=s[1];
+    g.onclick=()=>{base=i;draw()};
+  });
+}
+document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll(".seg button").forEach(x=>x.classList.toggle("on",x===b));draw()});
+$("tr").oninput=e=>{thr=+e.target.value;$("tv").textContent=thr.toFixed(2);draw()};
+
+// angle tab
+const PAIRS=[[0,1,"진동 경보 / 떨림 알람"],[8,5,"물결무늬 / chatter mark"],[0,4,"진동 경보 / 휴대폰 진동"],[0,14,"진동 경보 / 점심 비빔밥"],[13,15,"외경 25.008 / 구내식당 메뉴 (가장 먼 쌍)"]];
+let deg=0,pairOn=0;
+const OX=200,OY=232,R=160;
+function drawA(){
+  const A=$("ang");A.innerHTML="";const th=deg*Math.PI/180,c=Math.cos(th);
+  el("path",{d:`M${OX-R} ${OY} A${R} ${R} 0 0 1 ${OX+R} ${OY}`,fill:"none",stroke:"#2a3847","stroke-dasharray":"3 4"},A);
+  el("line",{x1:OX-R-12,y1:OY,x2:OX+R+12,y2:OY,stroke:"#2a3847"},A);
+  [[-1,"반대 방향"],[0,"직각"],[1,"같은 방향"]].forEach(([v,l])=>{const x=OX+v*R;
+    el("line",{x1:x,y1:OY-5,x2:x,y2:OY+5,stroke:"#56636e"},A);
+    el("text",{x,y:OY+24,"text-anchor":"middle","font-size":14,"font-weight":700,fill:"#e8e4da","font-family":"ui-monospace,Menlo,monospace"},A).textContent=v;
+    el("text",{x,y:OY+40,"text-anchor":"middle","font-size":11.5,fill:"#97a1a8"},A).textContent=l;});
+  const tx=OX+R*c,ty=OY-R*Math.sin(th);
+  el("rect",{x:Math.min(OX,tx),y:OY+7,width:Math.abs(tx-OX),height:6,rx:2,fill:"#9fb8a3"},A);
+  if(deg>0&&deg<180)el("line",{x1:tx,y1:ty,x2:tx,y2:OY,stroke:"#9fb8a3","stroke-dasharray":"3 3"},A);
+  const ar=(x1,y1,x2,y2,col,w)=>{const a=Math.atan2(y2-y1,x2-x1),h=10;
+    el("line",{x1,y1,x2:x2-Math.cos(a)*h*.8,y2:y2-Math.sin(a)*h*.8,stroke:col,"stroke-width":w},A);
+    el("path",{d:`M${x2} ${y2} L${x2-h*Math.cos(a-.4)} ${y2-h*Math.sin(a-.4)} L${x2-h*Math.cos(a+.4)} ${y2-h*Math.sin(a+.4)}Z`,fill:col},A);};
+  ar(OX,OY,OX+R,OY,"#e8e4da",3);
+  if(deg>2){const r=40;el("path",{d:`M${OX+r} ${OY} A${r} ${r} 0 0 0 ${OX+r*c} ${OY-r*Math.sin(th)}`,fill:"none",stroke:"#ec8a78","stroke-width":1.5},A);
+    const m=th/2;el("text",{x:OX+(r+18)*Math.cos(m),y:OY-(r+18)*Math.sin(m)+4,"text-anchor":"middle","font-size":12,"font-weight":700,fill:"#ec8a78"},A).textContent=deg+"도";}
+  ar(OX,OY,tx,ty,"#ec8a78",3);
+  const k=el("circle",{cx:tx,cy:ty,r:11,fill:"#ec8a78","fill-opacity":.18,stroke:"#ec8a78",style:"cursor:grab"},A);
+  el("circle",{cx:OX,cy:OY,r:4,fill:"#e8e4da"},A);
+  $("adeg").textContent=deg+"도";$("acos").textContent=c.toFixed(2);
+  $("acap").textContent="청록 막대의 길이가 코사인 유사도: "+c.toFixed(2);
+  $("ar").value=deg;
+  document.querySelectorAll(".pair").forEach((p,i)=>p.classList.toggle("on",i===pairOn));
+}
+function setDeg(d,p=-1){deg=Math.max(0,Math.min(180,Math.round(d)));pairOn=p;drawA()}
+PAIRS.forEach(([i,j,l],k)=>{const d=document.createElement("div");d.className="pair";const s=sim(i,j);
+  d.innerHTML=`<span>${l}</span><b>${s.toFixed(2)}</b>`;d.onclick=()=>setDeg(Math.acos(Math.max(-1,Math.min(1,s)))*180/Math.PI,k);$("pairs").appendChild(d)});
+$("ar").oninput=e=>setDeg(+e.target.value);
+document.querySelectorAll(".btns button").forEach(b=>b.onclick=()=>setDeg(+b.dataset.a));
+(()=>{const A=$("ang");let drag=false;
+  const at=e=>{const r=A.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*400-OX,y=OY-(e.clientY-r.top)/r.height*330;
+    let a=Math.atan2(Math.max(y,0),x)*180/Math.PI;setDeg(a)};
+  A.addEventListener("pointerdown",e=>{drag=true;A.setPointerCapture(e.pointerId);at(e)});
+  A.addEventListener("pointermove",e=>{if(drag)at(e)});
+  A.addEventListener("pointerup",()=>drag=false);})();
+setDeg(Math.acos(sim(0,1))*180/Math.PI,0);
+
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x===b));
+  $("tab-map").hidden=b.dataset.tab!=="map";$("tab-ang").hidden=b.dataset.tab!=="ang";});
+$("src").textContent="강의 교안 「뜻의 지도」를 다시 구현한 것. 유사도는 "+MODEL+" 실측값이고, 점의 위치는 강의 교안 화면에서 옮겼다.";
+draw();
+const post=()=>parent.postMessage({nframe:Math.ceil($("wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe($("wrap"));post();
+</script>
+</body>
+</html>
