@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>이미지 정보를 언어 모델에 전달하는 방식</title>
+<style>
+html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box}
+.wrap{padding:4px 0;display:flex;flex-direction:column;gap:12px}
+.pn{border:1px solid #2a3847;border-radius:10px;padding:14px 16px 16px}
+.hd{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.no{font:600 11px/1 ui-monospace,Menlo,monospace;color:#97a1a8;letter-spacing:.06em}
+.tt{font-size:14px;font-weight:700}
+.sub{font-size:12px;color:#97a1a8;margin-left:auto}
+.src2{margin:0;font-size:11px;color:#6b7782}
+.fin{font-size:13.5px;font-weight:700;border-top:1px dashed #2a3847;padding-top:12px;margin-top:14px}
+.hl{color:#d0a866;font-weight:700}
+
+
+
+
+.pp{border:1px solid #2a3847;border-radius:8px;background:#121c26;padding:14px;display:flex;flex-direction:column;gap:10px}
+.box{border-radius:6px;padding:8px 10px;font-size:12px;font-weight:700;text-align:center;line-height:1.3}
+.ve{background:#1d3b5c;color:#cfe0f5}.pw{background:#4a3524;color:#f3d6bb}.lm{background:#24412f;color:#d6ecd9}
+.inp{border:1px solid #2a3847;background:#0e1822;color:#c9c4b9;font-weight:500}
+.tk{display:flex;gap:5px;justify-content:center}
+.tk i{width:30px;height:22px;border-radius:4px 4px 2px 2px;display:block}
+.tk.v i{background:#e8e4da}.tk.q i{background:#6c7b88}.tk.a i{background:#6f9c7a}
+.up{color:#6b7782;text-align:center;font-size:13px;line-height:1}
+.sy{font:italic 600 12px Georgia,serif;color:#97a1a8}
+.st{font-size:10px;font-weight:600;padding:0 7px;border-radius:9px;border:1px solid;white-space:nowrap;display:inline-block}
+.st.fz{color:#97a1a8;border-color:#3a4a5a}.st.ad{color:#d0a866;border-color:#7a6338;background:#2a2214}
+[data-s]{transition:opacity .45s,filter .45s}.dim{opacity:.18}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.steps button{all:unset;cursor:pointer;font-size:11.5px;color:#6b7782;border-top:2px solid #2a3847;padding-top:6px;line-height:1.45;white-space:nowrap}
+.steps button.on{color:#e8e4da;border-color:#d0a866}.steps button.done{color:#97a1a8;border-color:#5a4c30}
+
+.row{display:grid;grid-template-columns:96px 14px minmax(0,1fr) 14px 150px;gap:8px;align-items:center;border:1px solid #2a3847;border-radius:8px;padding:10px 12px;background:#121c26}
+.row+.row{margin-top:10px}
+.rt{grid-column:1/-1;font-size:12.5px;font-weight:700;display:flex;gap:8px;align-items:center}
+.rt .no2{font-weight:500;font-size:11px;color:#97a1a8}
+.pic{height:58px;border-radius:5px;background:#2a3a2f;border:1px solid #3e5a46;display:flex;align-items:center;justify-content:center}
+.ar{color:#6b7782;text-align:center}
+.sent{border:1px dashed #5a4c30;border-radius:6px;padding:9px 10px;font-size:12.5px;color:#f0d8a8;text-align:center}
+.lost{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.lost span{font-size:10.5px;color:#6b7782;border:1px solid #2a3847;border-radius:9px;padding:0 7px;text-decoration:line-through}
+.vt{display:flex;gap:6px;justify-content:center}
+.vt span{font:10.5px ui-monospace,Menlo,monospace;background:#0e1822;border:1px solid #4a5868;color:#e8e4da;border-radius:4px;padding:4px 6px;line-height:1.35;text-align:center}
+.flow{display:flex;align-items:center;gap:6px;justify-content:center}
+.mini{font-size:10.5px;font-weight:700;border-radius:5px;padding:5px 8px}
+
+</style></head><body><div class="wrap" id="wrap"><section class="pn">
+<div class="hd"><span class="no">02</span><span class="tt">이미지 정보를 언어 모델에 전달하는 방식</span></div>
+<div class="row"><div class="rt">이미지를 먼저 문장으로 요약해 전달하는 방식 <span class="no2">LLaVA가 사용하지 않는 방식</span></div>
+<div class="pic"><svg viewBox="0 0 60 40" width="62" height="42"><rect x="0" y="30" width="60" height="10" fill="#3f6b3a"/><ellipse cx="28" cy="25" rx="15" ry="9" fill="#c9a26b"/><circle cx="43" cy="16" r="7" fill="#c9a26b"/><ellipse cx="47" cy="12" rx="3" ry="5" fill="#8a6a3e"/><rect x="17" y="30" width="4" height="6" fill="#c9a26b"/><rect x="33" y="30" width="4" height="6" fill="#c9a26b"/><circle cx="45" cy="15" r="1" fill="#1a1a1a"/></svg></div><div class="ar">→</div><div><div class="sent">"강아지가 있다"</div><div class="lost"><span>털 색</span><span>자세</span><span>배경</span><span>위치</span></div></div><div class="ar">→</div><div class="box lm" style="opacity:.55">Language Model</div></div>
+<div class="row"><div class="rt">시각 토큰으로 전달하는 방식 <span class="no2">LLaVA의 방식</span></div>
+<div class="pic"><svg viewBox="0 0 60 40" width="62" height="42"><rect x="0" y="30" width="60" height="10" fill="#3f6b3a"/><ellipse cx="28" cy="25" rx="15" ry="9" fill="#c9a26b"/><circle cx="43" cy="16" r="7" fill="#c9a26b"/><ellipse cx="47" cy="12" rx="3" ry="5" fill="#8a6a3e"/><rect x="17" y="30" width="4" height="6" fill="#c9a26b"/><rect x="33" y="30" width="4" height="6" fill="#c9a26b"/><circle cx="45" cy="15" r="1" fill="#1a1a1a"/></svg></div><div class="ar">→</div><div><div class="flow"><span class="mini ve">Vision Encoder</span><span class="ar">→</span><span class="mini pw">Projection W</span><span class="ar">→</span></div><div class="vt" style="margin-top:6px"><span>0.12<br>−0.87<br>⋮</span><span>0.45<br>0.03<br>⋮</span><span>−0.31<br>0.66<br>⋮</span><span>⋯</span></div></div><div class="ar">→</div><div class="box lm">Language Model</div></div>
+</section>
+<p class="src2">슬라이드 20과 강의 내용(18:52~19:00)을 바탕으로 구성. 요약 문장에서 빠지는 정보와 시각 토큰의 숫자는 설명용 예시이다.</p>
+</div><script>
+
+const post=()=>parent.postMessage({nframe:Math.ceil(document.getElementById("wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.getElementById("wrap"));post();
+</script></body></html>

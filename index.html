@@ -3284,6 +3284,7 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 .kb dt .ex{display:inline-block;margin-left:8px;font-size:11.5px;font-weight:400;color:var(--sub);border:1px solid var(--rule);border-radius:4px;padding:1px 6px;vertical-align:2px}
 .kb dd>p.lbl .ex{margin-left:6px;font-size:11px;border:1px solid var(--rule);border-radius:4px;padding:1px 6px}
 .exb{border:1px solid #2a3847;border-left:3px solid #d0a866;border-radius:8px;background:#121c26;padding:12px 18px 6px;margin:12px 0 16px}.exb .exl{display:inline-block;font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.08em;color:#d0a866;border:1px solid #7a6338;border-radius:4px;padding:1px 7px;margin-bottom:6px}.exb figure{margin-left:0;margin-right:0}
+.flw{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:.4em 0 1em}.flw span{font-size:13px;border:1px solid #2a3847;background:#121c26;border-radius:5px;padding:3px 9px}.flw i{font-style:normal;color:#6b7782}.flv{display:flex;flex-direction:column;align-items:flex-start;gap:3px;margin:.4em 0 1em}.flv span{font-size:13px;border:1px solid #2a3847;background:#121c26;border-radius:5px;padding:3px 10px}.flv i{font-style:normal;color:#6b7782;padding-left:14px;line-height:1}.mx{display:inline-flex;align-items:center;gap:6px;font:12.5px ui-monospace,Menlo,monospace;margin:.3em 0 .8em}.mx .b{display:grid;gap:2px 10px;padding:2px 6px;border-left:1.5px solid #97a1a8;border-right:1.5px solid #97a1a8;border-radius:3px}
 </style>
 <header class="hd pg mono">
 <a class="mark" href="#home" style="text-transform:none;letter-spacing:0">교육 기록</a>
@@ -3538,6 +3539,101 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 </div>
 <aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
 </section>
+<section class="rc pg st">
+<h2>LLaVA</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>이미지 기반 응답 생성</dt>
+<dd><ul><li>CLIP은 이미지와 텍스트 간의 유사도를 계산하여 주어진 후보 중 이미지와 가장 관련성이 높은 항목을 선택한다.</li><li>그러나 이미지의 내용을 설명하거나 이미지 속 상황에 대한 질문에 답하려면, 시각 정보를 바탕으로 새로운 문장을 생성하는 기능이 필요하다.</li></ul><p style="margin:.5em 0 .9em"><button type="button" class="anno" data-n="llava">LLaVA(Large Language and Vision Assistant)</button>는 이러한 작업을 수행하기 위해 시각 인코더와 언어 모델을 결합한 시각 언어 모델(VLM)이다.</p>
+<table class="bt" style="max-width:none"><thead><tr><th>구분</th><th>CLIP</th><th>LLaVA</th></tr></thead><tbody>
+<tr><td>입력</td><td>이미지와 후보 텍스트</td><td>이미지와 질문 또는 지시</td></tr>
+<tr><td>처리 방식</td><td>이미지와 텍스트 간의 유사도 비교</td><td>시각 정보와 언어 정보를 바탕으로 응답 생성</td></tr>
+<tr><td>출력</td><td>유사도 점수</td><td>새로운 텍스트 응답</td></tr>
+</tbody></table></dd>
+<dt>LLaVA의 구조</dt>
+<dd><ul><li>LLaVA는 이미지의 특징을 추출하기 위해 CLIP에서 사전 학습된 이미지 인코더를 활용한다.</li><li>문장을 생성하는 기능 역시 사전 학습된 언어 모델을 활용하며, 원본 LLaVA에서는 Vicuna를 사용하였다.</li></ul>
+<figure class="c3c"><iframe class="nframe" src="postech/c02/s5/llava5-arch.html" title="이미지 X_v가 CLIP의 Image Encoder인 Vision Encoder를 거쳐 시각 특징 Z_v가 되고, Projection W를 거쳐 시각 토큰 H_v가 된다. 질문 X_q는 질문 토큰 H_q가 된다. Language Model f_φ는 H_v와 H_q를 함께 읽고 응답 X_a를 생성한다." loading="lazy" scrolling="no"></iframe></figure>
+<table class="bt" style="max-width:none"><thead><tr><th>구성 요소</th><th>기능</th></tr></thead><tbody>
+<tr><td>시각 인코더(Vision Encoder)</td><td>이미지에서 시각적 특징 추출</td></tr>
+<tr><td>연결부(Projection)</td><td>시각 특징 벡터를 언어 모델의 입력 형식에 맞게 변환</td></tr>
+<tr><td>언어 모델(Language Model)</td><td>이미지 정보와 사용자의 질문을 바탕으로 응답 생성</td></tr>
+</tbody></table>
+<p style="margin:.5em 0 .9em">시각 인코더와 언어 모델은 서로 다른 유형의 데이터를 처리하도록 학습되었으므로, 두 모델 사이에 연결부(Projection)를 두어 시각 인코더의 출력값을 언어 모델의 입력 형식에 맞게 변환한다.</p></dd>
+<dt>연결부와 시각 토큰</dt>
+<dd><p style="margin:.2em 0 .4em;font-weight:700">연결부(Projection)</p>
+<ul><li>시각 인코더에서 출력되는 벡터와 언어 모델에서 사용하는 입력 벡터는 차원과 표현 방식이 서로 다르다.</li><li>연결부는 시각 특징 벡터를 언어 모델이 처리할 수 있는 형태로 변환하는 역할을 한다.</li><li>원본 LLaVA에서는 이러한 변환에 <button type="button" class="anno" data-n="lin">선형 변환(Linear Transformation)</button>을 사용하였다.</li></ul>
+<p style="margin:1.1em 0 .4em;font-weight:700">이미지 정보의 변환 과정</p>
+<div class="flw"><span>이미지</span><i>→</i><span>시각 인코더</span><i>→</i><span>시각 특징 벡터</span><i>→</i><span>연결부</span><i>→</i><span>시각 토큰</span></div>
+<p style="margin:1.1em 0 .4em;font-weight:700"><button type="button" class="anno" data-n="tok">시각 토큰(Visual Token)</button></p>
+<ul><li>이미지에서 추출한 시각적 특징을 언어 모델이 처리할 수 있도록 변환한 벡터</li><li>사용자의 질문을 나타내는 텍스트 토큰의 벡터와 함께 언어 모델에 입력</li></ul><p style="margin:.5em 0 .9em">이미지 정보를 언어 모델에 전달하는 방법으로는 이미지의 내용을 먼저 텍스트로 변환하는 방식도 고려할 수 있다. 그러나 이미지를 문장으로 설명하는 과정에서 설명에 포함되지 않은 시각적 정보가 손실될 수 있다.</p><p style="margin:.5em 0 .9em">LLaVA는 이러한 설명 문장을 별도로 생성하지 않고, 시각 인코더에서 추출한 특징을 벡터 형태로 전달한다.</p>
+<figure class="c3c"><iframe class="nframe" src="postech/c02/s5/llava5-token.html" title="위: 이미지를 강아지가 있다라는 문장으로 먼저 요약해 언어 모델에 전달하면 털 색, 자세, 배경, 위치 같은 정보가 빠질 수 있다. 아래: LLaVA는 이미지를 Vision Encoder와 Projection W를 거쳐 숫자 벡터인 시각 토큰으로 바꾸어 언어 모델에 전달한다." loading="lazy" scrolling="no"></iframe></figure>
+<table class="bt" style="max-width:none"><thead><tr><th>구분</th><th>이미지 설명을 통한 전달</th><th>시각 토큰을 통한 전달</th></tr></thead><tbody>
+<tr><td>처리 과정</td><td>이미지 → 설명 문장</td><td>이미지 → 시각 특징 벡터 → 시각 토큰</td></tr>
+<tr><td>언어 모델의 입력</td><td>이미지 설명과 질문</td><td>시각 토큰과 질문 토큰의 벡터</td></tr>
+<tr><td>전달되는 정보</td><td>설명 문장에 포함된 정보</td><td>시각 인코더에서 추출한 특징</td></tr>
+</tbody></table></dd>
+<dt>LLaVA의 학습</dt>
+<dd><p style="margin:.5em 0 .9em">시각 인코더는 이미지의 특징을 추출하는 방법을, 언어 모델은 주어진 문맥을 바탕으로 문장을 생성하는 방법을 이미 학습한 상태이다.</p><p style="margin:.5em 0 .9em">그러나 두 모델을 연결하여 입력 형식을 맞추는 것만으로는 언어 모델이 시각 정보를 적절하게 해석하고 활용하기 어렵다. 시각 인코더에서 추출한 정보가 언어 모델의 입력 표현과 어떻게 대응하는지 학습하는 과정이 필요하다.</p><p style="margin:.5em 0 .9em">LLaVA는 이를 <button type="button" class="anno" data-n="data">두 단계로 나누어 학습</button>한다.</p>
+<table class="bt" style="max-width:none"><thead><tr><th>학습 단계</th><th>학습 목적</th></tr></thead><tbody>
+<tr><td>1단계: 연결부 정렬</td><td>시각 정보를 언어 모델에서 활용할 수 있도록 두 모델의 표현을 정렬</td></tr>
+<tr><td>2단계: 시각적 지시 학습</td><td>시각 정보를 활용하여 사용자의 질문과 지시에 맞는 응답을 생성하도록 학습</td></tr>
+</tbody></table>
+<figure class="c3c"><iframe class="nframe" src="postech/c02/s5/llava5-stage.html" title="1단계는 이미지와 설명 글로 학습하며 Projection W만 조정하고 Vision Encoder와 Language Model은 고정한다. 2단계는 이미지, 질문, 정답 응답으로 학습하며 Projection W와 Language Model을 조정하고 Vision Encoder는 고정한다." loading="lazy" scrolling="no"></iframe></figure>
+<p style="margin:1.1em 0 .4em;font-weight:700">1단계: 연결부 정렬(Feature Alignment)</p>
+<p style="margin:.5em 0 .9em">이미지와 해당 이미지를 설명하는 텍스트를 이용하여 시각 인코더와 언어 모델 사이의 연결부를 학습하는 단계이다.</p>
+<table class="bt" style="max-width:none"><thead><tr><th>구분</th><th>내용</th></tr></thead><tbody>
+<tr><td>학습 데이터</td><td>이미지와 설명 텍스트 쌍</td></tr>
+<tr><td>학습 대상</td><td>연결부</td></tr>
+<tr><td>파라미터 고정</td><td>시각 인코더, 언어 모델</td></tr>
+</tbody></table>
+<p style="margin:1.1em 0 .4em;font-weight:700">학습 과정</p>
+<div class="flw"><span>이미지</span><i>→</i><span>시각 인코더</span><i>→</i><span>연결부</span><i>→</i><span>언어 모델</span><i>→</i><span>이미지 설명에 해당하는 토큰 예측</span></div>
+<ul><li>언어 모델이 이미지 설명에 해당하는 토큰을 순차적으로 예측하도록 학습한다.</li><li>예측한 토큰과 학습 데이터에 포함된 실제 설명의 토큰을 비교하여 손실(Loss)을 계산한다.</li><li>손실을 줄이는 방향으로 연결부의 파라미터를 조정한다.</li></ul><p style="margin:.5em 0 .9em">이 단계에서 시각 인코더와 언어 모델의 파라미터는 변경하지 않는다. 두 모델이 사전에 학습한 능력을 유지하면서, 연결부를 통해 시각 정보가 언어 모델에서 활용될 수 있도록 학습하는 것이 목적이다.</p>
+<p style="margin:1.1em 0 .4em;font-weight:700">2단계: 시각적 지시 학습(Visual Instruction Tuning)</p>
+<p style="margin:.5em 0 .9em">이미지 정보를 언어 모델에 전달할 수 있게 되었더라도, 이미지에 대한 설명을 생성하는 것과 사용자의 질문에 맞춰 응답하는 것은 서로 다른 작업이다.</p><p style="margin:.5em 0 .9em">동일한 이미지에서도 질문에 따라 확인해야 할 시각적 정보와 응답의 내용이 달라지기 때문이다.</p>
+<div class="exb"><span class="exl">EX</span><p style="margin:.2em 0 .4em;font-weight:700">동일한 이미지에 대한 서로 다른 질문</p><table class="bt" style="max-width:none"><thead><tr><th>질문</th><th>응답 예시</th><th>응답에 필요한 시각 정보</th></tr></thead><tbody>
+<tr><td>사진 속 차는 어떤 종류인가?</td><td>검은 SUV</td><td>차량의 외형과 종류</td></tr>
+<tr><td>이 사람들의 행동은 무엇인가?</td><td>차량에 짐을 싣고 있다.</td><td>사람의 행동과 차량의 관계</td></tr>
+</tbody></table></div>
+<p style="margin:.5em 0 .9em">시각적 지시 학습은 이미지의 내용을 파악하는 것뿐만 아니라, 사용자의 질문이나 지시에 따라 필요한 정보를 활용하고 그에 맞는 응답을 생성하도록 학습하는 과정이다.</p>
+<table class="bt" style="max-width:none"><thead><tr><th>구분</th><th>내용</th></tr></thead><tbody>
+<tr><td>학습 데이터</td><td>이미지, 질문 및 지시, 응답</td></tr>
+<tr><td>학습 대상</td><td>연결부, 언어 모델</td></tr>
+<tr><td>파라미터 고정</td><td>시각 인코더</td></tr>
+</tbody></table>
+<p style="margin:1.1em 0 .4em;font-weight:700">학습 과정</p>
+<div class="flw"><span>이미지와 질문 입력</span><i>→</i><span>시각 정보와 언어 정보 처리</span><i>→</i><span>응답 토큰 예측</span><i>→</i><span>실제 응답과 비교</span><i>→</i><span>손실 계산</span></div>
+<p style="margin:.5em 0 .9em">1단계와 마찬가지로 모델이 예측한 토큰과 학습 데이터의 응답을 비교하여 손실을 계산한다. 다만 2단계에서는 연결부뿐만 아니라 언어 모델의 파라미터도 함께 조정한다.</p>
+<p style="margin:1.1em 0 .4em;font-weight:700">학습 단계별 비교</p>
+<table class="bt" style="max-width:none"><thead><tr><th>구분</th><th>1단계: 연결부 정렬</th><th>2단계: 시각적 지시 학습</th></tr></thead><tbody>
+<tr><td>학습 데이터</td><td>이미지와 설명</td><td>이미지, 질문, 응답</td></tr>
+<tr><td>시각 인코더</td><td>고정</td><td>고정</td></tr>
+<tr><td>연결부</td><td>학습</td><td>학습</td></tr>
+<tr><td>언어 모델</td><td>고정</td><td>학습</td></tr>
+<tr><td>학습 목적</td><td>시각 정보와 언어 표현의 정렬</td><td>이미지와 질문에 맞는 응답 생성</td></tr>
+</tbody></table>
+<p style="margin:.5em 0 .9em">※ 파라미터 고정(Freeze)은 학습 과정에서 해당 구성 요소의 파라미터를 갱신하지 않는 것을 의미한다.</p></dd>
+<dt>응답 생성 과정</dt>
+<dd><p style="margin:.5em 0 .9em">학습이 완료된 LLaVA는 이미지와 사용자의 질문을 입력받아 응답을 생성한다. 학습 단계와 달리 정답에 해당하는 응답은 주어지지 않으며, 모델의 파라미터도 변경하지 않는다.</p>
+<p style="margin:1.1em 0 .4em;font-weight:700">입력 데이터의 처리</p>
+<table class="bt" style="max-width:none"><thead><tr><th>입력 데이터</th><th>처리 과정</th><th>언어 모델에 전달되는 정보</th></tr></thead><tbody>
+<tr><td>이미지</td><td>시각 인코더 → 연결부</td><td>시각 토큰</td></tr>
+<tr><td>질문</td><td>토큰화 → 토큰 임베딩</td><td>텍스트 토큰의 벡터</td></tr>
+</tbody></table>
+<p style="margin:.5em 0 .9em">이미지에서 추출한 시각 토큰과 질문의 텍스트 토큰 벡터는 언어 모델의 입력으로 함께 구성된다.</p><p style="margin:.5em 0 .9em">언어 모델은 이러한 정보를 참조하여 다음 토큰의 확률을 계산하고, 선택된 토큰을 기존 입력에 추가하면서 응답을 생성한다.</p>
+<figure class="c3c"><iframe class="nframe" src="postech/c02/s5/llava5-gen.html" title="시각 토큰과 질문 토큰 이 재료로 어떤 음식을 만들 수 있는가?로 입력 문맥을 구성하고, 언어 모델이 응답 토큰 딸기, 블루베리, 당근으로 과일 샐러드를 만들 수 있습니다.를 하나씩 생성해 문맥에 추가하는 과정을 반복한다." loading="lazy" scrolling="no"></iframe></figure>
+<p style="margin:1.1em 0 .4em;font-weight:700">응답 생성 흐름</p>
+<div class="flv"><span>시각 토큰 + 질문 토큰의 벡터</span><i>↓</i><span>입력 문맥(Context) 구성</span><i>↓</i><span>다음 토큰의 확률 계산 및 선택</span><i>↓</i><span>생성된 토큰을 기존 Context에 추가</span><i>↓</i><span>다음 토큰 예측 반복</span><i>↓</i><span>응답 생성 완료</span></div>
+<p style="margin:.5em 0 .9em">일반적인 언어 모델의 응답 생성 방식과 동일하게 토큰을 순차적으로 생성하지만, LLaVA는 사용자의 질문뿐만 아니라 이미지의 시각적 정보도 함께 참조한다는 차이가 있다.</p><p style="margin:.5em 0 .9em">LLaVA는 미리 준비한 답변 목록을 비교해 하나를 선택하는 것이 아니라 응답을 토큰 단위로 생성하며, 이 점이 후보 텍스트를 비교하는 CLIP과의 핵심적인 차이이다.</p>
+<div class="exb"><span class="exl">EX</span><p style="margin:.2em 0 .4em;font-weight:700">응답 생성 사례</p><ul><li>질문: 이 재료로 어떤 음식을 만들 수 있는가?</li><li>응답: 딸기, 블루베리, 당근을 이용한 과일 샐러드</li></ul><table class="bt" style="max-width:none"><thead><tr><th>응답에 필요한 정보</th><th>정보의 출처</th></tr></thead><tbody>
+<tr><td>이미지에 포함된 재료의 종류</td><td>입력 이미지</td></tr>
+<tr><td>해당 재료로 만들 수 있는 음식</td><td>언어 모델이 사전에 학습한 지식</td></tr>
+<tr><td>어떤 내용을 중심으로 응답할 것인지</td><td>사용자의 질문</td></tr>
+</tbody></table><p style="margin:.5em 0 .9em">LLaVA는 이미지에서 확인한 정보만을 나열하는 것이 아니라, 시각 정보와 언어 모델이 사전에 학습한 지식을 활용하여 사용자의 질문에 맞는 응답을 생성한다.</p><p style="margin:.5em 0 .9em">※ 원본 논문의 응답에는 이미지에서 확인되지 않은 재료도 포함되어 있다. 해당 사례는 응답의 정확성보다 시각 정보와 언어 정보를 함께 활용하는 응답 생성 방식을 보여 주기 위한 것이다.</p></div></dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
 <nav class="ses-nav pg" aria-label="차시 이동"><a class="mono" href="#physical-ai-c02-s4" style="text-decoration:none">← 4차시</a><a class="mono" href="#physical-ai-c02-s6" style="text-decoration:none">6차시 →</a></nav>
 </template>
 
@@ -3625,6 +3721,10 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <article data-n="tpl"><h3>프롬프트 템플릿(Prompt Template)</h3><p style="margin:0 0 .7em">클래스 이름을 일정한 문장 형식의 텍스트 프롬프트로 변환하기 위한 템플릿이다.</p><p style="margin:0 0 .7em">프롬프트 템플릿 예시: <code>A photo of a {class}</code></p><table class="mt lt"><thead><tr><th>클래스</th><th>텍스트 프롬프트</th></tr></thead><tbody><tr><td>dog</td><td>A photo of a dog</td></tr><tr><td>cat</td><td>A photo of a cat</td></tr><tr><td>car</td><td>A photo of a car</td></tr></tbody></table><ul style="margin-top:.7em"><li>CLIP 원논문의 기본 템플릿은 "A photo of a {label}."이다.</li><li>CLIP의 학습 데이터는 단어 하나보다 문장 형태의 설명 글이 대부분이므로, 클래스 이름도 문장 형태로 바꾸어 입력한다.</li></ul><p style="margin:.7em 0 .4em">프롬프트 앙상블(Prompt Ensembling)</p><ul><li>같은 클래스라도 "A photo of a dog.", "A drawing of a dog.", "A blurry photo of a dog."처럼 여러 템플릿으로 문장을 만들 수 있다.</li><li>템플릿에 따라 텍스트 벡터가 달라지므로, 분류 결과도 달라질 수 있다.</li><li>프롬프트 앙상블은 한 클래스에 대해 여러 템플릿으로 만든 텍스트 벡터를 평균하여, 그 클래스의 대표 벡터로 사용하는 방법이다.</li><li>특정 문장 표현 하나에 결과가 좌우되는 것을 줄이기 위한 방법으로, CLIP 원논문에서 사용했다.</li></ul></article>
 <article data-n="shot"><h3>제로샷, 원샷, 퓨샷</h3><p style="margin:0 0 .7em">Shot은 새로운 과제를 수행하기 위해 모델에 제공하는 예시 데이터의 개수를 의미한다.</p><table class="mt lt"><thead><tr><th>구분</th><th>예시 데이터 수</th></tr></thead><tbody><tr><td>제로샷(Zero-shot)</td><td>0개</td></tr><tr><td>원샷(One-shot)</td><td>1개</td></tr><tr><td>퓨샷(Few-shot)</td><td>소수의 예시</td></tr></tbody></table></article>
 <article data-n="soft"><h3>Softmax와 유사도 점수</h3><p style="margin:0 0 .7em">Softmax는 여러 점수를 0과 1 사이의 값으로 변환하고, 전체 값의 합이 1이 되도록 만드는 함수이다.</p><p style="margin:0 0 .7em">CLIP에서의 활용</p><ul><li>일정한 배율이 적용된 유사도 점수를 후보 클래스별 상대적인 예측 확률로 변환</li><li>전체 후보 클래스를 기준으로 계산</li><li>후보 목록이 변경되면 각 클래스의 예측 확률도 변화</li></ul><p style="margin:.7em 0 0">Softmax를 통해 계산된 예측 확률이 실제 분류 결과의 정확성이나 신뢰도를 보장하는 것은 아니다.</p></article>
+<article data-n="llava"><h3>LLaVA</h3><ul><li>정식 명칭: Large Language and Vision Assistant</li><li>공개 시기: 2023년</li><li>연구진: Liu 외</li></ul><table class="mt lt"><thead><tr><th>구성 요소</th><th>원본 LLaVA</th></tr></thead><tbody><tr><td>시각 인코더</td><td>CLIP ViT-L/14</td></tr><tr><td>연결부</td><td>선형 변환(Linear Transformation)</td></tr><tr><td>언어 모델</td><td>Vicuna</td></tr></tbody></table><p style="margin:.7em 0 .7em">후속 버전인 LLaVA-1.5에서는 연결부를 선형 변환에서 2층 MLP(Multi-Layer Perceptron)로 변경하였다.</p><p style="margin:0">※ 출처: Liu 외(2023), <i>Visual Instruction Tuning</i>, arXiv:2304.08485</p></article>
+<article data-n="lin"><h3>선형 변환(Linear Transformation)</h3><p style="margin:0 0 .7em">입력 벡터에 가중치 행렬을 곱하여 새로운 벡터로 변환하는 연산이다.</p><p style="margin:0 0 .7em"><code>H = WZ</code></p><table class="mt lt"><thead><tr><th>기호</th><th>의미</th></tr></thead><tbody><tr><td>Z</td><td>시각 인코더에서 출력된 시각 특징 벡터</td></tr><tr><td>W</td><td>학습 과정에서 조정되는 가중치 행렬</td></tr><tr><td>H</td><td>변환된 시각 특징 벡터</td></tr></tbody></table><p style="margin:.7em 0 .7em">가중치 행렬의 크기에 따라 입력 벡터와 출력 벡터의 차원을 다르게 구성할 수 있다.</p><p style="margin:0 0 .7em">예를 들어 입력 벡터가 3차원이고 출력 벡터가 2차원이라면, 2×3 크기의 가중치 행렬을 사용한다.</p><div class="mx"><span class="b" style="grid-template-columns:auto"><span>h<sub>1</sub></span><span>h<sub>2</sub></span></span><span>=</span><span class="b" style="grid-template-columns:repeat(3,auto)"><span>w<sub>11</sub></span><span>w<sub>12</sub></span><span>w<sub>13</sub></span><span>w<sub>21</sub></span><span>w<sub>22</sub></span><span>w<sub>23</sub></span></span><span class="b" style="grid-template-columns:auto"><span>z<sub>1</sub></span><span>z<sub>2</sub></span><span>z<sub>3</sub></span></span></div><p style="margin:0 0 .7em">LLaVA에서는 이러한 연산을 통해 시각 특징 벡터를 언어 모델의 입력 차원에 맞게 변환한다. 가중치 행렬의 크기는 모델의 구조에 따라 결정되며, 행렬 내부의 값은 학습 과정에서 조정된다.</p><p style="margin:0">※ 위 수식의 차원은 선형 변환의 원리를 설명하기 위한 예시이다.</p></article>
+<article data-n="tok"><h3>텍스트 토큰과 시각 토큰</h3><p style="margin:0 0 .7em">텍스트 토큰과 시각 토큰은 표현하는 정보와 생성 방식이 다르지만, 언어 모델 내부에서는 모두 벡터 형태로 처리된다.</p><table class="mt lt"><thead><tr><th>구분</th><th>텍스트 토큰(Text Token)</th><th>시각 토큰(Visual Token)</th></tr></thead><tbody><tr><td>원본 데이터</td><td>텍스트</td><td>이미지</td></tr><tr><td>표현 대상</td><td>단어, 단어의 일부 등</td><td>이미지의 시각적 특징</td></tr><tr><td>변환 과정</td><td>토큰화 → 토큰 ID → 임베딩</td><td>시각 인코더 → 연결부</td></tr><tr><td>언어 모델에 전달되는 형태</td><td>벡터</td><td>벡터</td></tr></tbody></table><p style="margin:.7em 0 .3em">텍스트 입력</p><p style="margin:0 0 .7em">텍스트 → 토큰화 → 토큰 ID → 토큰 임베딩 → 언어 모델</p><p style="margin:0 0 .3em">이미지 입력</p><p style="margin:0 0 .7em">이미지 → 시각 인코더 → 시각 특징 벡터 → 연결부 → 언어 모델</p><p style="margin:0">시각 토큰은 텍스트 토큰처럼 사전에 정의된 어휘를 토큰 ID로 변환한 것이 아니라, 이미지에서 추출한 특징을 언어 모델의 입력 형식에 맞게 변환한 벡터이다.</p></article>
+<article data-n="data"><h3>LLaVA의 학습 데이터</h3><p style="margin:0 0 .7em">원본 LLaVA에서는 학습 단계의 목적에 따라 서로 다른 형태의 데이터를 사용하였다.</p><table class="mt lt"><thead><tr><th>구분</th><th>학습 데이터</th><th>규모</th></tr></thead><tbody><tr><td>1단계</td><td>CC3M에서 선별한 이미지와 설명 텍스트 쌍</td><td>약 59만 5천 개</td></tr><tr><td>2단계</td><td>LLaVA-Instruct-158K</td><td>약 15만 8천 개</td></tr></tbody></table><p style="margin:.7em 0 .7em">1단계에서는 이미지와 텍스트의 표현을 정렬하기 위해 이미지와 설명 쌍을 사용하였으며, 2단계에서는 이미지에 관한 다양한 질문과 지시에 응답하도록 학습하기 위해 별도의 지시 학습 데이터를 구성하였다.</p><p style="margin:0 0 .3em">2단계 학습 데이터의 구성 과정</p><p style="margin:0 0 .7em;line-height:1.8">이미지 설명 + 물체의 위치 정보(Bounding Box)<br>↓ GPT-4에 텍스트 형태로 입력<br>↓ 이미지에 관한 질문 및 응답 생성<br>↓ 이미지와 생성된 질문 및 응답을 결합<br>↓ 시각적 지시 학습 데이터 구성</p><p style="margin:0">GPT-4에 이미지를 직접 입력하는 대신 이미지의 설명과 물체의 위치 정보를 텍스트로 제공하고, 이를 바탕으로 이미지에 관한 질문과 응답을 생성하도록 구성하였다.</p></article>
 </template>
 <template id="notes-physical-ai-c02-s3">
 <article data-n="ctx"><h3>Context</h3><ul><li>교수님은 Context를 "모델이 그 순간 받는 종이 한 장"에 비유했다.</li><li>모델은 질문 하나에 답할 때마다 교대하는 전화 상담원과 같아서, 다음 상담원에게는 맥락을 처음부터 다시 설명해야 한다.</li></ul></article>
