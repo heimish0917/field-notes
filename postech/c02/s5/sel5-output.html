@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>필요한 출력에 따른 모델 선택</title>
+<style>
+html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box}
+.wrap{padding:4px 0;display:flex;flex-direction:column;gap:12px}
+.pn{border:1px solid #2a3847;border-radius:10px;padding:14px 16px 16px}
+.hd{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.no{font:600 11px/1 ui-monospace,Menlo,monospace;color:#97a1a8;letter-spacing:.06em}
+.tt{font-size:14px;font-weight:700}
+.sub{font-size:12px;color:#97a1a8;margin-left:auto}
+.src2{margin:0;font-size:11px;color:#6b7782}
+.fin{font-size:13.5px;font-weight:700;border-top:1px dashed #2a3847;padding-top:12px;margin-top:14px}
+.hl{color:#d0a866;font-weight:700}
+
+
+
+
+.pp{border:1px solid #2a3847;border-radius:8px;background:#121c26;padding:14px;display:flex;flex-direction:column;gap:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{all:unset;cursor:pointer;font-size:12px;padding:3px 11px;border-radius:12px;border:1px solid #2a3847;color:#97a1a8}
+.tabs button.on{border-color:#d0a866;color:#e8e4da;background:#2a2214}
+.row{display:grid;grid-template-columns:200px 18px minmax(0,1fr) 18px minmax(0,1.2fr);gap:10px;align-items:center}
+@media(max-width:760px){.row{grid-template-columns:1fr}}
+.sc{width:100%;height:auto;display:block;border-radius:5px}
+.ar{color:#6b7782;text-align:center}
+.q{display:flex;flex-direction:column;gap:6px}
+.q .lb{font-size:10.5px;color:#97a1a8}
+.q .v{font-size:12.5px;border:1px solid #2a3847;border-radius:5px;padding:6px 9px;background:#0e1822}
+.q .m{font-size:12.5px;font-weight:700;border-radius:5px;padding:6px 9px;text-align:center}
+.out{border:1px solid #2a3847;border-radius:7px;background:#0e1822;padding:10px;min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.out .lb{font-size:10.5px;color:#97a1a8}.out .sc{max-height:118px;width:auto;margin:0 auto}
+.bar{display:grid;grid-template-columns:150px 1fr 30px;white-space:nowrap;gap:8px;align-items:center;font-size:11.5px}
+.bar i{display:block;height:7px;border-radius:4px;background:#4a7bb0}.bar span.t{height:7px;background:#1a2632;border-radius:4px;overflow:hidden}
+.bar.w i{background:#6f9c7a}.bar.w{color:#d6ecd9;font-weight:700}
+.sent{font-size:13px;line-height:1.6;color:#e8e4da;border-left:3px solid #6f9c7a;padding-left:10px}
+[data-sw]{transition:opacity .3s}.fade{opacity:0}
+.nt{font-size:11.5px;color:#97a1a8;border-top:1px dashed #2a3847;padding-top:8px}
+
+</style></head><body><div class="wrap" id="wrap"><section class="pn">
+<div class="hd"><span class="no">01</span><span class="tt">필요한 출력에 따른 모델 선택</span></div>
+<div class="pp">
+<div class="tabs" id="tabs"><button type="button" data-t="0" class="on">이미지 분류</button><button type="button" data-t="1">이미지 기반 응답 생성</button><button type="button" data-t="2">객체 검출</button></div>
+<div class="row">
+<div><div class="q"><span class="lb">입력 이미지 (동일)</span></div><svg viewBox="0 0 240 150" class="sc"><rect width="240" height="150" fill="#3b444b"/><rect x="18" y="20" width="204" height="110" rx="6" fill="#9aa3a9"/><rect x="18" y="20" width="204" height="110" rx="6" fill="url(#g)" opacity=".35"/><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient></defs><line x1="60" y1="98" x2="132" y2="62" stroke="#4b5257" stroke-width="2"/><line x1="70" y1="104" x2="120" y2="80" stroke="#5a6166" stroke-width="1.2"/><polygon points="160,44 176,35 192,44 192,62 176,71 160,62" fill="#6f787e"/><circle cx="176" cy="53" r="7" fill="#3b444b"/></svg></div><div class="ar">→</div>
+<div class="q" data-sw><span class="lb">필요한 결과</span><div class="v" id="need"></div><span class="lb">필요한 출력 → 검토할 모델</span><div class="m" id="model"></div></div><div class="ar">→</div>
+<div class="out" data-sw id="out"></div>
+</div>
+<div class="nt" id="nt"></div>
+</div>
+</section>
+<p class="src2">슬라이드 29의 가상 적용 예를 바탕으로 구성. 유사도 점수(0.2 / 0.7 / 0.1)는 강의의 설명용 가상 수치이고, 응답 문장과 박스 위치도 출력 형태를 보여 주기 위한 가상 예시이며 실제 모델의 실행 결과가 아니다. 이미지는 설명을 위한 그림.</p>
+</div><script>
+const D=[{need:"정상 / 흠집 / 오염 중 하나로 분류",model:"점수 → CLIP",c:"#1e3550",fc:"#cfe0f5",
+out:'<span class="lb">출력: 후보 텍스트별 유사도 점수</span>'+[["정상인 금속 표면 사진",.2],["흠집이 있는 금속 표면 사진",.7],["오염된 금속 표면 사진",.1]].map((x,i)=>'<div class="bar'+(i===1?' w':'')+'"><span>'+x[0]+'</span><span class="t"><i style="width:'+x[1]*100+'%"></i></span><span>'+x[1].toFixed(1)+'</span></div>').join(""),
+nt:"점수는 이미지 전체가 어느 후보와 가까운지 알려 주지만, 흠집의 위치나 상황 설명은 출력하지 않는다."},
+{need:"보이는 부품과 작업 상황을 문장으로 설명",model:"문장 → LLaVA 같은 VLM",c:"#24412f",fc:"#d6ecd9",
+out:'<span class="lb">출력: 질문에 대한 응답 문장</span><div class="sent">질문: 이 사진에는 무엇이 보이는가?<br>응답: 표면에 긁힌 자국이 있는 금속판 위에 너트 하나가 놓여 있다.</div>',
+nt:"문장은 상황을 설명하지만, 다음 프로그램이 바로 사용할 수 있는 좌표나 후보별 점수는 출력하지 않는다."},
+{need:"지정한 부품이 있는 위치 표시",model:"박스 → Grounding DINO",c:"#3a2f52",fc:"#cfc4ee",
+out:'<span class="lb">출력: 텍스트 "nut"이 가리키는 대상의 바운딩 박스</span>'+"<svg viewBox=\"0 0 240 150\" class=\"sc\"><rect width=\"240\" height=\"150\" fill=\"#3b444b\"/><rect x=\"18\" y=\"20\" width=\"204\" height=\"110\" rx=\"6\" fill=\"#9aa3a9\"/><rect x=\"18\" y=\"20\" width=\"204\" height=\"110\" rx=\"6\" fill=\"url(#g)\" opacity=\".35\"/><defs><linearGradient id=\"g\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#fff\"/><stop offset=\"1\" stop-color=\"#000\"/></linearGradient></defs><line x1=\"60\" y1=\"98\" x2=\"132\" y2=\"62\" stroke=\"#4b5257\" stroke-width=\"2\"/><line x1=\"70\" y1=\"104\" x2=\"120\" y2=\"80\" stroke=\"#5a6166\" stroke-width=\"1.2\"/><polygon points=\"160,44 176,35 192,44 192,62 176,71 160,62\" fill=\"#6f787e\"/><circle cx=\"176\" cy=\"53\" r=\"7\" fill=\"#3b444b\"/><rect x=\"154\" y=\"29\" width=\"44\" height=\"48\" fill=\"none\" stroke=\"#d0a866\" stroke-width=\"2\"/><text x=\"155\" y=\"25\" font-size=\"9\" fill=\"#d0a866\" font-weight=\"700\">nut</text></svg>",
+nt:"박스는 대상의 위치를 알려 주지만, 표면 상태의 분류나 상황에 대한 설명 문장은 출력하지 않는다."}];
+const T=[...document.querySelectorAll("#tabs button")],SW=[...document.querySelectorAll("[data-sw]")];let cur=0,timer=0,hold=0;
+function set(n){cur=n;T.forEach((b,i)=>b.classList.toggle("on",i===n));SW.forEach(e=>e.classList.add("fade"));
+setTimeout(()=>{const d=D[n];document.getElementById("need").textContent=d.need;const m=document.getElementById("model");m.textContent=d.model;m.style.background=d.c;m.style.color=d.fc;
+document.getElementById("out").innerHTML=d.out;document.getElementById("nt").textContent=d.nt;SW.forEach(e=>e.classList.remove("fade"))},300)}
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function loop(){clearTimeout(timer);timer=setTimeout(()=>{set((cur+1)%3);loop()},4500)}
+T.forEach(b=>b.onclick=()=>{clearTimeout(timer);clearTimeout(hold);set(+b.dataset.t);if(!still)hold=setTimeout(loop,9000)});
+set(0);if(!still)loop();
+
+const post=()=>parent.postMessage({nframe:Math.ceil(document.getElementById("wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.getElementById("wrap"));post();
+</script></body></html>
