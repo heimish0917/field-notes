@@ -3498,41 +3498,42 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 </tbody></table>
 <ul><li>기존 분류 모델과 달리 CLIP은 텍스트 프롬프트를 변경하는 것만으로 새로운 분류 과제를 구성할 수 있다.</li></ul></dd>
 <dt>제로샷 분류(Zero-shot Classification)</dt>
-<dd><ul><li>특정 분류 과제에 대한 <button type="button" class="anno" data-n="shot">별도의 학습 예시</button> 없이 사전 학습된 모델을 활용하여 분류하는 방식이다.</li></ul>
+<dd><ul><li>기존 이미지 분류 모델과 달리 CLIP은 새로운 분류 과제를 수행할 때 해당 클래스의 이미지와 정답 레이블을 수집하여 추가로 학습할 필요가 없다.</li><li>분류할 클래스를 텍스트 프롬프트로 지정하고, 사전 학습된 두 인코더를 그대로 활용한다.</li><li>이처럼 특정 과제에 대한 <button type="button" class="anno" data-n="shot">별도의 학습 예시</button> 없이 분류를 수행하는 방식을 <b>제로샷 분류</b>라고 한다.</li></ul>
 <figure class="c3c"><iframe class="nframe" src="postech/c02/s5/clip5-zero.html" title="과제 A는 후보 클래스 개, 고양이, 자동차와 강아지 이미지, 과제 B는 후보 클래스 볼트, 너트, 와셔와 볼트 이미지이다. 두 과제에서 Text Encoder와 Image Encoder의 파라미터는 같고, 후보 클래스만 바뀐다. 새로운 과제를 위한 학습 예시는 0개이며, 기존 분류 모델이라면 정답 레이블 데이터 준비, 출력 클래스 변경, 추가 학습이 필요하다." loading="lazy" scrolling="no"></iframe></figure>
-<p style="margin:1.1em 0 .4em;font-weight:700">CLIP의 제로샷 분류 방식</p>
-<ul><li>제로샷 분류에서는 새로운 클래스에 대한 학습 데이터나 정답 레이블을 준비하지 않고, 분류할 후보 클래스를 텍스트 프롬프트로 지정한다.</li><li>지정한 텍스트 프롬프트와 분류할 이미지는 사전 학습된 두 인코더를 그대로 거쳐 벡터로 변환되고, 그중 이미지와 유사도가 가장 높은 후보가 예측으로 선택된다.</li><li>추가 학습 없이 이러한 비교가 가능한 것은, CLIP이 사전 학습 과정에서 다양한 이미지와 텍스트 간의 관계를 이미 학습했기 때문이다.</li><li>따라서 실제 분류 성능은 학습된 표현이 후보 클래스 간의 차이를 얼마나 잘 반영하는지에 따라 달라진다.</li><li>또한 CLIP은 주어진 후보 중에서 선택할 뿐 후보에 없는 클래스를 답으로 생성하지 않으므로, CLIP의 유연성은 새로운 답을 생성하는 능력이 아니라 비교할 클래스를 자연어로 지정할 수 있다는 데 있다.</li></ul></dd>
+<table class="bt" style="max-width:none"><thead><tr><th>구분</th><th>분류 과제 A</th><th>분류 과제 B</th></tr></thead><tbody>
+<tr><td>분류 대상</td><td>동물 및 사물 이미지</td><td>부품 이미지</td></tr>
+<tr><td>후보 클래스</td><td>개 / 고양이 / 자동차</td><td>볼트 / 너트 / 와셔</td></tr>
+<tr><td>추가 학습 데이터</td><td>없음</td><td>없음</td></tr>
+<tr><td>모델 파라미터</td><td>사전 학습된 값 유지</td><td>동일한 파라미터 사용</td></tr>
+</tbody></table>
+<ul><li>제로샷 분류는 CLIP이 사전 학습 과정에서 다양한 이미지와 텍스트 간의 관계를 학습했기 때문에 가능하다.</li><li>실제 분류 성능은 사전 학습된 표현이 후보 클래스 간의 차이를 얼마나 잘 반영하는지에 따라 달라진다.</li><li>CLIP은 주어진 후보 클래스 중에서 선택할 뿐, 후보에 없는 클래스를 답으로 생성하지 않는다.</li><li>CLIP의 유연성은 새로운 답을 생성하는 능력이 아니라, 비교할 클래스를 자연어로 지정할 수 있다는 데 있다.</li></ul></dd>
+<dt>분류 목적과 클래스 설정</dt>
+<dd><ul><li>CLIP은 사전에 정해진 출력 클래스가 없으므로, 텍스트 프롬프트를 통해 분류할 대상과 범주를 설정한다.</li><li>동일한 이미지와 모델을 사용하더라도 무엇을 분류하고자 하는지에 따라 후보 클래스의 구성이 달라진다.</li></ul>
+<table class="bt" style="max-width:none"><thead><tr><th>구분</th><th>재질 분류</th><th>표면 상태 분류</th></tr></thead><tbody>
+<tr><td>입력 이미지</td><td>동일한 금속 표면 이미지</td><td>동일한 금속 표면 이미지</td></tr>
+<tr><td>분류 기준</td><td>물체의 재질</td><td>물체의 표면 상태</td></tr>
+<tr><td>후보 클래스</td><td>금속 / 플라스틱 / 목재</td><td>정상 / 흠집 / 오염</td></tr>
+</tbody></table>
+<p style="margin:1.1em 0 .4em;font-weight:700">분류 기준에 따른 클래스 구성</p>
+<div class="exb"><span class="exl">EX</span><table class="bt" style="max-width:none"><thead><tr><th>구분</th><th>후보 클래스</th></tr></thead><tbody>
+<tr><td>적절한 구성</td><td>금속 / 플라스틱 / 목재</td></tr>
+<tr><td>모호한 구성</td><td>금속 / 흠집 / 목재</td></tr>
+</tbody></table></div>
+<ul><li>금속은 재질을, 흠집은 표면 상태를 나타내므로 서로 다른 분류 기준에 해당한다.</li><li>CLIP을 단일 클래스 분류에 활용하는 경우 지정된 후보 중 유사도가 가장 높은 항목을 선택하므로, 서로 다른 분류 기준을 혼합하면 결과를 해석하기 어렵다.</li><li>따라서 텍스트 프롬프트를 작성하기 전에 분류 목적과 기준을 명확하게 설정하는 것이 중요하다.</li></ul></dd>
 <dt>금속 표면 이미지의 제로샷 분류</dt>
-<dd><div class="exb"><span class="exl">EX</span><p style="margin:.2em 0 .4em;font-weight:700">예시 상황</p>
-<ul><li>금속 표면의 상태를 정상, 흠집, 오염으로 분류하고자 한다.</li></ul>
-<figure class="c3c"><iframe class="nframe" src="postech/c02/s5/clip5-metal.html" title="후보 텍스트 정상인, 흠집이 있는, 오염된 금속 표면 사진이 Text Encoder를 거쳐 벡터 T1~T3이 되고, 금속 표면 이미지가 Image Encoder를 거쳐 벡터 I가 된다. I와 각 T의 내적으로 유사도 0.20, 0.70, 0.10을 계산하고, 가장 높은 흠집이 있는 금속 표면 사진을 예측으로 선택한다." loading="lazy" scrolling="no"></iframe></figure>
-<table class="bt" style="max-width:none"><thead><tr><th>후보 클래스</th><th>텍스트 프롬프트</th><th>유사도</th></tr></thead><tbody>
+<dd><div class="exb"><span class="exl">EX</span><p style="margin:.2em 0 .4em;font-weight:700">예시 상황</p><ul><li>분류 대상: 금속 표면 이미지</li><li>분류 목적: 표면 상태 판별</li><li>후보 클래스: 정상 / 흠집 / 오염</li></ul><figure class="c3c"><iframe class="nframe" src="postech/c02/s5/clip5-metal.html" title="후보 텍스트 정상인, 흠집이 있는, 오염된 금속 표면 사진이 Text Encoder를 거쳐 벡터 T1~T3이 되고, 금속 표면 이미지가 Image Encoder를 거쳐 벡터 I가 된다. I와 각 T의 내적으로 유사도 0.20, 0.70, 0.10을 계산하고, 가장 높은 흠집이 있는 금속 표면 사진을 예측으로 선택한다." loading="lazy" scrolling="no"></iframe></figure><table class="bt" style="max-width:none"><thead><tr><th>후보 클래스</th><th>텍스트 프롬프트</th><th>유사도</th></tr></thead><tbody>
 <tr><td>정상</td><td>정상인 금속 표면 사진</td><td style="text-align:right">0.2</td></tr>
 <tr><td>흠집</td><td>흠집이 있는 금속 표면 사진</td><td style="text-align:right"><b>0.7</b></td></tr>
 <tr><td>오염</td><td>오염된 금속 표면 사진</td><td style="text-align:right">0.1</td></tr>
-</tbody></table>
-<p style="margin:1.1em 0 .4em;font-weight:700">분류 결과: 흠집</p>
-<ul><li>이미지 벡터와 세 텍스트 벡터 간의 유사도를 비교한 결과, '흠집이 있는 금속 표면 사진'의 유사도가 가장 높게 나타났다.</li></ul>
-<ul><li>※ 위 유사도는 분류 원리를 설명하기 위한 가상의 수치이다.</li><li>※ 유사도 0.7은 흠집일 <button type="button" class="anno" data-n="soft">확률이 70%</button>라는 의미가 아니며, 실제 분류 성능은 별도의 평가 데이터를 통해 검증해야 한다.</li></ul></div>
-<p style="margin:1.1em 0 .4em;font-weight:700">분류 작업의 변경에 따른 처리 방식</p>
-<table class="bt" style="max-width:none"><thead><tr><th>작업 변경 사항</th><th>처리 방식</th></tr></thead><tbody>
+</tbody></table><p style="margin:1.1em 0 .4em;font-weight:700">분류 결과</p><ul><li>이미지와 각 텍스트 프롬프트 간의 유사도를 비교한 결과, ‘흠집이 있는 금속 표면 사진’의 유사도가 가장 높게 나타났다.</li><li>이에 따라 해당 이미지의 표면 상태를 ‘흠집’으로 분류한다.</li><li>※ 유사도 점수는 분류 원리를 설명하기 위한 가상의 수치이다.</li><li>※ 유사도 0.7은 흠집일 <button type="button" class="anno" data-n="soft">확률이 70%</button>라는 의미가 아니며, 실제 분류 성능은 별도의 평가 데이터를 통해 검증해야 한다.</li></ul></div></dd>
+<dt>반복 분류 및 새로운 과제 적용</dt>
+<dd><ul><li>동일한 후보 클래스로 여러 이미지를 분류할 경우, 텍스트 벡터를 매번 새로 계산할 필요가 없다.</li><li>후보 클래스가 변경되면 새로운 텍스트 프롬프트에 대한 벡터를 계산하며, 모델의 파라미터는 그대로 유지한다.</li></ul>
+<table class="bt" style="max-width:none"><thead><tr><th>구분</th><th>처리 방식</th></tr></thead><tbody>
 <tr><td>새로운 이미지 입력</td><td>이미지 벡터 계산</td></tr>
 <tr><td>동일한 후보 클래스로 반복 분류</td><td>기존 텍스트 벡터 재사용</td></tr>
-<tr><td>후보 클래스 변경</td><td>변경된 텍스트 벡터 계산</td></tr>
+<tr><td>새로운 후보 클래스 지정</td><td>새로운 텍스트 벡터 계산</td></tr>
 <tr><td>모델 파라미터</td><td>사전 학습된 값 유지</td></tr>
-</tbody></table>
-</dd>
-<dt>텍스트 프롬프트와 분류 목적</dt>
-<dd><ul><li>CLIP은 동일한 이미지와 모델을 사용하더라도 텍스트 프롬프트의 구성에 따라 서로 다른 분류 과제를 수행한다.</li></ul>
-<table class="bt" style="max-width:none"><thead><tr><th>구분</th><th>재질 분류</th><th>표면 상태 분류</th></tr></thead><tbody>
-<tr><td>입력 이미지</td><td>동일한 금속 표면 이미지</td><td>동일한 금속 표면 이미지</td></tr>
-<tr><td>분류 대상</td><td>물체의 재질</td><td>물체의 표면 상태</td></tr>
-<tr><td>후보 클래스</td><td>금속 / 플라스틱 / 목재</td><td>정상 / 흠집 / 오염</td></tr>
-<tr><td>출력</td><td>재질 분류 결과</td><td>표면 상태 분류 결과</td></tr>
-</tbody></table>
-<p style="margin:1.1em 0 .4em;font-weight:700">분류 기준에 따른 클래스 구성</p>
-<div class="exb"><span class="exl">EX</span><ul><li>적절한 구성: 금속 / 플라스틱 / 목재</li><li>모호한 구성: 금속 / 흠집 / 목재</li></ul></div>
-<ul><li>금속과 흠집은 서로 배타적인 특성이 아니다.</li><li>하나의 이미지가 금속이면서 동시에 흠집이 있는 상태일 수 있기 때문이다.</li><li>CLIP은 주어진 후보 중 하나를 선택하는 방식으로 분류하므로, 텍스트 프롬프트를 구성하기 전에 무엇을 분류할 것인지 명확하게 정의하는 것이 중요하다.</li></ul></dd>
+</tbody></table></dd>
 </dl>
 </div>
 <aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
