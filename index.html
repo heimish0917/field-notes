@@ -3634,6 +3634,64 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 </div>
 <aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
 </section>
+<section class="rc pg st">
+<h2>Visual Grounding</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>Visual Grounding의 개념</dt>
+<dd><ul><li>Visual Grounding은 텍스트가 가리키는 대상을 이미지 내의 특정 영역과 연결하는 기술이다.</li><li>대상의 이름뿐만 아니라 위치, 특징, 다른 객체와의 관계 등을 자연어로 표현하여 검출할 대상을 지정한다.</li><li>검출된 대상의 위치와 크기는 <button type="button" class="anno" data-n="bbox">바운딩 박스(Bounding Box)</button> 등의 형태로 표현된다.</li></ul>
+<p style="margin:1.1em 0 .4em;font-weight:700">입력과 출력</p>
+<div class="flw"><span>이미지 + 대상을 지정하는 텍스트</span><i>→</i><span>Visual Grounding</span><i>→</i><span>대상의 위치 정보</span></div>
+<p style="margin:1.1em 0 .4em;font-weight:700">모델별 출력의 차이</p>
+<table class="bt" style="max-width:none"><thead><tr><th>구분</th><th>처리 목적</th><th>출력</th></tr></thead><tbody>
+<tr><td>CLIP</td><td>이미지와 텍스트 간의 유사도 비교</td><td>유사도 점수</td></tr>
+<tr><td>LLaVA</td><td>이미지에 관한 질문이나 지시 처리</td><td>텍스트 응답</td></tr>
+<tr><td>Visual Grounding</td><td>텍스트가 가리키는 대상의 위치 파악</td><td>바운딩 박스 등 대상의 위치 정보</td></tr>
+</tbody></table>
+<ul><li>이미지 속 특정 대상의 위치를 파악하거나 검출된 영역을 다른 프로그램에서 활용하는 작업에서는 대상의 위치 정보가 필요하다.</li><li>Visual Grounding은 자연어로 지정한 대상과 이미지 내 위치를 연결한다는 점에서 이미지 분류나 응답 생성과 차이가 있다.</li></ul></dd>
+<dt>대상 지정 방식에 따른 객체 검출</dt>
+<dd><ul><li>객체 검출(Object Detection)은 이미지 내 객체의 종류와 위치를 파악하는 작업이다.</li><li>검출할 대상을 사전에 정의된 클래스 목록으로 지정하는지, 자연어로 지정하는지에 따라 <button type="button" class="anno" data-n="task">검출 방식</button>이 달라진다.</li></ul>
+<figure class="c3c"><iframe class="nframe" src="postech/c02/s5/vg5-modes.html" title="같은 사자 세 마리와 벤치 그림에서, 정해진 범주로 검출하면 bench만 표시되고, 새로운 범주 이름 ear, lion, bench를 입력하면 사자, 귀, 벤치가 모두 표시되며, 문장 The left lion을 입력하면 왼쪽 사자 하나만 표시된다." loading="lazy" scrolling="no"></iframe></figure>
+<table class="bt" style="max-width:none"><thead><tr><th>구분</th><th>대상 지정 방식</th><th>입력 예시</th><th>검출 결과</th></tr></thead><tbody>
+<tr><td>폐쇄 집합 객체 검출</td><td>학습 단계에서 정의한 클래스 목록</td><td><button type="button" class="anno" data-n="coco">COCO</button> 클래스 목록</td><td>목록에 포함된 벤치 검출</td></tr>
+<tr><td>개방 집합 객체 검출</td><td>텍스트로 입력한 클래스 이름</td><td>ear, lion, bench</td><td>귀, 사자, 벤치 검출</td></tr>
+<tr><td>지시 표현 이해</td><td>특정 대상을 가리키는 자연어 표현</td><td>The left lion</td><td>왼쪽에 있는 사자 검출</td></tr>
+</tbody></table>
+<ul><li>폐쇄 집합 객체 검출은 학습 단계에서 정의한 클래스의 범위 내에서 객체를 검출한다.</li><li>개방 집합 객체 검출은 텍스트로 검출 대상을 지정하므로, 기존 클래스 목록에 없는 대상도 검출 대상으로 설정할 수 있다.</li><li>지시 표현 이해는 객체의 종류뿐만 아니라 위치, 특징, 다른 객체와의 관계 등을 바탕으로 특정 대상을 지정하는 방식이다.</li></ul>
+<p style="margin:.5em 0 .9em">예를 들어 제조 현장에서도 ‘나사’, ‘금속 부품’과 같이 객체의 종류를 지정하거나, ‘왼쪽에 있는 부품’과 같이 위치를 기준으로 특정 대상을 지정할 수 있다.</p></dd>
+<dt>Grounding DINO</dt>
+<dd><ul><li><button type="button" class="anno" data-n="dino">Grounding DINO</button>는 이미지와 텍스트를 함께 입력받아 텍스트가 가리키는 객체를 검출하고, 해당 객체의 위치를 바운딩 박스로 출력하는 모델이다.</li><li>기존 객체 검출 모델인 DINO에 언어 정보를 처리하는 기능을 결합하여 검출할 대상을 텍스트로 지정하도록 구성하였다.</li></ul>
+<figure class="c3c"><iframe class="nframe" src="postech/c02/s5/vg5-dino.html" title="이미지와 텍스트 lion, ear, bench를 Grounding DINO에 입력하면, lion은 사자의 몸 전체를 둘러싼 박스 3개, ear는 사자 귀의 작은 영역 박스 6개, bench는 벤치 전체 박스 1개로 출력된다." loading="lazy" scrolling="no"></iframe></figure>
+<table class="bt" style="max-width:none"><thead><tr><th>구분</th><th>내용</th></tr></thead><tbody>
+<tr><td>입력</td><td>이미지, 검출할 대상을 지정하는 텍스트</td></tr>
+<tr><td>처리</td><td>이미지의 시각적 특징과 텍스트 간의 관계 계산</td></tr>
+<tr><td>출력</td><td>검출된 객체의 바운딩 박스 및 텍스트 대응 점수</td></tr>
+<tr><td>대상 지정 방식</td><td>클래스 이름 또는 자연어 표현</td></tr>
+</tbody></table>
+<p style="margin:1.1em 0 .4em;font-weight:700">텍스트에 따른 검출 영역의 변화</p>
+<ul><li>동일한 이미지를 사용하더라도 입력한 텍스트에 따라 검출되는 대상과 바운딩 박스의 범위가 달라진다.</li></ul>
+<table class="bt" style="max-width:none"><thead><tr><th>입력 텍스트</th><th>검출 대상</th><th>바운딩 박스의 범위</th></tr></thead><tbody>
+<tr><td>lion</td><td>사자</td><td>사자의 전체 영역</td></tr>
+<tr><td>ear</td><td>귀</td><td>사자의 귀에 해당하는 영역</td></tr>
+<tr><td>bench</td><td>벤치</td><td>벤치의 전체 영역</td></tr>
+<tr><td>The left lion</td><td>왼쪽에 있는 사자</td><td>특정 사자의 전체 영역</td></tr>
+</tbody></table>
+<ul><li>텍스트는 검출할 객체의 종류뿐만 아니라 이미지에서 확인하고자 하는 영역의 범위를 지정하는 데에도 활용된다.</li></ul></dd>
+<dt>CLIP과 Grounding DINO의 비교</dt>
+<dd><p style="margin:.5em 0 .9em">CLIP과 Grounding DINO는 모두 텍스트를 활용하여 확인하고자 하는 대상을 지정하지만, 이미지 정보를 처리하는 범위와 출력 형태에서 차이가 있다.</p>
+<table class="bt" style="max-width:none"><thead><tr><th>구분</th><th>CLIP</th><th>Grounding DINO</th></tr></thead><tbody>
+<tr><td>텍스트의 역할</td><td>분류할 후보 클래스 지정</td><td>검출할 대상 지정</td></tr>
+<tr><td>비교 범위</td><td>이미지 전체와 텍스트</td><td>이미지 내 객체 영역과 텍스트</td></tr>
+<tr><td>출력</td><td>유사도 점수</td><td>바운딩 박스 및 텍스트 대응 점수</td></tr>
+<tr><td>주요 활용</td><td>이미지 검색 및 분류</td><td>객체 검출 및 위치 파악</td></tr>
+</tbody></table>
+<ul><li>CLIP: 이미지가 특정 대상이나 특징과 얼마나 관련되어 있는지 비교</li><li>Grounding DINO: 이미지 내에서 텍스트가 가리키는 대상의 위치를 검출</li></ul></dd>
+<dt>검출 결과의 해석과 활용</dt>
+<dd><ul><li>새로운 검출 대상을 텍스트로 지정하는 것과 해당 대상을 정확하게 검출하는 것은 구분할 필요가 있다.</li><li>특히 크기가 작은 결함이나 다른 객체에 가려진 부품의 경우, 실제 현장 데이터를 바탕으로 검출 성능을 별도로 평가해야 한다.</li><li>동일한 이미지라도 입력한 텍스트에 따라 바운딩 박스가 나타내는 대상과 영역이 달라지므로, 검출 결과를 다른 프로그램에서 활용할 때는 좌표 정보와 해당 영역이 연결된 텍스트를 함께 확인해야 한다.</li></ul></dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
 <nav class="ses-nav pg" aria-label="차시 이동"><a class="mono" href="#physical-ai-c02-s4" style="text-decoration:none">← 4차시</a><a class="mono" href="#physical-ai-c02-s6" style="text-decoration:none">6차시 →</a></nav>
 </template>
 
@@ -3725,6 +3783,10 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <article data-n="lin"><h3>선형 변환(Linear Transformation)</h3><p style="margin:0 0 .7em">입력 벡터에 가중치 행렬을 곱하여 새로운 벡터로 변환하는 연산이다.</p><p style="margin:0 0 .7em"><code>H = WZ</code></p><table class="mt lt"><thead><tr><th>기호</th><th>의미</th></tr></thead><tbody><tr><td>Z</td><td>시각 인코더에서 출력된 시각 특징 벡터</td></tr><tr><td>W</td><td>학습 과정에서 조정되는 가중치 행렬</td></tr><tr><td>H</td><td>변환된 시각 특징 벡터</td></tr></tbody></table><p style="margin:.7em 0 .7em">가중치 행렬의 크기에 따라 입력 벡터와 출력 벡터의 차원을 다르게 구성할 수 있다.</p><p style="margin:0 0 .7em">예를 들어 입력 벡터가 3차원이고 출력 벡터가 2차원이라면, 2×3 크기의 가중치 행렬을 사용한다.</p><div class="mx"><span class="b" style="grid-template-columns:auto"><span>h<sub>1</sub></span><span>h<sub>2</sub></span></span><span>=</span><span class="b" style="grid-template-columns:repeat(3,auto)"><span>w<sub>11</sub></span><span>w<sub>12</sub></span><span>w<sub>13</sub></span><span>w<sub>21</sub></span><span>w<sub>22</sub></span><span>w<sub>23</sub></span></span><span class="b" style="grid-template-columns:auto"><span>z<sub>1</sub></span><span>z<sub>2</sub></span><span>z<sub>3</sub></span></span></div><p style="margin:0 0 .7em">LLaVA에서는 이러한 연산을 통해 시각 특징 벡터를 언어 모델의 입력 차원에 맞게 변환한다. 가중치 행렬의 크기는 모델의 구조에 따라 결정되며, 행렬 내부의 값은 학습 과정에서 조정된다.</p><p style="margin:0">※ 위 수식의 차원은 선형 변환의 원리를 설명하기 위한 예시이다.</p></article>
 <article data-n="tok"><h3>텍스트 토큰과 시각 토큰</h3><p style="margin:0 0 .7em">텍스트 토큰과 시각 토큰은 표현하는 정보와 생성 방식이 다르지만, 언어 모델 내부에서는 모두 벡터 형태로 처리된다.</p><table class="mt lt"><thead><tr><th>구분</th><th>텍스트 토큰(Text Token)</th><th>시각 토큰(Visual Token)</th></tr></thead><tbody><tr><td>원본 데이터</td><td>텍스트</td><td>이미지</td></tr><tr><td>표현 대상</td><td>단어, 단어의 일부 등</td><td>이미지의 시각적 특징</td></tr><tr><td>변환 과정</td><td>토큰화 → 토큰 ID → 임베딩</td><td>시각 인코더 → 연결부</td></tr><tr><td>언어 모델에 전달되는 형태</td><td>벡터</td><td>벡터</td></tr></tbody></table><p style="margin:.7em 0 .3em">텍스트 입력</p><p style="margin:0 0 .7em">텍스트 → 토큰화 → 토큰 ID → 토큰 임베딩 → 언어 모델</p><p style="margin:0 0 .3em">이미지 입력</p><p style="margin:0 0 .7em">이미지 → 시각 인코더 → 시각 특징 벡터 → 연결부 → 언어 모델</p><p style="margin:0">시각 토큰은 텍스트 토큰처럼 사전에 정의된 어휘를 토큰 ID로 변환한 것이 아니라, 이미지에서 추출한 특징을 언어 모델의 입력 형식에 맞게 변환한 벡터이다.</p></article>
 <article data-n="data"><h3>LLaVA의 학습 데이터</h3><p style="margin:0 0 .7em">원본 LLaVA에서는 학습 단계의 목적에 따라 서로 다른 형태의 데이터를 사용하였다.</p><table class="mt lt"><thead><tr><th>구분</th><th>학습 데이터</th><th>규모</th></tr></thead><tbody><tr><td>1단계</td><td>CC3M에서 선별한 이미지와 설명 텍스트 쌍</td><td>약 59만 5천 개</td></tr><tr><td>2단계</td><td>LLaVA-Instruct-158K</td><td>약 15만 8천 개</td></tr></tbody></table><p style="margin:.7em 0 .7em">1단계에서는 이미지와 텍스트의 표현을 정렬하기 위해 이미지와 설명 쌍을 사용하였으며, 2단계에서는 이미지에 관한 다양한 질문과 지시에 응답하도록 학습하기 위해 별도의 지시 학습 데이터를 구성하였다.</p><p style="margin:0 0 .3em">2단계 학습 데이터의 구성 과정</p><p style="margin:0 0 .7em;line-height:1.8">이미지 설명 + 물체의 위치 정보(Bounding Box)<br>↓ GPT-4에 텍스트 형태로 입력<br>↓ 이미지에 관한 질문 및 응답 생성<br>↓ 이미지와 생성된 질문 및 응답을 결합<br>↓ 시각적 지시 학습 데이터 구성</p><p style="margin:0">GPT-4에 이미지를 직접 입력하는 대신 이미지의 설명과 물체의 위치 정보를 텍스트로 제공하고, 이를 바탕으로 이미지에 관한 질문과 응답을 생성하도록 구성하였다.</p></article>
+<article data-n="bbox"><h3>바운딩 박스(Bounding Box)</h3><p style="margin:0 0 .7em">이미지 내 객체를 둘러싸는 직사각형 영역으로, 객체의 위치와 크기를 좌표로 표현한다.</p><table class="mt lt"><thead><tr><th>표현 방식</th><th>좌표 구성</th></tr></thead><tbody><tr><td>모서리 좌표</td><td>왼쪽 위 좌표 (x<sub>min</sub>, y<sub>min</sub>), 오른쪽 아래 좌표 (x<sub>max</sub>, y<sub>max</sub>)</td></tr><tr><td>중심 좌표와 크기</td><td>중심 좌표 (x, y), 너비 w, 높이 h</td></tr></tbody></table><ul style="margin-top:.7em"><li>객체 검출 모델은 일반적으로 바운딩 박스의 좌표와 함께 해당 영역에 위치한 객체의 클래스 및 예측 점수를 출력한다.</li></ul></article>
+<article data-n="task"><h3>대상 지정 방식에 따른 검출 과제</h3><p style="margin:0 0 .7em">Grounding DINO 원논문은 대상을 지정하는 방식에 따라 검출 과제를 다음과 같이 구분한다.</p><table class="mt lt"><thead><tr><th>과제</th><th>대상 지정 방식</th></tr></thead><tbody><tr><td>폐쇄 집합 객체 검출(Closed-set Object Detection)</td><td>학습 시 정의된 범주</td></tr><tr><td>개방 집합 객체 검출(Open-set Object Detection)</td><td>사용자가 입력한 새로운 범주 이름</td></tr><tr><td>지시 표현 이해(Referring Expression Comprehension)</td><td>특정 대상을 가리키는 문장</td></tr></tbody></table></article>
+<article data-n="coco"><h3>COCO(Common Objects in Context)</h3><p style="margin:0 0 .7em">객체 검출, 이미지 분할 등의 컴퓨터 비전 연구에 활용되는 이미지 데이터셋이다.</p><ul><li>객체 검출 과제에서는 사람, 자동차, 벤치 등 80개의 객체 클래스를 사용한다.</li><li>해당 클래스 목록을 기반으로 학습한 폐쇄 집합 객체 검출 모델은 목록에 없는 객체를 새로운 클래스로 출력하지 않는다.</li></ul></article>
+<article data-n="dino"><h3>Grounding DINO</h3><ul><li>기존 객체 검출 모델인 DINO에 시각 정보와 언어 정보를 연결하는 학습 방식을 결합한 모델이다.</li><li>검출된 각 바운딩 박스에 대해 입력 텍스트의 단어 또는 구문과의 대응 점수를 계산한다.</li><li>이러한 대응 점수를 바탕으로 검출된 영역이 입력 텍스트의 어떤 대상과 연결되는지 판단한다.</li></ul><p style="margin:.7em 0 0">※ 출처: Liu 외(2024), "Grounding DINO: Marrying DINO with Grounded Pre-Training for Open-Set Object Detection", ECCV 2024, arXiv:2303.05499</p></article>
 </template>
 <template id="notes-physical-ai-c02-s3">
 <article data-n="ctx"><h3>Context</h3><ul><li>교수님은 Context를 "모델이 그 순간 받는 종이 한 장"에 비유했다.</li><li>모델은 질문 하나에 답할 때마다 교대하는 전화 상담원과 같아서, 다음 상담원에게는 맥락을 처음부터 다시 설명해야 한다.</li></ul></article>
