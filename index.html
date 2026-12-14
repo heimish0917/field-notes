@@ -3162,8 +3162,127 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 .ses dt{color:var(--sub)}
 .ses dd{margin:0;text-transform:none;letter-spacing:0;font-family:"Pretendard",sans-serif;font-size:14px}
 .ses .note{grid-column:1/13;margin-top:clamp(40px,6vw,80px);padding:28px 0;border-top:1px solid var(--ivory);border-bottom:1px solid var(--rule);color:var(--sub)}
+.rc{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px 16px;padding-block:clamp(32px,3.5vw,48px);border-top:1px solid var(--rule)}
+.rc>h2{grid-column:1/4;font-family:"Hahmlet",serif;font-weight:300;font-size:clamp(22px,2.2vw,28px);letter-spacing:-.02em;line-height:1.3}
+.rc>.body{grid-column:4/13;font-size:18px;line-height:1.9}
+.rc p+ol,.rc ol+p{margin-top:1em}.rc .ul{border-bottom:1px dashed color-mix(in srgb,var(--ivory) 55%,transparent);padding-bottom:3px}.rc.has-memo>.body{grid-column:4/10}.rc>.memo{grid-column:10/13;align-self:start;margin-top:6px;padding-left:20px;border-left:1px solid var(--rule);font-size:16px;line-height:1.8;color:var(--sub)}.rc .memo .mono{display:block;margin-bottom:.6em;font-size:13px;color:var(--ivory)}@media(max-width:900px){.rc.has-memo>.body,.rc>.memo{grid-column:1/13}.rc>.memo{padding:1em 0 0;border-left:0;border-top:1px dashed var(--rule)}}.rc .memo .mono{margin-right:.8em;font-size:12px}.rc .flow{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 22px;word-break:keep-all}.rc .flow li{margin:0;position:relative}.rc .flow .mono{display:block;font-size:13px;color:var(--sub);margin-bottom:8px}.rc .flow b{display:flex;align-items:center;justify-content:center;height:76px;border:1px solid var(--ivory);font-family:"Hahmlet",serif;font-weight:400;font-size:21px}.rc .flow li:not(:last-child) b::after{content:"→";position:absolute;right:-18px;color:var(--sub);font-size:13px;font-weight:400}.rc .flow p{margin-top:14px;font-size:15px;line-height:1.7}.rc .mlist{list-style:none;padding:0;margin:0}.rc .mlist li{margin:0 0 .7em}.rc .mlist b{display:block;font-weight:400;color:var(--ivory)}@media(max-width:900px){.rc .flow{grid-template-columns:1fr;gap:28px}.rc .flow li:not(:last-child) b::after{content:"↓";right:auto;left:50%;top:auto;bottom:-24px}}.stw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,0fr);column-gap:0;align-items:start;transition:grid-template-columns .55s cubic-bezier(.3,.7,.2,1),column-gap .55s cubic-bezier(.3,.7,.2,1)}.st.open .stw{grid-template-columns:minmax(0,2.4fr) minmax(0,1fr);column-gap:clamp(24px,3vw,44px)}.anno{all:unset;cursor:pointer;border-bottom:1px dashed color-mix(in srgb,var(--ivory) 55%,transparent);padding-bottom:1px;transition:background .15s}.anno::after{content:attr(data-k);font-family:"IBM Plex Mono",monospace;font-size:.6em;vertical-align:super;margin-left:2px;color:var(--sub)}.anno:hover,.anno:focus-visible,.anno.on{background:color-mix(in srgb,var(--ivory) 12%,transparent);border-bottom:1px solid var(--ivory)}.anno:focus-visible{outline:1px solid var(--ivory);outline-offset:2px}.rail{overflow:hidden;position:sticky;top:72px;align-self:start;opacity:0;visibility:hidden;transform:translateX(18px);transition:opacity .45s ease,transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s linear .45s}.st.open .rail{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s}.rail-in{width:max(100%,260px);max-height:calc(100svh - 96px);overflow:auto;border-top:1px solid var(--ivory);padding-top:14px;padding-right:6px}.rail-body.swap{animation:swap .35s ease}@keyframes swap{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}.rail-h{display:flex;justify-content:space-between;align-items:center;color:var(--sub);margin-bottom:16px;font-size:12px}.rail-x{display:inline-block;background:none;border:1px solid var(--rule);color:var(--ivory);font:inherit;padding:6px 12px;cursor:pointer;min-height:36px}.rail article{font-size:14.5px;line-height:1.75}.rail article h3{font-family:"Hahmlet",serif;font-weight:300;font-size:18px;line-height:1.35;margin:0 0 10px}.rail article p{margin:0}.anno.nk::after{content:none}.anno.nk{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-bottom:0;padding:0}.anno.nk:hover,.anno.nk.on,.anno.nk:focus-visible{border-bottom:0}.rail .steps-n{list-style:none;margin:0;padding:0;counter-reset:st}.rail .steps-n li{margin:0 0 22px;padding-left:14px;border-left:1px solid var(--rule);color:rgba(233,227,214,.82);counter-increment:st}.rail .steps-n li:last-child{margin-bottom:0}.rail .steps-n b{display:flex;align-items:baseline;gap:10px;margin:0 0 6px;font-weight:600;font-size:1.06em;color:#9fb8a3}.rail .steps-n b::before{content:counter(st,decimal-leading-zero);font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11.5px;font-weight:400;letter-spacing:.04em;color:var(--sub)}@media(max-width:900px){.stw,.st.open .stw{grid-template-columns:minmax(0,1fr);column-gap:0;transition:none}.rail,.st.open .rail{opacity:1;visibility:visible;overflow:visible;position:fixed;left:0;right:0;bottom:0;top:auto;z-index:20;background:var(--char);border-top:1px solid var(--ivory);box-shadow:0 -12px 30px rgba(0,0,0,.45);transform:translateY(105%);transition:transform .25s}.st.open .rail{transform:none}.rail-in{width:auto;max-height:68svh;border-top:0;padding:14px max(4vw,16px) 24px}}.rc ol{margin:0;padding-left:1.3em}.rc li{margin:.4em 0}
+@media(max-width:900px){.rc>h2,.rc>.body{grid-column:1/13}}
 .ses-nav{display:flex;justify-content:space-between;gap:16px;padding-block:28px 40px;border-top:1px solid var(--rule);color:var(--sub)}
 @media(max-width:820px){.ses h1,.ses dl{grid-column:1/13}}
+.kb{margin:0}.kb dt{margin:0 0 6px;font-weight:600;color:#9fb8a3}.kb dd{margin:0 0 26px}.kb dd:last-of-type{margin-bottom:0}.kb ul{margin:0;padding-left:1.1em}.kb li{margin:.3em 0}.kb .flow{margin-top:18px}.rail .nfig{margin:18px 0 0}.rail .nfig iframe{display:block;width:100%;border:0;background:transparent;height:420px}.rail .nfig figcaption{margin-top:8px;font-size:12.5px;color:var(--sub);line-height:1.6}.err{display:grid;grid-template-columns:72px minmax(0,1fr) minmax(0,1fr);gap:10px;margin:8px 0 22px;max-width:860px;word-break:keep-all}.err .ax{font-size:12px;color:var(--sub);text-align:center;align-self:end;padding-bottom:2px}.err .ay{text-align:left;align-self:center;line-height:1.5}.err .c{border:1px solid var(--rule);padding:16px 16px 18px}.err .c b{display:block;font-family:"Hahmlet",serif;font-weight:400;font-size:19px;margin-bottom:10px}.err .c p{margin:0;font-size:14.5px;line-height:1.65}.err .c .sub{color:var(--sub)}.err .c .res{margin-top:10px;padding-top:10px;border-top:1px solid var(--rule)}.err .ok{display:flex;align-items:center;justify-content:center;border-style:dashed;color:var(--sub);font-size:14px;min-height:120px}.err .miss{border:1.5px solid #d9705f;background:rgba(217,112,95,.12)}.err .miss b{color:#ec8a78}.err .over{border-color:#d9b45a;background:rgba(217,180,90,.10)}.err .over b{color:#e3c072}.err .tag{display:none;font-size:11.5px;color:var(--sub);margin-bottom:8px}@media(max-width:600px){.err{grid-template-columns:1fr}.err .ax,.err>span:first-child,.err .ok{display:none}.err .tag{display:block}.err .miss{order:-1}}.rail .sup{margin-top:14px;padding-top:12px;border-top:1px solid var(--rule);color:var(--sub)}.kb .lbl{font-weight:500;margin-right:2px}.lim{max-width:860px;margin:18px 0 10px;word-break:keep-all}.lim .mk{position:relative;display:inline-block;transform:translateX(-50%);font-size:12px;color:var(--ivory);text-align:center;margin-bottom:6px}.lim .mk i{display:block;font-style:normal;font-size:10px;line-height:1.2}.lim .bar{display:grid;grid-template-columns:50% 33.333% 16.667%;min-height:66px;border:1px solid var(--rule)}.lim .z{display:flex;flex-direction:column;justify-content:center;padding:10px 12px;gap:2px}.lim .z b{font-weight:500;font-size:14.5px}.lim .z span{font-size:12.5px;color:var(--sub)}.lim .z2{border-left:1px solid #d9b45a;background:rgba(217,180,90,.14)}.lim .z2 b{color:#e3c072}.lim .z2 span{color:#c9ab6a}.lim .z3{border-left:1.5px solid #d9705f;background:rgba(217,112,95,.18)}.lim .z3 b{color:#ec8a78}.lim .sc{position:relative;height:42px;font-size:11.5px;color:var(--sub);margin-top:6px}.lim .sc span{position:absolute;top:0;line-height:1.5}.lim .sc .c{transform:translateX(-50%);text-align:center}@media(max-width:600px){.lim .z{padding:8px}.lim .z b{font-size:13px}.lim .z span{font-size:11.5px}}.sol{margin:14px 0 0;border-top:1px solid var(--rule)}.sol summary{cursor:pointer;list-style:none;padding:12px 0 4px;font-size:12.5px;color:var(--sub);letter-spacing:.02em}.sol summary::-webkit-details-marker{display:none}.sol summary::before{content:"▸";display:inline-block;width:1.2em;transition:transform .2s}.sol[open] summary::before{transform:rotate(90deg)}.sol summary:hover{color:var(--ivory)}.sol summary:focus-visible{outline:1px solid var(--ivory);outline-offset:3px}.sol>ul{margin-top:8px}.tx .sup{margin-top:14px;padding-top:12px;border-top:1px solid var(--rule);color:var(--sub)}.kb dd>p{margin:0 0 8px}.kb .nfig{margin:20px 0 0;max-width:860px}.kb .nfig iframe{display:block;width:100%;border:0;background:transparent;height:640px}.kb .nfig figcaption{margin-top:8px;font-size:12.5px;color:var(--sub);line-height:1.6}.rc ul{margin:0;padding-left:1.3em}.tx>p{margin:0}.tx>p+*,.tx>*+p{margin-top:1.1em}.tx>p+.flow{margin-top:1.6em}.tx>.kb+p{margin-top:1.8em}.rc .flow.f3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:760px}.tx .ex{font-size:15px;color:var(--sub)}@media(max-width:900px){.rc .flow.f3{grid-template-columns:1fr}}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:20px 0 0;max-width:980px}.pair .nfig{margin:0;max-width:none}.pair iframe{display:block;width:100%;border:0;background:transparent;height:420px}@media(max-width:700px){.pair{grid-template-columns:1fr}}
+.dtab{border-collapse:collapse;margin:18px 0 6px;font-size:15px;line-height:1.6;width:100%;max-width:980px}.dtab th,.dtab td{border-bottom:1px solid var(--rule);padding:8px 18px 8px 0;text-align:left;font-weight:400}.dtab th:first-child,.dtab td:first-child{width:50%}.dtab th{color:var(--sub);font-size:13px}.dtab td+td,.dtab th+th{text-align:right}.dtab b{font-weight:600}.rc .flow .pro,.rc .flow .con{display:block}.rc .flow .con{margin-top:6px;color:var(--sub)}.rc .flow.f3 b{font-size:18px;text-align:center;padding:0 8px;word-break:keep-all}.dtab.ct{font-size:14.5px}.dtab.ct th,.dtab.ct td{text-align:left;vertical-align:top;padding-right:22px}.dtab.ct th:first-child,.dtab.ct td:first-child{width:7.5em;white-space:nowrap}.dtab.ct td+td,.dtab.ct th+th{width:auto}@media(max-width:700px){.dtab.ct{font-size:13px}.dtab.ct th,.dtab.ct td{padding-right:10px}}.dtab+ul{margin-top:16px}.dtab tr.tot td{border-top:1px solid var(--ivory)}.src{font-size:12.5px;color:var(--sub);margin:4px 0 0}
+.dtab.sm{max-width:560px}.dtab.sm td+td,.dtab.sm th+th{text-align:left}.dtab.sm th:first-child,.dtab.sm td:first-child{width:6em}.rc .flow .tech{display:block;font-weight:600;color:var(--ivory);margin-bottom:4px}.dtab.cmp th,.dtab.cmp td{text-align:left;vertical-align:top}.dtab.cmp th:first-child,.dtab.cmp td:first-child{width:6.5em}.dtab.cmp td+td,.dtab.cmp th+th{width:auto}.rc .flow.f5{grid-template-columns:repeat(5,minmax(0,1fr))}.rc .flow.f5 b{font-size:16px;word-break:keep-all;text-align:center;padding:0 6px}.rc .flow li.hum b{border-color:#9fb8a3;color:#9fb8a3}.rc .flow li.hum .tech{color:#9fb8a3}@media(max-width:900px){.rc .flow.f5{grid-template-columns:1fr}}.kb ol.q{margin:0;padding-left:1.3em}.kb ol.q li{margin:.35em 0}.dtab.fac th,.dtab.fac td{text-align:left;vertical-align:top}.dtab.fac th:first-child,.dtab.fac td:first-child{width:auto;min-width:5em}.dtab.fac td+td,.dtab.fac th+th{width:auto}.sol .flow{margin-top:14px}.dtab.tl{max-width:640px}.dtab.tl th,.dtab.tl td{text-align:left}.dtab.tl th:first-child,.dtab.tl td:first-child{width:4.5em}.dtab.tl td:nth-child(2),.dtab.tl th:nth-child(2){width:10em}.kb .lim-h{font-weight:600;margin:14px 0 4px}.kb dd>p+ul{margin-top:8px}.kb code{font-family:var(--mono,monospace);font-size:.9em;padding:1px 6px;border:1px solid var(--rule);border-radius:3px}.trend{margin:14px 0 4px;max-width:640px}.trend iframe{display:block;width:100%;border:0;background:transparent;height:260px}
+.v01{margin:20px 0 22px}
+.v01 iframe{display:block;width:100%;border:0;background:transparent;height:420px}
+.five{margin:20px 0 24px;max-width:680px}
+.five iframe{display:block;width:100%;border:0;background:transparent;height:380px}
+.rc .snote{margin-top:16px;font-size:15px;line-height:1.75;color:var(--sub)}
+.rc .snote+.snote{margin-top:4px}
+.asm{margin:28px 0 26px}
+.asm iframe{display:block;width:100%;border:0;background:transparent;height:760px}
+.pc{margin:6px 0 16px;max-width:760px}
+.pc iframe{display:block;width:100%;border:0;background:transparent;height:240px}
+.dtab td[rowspan]{vertical-align:middle}
+.dtab.tools td:first-child,.dtab.tools th:first-child{width:auto}
+.dtab.tools th:first-child,.dtab.tools td[rowspan],.dtab.tools tr:last-child td:first-child{width:6.5em}
+.dtab.tools td,.dtab.tools th{white-space:nowrap}
+.dtab.tools td:last-child{white-space:normal}
+.wf3{margin:10px 0 18px;max-width:820px}
+.wf3 iframe{display:block;width:100%;border:0;background:transparent;height:360px}
+.rc .src{margin-top:10px;font-size:13px;line-height:1.6;color:var(--sub)}
+.rc .kb ol.hr{margin:12px 0 0;padding-left:1.3em}
+.rc .kb ol.hr li{margin:.4em 0}
+.five.mt iframe{height:540px}
+.five.mt{max-width:780px}
+.sol p{margin:12px 0 0}
+.sol p:first-of-type{margin-top:10px}
+.sol table+p{margin-top:14px}
+.smf{margin:20px 0 22px}
+.smf iframe{display:block;width:100%;border:0;background:transparent;height:300px}
+.taxf{margin:20px 0 22px}
+.taxf iframe{display:block;width:100%;border:0;background:transparent;height:640px}
+.dtab.cmp.w1 th:first-child,.dtab.cmp.w1 td:first-child{width:8em;white-space:nowrap}
+.dtab.cmp.w2 th:first-child,.dtab.cmp.w2 td:first-child{width:14em;white-space:nowrap}
+.dtab.cmp.st4 th:first-child,.dtab.cmp.st4 td:first-child{width:9em;white-space:nowrap}
+.dtab.cmp.st4 td:nth-child(2){width:auto}
+.ftp{margin:6px 0 16px}
+.ftp iframe{display:block;width:100%;border:0;background:transparent;height:300px}
+.cdsf{margin:20px 0 24px}
+.cdsf iframe{display:block;width:100%;border:0;background:transparent;height:420px}
+.dtab.fac.nw th:first-child,.dtab.fac.nw td:first-child{white-space:nowrap;width:8em}
+.dockf{margin:20px 0 22px;max-width:980px}
+.dockf iframe{display:block;width:100%;border:0;background:transparent;height:520px}
+.waitf{margin:16px 0 4px;max-width:860px}
+.waitf iframe{display:block;width:100%;border:0;background:transparent;height:200px}
+.dtab.fac.half th,.dtab.fac.half td{width:50%}
+.dtab.fac.nw th:first-child,.dtab.fac.nw td:first-child{width:auto}
+.candf{margin:16px 0 18px}
+.candf iframe{display:block;width:100%;border:0;background:transparent;height:720px}
+.prechf{margin:18px 0 6px}
+.prechf iframe{display:block;width:100%;border:0;background:transparent;height:460px}
+.lhf{margin:18px 0 6px;max-width:1100px}
+.lhf iframe{display:block;width:100%;border:0;background:transparent;height:340px}
+.tsf{margin:18px 0 14px;max-width:980px}
+.tsf iframe{display:block;width:100%;border:0;background:transparent;height:380px}
+.sbf{margin:18px 0 14px;max-width:980px}
+.sbf iframe{display:block;width:100%;border:0;background:transparent;height:300px}
+.ptf{margin:18px 0 14px;max-width:980px}
+.ptf iframe{display:block;width:100%;border:0;background:transparent;height:380px}
+.ntf{margin:18px 0 14px;max-width:980px}
+.ntf iframe{display:block;width:100%;border:0;background:transparent;height:340px}
+.tdf{margin:18px 0 14px;max-width:980px}
+.tdf iframe{display:block;width:100%;border:0;background:transparent;height:560px}
+.tgf{margin:6px 0 14px;max-width:980px}
+.tgf iframe{display:block;width:100%;border:0;background:transparent;height:380px}
+.dtab.cmp.tmp th:first-child,.dtab.cmp.tmp td:first-child{width:6.5em;white-space:nowrap}
+.dtab.cmp.tmp td:nth-child(2),.dtab.cmp.tmp th:nth-child(2){width:46%}
+.rail-body table.mt{border-collapse:collapse;width:100%;margin:8px 0 10px;font-size:13px;line-height:1.5}
+.rail-body table.mt th,.rail-body table.mt td{border-bottom:1px solid var(--rule);padding:4px 6px 4px 0;text-align:left;font-weight:400}
+.rail-body table.mt th{color:var(--sub);font-size:12px}
+.rail-body table.mt td+td,.rail-body table.mt th+th{text-align:right}
+.msf{margin:18px 0 6px;max-width:1100px}
+.msf iframe{display:block;width:100%;border:0;background:transparent;height:520px}
+.crf{margin:18px 0 6px;max-width:1100px}
+.crf iframe{display:block;width:100%;border:0;background:transparent;height:260px}
+.crf2{margin:18px 0 6px;max-width:1100px}
+.crf2 iframe{display:block;width:100%;border:0;background:transparent;height:280px}
+.awf,.alf{margin:18px 0 6px;max-width:1100px}
+.awf iframe{display:block;width:100%;border:0;background:transparent;height:460px}
+.alf iframe{display:block;width:100%;border:0;background:transparent;height:440px}
+.mhf,.lsf{margin:18px 0 6px;max-width:1100px}
+.mhf iframe{display:block;width:100%;border:0;background:transparent;height:480px}
+.lsf iframe{display:block;width:100%;border:0;background:transparent;height:680px}
+.axf{margin:18px 0 6px;max-width:1100px}
+.axf iframe{display:block;width:100%;border:0;background:transparent;height:560px}
+.cxf{margin:18px 0 6px;max-width:1100px}
+.cxf iframe{display:block;width:100%;border:0;background:transparent;height:420px}
+.tx details.qa{margin:6px 0 14px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.tx details.qa>summary{cursor:pointer;list-style:none;padding:10px 0;font-size:15px;color:var(--sub);display:flex;align-items:center;gap:8px}
+.tx details.qa>summary::-webkit-details-marker{display:none}
+.tx details.qa>summary::before{content:"+";font-family:"IBM Plex Mono",monospace;width:1em;color:var(--ivory)}
+.tx details.qa[open]>summary::before{content:"−"}
+.tx details.qa>summary:hover,.tx details.qa>summary:focus-visible{color:var(--ivory)}
+.tx details.qa .qa-b{padding:4px 0 12px}
+.tx .qx{margin:.2em 0 .6em}
+.tx table.bt{border-collapse:collapse;width:100%;max-width:760px;margin:6px 0 14px;font-size:16px;line-height:1.6}
+.tx table.bt th,.tx table.bt td{border-bottom:1px solid var(--rule);padding:8px 14px 8px 0;text-align:left;font-weight:400;vertical-align:top}
+.tx table.bt th{color:var(--sub);font-size:13px}
+.tx table.bt td:first-child{white-space:nowrap;color:var(--ivory)}
+.rail-body table.mt.lt td+td,.rail-body table.mt.lt th+th{text-align:left}
+.c3f{margin:18px 0 6px;max-width:1100px}
+.c3f iframe{display:block;width:100%;border:0;background:transparent;height:440px}
+.tx>figure+.kb{margin-top:2.2em}
+.kb ul.how{font-size:14.5px;line-height:1.7;color:var(--sub)}
+.kb ul.how li{margin:.15em 0}
+.c3c{margin:18px 0 6px;max-width:1100px}
+.c3c iframe{display:block;width:100%;border:0;background:transparent;height:600px}
+.kb dd>p.lbl{font-size:13px;color:var(--sub);margin:1.1em 0 .3em}
+.kb dd>p.fm{font-family:"IBM Plex Mono",monospace;font-size:16px;margin:.6em 0;padding:10px 14px;border-left:2px solid var(--rule)}
+.kb dd>p.fm sub{font-size:.7em}
+.kb dd>p.src{font-size:13px;color:var(--sub)}
+.kb dt .ex{display:inline-block;margin-left:8px;font-size:11.5px;font-weight:400;color:var(--sub);border:1px solid var(--rule);border-radius:4px;padding:1px 6px;vertical-align:2px}
+.kb dd>p.lbl .ex{margin-left:6px;font-size:11px;border:1px solid var(--rule);border-radius:4px;padding:1px 6px}
 </style>
 <header class="hd pg mono">
 <a class="mark" href="#home" style="text-transform:none;letter-spacing:0">교육 기록</a>
@@ -3176,9 +3295,72 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <h1>멀티모달 Foundation Model과 VLM</h1>
 <dl class="mono">
 <dt>차시</dt><dd>5 / 7</dd>
+<dt>강사</dt><dd>모상우</dd>
 </dl>
-<p class="note">아직 기록이 없어요.</p>
 </div>
+</section>
+<section class="rc pg st">
+<h2>기반 모델(Foundation Model)</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>과제별 모델에서 기반 모델로</dt>
+<dd><ul>
+<li>기존에는 분류, 요약, 질의응답 등 수행하려는 과제에 맞춰 모델을 개별적으로 개발하는 방식이 일반적이었다.</li>
+<li>예를 들어 제조 현장에서 불량을 판별하는 모델과 작업 기록을 요약하는 모델이 필요하다면, 각각의 과제에 필요한 데이터를 확보하고 별도의 모델을 학습해야 했다.</li>
+<li>새로운 과제가 추가될 때마다 데이터 준비와 모델 학습이 필요하다는 부담이 있었다.</li>
+<li><button type="button" class="anno" data-n="fm">기반 모델(Foundation Model)</button>은 이러한 개발 방식과 달리, 대규모의 다양한 데이터를 사전에 학습하고 이를 바탕으로 여러 과제를 수행하는 모델이다.</li>
+</ul>
+<figure class="c3c"><iframe class="nframe" src="postech/c02/s5/fm5-task.html" title="과제별 모델은 분류, 요약, 정보 추출, 질의응답, 문장 생성마다 정답을 단 자료와 모델이 따로 있다. 기반 모델은 사람이 정답을 달지 않은 대량의 자료로 하나의 모델을 학습해 다섯 과제에 함께 쓴다." loading="lazy" scrolling="no"></iframe></figure>
+<table class="bt"><thead><tr><th>구분</th><th>과제별 모델(Task-specific Model)</th><th>기반 모델(Foundation Model)</th></tr></thead><tbody>
+<tr><td>학습 목적</td><td>특정 과제 수행</td><td>다양한 과제에 활용할 수 있는 범용 능력 확보</td></tr>
+<tr><td>학습 데이터</td><td>과제 수행에 필요한 데이터</td><td>대규모의 다양한 데이터</td></tr>
+<tr><td>활용 범위</td><td>학습한 과제를 중심으로 활용</td><td>다양한 과제에 적용</td></tr>
+<tr><td>새로운 과제</td><td>별도의 모델 개발 및 학습</td><td>기존 모델 활용 또는 추가 학습</td></tr>
+</tbody></table>
+<ul>
+<li>기반 모델의 등장으로 새로운 과제가 생길 때마다 모델을 처음부터 개발하고 학습해야 하는 부담이 줄어들었다.</li>
+</ul>
+</dd>
+<dt>대규모 데이터 학습과 자기지도학습</dt>
+<dd><ul>
+<li>기반 모델을 개발하려면 대규모의 학습 데이터가 필요하다.</li>
+<li>그러나 모든 데이터에 <button type="button" class="anno" data-n="sup">사람이 직접 정답을 부여하는 방식</button>으로는 학습 데이터의 규모를 확대하기 어렵다.</li>
+<li>이를 해결하는 대표적인 학습 방식이 <button type="button" class="anno" data-n="ssl"><b>자기지도학습(Self-supervised Learning)</b></button>이다.</li>
+<li>사람이 정답을 별도로 작성하는 대신 데이터 자체에서 학습에 필요한 정답을 구성한다.</li>
+</ul>
+<table class="bt"><thead><tr><th>구분</th><th>지도학습</th><th>자기지도학습</th></tr></thead><tbody>
+<tr><td>학습 방식</td><td>사람이 부여한 정답을 바탕으로 학습</td><td>데이터 자체에서 학습 목표를 구성</td></tr>
+<tr><td>텍스트 예시</td><td>문장마다 긍정·부정 레이블을 부여하고 이를 예측</td><td>앞선 내용을 바탕으로 다음 토큰을 예측</td></tr>
+<tr><td>이미지 예시</td><td>이미지마다 물체의 종류를 표시하고 이를 예측</td><td>이미지의 일부를 가린 뒤 해당 영역을 복원</td></tr>
+<tr><td>데이터 준비</td><td>별도의 레이블링 작업 필요</td><td>별도의 정답 레이블 없이 학습 가능</td></tr>
+</tbody></table>
+<ul>
+<li>자기지도학습을 활용하면 별도의 레이블링 작업 없이도 대량의 데이터를 학습에 활용할 수 있다.</li>
+<li>이는 기반 모델의 학습 규모를 확대하는 데 중요한 역할을 했다.</li>
+</ul>
+</dd>
+<dt>사전 학습과 다양한 과제로의 적용</dt>
+<dd><ul>
+<li>기반 모델은 사전 학습 과정에서 데이터에 나타나는 다양한 패턴과 관계를 학습한다.</li>
+<li>이렇게 학습된 능력을 활용하기 때문에 특정 과제만을 목적으로 학습하지 않았더라도 다양한 업무에 적용할 수 있다.</li>
+</ul>
+<figure class="c3c"><iframe class="nframe" src="postech/c02/s5/fm5-reuse.html" title="글, 사진, 소리, 구조화된 자료, 3D 신호로 학습한 기반 모델을 질의응답, 감정 분류, 정보 추출, 사진 설명, 물체 인식, 지시 따르기에 활용한다." loading="lazy" scrolling="no"></iframe></figure>
+<ul>
+<li>기반 모델을 실제 과제에 적용하는 방식은 크게 다음과 같이 구분된다.</li>
+</ul>
+<table class="bt"><thead><tr><th>활용 방식</th><th>내용</th></tr></thead><tbody>
+<tr><td>프롬프트(Prompt)</td><td>기존 모델에 작업에 필요한 정보와 지시를 입력하여 활용</td></tr>
+<tr><td>추가 학습(Fine-tuning)</td><td>특정 과제에 필요한 데이터를 추가로 학습하여 모델을 조정</td></tr>
+</tbody></table>
+<ul>
+<li>예를 들어 하나의 언어 모델을 활용하여 생산 기록을 요약하거나, 작업표준서에서 필요한 정보를 추출하고, 작업자의 질문에 답하도록 구성할 수 있다.</li>
+<li>다만 다양한 과제를 수행할 수 있다는 것이 모든 과제에서 충분한 성능을 보인다는 의미는 아니다.</li>
+<li>실제 업무에 적용할 때는 과제별로 필요한 입력과 출력, 평가 기준을 설정하고 성능을 검증해야 한다.</li>
+</ul>
+</dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
 </section>
 <nav class="ses-nav pg" aria-label="차시 이동"><a class="mono" href="#physical-ai-c02-s4" style="text-decoration:none">← 4차시</a><a class="mono" href="#physical-ai-c02-s6" style="text-decoration:none">6차시 →</a></nav>
 </template>
@@ -3254,6 +3436,11 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <article data-n="w2v"><h3>Word2Vec</h3><ul><li>2013년 Google의 Mikolov 등이 발표한 단어 Embedding 학습 방법이다.</li><li>주변 단어로 가운데 단어를 예측하는 CBOW와, 가운데 단어로 주변 단어를 예측하는 Skip-gram의 두 방식이 있다.</li><li>이렇게 학습한 단어 벡터에서 King − Man + Woman ≈ Queen과 같은 관계가 나타났다.</li><li>출처: Mikolov 외(2013), "Efficient Estimation of Word Representations in Vector Space"</li></ul></article>
 <article data-n="dr"><h3>차원 축소 방법</h3><ul><li>대표적인 방법으로 PCA, t-SNE, UMAP 등이 있다.</li><li>PCA는 값이 가장 크게 퍼지는 방향을 골라 그 방향으로 투영하며, t-SNE와 UMAP은 가까운 점끼리의 이웃 관계를 유지하는 데 중점을 둔다.</li><li>방법에 따라 같은 벡터도 다른 모양의 지도로 나타날 수 있다.</li></ul></article>
 <article data-n="clip"><h3>CLIP</h3><ul><li>CLIP(Contrastive Language–Image Pre-training)은 2021년 1월 OpenAI에서 공개한 이미지·텍스트 학습 모델이다.</li><li>약 4억 개의 이미지와 텍스트 쌍을 활용하여 학습</li><li>이미지와 텍스트를 각각 벡터로 변환</li><li>서로 대응하는 이미지와 텍스트의 유사도는 높이고, 대응하지 않는 이미지와 텍스트의 유사도는 낮추는 방향으로 학습</li><li>하나의 벡터 공간에서 이미지와 텍스트 간의 유사도 비교 가능</li><li>출처: Radford 외(2021), "Learning Transferable Visual Models From Natural Language Supervision", arXiv:2103.00020</li></ul></article>
+</template>
+<template id="notes-physical-ai-c02-s5">
+<article data-n="sup"><h3>지도학습(Supervised Learning)</h3><ul><li>입력마다 사람이 정답(레이블)을 부여한 데이터로 모델을 학습하는 방식이다.</li><li>예를 들어 용접부 사진마다 합격·불합격을 기록해 두고, 새 사진의 합격 여부를 예측하도록 학습한다.</li><li>정답을 부여하는 데 사람의 시간과 비용이 들기 때문에 데이터의 규모를 늘리기 어렵다.</li><li>지도학습은 지난 방식이 아니며, 현장의 검사 모델이나 기반 모델의 추가 학습 등에 지금도 널리 쓰인다.</li></ul></article>
+<article data-n="ssl"><h3>자기지도학습(Self-supervised Learning)</h3><p style="margin:0 0 .7em">사람이 직접 정답을 부여하는 대신, 데이터 자체에서 학습에 필요한 정답을 구성하는 방식이다.</p><p style="margin:1.1em 0 .4em"><b>학습 원리</b></p><p style="margin:0 0 .7em">언어 모델의 다음 토큰 예측을 예로 들면, 하나의 문장에서도 여러 학습 데이터를 구성할 수 있다.</p><table class="mt lt"><thead><tr><th>입력</th><th>예측 대상</th></tr></thead><tbody><tr><td>주축</td><td>진동</td></tr><tr><td>주축 진동</td><td>경보가</td></tr><tr><td>주축 진동 경보가</td><td>발생했다</td></tr></tbody></table><p style="margin:0 0 .7em">이러한 예측을 대량의 텍스트를 대상으로 반복하면서 단어의 의미, 문법, 문맥 등 언어의 다양한 특성을 학습한다.</p><p style="margin:0 0 .7em">※ 위 표는 학습 원리를 설명하기 위해 단어 단위로 단순화한 예시이며, 실제 언어 모델은 토큰 단위로 학습한다.</p><p style="margin:1.1em 0 .4em"><b>학습 방식의 차이</b></p><table class="mt lt"><thead><tr><th>구분</th><th>학습 방식</th></tr></thead><tbody><tr><td>지도학습(Supervised Learning)</td><td>사람이 부여한 정답을 바탕으로 학습</td></tr><tr><td>비지도학습(Unsupervised Learning)</td><td>별도의 정답 없이 데이터의 패턴과 구조를 학습</td></tr><tr><td>자기지도학습(Self-supervised Learning)</td><td>데이터 자체에서 정답을 구성하여 학습</td></tr></tbody></table><p style="margin:0 0 .7em">자기지도학습은 별도의 레이블링 과정 없이 대량의 데이터를 학습에 활용한다는 점에서 기반 모델의 사전 학습에 널리 사용된다.</p><p style="margin:1.1em 0 .4em"><b>사전 학습과 추가 학습</b></p><p style="margin:0 0 .7em">다음 토큰을 예측하도록 사전 학습된 언어 모델이 반드시 사용자의 질문이나 지시를 적절하게 수행하는 것은 아니다. 이를 보완하기 위해 질문과 답변, 지시와 수행 결과 등으로 구성된 데이터를 활용하여 추가 학습을 진행하기도 한다.</p></article>
+<article data-n="fm"><h3>Foundation Model</h3><ul><li>2021년 스탠퍼드대학교 연구진이 대규모의 다양한 데이터를 학습하고 여러 하위 과제에 적용할 수 있는 모델을 가리키기 위해 제시한 개념이다. 다양한 응용 기술과 서비스의 기반(Foundation)이 된다는 의미를 담고 있다.</li><li>GPT, Claude 등의 대규모 언어 모델이 대표적인 사례이며, 기반 모델의 범위는 언어 모델에 한정되지 않는다.</li><li>출처: Bommasani 외(2021), "On the Opportunities and Risks of Foundation Models", arXiv:2108.07258</li></ul></article>
 </template>
 <template id="notes-physical-ai-c02-s3">
 <article data-n="ctx"><h3>Context</h3><ul><li>교수님은 Context를 "모델이 그 순간 받는 종이 한 장"에 비유했다.</li><li>모델은 질문 하나에 답할 때마다 교대하는 전화 상담원과 같아서, 다음 상담원에게는 맥락을 처음부터 다시 설명해야 한다.</li></ul></article>

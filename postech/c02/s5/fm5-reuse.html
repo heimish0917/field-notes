@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>기반 모델의 학습 자료와 활용 과제</title>
+<style>
+html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box}
+.wrap{padding:4px 0;display:flex;flex-direction:column;gap:12px}
+.pn{border:1px solid #2a3847;border-radius:10px;padding:14px 16px 16px}
+.hd{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.no{font:600 11px/1 ui-monospace,Menlo,monospace;color:#97a1a8;letter-spacing:.06em}
+.tt{font-size:14px;font-weight:700}
+.sub{font-size:12px;color:#97a1a8;margin-left:auto}
+.src2{margin:0;font-size:11px;color:#6b7782}
+.fin{font-size:13.5px;font-weight:700;border-top:1px dashed #2a3847;padding-top:12px;margin-top:14px}
+.hl{color:#d0a866;font-weight:700}
+
+
+.g{display:grid;grid-template-columns:minmax(0,1fr) 56px minmax(0,.8fr) 56px minmax(0,1fr);align-items:stretch}
+@media(max-width:620px){.g{grid-template-columns:1fr}.st{transform:rotate(90deg);height:40px}}
+.col{display:flex;flex-direction:column;gap:6px;justify-content:space-between}
+.cap{font-size:11.5px;color:#97a1a8;margin-bottom:2px}
+.b{border:1px solid #2a3847;border-radius:6px;padding:6px 10px;font-size:13px;background:#121c26}
+.b.t{color:#9fb8a3;border-color:#3d5244}
+.st{display:flex;flex-direction:column;align-items:center;justify-content:center;color:#56636e;font-size:12px;gap:2px}
+.st span{color:#97a1a8;font-size:11.5px}
+.fm{display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid #ec8a78;border-radius:8px;background:#24191a;color:#ec8a78;font-weight:700;font-size:15px;text-align:center;padding:10px}
+.fm small{display:block;font-weight:400;font-size:11.5px;color:#c9a49b;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+<section class="pn">
+<div class="hd"><span class="no">02</span><span class="tt">기반 모델의 학습 자료와 활용 과제</span></div>
+<div class="g">
+<div class="col"><div class="cap">학습 자료</div><div class="b">글</div><div class="b">사진</div><div class="b">소리</div><div class="b">구조화된 자료</div><div class="b">3D 신호</div></div>
+<div class="st">→<span>학습</span></div>
+<div class="fm">기반 모델<small>자료에서 배운<br>패턴을 담음</small></div>
+<div class="st">→<span>활용</span></div>
+<div class="col"><div class="cap">활용 과제</div><div class="b t">질의응답</div><div class="b t">감정 분류</div><div class="b t">정보 추출</div><div class="b t">사진 설명</div><div class="b t">물체 인식</div><div class="b t">지시 따르기</div></div>
+</div>
+</section>
+<p class="src2">강의 슬라이드의 Bommasani et al.(2021) 그림을 다시 그림.</p>
+</div>
+<script>
+const post=()=>parent.postMessage({nframe:Math.ceil(document.getElementById("wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.getElementById("wrap"));post();
+</script>
+</body>
+</html>
