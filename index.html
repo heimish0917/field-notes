@@ -3692,6 +3692,26 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 </div>
 <aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
 </section>
+<section class="rc pg st">
+<h2>정리</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>출력에 따른 모델 선택</dt>
+<dd><ul><li>CLIP, LLaVA, Grounding DINO는 모두 이미지와 텍스트를 처리하는 모델이지만, 수행하는 기능과 출력 형태가 서로 다르다.</li><li>따라서 모델을 선택하기 전에 해결하려는 문제와 과제 수행에 필요한 결과의 형태를 명확하게 정의해야 한다.</li></ul>
+<figure class="c3c"><iframe class="nframe" src="postech/c02/s5/sel5-output.html" title="같은 금속 부품 이미지에 대해, 상태 분류가 필요하면 CLIP의 후보별 유사도 점수, 상황 설명이 필요하면 LLaVA 같은 VLM의 응답 문장, 위치 표시가 필요하면 Grounding DINO의 바운딩 박스를 출력으로 받는다. 각 출력은 다른 기능을 대신하지 않는다." loading="lazy" scrolling="no"></iframe></figure>
+<table class="bt" style="max-width:none"><thead><tr><th>과제</th><th>필요한 출력</th><th>활용 모델</th><th>적용 예시</th></tr></thead><tbody>
+<tr><td>이미지 분류</td><td>후보 클래스별 유사도 점수</td><td>CLIP</td><td>금속 표면의 정상, 흠집, 오염 상태 분류</td></tr>
+<tr><td>이미지 기반 응답 생성</td><td>자연어 응답</td><td>LLaVA</td><td>이미지에 나타난 부품과 작업 상황 설명</td></tr>
+<tr><td>객체 검출</td><td>대상의 위치 좌표</td><td>Grounding DINO</td><td>지정한 부품의 위치를 바운딩 박스로 표시</td></tr>
+</tbody></table>
+<ul><li>출력의 종류가 다르므로 한 모델의 결과로 다른 기능을 대신할 수 없다.</li></ul>
+<p style="margin:.5em 0 .9em">※ 위 사례는 모델별 기능과 출력 형태를 설명하기 위한 가상의 적용 예시이며, 실제 모델의 성능을 평가한 결과는 아니다.</p></dd>
+<dt>정리하기</dt>
+<dd><ul><li>기반 모델은 대규모 데이터를 통해 사전에 학습한 능력을 다양한 과제에 활용하므로, 과제마다 별도의 모델을 처음부터 학습해야 하는 부담을 줄인다.</li><li>멀티모달 모델은 서로 다른 유형의 데이터를 함께 처리하며, VLM은 그중 시각 정보와 언어 정보의 관계를 다루는 모델이다.</li><li>모델이 처리하는 데이터의 유형이 같더라도 학습 목적과 구조에 따라 수행하는 기능과 출력 형태가 달라진다.</li><li>CLIP과 Grounding DINO는 텍스트를 통해 분류하거나 검출할 대상을 지정하므로, 과제의 목적에 맞게 대상의 범위와 기준을 설정해야 한다.</li><li>새로운 과제에 적용할 수 있다는 것이 해당 과제에서의 성능을 보장하는 것은 아니므로, 실제 적용 환경과 데이터를 기반으로 성능을 평가해야 한다.</li></ul></dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
 <nav class="ses-nav pg" aria-label="차시 이동"><a class="mono" href="#physical-ai-c02-s4" style="text-decoration:none">← 4차시</a><a class="mono" href="#physical-ai-c02-s6" style="text-decoration:none">6차시 →</a></nav>
 </template>
 
