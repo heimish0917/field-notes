@@ -3364,6 +3364,49 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 </div>
 <aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
 </section>
+<section class="rc pg st">
+<h2>VLM과 멀티모달</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>모달리티와 멀티모달</dt>
+<dd><ul>
+<li>Modality: 텍스트, 이미지, 음성, 영상 등 정보가 표현되는 유형</li>
+<li>Multimodal: 두 가지 이상의 모달리티를 함께 처리하거나 활용하는 방식</li>
+<li>멀티모달 모델은 서로 다른 유형의 데이터를 함께 처리하고, 데이터 간의 관계를 학습한다.</li>
+<li>멀티모달 모델 중 시각 정보와 언어 정보를 함께 다루는 모델이 VLM이다.</li>
+</ul></dd>
+<dt>VLM(Vision-Language Model)</dt>
+<dd><ul>
+<li>이미지나 영상 등의 시각 정보와 텍스트 형태의 언어 정보를 연결하여 처리하는 시각 언어 모델이다.</li>
+<li>시각 정보와 언어 정보의 관계를 학습함으로써 이미지 검색, 이미지 분류, 이미지 설명, 시각 정보를 기반으로 한 질의응답 등 <button type="button" class="anno" data-n="vlm">다양한 작업</button>에 활용된다.</li>
+<li>수행하려는 작업에 따라 모델의 학습 목적과 처리 방식, 출력 형태가 달라진다.</li>
+<li>대표적으로 CLIP은 이미지와 텍스트 간의 유사도를 비교하는 모델이며, LLaVA는 이미지의 내용을 바탕으로 사용자의 질문에 대한 답변을 생성하는 모델이다.</li>
+</ul>
+<figure class="c3c"><iframe class="nframe" src="postech/c02/s5/vlm5-io.html" title="CLIP은 금속 표면 이미지와 후보 문장 세 개를 받아 각 짝의 점수 0.2, 0.7, 0.1을 내고 가장 높은 '흠집이 있는 금속 표면 사진'을 고른다. LLaVA는 냉장고 이미지와 '이 재료로 어떤 음식을 만들 수 있나?'라는 질문을 받아 과일 샐러드를 제안하는 문장을 새로 만든다." loading="lazy" scrolling="no"></iframe></figure>
+<table class="bt" style="max-width:none"><thead><tr><th>구분</th><th>CLIP</th><th>LLaVA</th></tr></thead><tbody>
+<tr><td>입력</td><td>이미지와 텍스트</td><td>이미지와 질문 또는 지시</td></tr>
+<tr><td>처리 방식</td><td>이미지와 텍스트 간 유사도 계산</td><td>시각 정보와 언어 정보를 바탕으로 응답 생성</td></tr>
+<tr><td>출력</td><td>유사도 점수</td><td>텍스트</td></tr>
+<tr><td>활용 예시</td><td>이미지 검색 및 분류</td><td>이미지 설명 및 질의응답</td></tr>
+</tbody></table>
+<ul><li>이처럼 같은 VLM이라도 수행하는 기능과 출력 형태가 다르므로, 작업 목적에 적합한 모델을 선택하는 것이 중요하다.</li></ul></dd>
+<dt>기반 모델과 VLM의 관계</dt>
+<dd><ul>
+<li>기반 모델과 VLM은 서로 다른 기준에서 모델을 구분하는 개념이다.</li>
+</ul>
+<table class="bt" style="max-width:none"><thead><tr><th>구분</th><th>분류 기준</th></tr></thead><tbody>
+<tr><td>기반 모델(Foundation Model)</td><td>사전 학습을 통해 확보한 능력과 다양한 과제로의 적용 가능성</td></tr>
+<tr><td>멀티모달 모델(Multimodal Model)</td><td>처리하는 데이터의 유형</td></tr>
+<tr><td>VLM(Vision-Language Model)</td><td>시각 정보와 언어 정보의 결합 및 처리</td></tr>
+</tbody></table>
+<ul>
+<li>VLM은 시각 정보와 언어 정보를 함께 다루는 멀티모달 모델의 한 유형이다.</li>
+<li>대규모의 이미지와 텍스트 데이터를 사전에 학습하고 다양한 과제에 활용되는 모델은 기반 모델인 동시에 VLM에 해당한다.</li>
+</ul></dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
 <nav class="ses-nav pg" aria-label="차시 이동"><a class="mono" href="#physical-ai-c02-s4" style="text-decoration:none">← 4차시</a><a class="mono" href="#physical-ai-c02-s6" style="text-decoration:none">6차시 →</a></nav>
 </template>
 
@@ -3443,6 +3486,7 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <article data-n="sup"><h3>지도학습(Supervised Learning)</h3><ul><li>입력마다 사람이 정답(레이블)을 부여한 데이터로 모델을 학습하는 방식이다.</li><li>예를 들어 용접부 사진마다 합격·불합격을 기록해 두고, 새 사진의 합격 여부를 예측하도록 학습한다.</li><li>정답을 부여하는 데 사람의 시간과 비용이 들기 때문에 데이터의 규모를 늘리기 어렵다.</li><li>지도학습은 지난 방식이 아니며, 현장의 검사 모델이나 기반 모델의 추가 학습 등에 지금도 널리 쓰인다.</li></ul></article>
 <article data-n="ssl"><h3>자기지도학습(Self-supervised Learning)</h3><p style="margin:0 0 .7em">사람이 직접 정답을 부여하는 대신, 데이터 자체에서 학습에 필요한 정답을 구성하는 방식이다.</p><p style="margin:1.1em 0 .4em"><b>학습 원리</b></p><p style="margin:0 0 .7em">언어 모델의 다음 토큰 예측을 예로 들면, 하나의 문장에서도 여러 학습 데이터를 구성할 수 있다.</p><table class="mt lt"><thead><tr><th>입력</th><th>예측 대상</th></tr></thead><tbody><tr><td>주축</td><td>진동</td></tr><tr><td>주축 진동</td><td>경보가</td></tr><tr><td>주축 진동 경보가</td><td>발생했다</td></tr></tbody></table><p style="margin:0 0 .7em">이러한 예측을 대량의 텍스트를 대상으로 반복하면서 단어의 의미, 문법, 문맥 등 언어의 다양한 특성을 학습한다.</p><p style="margin:0 0 .7em">※ 위 표는 학습 원리를 설명하기 위해 단어 단위로 단순화한 예시이며, 실제 언어 모델은 토큰 단위로 학습한다.</p><p style="margin:1.1em 0 .4em"><b>학습 방식의 차이</b></p><table class="mt lt"><thead><tr><th>구분</th><th>학습 방식</th></tr></thead><tbody><tr><td>지도학습(Supervised Learning)</td><td>사람이 부여한 정답을 바탕으로 학습</td></tr><tr><td>비지도학습(Unsupervised Learning)</td><td>별도의 정답 없이 데이터의 패턴과 구조를 학습</td></tr><tr><td>자기지도학습(Self-supervised Learning)</td><td>데이터 자체에서 정답을 구성하여 학습</td></tr></tbody></table><p style="margin:0 0 .7em">자기지도학습은 별도의 레이블링 과정 없이 대량의 데이터를 학습에 활용한다는 점에서 기반 모델의 사전 학습에 널리 사용된다.</p><p style="margin:1.1em 0 .4em"><b>사전 학습과 추가 학습</b></p><p style="margin:0 0 .7em">다음 토큰을 예측하도록 사전 학습된 언어 모델이 반드시 사용자의 질문이나 지시를 적절하게 수행하는 것은 아니다. 이를 보완하기 위해 질문과 답변, 지시와 수행 결과 등으로 구성된 데이터를 활용하여 추가 학습을 진행하기도 한다.</p></article>
 <article data-n="fm"><h3>Foundation Model</h3><ul><li>2021년 스탠퍼드대학교 연구진이 대규모의 다양한 데이터를 학습하고 여러 하위 과제에 적용할 수 있는 모델을 가리키기 위해 제시한 개념이다. 다양한 응용 기술과 서비스의 기반(Foundation)이 된다는 의미를 담고 있다.</li><li>GPT, Claude 등의 대규모 언어 모델이 대표적인 사례이며, 기반 모델의 범위는 언어 모델에 한정되지 않는다.</li><li>출처: Bommasani 외(2021), "On the Opportunities and Risks of Foundation Models", arXiv:2108.07258</li></ul></article>
+<article data-n="vlm"><h3>VLM의 활용 분야</h3><table class="mt lt"><thead><tr><th>활용 분야</th><th>내용</th></tr></thead><tbody><tr><td>이미지 검색(Image Retrieval)</td><td>텍스트와 관련된 이미지 검색</td></tr><tr><td>이미지 분류(Image Classification)</td><td>이미지의 내용이나 특징을 기준으로 분류</td></tr><tr><td>이미지 캡셔닝(Image Captioning)</td><td>이미지의 내용을 설명하는 문장 생성</td></tr><tr><td>시각 질의응답(Visual Question Answering)</td><td>이미지의 내용을 바탕으로 질문에 응답</td></tr><tr><td>문서 이해(Document Understanding)</td><td>문서 내 텍스트, 표, 도식 등의 정보 처리</td></tr></tbody></table><ul><li>GPT-4o, Claude, Gemini 등 이미지 입력을 지원하는 대화형 모델에도 시각 정보와 언어 정보를 함께 처리하는 기능이 포함되어 있다.</li></ul></article>
 </template>
 <template id="notes-physical-ai-c02-s3">
 <article data-n="ctx"><h3>Context</h3><ul><li>교수님은 Context를 "모델이 그 순간 받는 종이 한 장"에 비유했다.</li><li>모델은 질문 하나에 답할 때마다 교대하는 전화 상담원과 같아서, 다음 상담원에게는 맥락을 처음부터 다시 설명해야 한다.</li></ul></article>
