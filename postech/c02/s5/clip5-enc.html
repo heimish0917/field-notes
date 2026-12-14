@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>이미지와 텍스트를 각각 벡터로 바꾸는 두 인코더</title>
+<style>
+html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box}
+.wrap{padding:4px 0;display:flex;flex-direction:column;gap:12px}
+.pn{border:1px solid #2a3847;border-radius:10px;padding:14px 16px 16px}
+.hd{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.no{font:600 11px/1 ui-monospace,Menlo,monospace;color:#97a1a8;letter-spacing:.06em}
+.tt{font-size:14px;font-weight:700}
+.sub{font-size:12px;color:#97a1a8;margin-left:auto}
+.src2{margin:0;font-size:11px;color:#6b7782}
+.fin{font-size:13.5px;font-weight:700;border-top:1px dashed #2a3847;padding-top:12px;margin-top:14px}
+.hl{color:#d0a866;font-weight:700}
+
+
+
+.g{display:grid;grid-template-columns:minmax(0,1.1fr) 26px minmax(0,1fr) 26px minmax(0,1.2fr) 26px minmax(0,1.3fr);align-items:center;row-gap:12px}
+.ar{color:#56636e;text-align:center}
+.in{border:1px solid #2a3847;border-radius:6px;background:#0e1822;height:64px;display:flex;align-items:center;justify-content:center;font:600 13px ui-monospace,Menlo,monospace;padding:0 8px;text-align:center}
+.in svg{height:56px;width:auto;border-radius:4px}
+.enc{height:64px;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:700;clip-path:polygon(0 0,100% 18%,100% 82%,0 100%);padding-right:8px}
+.enc.t{background:#3a2f52;color:#cfc4ee}.enc.i{background:#24412f;color:#b5dcc0}
+.vec{display:flex;gap:3px;justify-content:center;align-items:center;height:64px}
+.vec i{display:block;width:12px;border-radius:2px}
+.vec.t i{background:#8f82c8}.vec.i i{background:#7fb38f}
+.sp{grid-row:1/3;grid-column:7;align-self:stretch;border:1px dashed #56636e;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px;text-align:center}
+.sp b{font-size:13.5px}.sp small{font-size:11.5px;color:#97a1a8;line-height:1.5}
+.q{display:flex;gap:6px;align-items:center;justify-content:center;font:600 13px ui-monospace,Menlo,monospace}
+.q .t{color:#8f82c8}.q .i{color:#7fb38f}
+.cap{grid-column:1/7;font-size:11.5px;color:#97a1a8;margin-top:-4px}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+<section class="pn">
+<div class="hd"><span class="no">02</span><span class="tt">이미지와 텍스트를 각각 벡터로 바꾸는 두 인코더</span></div>
+<div class="g">
+<div class="in">Pepper the aussie pup</div><div class="ar">→</div><div class="enc t">Text Encoder</div><div class="ar">→</div><div class="vec t"><i style="height:27px"></i><i style="height:49px"></i><i style="height:46px"></i><i style="height:20px"></i><i style="height:35px"></i><i style="height:50px"></i><i style="height:42px"></i><i style="height:52px"></i></div><div class="ar">→</div>
+<div class="sp"><b>같은 길이의 벡터</b><div class="q"><span class="t">T</span>·<span class="i">I</span></div></div>
+<div class="in"><svg viewBox="0 0 80 60"><rect width="80" height="60" rx="4" fill="#3d4a3a"/><ellipse cx="40" cy="40" rx="20" ry="13" fill="#c9a77c"/><circle cx="52" cy="26" r="11" fill="#c9a77c"/><ellipse cx="60" cy="20" rx="4" ry="7" fill="#7a5a3a"/><circle cx="55" cy="25" r="1.6" fill="#1b1b1b"/></svg></div><div class="ar">→</div><div class="enc i">Image Encoder</div><div class="ar">→</div><div class="vec i"><i style="height:49px"></i><i style="height:16px"></i><i style="height:50px"></i><i style="height:12px"></i><i style="height:42px"></i><i style="height:28px"></i><i style="height:47px"></i><i style="height:26px"></i></div><div class="ar">→</div>
+</div>
+</section>
+<p class="src2">CLIP 원논문 그림(Radford et al., 2021)의 구조를 다시 그림. 벡터의 값은 설명을 위한 예시.</p>
+</div>
+<script>
+const post=()=>parent.postMessage({nframe:Math.ceil(document.getElementById("wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.getElementById("wrap"));post();
+</script>
+</body>
+</html>
