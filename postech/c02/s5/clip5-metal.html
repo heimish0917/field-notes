@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>금속 표면 이미지의 제로샷 분류</title>
+<style>
+html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box}
+.wrap{padding:4px 0;display:flex;flex-direction:column;gap:12px}
+.pn{border:1px solid #2a3847;border-radius:10px;padding:14px 16px 16px}
+.hd{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.no{font:600 11px/1 ui-monospace,Menlo,monospace;color:#97a1a8;letter-spacing:.06em}
+.tt{font-size:14px;font-weight:700}
+.sub{font-size:12px;color:#97a1a8;margin-left:auto}
+.src2{margin:0;font-size:11px;color:#6b7782}
+.fin{font-size:13.5px;font-weight:700;border-top:1px dashed #2a3847;padding-top:12px;margin-top:14px}
+.hl{color:#d0a866;font-weight:700}
+
+
+
+
+.pp{border:1px solid #2a3847;border-radius:8px;background:#121c26;padding:12px 14px 12px;display:flex;flex-direction:column;gap:10px}
+.pp+.pp{margin-top:12px}
+.ph{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700}
+.ph .sb{font-size:11.5px;font-weight:400;color:#97a1a8}
+.g{display:grid;gap:5px;align-items:center}
+.in{display:flex;flex-direction:column;gap:3px}
+.in span{font-size:11px;color:#c9c4b9;border:1px solid #2a3847;border-radius:4px;padding:2px 6px;background:#0e1822;white-space:nowrap}
+.im{display:flex;gap:3px}.im i{flex:1;height:24px;border-radius:3px;background:#2a3a2f;border:1px solid #3e5a46;font:normal 10px ui-monospace,Menlo,monospace;color:#b5dcc0;display:flex;align-items:center;justify-content:center}
+.metal{height:52px;border-radius:4px;background:linear-gradient(170deg,transparent 40%,#2b333a 41%,transparent 43%),linear-gradient(155deg,transparent 62%,#2b333a 63%,transparent 65%),linear-gradient(180deg,#8d969c,#c9cfd3 45%,#7d878e)}
+.ar{color:#6b7782;text-align:center;font-size:12px}
+.ew{display:flex;flex-direction:column;align-items:center;gap:4px;align-self:stretch}
+.en{flex:1;width:100%;min-height:36px;display:flex;align-items:center;justify-content:center;border-radius:5px;font-size:11px;font-weight:700;text-align:center;line-height:1.25}
+.en.t{background:#3a2f52;color:#cfc4ee}.en.i{background:#24412f;color:#b5dcc0}
+.st{font-size:10px;font-weight:600;padding:0 7px;border-radius:9px;border:1px solid;white-space:nowrap}
+.st.ad{color:#d0a866;border-color:#7a6338}.st.fz{color:#97a1a8;border-color:#3a4a5a}
+.k{display:flex;align-items:center;justify-content:center;height:24px;border-radius:4px;font:700 11px ui-monospace,Menlo,monospace}
+.k.t{background:#3a2f52;color:#cfc4ee}.k.i{background:#24412f;color:#b5dcc0}
+.c{display:flex;align-items:center;justify-content:center;height:24px;border:1px solid #2a3847;border-radius:4px;font:10.5px ui-monospace,Menlo,monospace;color:#6b7782;background:#0e1822}
+.c.p{background:#1e3550;border-color:#4a7bb0;color:#cfe0f5;font-weight:700}
+.nt{font-size:11.5px;color:#97a1a8;line-height:1.6;border-top:1px dashed #2a3847;padding-top:8px}
+.nt b{color:#e8e4da;font-weight:600}
+.vec{font:11px ui-monospace,Menlo,monospace;border-radius:4px;padding:3px 7px;white-space:nowrap}
+.vec.t{background:#2b2440;color:#cfc4ee;border:1px solid #4a3d6b}.vec.i{background:#1d3325;color:#b5dcc0;border:1px solid #3e5a46}
+.calc{display:flex;flex-direction:column;gap:5px;border-left:1px dashed #2a3847;padding-left:12px;align-self:stretch;justify-content:center}
+.cl{display:grid;grid-template-columns:auto 1fr 40px;gap:8px;align-items:center;font:11px ui-monospace,Menlo,monospace;color:#c9c4b9;border:1px solid #2a3847;border-radius:5px;padding:4px 8px;background:#0e1822;transition:border-color .4s,background .4s}
+.cl .bar{height:6px;border-radius:3px;background:#1a2632;overflow:hidden}.cl .bar i{display:block;height:100%;background:#4a7bb0}
+.cl b{text-align:right;color:#e8e4da}
+.cl.win{border-color:#6f9c7a;background:#1a2e22}.cl.win .bar i{background:#6f9c7a}
+.pred{font-size:12px;color:#d6ecd9;border:1px solid #6f9c7a;background:#1a2e22;border-radius:5px;padding:5px 9px;text-align:center}
+[data-s]{transition:opacity .45s}
+.dim{opacity:.16}
+.now{animation:pulse 1.6s ease-in-out}
+@keyframes pulse{0%{filter:brightness(1.6)}100%{filter:none}}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.steps button{all:unset;cursor:pointer;font-size:11.5px;color:#6b7782;border-top:2px solid #2a3847;padding-top:6px;line-height:1.45}
+.steps button.on{color:#e8e4da;border-color:#d0a866}
+.steps button.done{color:#97a1a8;border-color:#5a4c30}
+.lg{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:11.5px;color:#97a1a8}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+@media(max-width:760px){.inf{grid-template-columns:1fr!important}.calc{border-left:0;padding-left:0}}
+
+
+</style></head><body><div class="wrap" id="wrap"><section class="pn">
+<div class="hd"><span class="no">03</span><span class="tt">금속 표면 이미지의 제로샷 분류</span></div>
+<div class="pp">
+<div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center" class="inf"><div style="display:flex;flex-direction:column;gap:10px"><div class="g" style="grid-template-columns:190px 14px 80px 14px 128px"><div class="in" data-s="1"><span>정상인 금속 표면 사진</span><span>흠집이 있는 금속 표면 사진</span><span>오염된 금속 표면 사진</span></div><div class="ar" data-s="1">→</div><div class="ew" data-s="1"><div class="en t">Text<br>Encoder</div><span class="st fz">파라미터 고정</span></div><div class="ar" data-s="1">→</div><div class="in" data-s="1"><span class="vec t">T₁ = [0.20, 0.98]</span><span class="vec t">T₂ = [0.70, 0.71]</span><span class="vec t">T₃ = [0.10, 0.99]</span></div></div><div class="g" style="grid-template-columns:190px 14px 80px 14px 128px"><div data-s="2"><div class="metal"></div></div><div class="ar" data-s="2">→</div><div class="ew" data-s="2"><div class="en i">Image<br>Encoder</div><span class="st fz">파라미터 고정</span></div><div class="ar" data-s="2">→</div><div data-s="2"><span class="vec i">I = [1.00, 0.00]</span></div></div></div><div class="calc"><div class="cl" data-s="3"><span>I·T₁ = 1.00×0.20 + 0.00×0.98</span><span class="bar"><i style="width:20%"></i></span><b>0.20</b></div><div class="cl w" data-s="3"><span>I·T₂ = 1.00×0.70 + 0.00×0.71</span><span class="bar"><i style="width:70%"></i></span><b>0.70</b></div><div class="cl" data-s="3"><span>I·T₃ = 1.00×0.10 + 0.00×0.99</span><span class="bar"><i style="width:10%"></i></span><b>0.10</b></div><div class="pred" data-s="4">예측(Prediction): 유사도가 가장 높은 <b>흠집이 있는 금속 표면 사진</b></div></div></div>
+<div class="steps" id="steps"><button type="button" data-k="1">① 후보 텍스트를 Text Encoder로 벡터 변환</button><button type="button" data-k="2">② 새 이미지를 Image Encoder로 벡터 변환</button><button type="button" data-k="3">③ 이미지 벡터와 후보 벡터마다 유사도 계산</button><button type="button" data-k="4">④ 유사도가 가장 높은 후보를 예측으로 선택</button></div></div>
+</section>
+<p class="src2">슬라이드 15의 예시를 다시 그림. 벡터와 유사도는 강의의 설명용 가상 점수(0.2 / 0.7 / 0.1)에 맞춘 2차원 예시이며, 벡터의 길이가 1이므로 내적이 곧 코사인 유사도이다. 단계를 누르면 그 단계에서 멈춤.</p>
+</div><script>
+const S=[...document.querySelectorAll("[data-s]")],B=[...document.querySelectorAll("#steps button")],W=document.querySelector(".cl.w");
+let k=0,timer=0,hold=0;
+function show(n){k=n;S.forEach(e=>{const s=+e.dataset.s;e.classList.toggle("dim",s>n);e.classList.remove("now");if(s===n){void e.offsetWidth;e.classList.add("now")}});
+B.forEach((b,i)=>{b.classList.toggle("on",i+1===n);b.classList.toggle("done",i+1<n)});W.classList.toggle("win",n>=4)}
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function loop(){clearTimeout(timer);timer=setTimeout(()=>{show(k>=4?1:k+1);loop()},k>=4?3600:2300)}
+B.forEach(b=>b.onclick=()=>{clearTimeout(timer);clearTimeout(hold);show(+b.dataset.k);if(!still)hold=setTimeout(loop,7000)});
+if(still)show(4);else{show(1);loop()}
+const post=()=>parent.postMessage({nframe:Math.ceil(document.getElementById("wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.getElementById("wrap"));post();
+</script></body></html>
