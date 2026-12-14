@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>배치 내 이미지와 텍스트 간의 유사도 비교</title>
+<style>
+html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box}
+.wrap{padding:4px 0;display:flex;flex-direction:column;gap:12px}
+.pn{border:1px solid #2a3847;border-radius:10px;padding:14px 16px 16px}
+.hd{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.no{font:600 11px/1 ui-monospace,Menlo,monospace;color:#97a1a8;letter-spacing:.06em}
+.tt{font-size:14px;font-weight:700}
+.sub{font-size:12px;color:#97a1a8;margin-left:auto}
+.src2{margin:0;font-size:11px;color:#6b7782}
+.fin{font-size:13.5px;font-weight:700;border-top:1px dashed #2a3847;padding-top:12px;margin-top:14px}
+.hl{color:#d0a866;font-weight:700}
+
+
+
+.m{display:grid;grid-template-columns:70px repeat(4,minmax(0,1fr));gap:6px}
+.h{display:flex;align-items:center;justify-content:center;border-radius:5px;height:34px;font:700 13px ui-monospace,Menlo,monospace}
+.h.t{background:#3a2f52;color:#cfc4ee}.h.i{background:#24412f;color:#b5dcc0;height:42px}
+.c{display:flex;align-items:center;justify-content:center;height:42px;border:1px solid #2a3847;border-radius:5px;font:12.5px ui-monospace,Menlo,monospace;color:#97a1a8;background:#0e1822}
+.c.d{background:#1e3550;border-color:#4a7bb0;color:#cfe0f5;font-weight:700}
+.lg{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:#97a1a8}
+.lg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.side{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:stretch}
+@media(max-width:640px){.side{grid-template-columns:1fr}}
+.dir{display:flex;flex-direction:column;gap:8px}
+.dc{border:1px solid #2a3847;border-radius:7px;padding:10px 12px;background:#121c26;flex:1;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.dc b{font-size:13px}.dc span{font-size:12px;color:#97a1a8;line-height:1.55}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+<section class="pn">
+<div class="hd"><span class="no">03</span><span class="tt">배치 내 이미지와 텍스트 간의 유사도 비교</span></div>
+<div class="side">
+<div><div class="m"><div></div><div class="h t">T₁</div><div class="h t">T₂</div><div class="h t">T₃</div><div class="h t">T₄</div><div class="h i">I₁</div><div class="c d">I₁·T₁</div><div class="c">I₁·T₂</div><div class="c">I₁·T₃</div><div class="c">I₁·T₄</div><div class="h i">I₂</div><div class="c">I₂·T₁</div><div class="c d">I₂·T₂</div><div class="c">I₂·T₃</div><div class="c">I₂·T₄</div><div class="h i">I₃</div><div class="c">I₃·T₁</div><div class="c">I₃·T₂</div><div class="c d">I₃·T₃</div><div class="c">I₃·T₄</div><div class="h i">I₄</div><div class="c">I₄·T₁</div><div class="c">I₄·T₂</div><div class="c">I₄·T₃</div><div class="c d">I₄·T₄</div></div>
+<div class="lg"><span><i style="background:#1e3550;border:1px solid #4a7bb0"></i>원래 짝: 유사도를 높임</span><span><i style="background:#0e1822;border:1px solid #2a3847"></i>다른 조합: 유사도를 낮춤</span></div></div>
+<div class="dir">
+<div class="dc"><b>행 방향 (이미지 → 텍스트)</b><span>이미지 하나에 대해 여러 텍스트를 비교해 원래 짝을 찾는다.</span></div>
+<div class="dc"><b>열 방향 (텍스트 → 이미지)</b><span>텍스트 하나에 대해 여러 이미지를 비교해 원래 짝을 찾는다.</span></div>
+</div>
+</div>
+</section>
+<p class="src2">CLIP 원논문 그림(Radford et al., 2021)의 비교표를 N=4로 다시 그림. Iᵢ·Tⱼ는 i번째 이미지 벡터와 j번째 텍스트 벡터의 유사도.</p>
+</div>
+<script>
+const post=()=>parent.postMessage({nframe:Math.ceil(document.getElementById("wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.getElementById("wrap"));post();
+</script>
+</body>
+</html>
