@@ -3075,6 +3075,33 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 </div>
 <aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
 </section>
+<section class="rc pg st">
+<h2>다양한 데이터에 대한 Embedding</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>이미지 Embedding과 CLIP</dt>
+<dd><ul>
+<li>Embedding은 텍스트뿐만 아니라 이미지에도 적용할 수 있으며, 이미지의 시각적 특성을 벡터로 표현할 수 있다.</li>
+<li><button type="button" class="anno" data-n="clip">CLIP</button>은 이미지와 텍스트를 각각 벡터로 변환하는 모델을 함께 학습하여, 서로 다른 유형의 데이터를 하나의 벡터 공간에서 비교할 수 있도록 한다.</li>
+<li>이를 통해 별도의 설명이 첨부되지 않은 이미지도 텍스트를 기반으로 검색할 수 있다.</li>
+</ul>
+<figure class="c3c"><iframe class="nframe" src="postech/c02/s4/emb4-clip.html" title="CLIP을 활용한 이미지와 텍스트의 유사도 비교: 설명 없는 이미지는 이미지 모델로, 검색어 표면 물결무늬는 텍스트 모델로 벡터가 되어 하나의 벡터 공간에 놓이고, 검색어와 가까운 물결무늬 이미지가 검색된다." loading="lazy" scrolling="no"></iframe></figure>
+<ul><li>예를 들어 ‘표면 물결무늬’라는 검색어를 입력하면, 이미지에 별도의 설명이 없더라도 해당 특징을 가진 이미지를 검색할 수 있다.</li></ul></dd>
+<dt>Embedding의 활용 범위</dt>
+<dd><ul>
+<li>Embedding은 텍스트와 이미지뿐만 아니라 부품 및 상품 정보, 설비의 센서 데이터 등 다양한 유형의 데이터에 적용할 수 있다.</li>
+</ul>
+<table class="bt"><thead><tr><th>데이터 유형</th><th>데이터 예시</th><th>활용 방법</th></tr></thead><tbody>
+<tr><td>텍스트</td><td>조치 보고서, 작업표준서</td><td>의미적으로 관련된 문서 검색</td></tr>
+<tr><td>이미지</td><td>불량 사진, 검사 영상의 일부 장면</td><td>유사한 불량 사례 검색</td></tr>
+<tr><td>부품 및 상품 정보</td><td>규격, 재질, 제품 설명, 이미지</td><td>대체 부품 검색 및 유사 상품 추천</td></tr>
+<tr><td>설비 데이터</td><td>진동 및 온도 변화 기록</td><td>고장 직전과 유사한 설비 상태 탐색</td></tr>
+</tbody></table>
+<ul><li>데이터의 유형과 활용 목적에 적합한 Embedding 모델을 사용하면, 각 데이터의 특성을 벡터로 표현하고 유사도를 기반으로 관련 정보를 검색할 수 있다.</li></ul></dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
 <nav class="ses-nav pg" aria-label="차시 이동"><a class="mono" href="#physical-ai-c02-s3" style="text-decoration:none">← 3차시</a><a class="mono" href="#physical-ai-c02-s5" style="text-decoration:none">5차시 →</a></nav>
 </template>
 
@@ -3179,6 +3206,7 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <article data-n="dist"><h3>분포 가설(Distributional Hypothesis)</h3><ul><li>1950년대 언어학에서 제안된 가설로, 단어의 의미는 그 단어와 함께 쓰이는 단어들로 알 수 있다는 관점이다.</li><li>언어학자 J. R. Firth(1957)의 "You shall know a word by the company it keeps."라는 말로 잘 알려져 있다.</li><li>Word2Vec을 비롯한 Embedding 학습 방법의 이론적 바탕이 되었다.</li></ul></article>
 <article data-n="w2v"><h3>Word2Vec</h3><ul><li>2013년 Google의 Mikolov 등이 발표한 단어 Embedding 학습 방법이다.</li><li>주변 단어로 가운데 단어를 예측하는 CBOW와, 가운데 단어로 주변 단어를 예측하는 Skip-gram의 두 방식이 있다.</li><li>이렇게 학습한 단어 벡터에서 King − Man + Woman ≈ Queen과 같은 관계가 나타났다.</li><li>출처: Mikolov 외(2013), "Efficient Estimation of Word Representations in Vector Space"</li></ul></article>
 <article data-n="dr"><h3>차원 축소 방법</h3><ul><li>대표적인 방법으로 PCA, t-SNE, UMAP 등이 있다.</li><li>PCA는 값이 가장 크게 퍼지는 방향을 골라 그 방향으로 투영하며, t-SNE와 UMAP은 가까운 점끼리의 이웃 관계를 유지하는 데 중점을 둔다.</li><li>방법에 따라 같은 벡터도 다른 모양의 지도로 나타날 수 있다.</li></ul></article>
+<article data-n="clip"><h3>CLIP</h3><ul><li>CLIP(Contrastive Language–Image Pre-training)은 2021년 1월 OpenAI에서 공개한 이미지·텍스트 학습 모델이다.</li><li>약 4억 개의 이미지와 텍스트 쌍을 활용하여 학습</li><li>이미지와 텍스트를 각각 벡터로 변환</li><li>서로 대응하는 이미지와 텍스트의 유사도는 높이고, 대응하지 않는 이미지와 텍스트의 유사도는 낮추는 방향으로 학습</li><li>하나의 벡터 공간에서 이미지와 텍스트 간의 유사도 비교 가능</li><li>출처: Radford 외(2021), "Learning Transferable Visual Models From Natural Language Supervision", arXiv:2103.00020</li></ul></article>
 </template>
 <template id="notes-physical-ai-c02-s3">
 <article data-n="ctx"><h3>Context</h3><ul><li>교수님은 Context를 "모델이 그 순간 받는 종이 한 장"에 비유했다.</li><li>모델은 질문 하나에 답할 때마다 교대하는 전화 상담원과 같아서, 다음 상담원에게는 맥락을 처음부터 다시 설명해야 한다.</li></ul></article>
