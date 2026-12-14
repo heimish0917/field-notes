@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>의미 기반 검색의 결과</title>
+<style>
+html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box}
+.wrap{padding:4px 0;display:flex;flex-direction:column;gap:12px}
+.pn{border:1px solid #2a3847;border-radius:10px;padding:14px 16px 16px}
+.hd{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.no{font:600 11px/1 ui-monospace,Menlo,monospace;color:#97a1a8;letter-spacing:.06em}
+.tt{font-size:14px;font-weight:700}
+.sub{font-size:12px;color:#97a1a8;margin-left:auto}
+.src2{margin:0;font-size:11px;color:#6b7782}
+.fin{font-size:13.5px;font-weight:700;border-top:1px dashed #2a3847;padding-top:12px;margin-top:14px}
+.hl{color:#d0a866;font-weight:700}
+
+.flow{display:grid;grid-template-columns:1fr 28px 1fr 28px 1fr;align-items:stretch}
+.st{border:1px solid #2a3847;border-radius:8px;background:#121c26;padding:14px 14px 12px;text-align:center;display:flex;flex-direction:column;justify-content:center}
+.st small{font-size:12.5px;color:#97a1a8}
+.st b{display:block;font:700 34px/1.1 ui-monospace,Menlo,monospace;margin-top:6px}
+.st p{margin:6px 0 0;font-size:12px;color:#97a1a8}
+.st.m{border-color:#5c3a33}.st.m b{color:#ec8a78}
+.st.f{background:#e8e4da;border-color:#e8e4da;color:#0e1822}.st.f small,.st.f p{color:#3a4652}
+.ar{display:flex;align-items:center;justify-content:center;color:#56636e;font-size:16px}
+.wd{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:14px}
+.w{border:1px solid #2a3847;border-radius:7px;background:#121c26;padding:9px 6px;text-align:center}
+.w span{display:block;font-size:12.5px}
+.w b{display:block;font:700 18px ui-monospace,Menlo,monospace;margin-top:3px}
+.w.x{border-color:#5c3a33}.w.x b{color:#ec8a78}
+.wl{font-size:12px;color:#97a1a8;margin:14px 0 0}
+@media (max-width:620px){.flow{grid-template-columns:1fr}.ar{transform:rotate(90deg);height:24px}.wd{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+<section class="pn">
+<div class="hd"><span class="no">01</span><span class="tt">검색 방식에 따른 보고서 검색 결과</span></div>
+<div class="flow">
+<div class="st"><small>문자열 기반 검색</small><b>3건</b><p>‘진동’이 들어 있는 보고서</p></div>
+<div class="ar">→</div>
+<div class="st m"><small>의미 기반 검색</small><b>33건</b><p>기준 문장과 유사도가 높은 보고서</p></div>
+<div class="ar">→</div>
+<div class="st f"><small>검토 후 최종 선정</small><b>31건</b><p>3호기 가공과 관계없는 2건 제외</p></div>
+</div>
+<p class="wl">31건의 보고서에 적혀 있던 표현</p>
+<div class="wd">
+<div class="w"><span>떨림</span><b>10</b></div><div class="w"><span>채터</span><b>7</b></div><div class="w"><span>덜덜거림</span><b>5</b></div><div class="w x"><span>물결무늬</span><b>4</b></div><div class="w x"><span>chatter mark</span><b>2</b></div><div class="w"><span>진동</span><b>3</b></div>
+</div>
+<p class="fin">‘진동’이라고 적힌 3건 외에 <span class="hl">다른 표현으로 적힌 28건</span>을 함께 찾았다.</p>
+</section>
+<p class="src2">붉은 테두리의 물결무늬 4건과 chatter mark 2건은 ‘물결무늬’라고 적힌 보고서의 문장을 기준 문장으로 재검색해서 찾았다.</p>
+</div>
+<script>
+const post=()=>parent.postMessage({nframe:Math.ceil(document.getElementById("wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.getElementById("wrap"));post();
+</script>
+</body>
+</html>
