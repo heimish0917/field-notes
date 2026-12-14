@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenVLA의 구조</title>
+<style>
+html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box}
+.wrap{padding:4px 0;display:flex;flex-direction:column;gap:12px}
+.pn{border:1px solid #2a3847;border-radius:10px;padding:14px 16px 16px}
+.hd{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.no{font:600 11px/1 ui-monospace,Menlo,monospace;color:#97a1a8;letter-spacing:.06em}
+.tt{font-size:14px;font-weight:700}
+.sub{font-size:12px;color:#97a1a8;margin-left:auto}
+.src2{margin:0;font-size:11px;color:#6b7782}
+.fin{font-size:13.5px;font-weight:700;border-top:1px dashed #2a3847;padding-top:12px;margin-top:14px}
+.hl{color:#d0a866;font-weight:700}
+
+
+
+
+.pp{border:1px solid #2a3847;border-radius:8px;background:#121c26;padding:14px;display:flex;flex-direction:column;gap:10px}
+.g{display:grid;grid-template-columns:120px 16px minmax(0,1fr) 16px 120px;gap:8px;align-items:center}
+.in{display:flex;flex-direction:column;gap:6px}
+.in span,.box{border-radius:6px;padding:7px 8px;font-size:11.5px;text-align:center;line-height:1.35}
+.in span{border:1px solid #2a3847;background:#0e1822;color:#e8e4da}
+.core{display:flex;flex-direction:column;gap:6px;border:1px dashed #3a4a5a;border-radius:8px;padding:10px}
+.core .lb{font-size:10.5px;color:#97a1a8}
+.lane{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ve{background:#1d3b5c;color:#cfe0f5}.pj{background:#4a3524;color:#f3d6bb}.tk{background:#24412f;color:#d6ecd9}.lm{background:#3a2f52;color:#cfc4ee;font-weight:700;font-size:13px}.de{background:#2a2214;color:#f0d8a8;border:1px solid #7a6338}
+.ar{color:#6b7782;text-align:center;font-size:12px}
+.up{color:#6b7782;text-align:center;font-size:12px;line-height:1}
+.out{display:flex;flex-direction:column;gap:4px;align-items:stretch}
+.out span{font:12px ui-monospace,Menlo,monospace;border:1px solid #7a6338;background:#2a2214;color:#f0d8a8;border-radius:5px;padding:4px 8px;text-align:center}
+.out small{font-size:10.5px;color:#97a1a8;text-align:center}
+[data-s]{transition:opacity .45s}.dim{opacity:.2}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.steps button{all:unset;cursor:pointer;font-size:11.5px;color:#6b7782;border-top:2px solid #2a3847;padding-top:6px;line-height:1.45;white-space:nowrap}
+.steps button.on{color:#e8e4da;border-color:#d0a866}.steps button.done{color:#97a1a8;border-color:#5a4c30}
+
+</style></head><body><div class="wrap" id="wrap"><section class="pn">
+<div class="hd"><span class="no">03</span><span class="tt">OpenVLA의 구조</span></div>
+<div class="pp"><div class="g">
+<div class="in"><span data-s="1">입력 이미지</span><span data-s="1">언어 지시<br>"Put eggplant in bowl"</span></div>
+<div class="ar" data-s="1">→</div>
+<div class="core">
+<div class="lb">OpenVLA</div>
+<div class="box de" data-s="4">Action De-Tokenizer: 행동 토큰 → 행동 값</div>
+<div class="up" data-s="4">↑</div>
+<div class="box lm" data-s="3">Llama 2 7B (언어 모델)</div>
+<div class="up" data-s="3">↑</div>
+<div class="lane"><div class="box pj" data-s="2">MLP Projector</div><div class="box tk" data-s="2">Llama Tokenizer</div></div>
+<div class="lane"><div class="up" data-s="2">↑</div><div class="up" data-s="2">↑</div></div>
+<div class="lane"><div class="box ve" data-s="1">DinoV2 · SigLIP<br>(시각 인코더)</div><div class="box tk" data-s="1" style="background:#0e1822;border:1px solid #2a3847;color:#c9c4b9">"What should the robot do to {task}? A:"</div></div>
+</div>
+<div class="ar" data-s="4">→</div>
+<div class="out" data-s="4"><span>Δx</span><span>Δθ</span><span>ΔGrip</span><small>7D Robot Action<br>로봇 팔로 전달</small></div>
+</div>
+<div class="steps" id="steps"><button type="button" data-k="1">① 이미지·지시 입력</button><button type="button" data-k="2">② 언어 모델 입력 형식으로 변환</button><button type="button" data-k="3">③ 언어 모델이 행동 토큰 예측</button><button type="button" data-k="4">④ 행동 값으로 변환해 출력</button></div></div>
+</section>
+<p class="src2">슬라이드 4에 인용된 OpenVLA 원논문 그림(Kim et al., 2024)을 다시 그림. 단계를 누르면 그 단계에서 멈춤.</p>
+</div><script>
+const S=[...document.querySelectorAll("[data-s]")],B=[...document.querySelectorAll("#steps button")];let k=0,timer=0,hold=0;
+function show(n){k=n;S.forEach(e=>e.classList.toggle("dim",+e.dataset.s>n));B.forEach((b,i)=>{b.classList.toggle("on",i+1===n);b.classList.toggle("done",i+1<n)})}
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function loop(){clearTimeout(timer);timer=setTimeout(()=>{show(k>=4?1:k+1);loop()},k>=4?3800:2300)}
+B.forEach(b=>b.onclick=()=>{clearTimeout(timer);clearTimeout(hold);show(+b.dataset.k);if(!still)hold=setTimeout(loop,8000)});
+if(still)show(4);else{show(1);loop()}
+
+const post=()=>parent.postMessage({nframe:Math.ceil(document.getElementById("wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.getElementById("wrap"));post();
+</script></body></html>
