@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>제로샷 분류</title>
+<style>
+html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box}
+.wrap{padding:4px 0;display:flex;flex-direction:column;gap:12px}
+.pn{border:1px solid #2a3847;border-radius:10px;padding:14px 16px 16px}
+.hd{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.no{font:600 11px/1 ui-monospace,Menlo,monospace;color:#97a1a8;letter-spacing:.06em}
+.tt{font-size:14px;font-weight:700}
+.sub{font-size:12px;color:#97a1a8;margin-left:auto}
+.src2{margin:0;font-size:11px;color:#6b7782}
+.fin{font-size:13.5px;font-weight:700;border-top:1px dashed #2a3847;padding-top:12px;margin-top:14px}
+.hl{color:#d0a866;font-weight:700}
+
+
+
+
+.lay{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:14px;align-items:stretch}
+@media(max-width:760px){.lay{grid-template-columns:1fr}}
+.pp{border:1px solid #2a3847;border-radius:8px;background:#121c26;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.tabs{display:flex;gap:6px}
+.tabs button{all:unset;cursor:pointer;font-size:12px;padding:3px 10px;border-radius:12px;border:1px solid #2a3847;color:#97a1a8}
+.tabs button.on{border-color:#d0a866;color:#e8e4da;background:#2a2214}
+.g{display:grid;grid-template-columns:118px 12px 118px 12px 66px 12px repeat(3,minmax(0,1fr));gap:6px;align-items:center}
+.lab{font-size:10.5px;color:#97a1a8;text-align:center;margin-top:4px}
+.cand{display:flex;flex-direction:column;gap:3px}
+.cand span{font-size:12px;color:#f0d8a8;border:1px solid #7a6338;background:#2a2214;border-radius:4px;padding:2px 7px;text-align:center}
+.pr{display:flex;flex-direction:column;gap:3px}
+.pr span{font-size:11px;color:#c9c4b9;border:1px solid #2a3847;background:#0e1822;border-radius:4px;padding:2px 6px;text-align:center;white-space:nowrap}
+.ar{color:#6b7782;text-align:center;font-size:12px}
+.ew{display:flex;flex-direction:column;align-items:center;gap:4px;align-self:stretch}
+.en{flex:1;width:100%;min-height:36px;display:flex;align-items:center;justify-content:center;border-radius:5px;font-size:11px;font-weight:700;text-align:center;line-height:1.25}
+.en.t{background:#3a2f52;color:#cfc4ee}.en.i{background:#24412f;color:#b5dcc0}
+.st{font-size:10px;font-weight:600;padding:0 7px;border-radius:9px;border:1px solid #3a4a5a;color:#97a1a8;white-space:nowrap}
+.k{display:flex;align-items:center;justify-content:center;height:24px;border-radius:4px;font:700 11px ui-monospace,Menlo,monospace}
+.k.t{background:#3a2f52;color:#cfc4ee}.k.i{background:#24412f;color:#b5dcc0}
+.c{display:flex;align-items:center;justify-content:center;height:26px;border:1px solid #2a3847;border-radius:4px;font:10.5px ui-monospace,Menlo,monospace;color:#6b7782;background:#0e1822;transition:all .4s}
+.c.win{background:#1a2e22;border-color:#6f9c7a;color:#d6ecd9;font-weight:700}
+.pic{height:64px;border-radius:4px;border:1px solid #3e5a46;background:#1d3325;display:flex;align-items:center;justify-content:center}
+.res{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;border:1px solid #6f9c7a;background:#1a2e22;border-radius:6px;padding:7px 11px;color:#d6ecd9}
+.res b{font-size:14px;color:#fff}
+.facts{display:flex;gap:8px;flex-wrap:wrap}
+.facts span{font-size:11.5px;color:#97a1a8;border:1px dashed #2a3847;border-radius:5px;padding:3px 9px}
+.facts b{color:#e8e4da;font-weight:600}
+.side{border:1px solid #2a3847;border-radius:8px;padding:12px;display:flex;flex-direction:column;justify-content:center;gap:10px;background:#0e1822}
+.side h4{margin:0;font-size:12.5px}
+.side ol{margin:0;padding-left:18px;font-size:11.5px;color:#97a1a8;line-height:1.6}
+.side .vs{border-top:1px dashed #2a3847;padding-top:8px;font-size:11.5px;color:#97a1a8;line-height:1.6}
+.side .vs b{color:#d0a866;font-weight:600}
+[data-sw]{transition:opacity .35s}
+.fade{opacity:0}
+
+</style></head><body><div class="wrap" id="wrap"><section class="pn">
+<div class="hd"><span class="no">03</span><span class="tt">제로샷 분류: 후보 클래스만 바꾸어 새로운 분류 과제 수행</span></div>
+<div class="lay"><div class="pp">
+<div class="tabs"><button type="button" data-t="0" class="on">과제 A: 동물·사물 분류</button><button type="button" data-t="1">과제 B: 부품 분류</button></div>
+<div class="g">
+<div data-sw><div class="cand" id="cand"></div><div class="lab">① 사용자가 정한 후보 클래스</div></div><div class="ar">→</div>
+<div data-sw><div class="pr" id="pr"></div><div class="lab">② 프롬프트 템플릿 적용</div></div><div class="ar">→</div>
+<div class="ew"><div class="en t">Text<br>Encoder</div><span class="st">파라미터 고정</span></div><div class="ar">→</div>
+<div class="k t">T₁</div><div class="k t">T₂</div><div class="k t">T₃</div>
+</div>
+<div class="g" style="grid-template-rows:72px">
+<div style="grid-column:1/span 3;display:flex;justify-content:flex-end;align-items:center;gap:8px"><span class="lab" style="margin:0">분류할 이미지</span><div class="pic" data-sw id="pic" style="width:118px"></div></div><div class="ar">→</div>
+<div class="ew"><div class="en i">Image<br>Encoder</div><span class="st">파라미터 고정</span></div><div class="ar">→</div>
+<div class="c" id="c0">I·T₁</div><div class="c" id="c1">I·T₂</div><div class="c" id="c2">I·T₃</div>
+</div>
+<div class="res" data-sw><span>③ 유사도가 가장 높은 후보 선택 → 예측</span><b id="out"></b></div>
+<div class="facts"><span>인코더 파라미터: <b>과제 A와 B에서 동일</b></span><span>새로운 과제를 위한 학습 예시: <b>0개</b></span><span>바뀐 것: <b>후보 클래스(텍스트)</b></span></div>
+</div>
+<div class="side"><h4>기존 분류 모델로 과제 B를 하려면</h4><ol><li>볼트, 너트, 와셔 이미지에 정답 레이블을 단 학습 데이터 준비</li><li>출력 클래스를 볼트, 너트, 와셔로 변경</li><li>추가 학습</li></ol>
+<div class="vs"><b>CLIP의 제로샷 분류</b><br>후보 클래스를 텍스트로 바꾸어 입력하고, 학습된 두 인코더를 그대로 사용</div></div>
+</div>
+</section>
+<p class="src2">슬라이드 13·14의 내용을 바탕으로 구성. 프롬프트 템플릿은 강의의 "개가 있는 사진"과 같은 방식의 예시이며, 선택된 위치는 설명용 예시이다. 이미지는 설명을 위한 그림.</p>
+</div><script>
+const TASK=[{c:["개","고양이","자동차"],p:["개 사진","고양이 사진","자동차 사진"],img:'<svg viewBox="0 0 60 40" width="64" height="42"><ellipse cx="28" cy="25" rx="15" ry="9" fill="#c9a26b"/><circle cx="43" cy="16" r="7" fill="#c9a26b"/><ellipse cx="47" cy="12" rx="3" ry="5" fill="#8a6a3e"/><rect x="17" y="30" width="4" height="8" fill="#c9a26b"/><rect x="33" y="30" width="4" height="8" fill="#c9a26b"/><circle cx="45" cy="15" r="1" fill="#1a1a1a"/></svg>',w:0},{c:["볼트","너트","와셔"],p:["볼트 사진","너트 사진","와셔 사진"],img:'<svg viewBox="0 0 60 40" width="64" height="42"><polygon points="8,12 16,7 24,12 24,22 16,27 8,22" fill="#9aa3a9"/><rect x="24" y="14" width="30" height="7" fill="#b8c0c5"/><line x1="28" y1="14" x2="30" y2="21" stroke="#6f787e" stroke-width="1"/><line x1="32" y1="14" x2="34" y2="21" stroke="#6f787e" stroke-width="1"/><line x1="36" y1="14" x2="38" y2="21" stroke="#6f787e" stroke-width="1"/><line x1="40" y1="14" x2="42" y2="21" stroke="#6f787e" stroke-width="1"/><line x1="44" y1="14" x2="46" y2="21" stroke="#6f787e" stroke-width="1"/><line x1="48" y1="14" x2="50" y2="21" stroke="#6f787e" stroke-width="1"/><line x1="52" y1="14" x2="54" y2="21" stroke="#6f787e" stroke-width="1"/></svg>',w:0}];
+const $=id=>document.getElementById(id),SW=[...document.querySelectorAll("[data-sw]")],TB=[...document.querySelectorAll(".tabs button")];
+let cur=0,timer=0,hold=0;
+function set(n){cur=n;SW.forEach(e=>e.classList.add("fade"));[0,1,2].forEach(i=>$("c"+i).classList.remove("win"));TB.forEach((b,i)=>b.classList.toggle("on",i===n));
+setTimeout(()=>{const t=TASK[n];$("cand").innerHTML=t.c.map(x=>"<span>"+x+"</span>").join("");$("pr").innerHTML=t.p.map(x=>"<span>"+x+"</span>").join("");$("pic").innerHTML=t.img;$("out").textContent=t.c[t.w];
+SW.forEach(e=>e.classList.remove("fade"));setTimeout(()=>$("c"+t.w).classList.add("win"),700)},350)}
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function loop(){clearTimeout(timer);timer=setTimeout(()=>{set(1-cur);loop()},4200)}
+TB.forEach(b=>b.onclick=()=>{clearTimeout(timer);clearTimeout(hold);set(+b.dataset.t);if(!still)hold=setTimeout(loop,8000)});
+set(0);if(!still)loop();
+const post=()=>parent.postMessage({nframe:Math.ceil($("wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe($("wrap"));post();
+</script></body></html>
