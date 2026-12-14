@@ -2919,12 +2919,12 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <li>문서와 검색어를 모두 벡터로 바꾸면, 글자 대신 유사도를 기준으로 문서를 찾을 수 있다.</li>
 </ul>
 <figure class="c3c"><iframe class="nframe" src="postech/c02/s4/emb4-pipe.html" title="의미 기반 검색의 세 단계: 1 보고서마다 벡터를 미리 만들어 저장, 2 검색어도 같은 모델로 벡터로 변환, 3 유사도가 높은 순서로 정렬." loading="lazy" scrolling="no"></iframe></figure></dd>
-<dt>문턱값</dt>
+<dt>임계값</dt>
 <dd><ul>
-<li>유사도가 일정 값 이상인 문서만 결과로 보여 줄 때, 그 기준값을 문턱값이라고 한다.</li>
-<li>문턱값을 낮추면 더 많은 문서를 찾지만 관련 없는 문서도 함께 검색되고, 높이면 관련 없는 문서는 줄지만 놓치는 문서가 늘어난다.</li>
+<li>유사도가 일정 값 이상인 문서만 결과로 보여 줄 때, 그 기준값을 임계값(threshold)이라고 한다.</li>
+<li>임계값을 낮추면 더 많은 문서를 찾지만 관련 없는 문서도 함께 검색되고, 높이면 관련 없는 문서는 줄지만 놓치는 문서가 늘어난다.</li>
 </ul>
-<figure class="c3c"><iframe class="nframe" src="postech/c02/s4/emb4-demo.html" title="인터랙티브 교안 「뜻의 지도」: 16개 문장의 지도에서 점을 눌러 기준 문장을 바꾸고, 글자로 찾기와 뜻으로 찾기, 문턱값에 따라 찾은 문장이 어떻게 달라지는지 본다. 각도와 유사도 탭에서는 두 화살표 사이의 각도와 코사인 유사도를 함께 본다." loading="lazy" scrolling="no"></iframe></figure>
+<figure class="c3c"><iframe class="nframe" src="postech/c02/s4/emb4-demo.html" title="인터랙티브 교안 「뜻의 지도」: 16개 문장의 지도에서 점을 눌러 기준 문장을 바꾸고, 글자로 찾기와 뜻으로 찾기, 임계값에 따라 찾은 문장이 어떻게 달라지는지 본다. 각도와 유사도 탭에서는 두 화살표 사이의 각도와 코사인 유사도를 함께 본다." loading="lazy" scrolling="no"></iframe></figure>
 <ul>
 <li>‘가공면에 물결무늬가 생김’은 떨림으로 생긴 자국이지만, 모델이 이러한 현장 지식까지 반영하지는 못해 유사도가 낮게 나왔다.</li>
 </ul></dd>
