@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RT-2의 행동 출력</title>
+<style>
+html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box}
+.wrap{padding:4px 0;display:flex;flex-direction:column;gap:12px}
+.pn{border:1px solid #2a3847;border-radius:10px;padding:14px 16px 16px}
+.hd{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.no{font:600 11px/1 ui-monospace,Menlo,monospace;color:#97a1a8;letter-spacing:.06em}
+.tt{font-size:14px;font-weight:700}
+.sub{font-size:12px;color:#97a1a8;margin-left:auto}
+.src2{margin:0;font-size:11px;color:#6b7782}
+.fin{font-size:13.5px;font-weight:700;border-top:1px dashed #2a3847;padding-top:12px;margin-top:14px}
+.hl{color:#d0a866;font-weight:700}
+
+
+
+
+[data-s]{transition:opacity .45s}.dim{opacity:.18}
+.steps{display:grid;gap:6px;margin-top:14px}
+.steps button{all:unset;cursor:pointer;font-size:11.5px;color:#6b7782;border-top:2px solid #2a3847;padding-top:6px;line-height:1.45;white-space:nowrap}
+.steps button.on{color:#e8e4da;border-color:#d0a866}.steps button.done{color:#97a1a8;border-color:#5a4c30}
+.row{display:grid;grid-template-columns:1.35fr repeat(6,1fr) 1.15fr;gap:6px;align-items:stretch}
+.sl{border-radius:7px;border:1.5px solid;text-align:center;font:12px ui-monospace,Menlo,monospace;padding:12px 2px;line-height:1.35;display:flex;align-items:center;justify-content:center}
+.tm{border-color:#6e7fb8;background:#1d2440;color:#cfd8f5}.ps{border-color:#9a7fc8;background:#2a2040;color:#e2d0f5}.rt{border-color:#5fb3a8;background:#15302c;color:#c9efe9}.gr{border-color:#c87f86;background:#3a1d22;color:#f5d0d4}
+.ko{display:grid;grid-template-columns:1.35fr repeat(6,1fr) 1.15fr;gap:6px;margin-top:6px;font-size:11px;color:#97a1a8;text-align:center}
+.ko .grp{border-top:1px solid #3a4a5a;padding-top:5px}
+.desc{margin-top:12px;border-top:1px dashed #2a3847;padding-top:10px;font-size:12.5px;color:#c9c4b8;min-height:2.2em}
+.steps{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:620px){.row,.ko{grid-template-columns:repeat(4,1fr)}}
+</style></head><body><div class="wrap" id="wrap"><section class="pn">
+<div class="hd"><span class="no">10</span><span class="tt">RT-2의 행동 출력</span><span class="sub">행동 출력은 이동·회전·손의 열림을 지정한다</span></div>
+<div class="row">
+<div class="sl tm" data-s="1">Terminate<br>or continue</div>
+<div class="sl ps" data-s="2">Δ Pos X</div><div class="sl ps" data-s="2">Δ Pos Y</div><div class="sl ps" data-s="2">Δ Pos Z</div>
+<div class="sl rt" data-s="3">Δ Rot X</div><div class="sl rt" data-s="3">Δ Rot Y</div><div class="sl rt" data-s="3">Δ Rot Z</div>
+<div class="sl gr" data-s="4">Gripper</div>
+</div>
+<div class="ko"><div class="grp" data-s="1">종료 여부</div><div class="grp" style="grid-column:span 3" data-s="2">이동 (Positional change)</div><div class="grp" style="grid-column:span 3" data-s="3">회전 (Rotational change)</div><div class="grp" data-s="4">그리퍼</div></div>
+<p class="desc" id="desc"></p>
+<div class="steps" id="steps"><button type="button" data-k="1">① 종료 여부</button><button type="button" data-k="2">② 이동 3축</button><button type="button" data-k="3">③ 회전 3축</button><button type="button" data-k="4">④ 그리퍼</button></div>
+</section>
+<p class="src2">슬라이드 10에 인용된 RT-2 행동 표현 그림(Brohan et al., 2023)을 다시 그림. 단계를 누르면 그 단계에서 멈춤.</p>
+</div><script>const ONLY=true;const DESC=["","작업의 지속 또는 종료 여부","X, Y, Z축 방향의 위치 변화량","X, Y, Z축에 대한 회전 변화량","그리퍼의 열림과 닫힘을 제어하는 값"];
+const S=[...document.querySelectorAll("[data-s]")],B=[...document.querySelectorAll("#steps button")],N=B.length;let k=0,timer=0,hold=0;
+function show(n){k=n;document.getElementById("desc").textContent=DESC[n]||"";S.forEach(e=>e.classList.toggle("dim",ONLY?(+e.dataset.s!==n):+e.dataset.s>n));B.forEach((b,i)=>{b.classList.toggle("on",i+1===n);b.classList.toggle("done",i+1<n)})}
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function loop(){clearTimeout(timer);timer=setTimeout(()=>{show(k>=N?1:k+1);loop()},k>=N?3800:2500)}
+B.forEach(b=>b.onclick=()=>{clearTimeout(timer);clearTimeout(hold);show(+b.dataset.k);if(!still)hold=setTimeout(loop,8000)});
+if(still){S.forEach(e=>e.classList.remove("dim"));}else{show(1);loop()}
+const post=()=>parent.postMessage({nframe:Math.ceil(document.getElementById("wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.getElementById("wrap"));post();
+</script></body></html>
