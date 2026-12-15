@@ -3994,6 +3994,57 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 </div>
 <aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
 </section>
+<section class="rc pg st">
+<h2>행동의 표현</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>시각·언어 과제와 로봇 행동의 공동 학습</dt>
+<dd><p style="margin:.5em 0 .9em">로봇 시연 자료만으로 다양한 물체의 특징과 언어 표현의 의미를 학습하기에는 한계가 있다. 웹 기반 시각·언어 자료와 로봇 시연 자료를 함께 학습하는 방식은 시각 및 언어 처리 능력을 로봇 행동 학습에 활용하기 위한 방법 중 하나이다.</p>
+<p style="margin:.5em 0 .9em">두 자료는 학습에 사용되는 정답의 형태에서 차이가 있다.</p>
+<table class="bt" style="max-width:none"><thead><tr><th>구분</th><th>학습 과제</th><th>정답</th></tr></thead><tbody>
+<tr><td>웹 기반 시각·언어 자료</td><td>이미지에 어떤 동물이 있는지 응답</td><td>텍스트</td></tr>
+<tr><td>로봇 시연 자료</td><td>물체를 집어 다른 위치로 이동</td><td>이동량, 회전량, 그리퍼 조작 값 등</td></tr>
+</tbody></table>
+<p style="margin:.5em 0 .9em">언어 모델은 토큰 단위로 출력을 생성하므로, 로봇의 행동 값도 토큰으로 표현하면 서로 다른 유형의 과제를 하나의 모델에서 학습할 수 있다.</p>
+<p style="margin:.5em 0 .9em">RT-2는 이러한 방식을 활용하여 웹 기반 시각·언어 과제와 로봇 행동 예측 과제를 함께 학습한다.</p>
+<figure class="c3c"><iframe class="nframe" src="postech/c02/s6/vla6-cotrain.html" title="RT-2의 공동 학습. 웹의 시각·언어 질문과 답, 로봇 시연의 지시와 행동 숫자를 함께 학습하고, 학습된 모델이 출력한 행동 토큰을 이동·회전 값으로 변환해 로봇을 제어한다." loading="lazy" scrolling="no"></iframe></figure>
+<p style="margin:.5em 0 .9em">예를 들어 ‘빨간 부품을 집어라’라는 지시를 수행하는 과정에서는 시각 및 언어 처리 능력과 로봇 행동을 학습한 능력이 함께 활용된다.</p>
+<table class="bt" style="max-width:none"><thead><tr><th>구분</th><th>활용 예시</th><th>학습 자료</th></tr></thead><tbody>
+<tr><td>언어 이해</td><td>‘빨간 부품’과 ‘붉은 부품’이 유사한 의미임을 파악</td><td>웹 기반 시각·언어 자료</td></tr>
+<tr><td>시각 정보 처리</td><td>이미지에서 지시가 가리키는 부품의 위치 파악</td><td>웹 기반 시각·언어 자료</td></tr>
+<tr><td>행동 생성</td><td>부품의 위치에 따라 로봇 손을 이동하고 그리퍼를 조작</td><td>로봇 시연 자료</td></tr>
+</tbody></table></dd>
+<dt>행동 값의 구성</dt>
+<dd><p style="margin:.5em 0 .9em">‘부품을 집어라’라는 언어 지시는 수행해야 할 작업을 지정하지만, 실제 로봇을 움직이기 위해서는 이동 방향과 거리, 자세의 변화, 그리퍼 동작 등의 구체적인 행동 값이 필요하다.</p>
+<p style="margin:.5em 0 .9em">로봇 팔의 행동을 표현하는 사례로 RT-2에서는 하나의 행동을 총 8개의 값으로 구성한다.</p>
+<figure class="c3c"><iframe class="nframe" src="postech/c02/s6/vla6-act8.html" title="RT-2의 행동 출력 여덟 칸. 종료 여부 1칸, 이동 3칸, 회전 3칸, 그리퍼 1칸." loading="lazy" scrolling="no"></iframe></figure>
+<table class="bt" style="max-width:none"><thead><tr><th><button type="button" class="anno" data-n="rta">구성</button></th><th>값의 수</th><th>내용</th></tr></thead><tbody>
+<tr><td>종료 여부</td><td>1</td><td>작업의 지속 또는 종료 여부</td></tr>
+<tr><td>이동</td><td>3</td><td>X, Y, Z축 방향의 위치 변화량</td></tr>
+<tr><td>회전</td><td>3</td><td>X, Y, Z축에 대한 회전 변화량</td></tr>
+<tr><td>그리퍼 동작</td><td>1</td><td>그리퍼의 열림과 닫힘을 제어하는 값</td></tr>
+</tbody></table>
+<p style="margin:.5em 0 .9em">위와 같은 행동 출력은 로봇 손의 목표 위치 및 자세 변화량을 나타낸다. 이를 실제 관절 움직임으로 변환하는 과정은 로봇 제어기가 담당할 수 있다.</p>
+<p style="margin:.5em 0 .9em">행동 출력의 구성은 모델과 로봇의 제어 방식에 따라 달라진다.</p>
+<ul><li>로봇 손의 위치와 자세 변화량을 출력하는 방식</li><li>로봇의 관절 위치를 직접 출력하는 방식</li><li>여러 시점의 행동을 함께 출력하는 방식</li></ul>
+<p style="margin:.5em 0 .9em">모델의 행동 출력을 실제 로봇 제어에 활용하려면 각 값이 나타내는 물리량, 단위, 좌표계 등의 기준이 일치해야 한다.</p></dd>
+<dt>행동 토큰(Action Token)</dt>
+<dd><p style="margin:.5em 0 .9em">행동 토큰은 로봇의 행동을 모델이 처리하고 예측할 수 있도록 토큰 형태로 표현한 것이다.</p>
+<p style="margin:.5em 0 .9em">로봇의 이동량과 회전량은 연속적인 수치로 표현되지만, 언어 모델은 이산적인 토큰 단위로 출력을 생성한다. RT-2와 OpenVLA에서는 행동 값을 토큰으로 변환하여 언어 모델의 출력 방식으로 로봇 행동을 예측한다.</p>
+<p style="margin:1.1em 0 .4em;font-weight:700"><button type="button" class="anno" data-n="disc">행동 값의 이산화(Discretization)</button></p>
+<p style="margin:.5em 0 .9em">연속적인 행동 값의 범위를 여러 구간으로 나누고, 각 구간을 특정 토큰에 대응시키는 방식이다.</p>
+<div class="flw"><span>연속적인 행동 값</span><i>→</i><span>이산화</span><i>→</i><span>행동 토큰</span></div>
+<p style="margin:1.1em 0 .4em;font-weight:700">학습과 실행</p>
+<table class="bt" style="max-width:none"><thead><tr><th>구분</th><th>처리 방식</th></tr></thead><tbody>
+<tr><td>학습</td><td>시연 자료에 기록된 행동 값을 토큰으로 변환하고, 해당 토큰을 예측하도록 모델을 학습</td></tr>
+<tr><td>실행</td><td>모델이 예측한 행동 토큰을 사전에 정의된 대응 규칙에 따라 수치 형태의 행동 값으로 변환</td></tr>
+</tbody></table>
+<div class="flw"><span>현재 관측 정보 + 언어 지시</span><i>→</i><span>모델</span><i>→</i><span>행동 토큰</span><i>→</i><span>행동 디토크나이저(Action De-Tokenizer)</span><i>→</i><span>로봇 행동 값</span></div>
+<p style="margin:.5em 0 .9em">행동 디토크나이저는 모델이 예측한 행동 토큰을 실제 로봇 제어에 필요한 수치로 변환하는 역할을 한다.</p></dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
 <nav class="ses-nav pg" aria-label="차시 이동"><a class="mono" href="#physical-ai-c02-s5" style="text-decoration:none">← 5차시</a><a class="mono" href="#physical-ai-c02-s7" style="text-decoration:none">7차시 →</a></nav>
 </template>
 
@@ -4064,6 +4115,8 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <article data-n="pol"><h3>정책(Policy)</h3><p style="margin:0 0 .7em">강화학습(Reinforcement Learning)과 모방학습(Imitation Learning)에서 공통으로 사용되는 개념이다.</p><p style="margin:0 0 .7em">관측 정보에 따른 행동의 확률분포를 나타내는 정책은 다음과 같이 표현한다.</p><p style="margin:0 0 .7em;font:14px ui-monospace,Menlo,monospace">π(a | o)</p><table class="mt lt"><thead><tr><th>기호</th><th>의미</th></tr></thead><tbody><tr><td>π</td><td>정책(Policy)</td></tr><tr><td>a</td><td>행동(Action)</td></tr><tr><td>o</td><td>관측(Observation)</td></tr></tbody></table><p style="margin:.7em 0 .7em">언어 지시를 조건으로 사용하는 확률적 정책은 다음과 같이 표현한다.</p><p style="margin:0 0 .7em;font:14px ui-monospace,Menlo,monospace">π(a | o, l)</p><p style="margin:0 0 .7em">l은 언어 지시(Language Instruction)를 나타낸다. 동일한 환경을 관측하더라도 언어 지시에 따라 다른 행동을 결정할 수 있다.</p><p style="margin:0">본문 표의 목적은 Goal, 지시는 Instruction에 해당한다.</p></article>
 <article data-n="rt2"><h3>RT-2(Robotics Transformer 2)</h3><p style="margin:0 0 .7em">2023년 구글 딥마인드가 발표한 VLA 모델이다.</p><table class="mt lt"><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>바탕 모델</td><td>PaLI-X, PaLM-E</td></tr><tr><td>모델 규모</td><td>최대 550억(55B) 파라미터</td></tr><tr><td>시각 인코더</td><td>ViT</td></tr><tr><td>학습 방식</td><td>웹 이미지·텍스트 자료와 로봇 자료를 함께 학습</td></tr><tr><td>출력</td><td>텍스트 토큰으로 표현한 로봇 행동</td></tr></tbody></table><p style="margin:.7em 0 0">※ 출처: Brohan 외(2023), <i>RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control</i>, arXiv:2307.15818</p></article>
 <article data-n="ovn"><h3>OpenVLA 구성 요소의 영문 명칭</h3><table class="mt lt"><thead><tr><th>본문</th><th>도식</th></tr></thead><tbody><tr><td>시각 인코더</td><td>DINOv2, SigLIP</td></tr><tr><td>연결부</td><td>MLP Projector</td></tr><tr><td>토크나이저</td><td>Tokenizer</td></tr><tr><td>언어 모델</td><td>Llama 2 7B</td></tr><tr><td>행동 디토크나이저</td><td>Action De-Tokenizer</td></tr></tbody></table></article>
+<article data-n="rta"><h3>RT-2 행동 값의 영문 명칭</h3><table class="mt lt"><thead><tr><th>본문</th><th>영문</th></tr></thead><tbody><tr><td>종료 여부</td><td>Termination (Terminate or continue)</td></tr><tr><td>이동</td><td>Translation (Δ Pos X·Y·Z)</td></tr><tr><td>회전</td><td>Rotation (Δ Rot X·Y·Z)</td></tr><tr><td>그리퍼 동작</td><td>Gripper</td></tr></tbody></table></article>
+<article data-n="disc"><h3>이산화(Discretization)</h3><p style="margin:0 0 .7em">연속적인 값을 정해진 개수의 구간으로 나누고, 각 구간에 번호를 붙여 표현하는 방법이다.</p><p style="margin:0">RT-2와 OpenVLA는 행동의 각 차원을 256개 구간으로 나누어 토큰으로 표현한다.</p><p style="margin:.7em 0 0">※ 출처: Brohan 외(2023), arXiv:2307.15818 / Kim 외(2024), arXiv:2406.09246</p></article>
 </template>
 <template id="notes-physical-ai-c02-s3">
 <article data-n="ctx"><h3>Context</h3><ul><li>교수님은 Context를 "모델이 그 순간 받는 종이 한 장"에 비유했다.</li><li>모델은 질문 하나에 답할 때마다 교대하는 전화 상담원과 같아서, 다음 상담원에게는 맥락을 처음부터 다시 설명해야 한다.</li></ul></article>
