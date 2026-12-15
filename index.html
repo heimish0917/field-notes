@@ -3893,6 +3893,16 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <tr><td>목적</td><td>수행해야 할 작업</td><td>가지를 집어 그릇에 넣기</td></tr>
 <tr><td>행동</td><td>작업 수행을 위해 결정한 움직임</td><td>가지 방향으로 이동, 그리퍼 닫기</td></tr>
 </tbody></table>
+<p style="margin:1.1em 0 .4em;font-weight:700">관측과 지시의 역할</p>
+<p style="margin:.5em 0 .9em">관측과 지시는 로봇의 행동을 결정하는 데 서로 다른 역할을 한다.</p>
+<table class="bt" style="max-width:none"><thead><tr><th>구분</th><th>역할</th></tr></thead><tbody>
+<tr><td>관측</td><td>현재 환경과 로봇의 상태에 관한 정보 제공</td></tr>
+<tr><td>지시</td><td>로봇이 수행해야 할 작업 지정</td></tr>
+</tbody></table>
+<ul><li><b>관측이 같고 지시가 다른 경우:</b> 동일한 환경에서도 지시에 따라 조작할 대상이나 수행할 행동이 달라진다.</li><li><b>지시가 같고 관측이 다른 경우:</b> 동일한 작업을 수행하더라도 물체의 위치나 주변 환경에 따라 로봇의 움직임이 달라진다.</li></ul>
+<figure class="c3c"><iframe class="nframe" src="postech/c02/s6/vla6-cond.html" title="같은 장면에서 지시를 빨간 부품과 파란 부품으로 바꾸면 손이 가는 대상이 달라지고, 같은 지시에서 파란 부품의 위치를 왼쪽과 오른쪽으로 바꾸면 손의 이동 방향이 달라진다." loading="lazy" scrolling="no"></iframe></figure>
+<p style="margin:.5em 0 .9em">VLA는 현재 관측한 환경과 언어로 지정된 작업을 함께 고려하여 수행할 행동을 결정한다.</p>
+<p style="margin:1.1em 0 .4em;font-weight:700">관측과 행동의 관계</p>
 <div class="flw"><span>관측(카메라 이미지) + 목적(언어 지시)</span><i>→</i><span>정책(Policy)</span><i>→</i><span>행동(Action)</span></div>
 <ul><li>VLA는 관측 정보와 언어 지시에 따라 로봇의 행동을 결정하는 정책 모델로 활용된다.</li><li>로봇이 행동을 수행하면 환경과 로봇의 상태가 변화한다. 변화한 상태를 다시 관측하고 다음 행동을 결정하는 과정을 반복하며 작업을 수행한다.</li></ul>
 <div class="flw"><span>관측</span><i>→</i><span>행동 결정</span><i>→</i><span>행동 수행</span><i>→</i><span>새로운 관측</span><i>→</i><span>…</span></div></dd>
@@ -3924,6 +3934,18 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <tr><td>새로운 작업 적용</td><td>작업에 맞는 별도의 학습</td><td>사전 학습된 능력 활용 또는 추가 학습</td></tr>
 </tbody></table>
 <p style="margin:.5em 0 .9em">VLA는 시각 정보와 언어 지시를 로봇의 행동에 연결하는 모델 유형이다. 다양한 환경과 작업에 관한 로봇 시연 자료를 학습하여 여러 작업에 활용할 수 있도록 구축한 VLA는 로봇 파운데이션 모델에 해당한다.</p></dd>
+<dt>RT-2</dt>
+<dd><p style="margin:.5em 0 .9em"><button type="button" class="anno" data-n="rt2">RT-2</button>는 2023년 구글 딥마인드가 발표한 VLA 모델로, 웹 규모의 이미지·텍스트 자료로 사전 학습된 VLM을 바탕으로 한다.</p>
+<p style="margin:1.1em 0 .4em;font-weight:700">RT-2의 학습 방식</p>
+<p style="margin:.5em 0 .9em">RT-2는 웹의 시각·언어 과제와 로봇 시연을 함께 학습한다. 로봇 시연만으로는 모든 물체 이름과 지시 표현을 처음부터 배우기 어렵기 때문에, VLM에서 얻은 폭넓은 의미 이해를 행동 학습의 출발점으로 사용한다.</p>
+<table class="bt" style="max-width:none"><thead><tr><th>학습 자료</th><th>정답의 종류</th><th>예</th></tr></thead><tbody>
+<tr><td>웹의 시각·언어 과제</td><td>문장</td><td>사진에 어떤 동물이 있는지 묻는 질문의 답</td></tr>
+<tr><td>로봇 시연</td><td>이동과 그리퍼 행동</td><td>로봇이 물체를 옮기는 시연의 행동</td></tr>
+</tbody></table>
+<p style="margin:.5em 0 .9em">RT-2는 행동을 출력 가능한 토큰 형식으로 표현하여 두 자료를 같은 모델에서 함께 학습한다. 같은 모델을 쓰지만 각 자료가 알려 주는 정답의 종류는 다르다.</p>
+<p style="margin:1.1em 0 .4em;font-weight:700">RT-2의 구조</p>
+<p style="margin:.5em 0 .9em">원하는 작업은 질문 문장의 &lt;task&gt; 자리에 들어가 언어 입력으로 처리되고, 현재 관측인 사진 묶음은 시각 인코더(ViT)를 거쳐 입력된다. 대형 언어 모델은 두 입력을 함께 조건으로 행동 토큰을 예측하고, 예측된 행동 토큰이 로봇 행동으로 이어진다.</p>
+<figure class="c3c"><iframe class="nframe" src="postech/c02/s6/vla6-rt2.html" title="RT-2 구조. 사진 묶음은 ViT를 거쳐 사진 토큰이 되고, 지시는 질문 문장의 task 자리에 들어가 지시 토큰이 된다. 대형 언어 모델은 두 입력을 함께 조건으로 행동 토큰을 예측하고, 이것이 로봇 행동이 된다." loading="lazy" scrolling="no"></iframe></figure></dd>
 <dt>OpenVLA</dt>
 <dd><p style="margin:.5em 0 .9em">OpenVLA는 2024년에 공개된 오픈소스 VLA 모델로, 사전 학습된 VLM을 기반으로 약 97만 건의 로봇 시연 자료를 학습하였다.</p>
 <p style="margin:.5em 0 .9em">다양한 로봇 작업에 활용할 수 있도록 구축된 로봇 파운데이션 모델의 사례이다.</p>
@@ -4024,7 +4046,8 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 </template>
 <template id="notes-physical-ai-c02-s6">
 <article data-n="grip"><h3>그리퍼(Gripper)</h3><p style="margin:0 0 .7em">로봇 팔 끝에 장착되어 물체를 잡거나 놓는 역할을 하는 장치이다.</p><ul><li>두 손가락이 마주 보며 닫히는 집게형 그리퍼가 대표적이다.</li><li>물체의 형태와 작업의 목적에 따라 다양한 형태의 그리퍼를 사용한다.</li></ul></article>
-<article data-n="pol"><h3>정책(Policy)</h3><p style="margin:0 0 .7em">강화학습(Reinforcement Learning)과 모방학습(Imitation Learning)에서 공통으로 사용되는 개념이다.</p><p style="margin:0 0 .7em">관측 정보에 따른 행동의 확률분포를 나타내는 정책은 다음과 같이 표현한다.</p><p style="margin:0 0 .7em;font:14px ui-monospace,Menlo,monospace">π(a | o)</p><table class="mt lt"><thead><tr><th>기호</th><th>의미</th></tr></thead><tbody><tr><td>π</td><td>정책(Policy)</td></tr><tr><td>a</td><td>행동(Action)</td></tr><tr><td>o</td><td>관측(Observation)</td></tr></tbody></table><p style="margin:.7em 0 .7em">언어 지시를 조건으로 사용하는 확률적 정책은 다음과 같이 표현한다.</p><p style="margin:0 0 .7em;font:14px ui-monospace,Menlo,monospace">π(a | o, l)</p><p style="margin:0 0 .7em">l은 언어 지시(Language Instruction)를 나타낸다. 동일한 환경을 관측하더라도 언어 지시에 따라 다른 행동을 결정할 수 있다.</p><p style="margin:0">본문 표의 목적은 Goal에 해당한다.</p></article>
+<article data-n="pol"><h3>정책(Policy)</h3><p style="margin:0 0 .7em">강화학습(Reinforcement Learning)과 모방학습(Imitation Learning)에서 공통으로 사용되는 개념이다.</p><p style="margin:0 0 .7em">관측 정보에 따른 행동의 확률분포를 나타내는 정책은 다음과 같이 표현한다.</p><p style="margin:0 0 .7em;font:14px ui-monospace,Menlo,monospace">π(a | o)</p><table class="mt lt"><thead><tr><th>기호</th><th>의미</th></tr></thead><tbody><tr><td>π</td><td>정책(Policy)</td></tr><tr><td>a</td><td>행동(Action)</td></tr><tr><td>o</td><td>관측(Observation)</td></tr></tbody></table><p style="margin:.7em 0 .7em">언어 지시를 조건으로 사용하는 확률적 정책은 다음과 같이 표현한다.</p><p style="margin:0 0 .7em;font:14px ui-monospace,Menlo,monospace">π(a | o, l)</p><p style="margin:0 0 .7em">l은 언어 지시(Language Instruction)를 나타낸다. 동일한 환경을 관측하더라도 언어 지시에 따라 다른 행동을 결정할 수 있다.</p><p style="margin:0">본문 표의 목적은 Goal, 지시는 Instruction에 해당한다.</p></article>
+<article data-n="rt2"><h3>RT-2(Robotics Transformer 2)</h3><p style="margin:0 0 .7em">2023년 구글 딥마인드가 발표한 VLA 모델이다.</p><table class="mt lt"><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>바탕 모델</td><td>PaLI-X, PaLM-E</td></tr><tr><td>모델 규모</td><td>최대 550억(55B) 파라미터</td></tr><tr><td>시각 인코더</td><td>ViT</td></tr><tr><td>학습 방식</td><td>웹 이미지·텍스트 자료와 로봇 자료를 함께 학습</td></tr><tr><td>출력</td><td>텍스트 토큰으로 표현한 로봇 행동</td></tr></tbody></table><p style="margin:.7em 0 0">※ 출처: Brohan 외(2023), <i>RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control</i>, arXiv:2307.15818</p></article>
 <article data-n="ovn"><h3>OpenVLA 구성 요소의 영문 명칭</h3><table class="mt lt"><thead><tr><th>본문</th><th>도식</th></tr></thead><tbody><tr><td>시각 인코더</td><td>DINOv2, SigLIP</td></tr><tr><td>연결부</td><td>MLP Projector</td></tr><tr><td>토크나이저</td><td>Tokenizer</td></tr><tr><td>언어 모델</td><td>Llama 2 7B</td></tr><tr><td>행동 디토크나이저</td><td>Action De-Tokenizer</td></tr></tbody></table></article>
 </template>
 <template id="notes-physical-ai-c02-s3">
