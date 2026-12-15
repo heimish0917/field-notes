@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>학습과 실행</title>
+<style>
+html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box}
+.wrap{padding:4px 0;display:flex;flex-direction:column;gap:12px}
+.pn{border:1px solid #2a3847;border-radius:10px;padding:14px 16px 16px}
+.hd{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.no{font:600 11px/1 ui-monospace,Menlo,monospace;color:#97a1a8;letter-spacing:.06em}
+.tt{font-size:14px;font-weight:700}
+.sub{font-size:12px;color:#97a1a8;margin-left:auto}
+.src2{margin:0;font-size:11px;color:#6b7782}
+.fin{font-size:13.5px;font-weight:700;border-top:1px dashed #2a3847;padding-top:12px;margin-top:14px}
+.hl{color:#d0a866;font-weight:700}
+
+
+
+
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs button{all:unset;cursor:pointer;font-size:12px;padding:3px 11px;border-radius:12px;border:1px solid #2a3847;color:#97a1a8}
+.tabs button.on{border-color:#d0a866;color:#e8e4da;background:#2a2214}
+.flow{display:grid;grid-template-columns:minmax(0,1.15fr) 20px minmax(0,.8fr) 20px minmax(0,1fr) 20px minmax(0,1fr);gap:6px;align-items:center}
+.n{border:1px solid #2a3847;border-radius:7px;background:#121c26;padding:9px 8px;font-size:12px;text-align:center;line-height:1.45}
+.n small{display:block;font-size:10.5px;color:#97a1a8}
+.n.m{background:#3a2f52;color:#cfc4ee;font-weight:700;border-color:#5b4a80}
+.n.a{background:#2a2214;border-color:#7a6338;color:#f0d8a8}
+.n.r{background:#1d2f24;border-color:#3f6b4c;color:#cfe8d6}
+.n.x{border-style:dashed;color:#97a1a8}
+.ar{color:#6b7782;text-align:center;font-size:13px}
+.back{margin-top:8px;display:flex;align-items:center;gap:8px;font-size:12px;color:#d0a866}
+.back i{flex:1;border-top:1.5px dashed #7a6338;position:relative}
+.pane{display:none}.pane.on{display:block}
+.k{font-size:12.5px;margin-top:12px;border-top:1px dashed #2a3847;padding-top:10px;color:#c9c4b8}
+@media(max-width:720px){.flow{grid-template-columns:1fr}.ar{transform:rotate(90deg)}}
+</style></head><body><div class="wrap" id="wrap"><section class="pn">
+<div class="hd"><span class="no">04</span><span class="tt">학습과 실행</span><span class="sub">학습에서는 행동 정답을 주고, 실행에서는 예측한다</span></div>
+<div class="tabs" id="tabs"><button type="button" data-t="0" class="on">학습</button><button type="button" data-t="1">실행</button></div>
+<div class="pane on" id="p0">
+<div class="flow"><div class="n">시연 자료의 관측 정보 + 언어 지시</div><div class="ar">→</div><div class="n m">VLA</div><div class="ar">→</div><div class="n a">예측 행동</div><div class="ar">↔</div><div class="n r">시연 행동<small>시연 자료에 기록된 행동(정답)</small></div></div>
+<div class="back"><span>예측 행동과 시연 행동을 비교하여 파라미터 조정</span><i></i><span>↺</span></div>
+</div>
+<div class="pane" id="p1">
+<div class="flow"><div class="n">현재 관측 정보 + 언어 지시</div><div class="ar">→</div><div class="n m">VLA</div><div class="ar">→</div><div class="n a">예측 행동</div><div class="ar">→</div><div class="n">행동 수행<small>환경과 상태가 변화</small></div></div>
+<div class="back"><span>변화한 환경을 다시 관측하여 다음 행동 예측</span><i></i><span>↺</span></div>
+</div>
+</section>
+<p class="src2">강의 03:11–05:10의 설명을 바탕으로 구성.</p>
+</div><script>const T=[...document.querySelectorAll("#tabs button")];let cur=0,timer=0,hold=0;
+function set(n){cur=n;T.forEach((b,i)=>b.classList.toggle("on",i===n));[0,1].forEach(i=>document.getElementById("p"+i).classList.toggle("on",i===n))}
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function loop(){clearTimeout(timer);timer=setTimeout(()=>{set(1-cur);loop()},4500)}
+T.forEach(b=>b.onclick=()=>{clearTimeout(timer);clearTimeout(hold);set(+b.dataset.t);if(!still)hold=setTimeout(loop,8000)});
+set(0);if(!still)loop();
+const post=()=>parent.postMessage({nframe:Math.ceil(document.getElementById("wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.getElementById("wrap"));post();
+</script></body></html>
