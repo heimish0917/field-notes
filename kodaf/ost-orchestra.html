@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>밀레니엄 심포니 오케스트라의 공연 구성</title>
+<style>
+html,body{margin:0;background:#0e1822;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;word-break:keep-all}
+.wrap{padding:4px 0}
+.cap{font-size:11.5px;color:#97a1a8;margin-top:10px;line-height:1.5}
+.mono{font-family:"JetBrains Mono","SFMono-Regular",Menlo,monospace;font-size:11px;letter-spacing:.02em}
+
+.cmp{display:grid;grid-template-columns:52px minmax(0,1fr) 48px;gap:10px 10px;align-items:center}
+.y{font-size:13px}.bar{display:flex;height:24px;border-radius:4px;overflow:hidden;background:#14212c}.bar div{display:flex;align-items:center;justify-content:center;font-size:11.5px}
+.cl{background:#3a4a58}.os{background:#d9b48a;color:#0e1822;font-weight:600}.et{background:#26333f}
+.tot{font-size:12px;color:#97a1a8;text-align:right}
+.lg{display:flex;gap:14px;font-size:11.5px;color:#97a1a8;margin-top:12px}.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="cmp"><div class="y">2020</div><div class="bar" style="width:19.2%"><div class="cl" style="width:60.0%">9</div><div class="et" style="flex:1"></div></div><div class="tot">15회</div>
+<div class="y">2024</div><div class="bar"><div class="cl" style="width:37.2%">클래식 29</div><div class="os" style="width:60.3%">OST 47</div><div class="et" style="flex:1"></div></div><div class="tot">78회</div></div>
+<div class="lg"><span><i style="background:#3a4a58"></i>클래식</span><span><i style="background:#d9b48a"></i>영화·애니메이션 OST</span><span><i style="background:#26333f"></i>그 밖의 장르</span></div>
+<div class="cap">KOPIS 등록 공연을 실제 연주 레퍼토리로 나눈 횟수. OST 공연은 2021년 5회로 시작했고, 전체 가운데 OST 비중은 0%에서 60%가 되었다.</div>
+</div>
+<script>
+const post=()=>parent.postMessage({nframe:Math.ceil(document.querySelector(".wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.querySelector(".wrap"));post();
+</script>
+</body>
+</html>

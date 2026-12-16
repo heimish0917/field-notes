@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>예매 시점을 가르는 요인</title>
+<style>
+html,body{margin:0;background:#0e1822;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;word-break:keep-all}
+.wrap{padding:4px 0}
+.cap{font-size:11.5px;color:#97a1a8;margin-top:10px;line-height:1.5}
+.mono{font-family:"JetBrains Mono","SFMono-Regular",Menlo,monospace;font-size:11px;letter-spacing:.02em}
+
+.fg{display:grid;grid-template-columns:80px 64px minmax(0,1fr) 40px;gap:8px;align-items:center}
+.n{font-size:12.5px}.r{color:#97a1a8}.bt{height:14px;background:#14212c;border-radius:3px;overflow:hidden}.bt i{display:block;height:100%}.v{font-size:12px;text-align:right}
+.ex{display:flex;align-items:center;gap:10px;margin-top:16px;border-top:1px solid #2a3847;padding-top:12px;flex-wrap:wrap}
+.ex .c{border:1px solid #2a3847;border-radius:8px;padding:8px 12px;background:#14212c;font-size:12px}.ex .c b{font-size:16px;color:#d9b48a;margin-right:4px}
+.ex .m{font-size:11.5px;color:#97a1a8}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="fg"><div class="n">가격대</div><div class="r mono">7~40일</div><div class="bt"><i style="width:82%;background:#d9b48a"></i></div><div class="v">33일</div><div class="n">장르</div><div class="r mono">5~36일</div><div class="bt"><i style="width:78%;background:#d9b48a"></i></div><div class="v">31일</div><div class="n">공연장 규모</div><div class="r mono">4~34일</div><div class="bt"><i style="width:75%;background:#d9b48a"></i></div><div class="v">30일</div><div class="n">지역</div><div class="r mono">17~36일</div><div class="bt"><i style="width:48%;background:#d9b48a"></i></div><div class="v">19일</div><div class="n">연령대</div><div class="r mono">22~29일</div><div class="bt"><i style="width:18%;background:#3a4a58"></i></div><div class="v">7일</div><div class="n">성별</div><div class="r mono">24~25일</div><div class="bt"><i style="width:2%;background:#3a4a58"></i></div><div class="v">1일</div></div><div class="ex"><span class="m">부산 20대 남성</span><div class="c"><b>64일 전</b>대중음악</div><div class="c"><b>1일 전</b>연극</div></div><div class="cap">3분기 기준. 요인마다 선행일수 중앙값이 가장 긴 범주와 가장 짧은 범주의 차이다.</div>
+</div>
+<script>
+const post=()=>parent.postMessage({nframe:Math.ceil(document.querySelector(".wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.querySelector(".wrap"));post();
+</script>
+</body>
+</html>

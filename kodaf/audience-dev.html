@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>관객개발 4단계</title>
+<style>
+html,body{margin:0;background:#0e1822;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;word-break:keep-all}
+.wrap{padding:4px 0}
+.cap{font-size:11.5px;color:#97a1a8;margin-top:10px;line-height:1.5}
+.mono{font-family:"JetBrains Mono","SFMono-Regular",Menlo,monospace;font-size:11px;letter-spacing:.02em}
+
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.st{border:1px solid #2a3847;border-radius:10px;padding:12px;background:#14212c;position:relative}
+.st.on{border-color:#d9b48a}
+.no{color:#97a1a8}.st.on .no{color:#d9b48a}
+.t{font-size:14px;font-weight:600;margin-top:4px}.d{font-size:11.5px;color:#97a1a8;margin-top:4px;line-height:1.45;min-height:34px}
+ul{margin:10px 0 0;padding:10px 0 0 14px;border-top:1px solid #2a3847;font-size:12px;line-height:1.5}li+li{margin-top:4px}
+.tag{margin-top:10px;font-size:11.5px;color:#d9b48a}
+.ph{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;font-size:11px;color:#97a1a8;text-align:center}.ph div{border-top:1px solid #4a5560;padding-top:5px}
+@media (max-width:620px){.flow{grid-template-columns:1fr 1fr}.ph{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="flow"><div class="st on"><div class="no mono">1단계</div><div class="t">잠재 관객 발굴</div><div class="d">공연을 모르는 사람이 오케스트라를 알게 한다</div><ul><li>30~60초 숏폼 영상</li><li>제작 과정·음악 해설 유튜브</li><li>관객 투표로 레퍼토리 고르는 SNS 이벤트</li><li>학교 연계 교육</li></ul><div class=tag>OST 콘서트가 여기 든다</div></div><div class="st"><div class="no mono">2단계</div><div class="t">첫 관람 유도</div><div class="d">관심이 생긴 사람이 표를 사게 한다</div><ul><li>청소년·대학생 할인</li><li>가족·친구 동반 관람 할인</li><li>수도권 밖 지역 순회공연</li></ul></div><div class="st"><div class="no mono">3단계</div><div class="t">관람 경험 강화</div><div class="d">한 번 온 관객이 다시 오고 싶게 한다</div><ul><li>노래·연주에 참여하는 공연</li><li>사연과 신청곡 반영</li><li>로비 미니 콘서트·포토존·연계 전시</li></ul></div><div class="st"><div class="no mono">4단계</div><div class="t">지속 관객 전환</div><div class="d">다시 온 관객을 꾸준한 관객으로 만든다</div><ul><li>연간 회원·우선 예매 멤버십</li><li>여러 공연을 고르는 공연 패스</li><li>관람 모임·후기 공유 커뮤니티</li></ul></div></div><div class="ph"><div>처음 오는 관객</div><div>다시 오는 관객</div></div>
+</div>
+<script>
+const post=()=>parent.postMessage({nframe:Math.ceil(document.querySelector(".wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.querySelector(".wrap"));post();
+</script>
+</body>
+</html>

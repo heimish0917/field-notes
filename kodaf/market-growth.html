@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026 공연시장 규모와 증가율</title>
+<style>
+html,body{margin:0;background:#0e1822;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;word-break:keep-all}
+.wrap{padding:4px 0}
+.cap{font-size:11.5px;color:#97a1a8;margin-top:10px;line-height:1.5}
+.mono{font-family:"JetBrains Mono","SFMono-Regular",Menlo,monospace;font-size:11px;letter-spacing:.02em}
+
+.cs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.c{border:1px solid #2a3847;border-radius:10px;padding:13px 13px 12px;background:#14212c}
+.g{color:#97a1a8}.k{font-size:12.5px;margin-top:6px}
+.v{font-size:20px;font-weight:600;margin-top:4px;white-space:nowrap}.v span{font-size:12px;font-weight:400;color:#97a1a8;margin-left:3px}
+.bar{height:6px;background:#0e1822;border-radius:3px;margin-top:12px;overflow:hidden}.bar i{display:block;height:100%;border-radius:3px}
+.s .bar i{background:#e8e4da}.d .bar i{background:#d9b48a}
+.p{font-size:13px;margin-top:6px}.d .p{color:#d9b48a}
+@media (max-width:560px){.cs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="cs"><div class="c s"><div class="g mono">공급</div><div class="k">공연 건수</div><div class="v">22,561<span>건</span></div><div class="bar"><i style="width:83%"></i></div><div class="p">+8.3%</div></div><div class="c s"><div class="g mono">공급</div><div class="k">상연 횟수</div><div class="v">126,736<span>회</span></div><div class="bar"><i style="width:53%"></i></div><div class="p">+5.3%</div></div><div class="c d"><div class="g mono">수요</div><div class="k">티켓 판매 수</div><div class="v">2,226<span>만 매</span></div><div class="bar"><i style="width:27%"></i></div><div class="p">+2.7%</div></div><div class="c d"><div class="g mono">수요</div><div class="k">티켓 판매액</div><div class="v">1조 5,283<span>억 원</span></div><div class="bar"><i style="width:17%"></i></div><div class="p">+1.7%</div></div></div><div class="cap">2026년 1~11월 KOPIS 집계, 전년 같은 기간 대비 증가율. 막대는 10%를 끝으로 잡았다.</div>
+</div>
+<script>
+const post=()=>parent.postMessage({nframe:Math.ceil(document.querySelector(".wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.querySelector(".wrap"));post();
+</script>
+</body>
+</html>
