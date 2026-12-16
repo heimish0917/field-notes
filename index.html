@@ -4063,8 +4063,129 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 .ses dt{color:var(--sub)}
 .ses dd{margin:0;text-transform:none;letter-spacing:0;font-family:"Pretendard",sans-serif;font-size:14px}
 .ses .note{grid-column:1/13;margin-top:clamp(40px,6vw,80px);padding:28px 0;border-top:1px solid var(--ivory);border-bottom:1px solid var(--rule);color:var(--sub)}
+.rc{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px 16px;padding-block:clamp(32px,3.5vw,48px);border-top:1px solid var(--rule)}
+.rc>h2{grid-column:1/4;font-family:"Hahmlet",serif;font-weight:300;font-size:clamp(22px,2.2vw,28px);letter-spacing:-.02em;line-height:1.3}
+.rc>.body{grid-column:4/13;font-size:18px;line-height:1.9}
+.rc p+ol,.rc ol+p{margin-top:1em}.rc .ul{border-bottom:1px dashed color-mix(in srgb,var(--ivory) 55%,transparent);padding-bottom:3px}.rc.has-memo>.body{grid-column:4/10}.rc>.memo{grid-column:10/13;align-self:start;margin-top:6px;padding-left:20px;border-left:1px solid var(--rule);font-size:16px;line-height:1.8;color:var(--sub)}.rc .memo .mono{display:block;margin-bottom:.6em;font-size:13px;color:var(--ivory)}@media(max-width:900px){.rc.has-memo>.body,.rc>.memo{grid-column:1/13}.rc>.memo{padding:1em 0 0;border-left:0;border-top:1px dashed var(--rule)}}.rc .memo .mono{margin-right:.8em;font-size:12px}.rc .flow{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 22px;word-break:keep-all}.rc .flow li{margin:0;position:relative}.rc .flow .mono{display:block;font-size:13px;color:var(--sub);margin-bottom:8px}.rc .flow b{display:flex;align-items:center;justify-content:center;height:76px;border:1px solid var(--ivory);font-family:"Hahmlet",serif;font-weight:400;font-size:21px}.rc .flow li:not(:last-child) b::after{content:"→";position:absolute;right:-18px;color:var(--sub);font-size:13px;font-weight:400}.rc .flow p{margin-top:14px;font-size:15px;line-height:1.7}.rc .mlist{list-style:none;padding:0;margin:0}.rc .mlist li{margin:0 0 .7em}.rc .mlist b{display:block;font-weight:400;color:var(--ivory)}@media(max-width:900px){.rc .flow{grid-template-columns:1fr;gap:28px}.rc .flow li:not(:last-child) b::after{content:"↓";right:auto;left:50%;top:auto;bottom:-24px}}.stw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,0fr);column-gap:0;align-items:start;transition:grid-template-columns .55s cubic-bezier(.3,.7,.2,1),column-gap .55s cubic-bezier(.3,.7,.2,1)}.st.open .stw{grid-template-columns:minmax(0,2.4fr) minmax(0,1fr);column-gap:clamp(24px,3vw,44px)}.anno{all:unset;cursor:pointer;border-bottom:1px dashed color-mix(in srgb,var(--ivory) 55%,transparent);padding-bottom:1px;transition:background .15s}.anno::after{content:attr(data-k);font-family:"IBM Plex Mono",monospace;font-size:.6em;vertical-align:super;margin-left:2px;color:var(--sub)}.anno:hover,.anno:focus-visible,.anno.on{background:color-mix(in srgb,var(--ivory) 12%,transparent);border-bottom:1px solid var(--ivory)}.anno:focus-visible{outline:1px solid var(--ivory);outline-offset:2px}.rail{overflow:hidden;position:sticky;top:72px;align-self:start;opacity:0;visibility:hidden;transform:translateX(18px);transition:opacity .45s ease,transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s linear .45s}.st.open .rail{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s}.rail-in{width:max(100%,260px);max-height:calc(100svh - 96px);overflow:auto;border-top:1px solid var(--ivory);padding-top:14px;padding-right:6px}.rail-body.swap{animation:swap .35s ease}@keyframes swap{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}.rail-h{display:flex;justify-content:space-between;align-items:center;color:var(--sub);margin-bottom:16px;font-size:12px}.rail-x{display:inline-block;background:none;border:1px solid var(--rule);color:var(--ivory);font:inherit;padding:6px 12px;cursor:pointer;min-height:36px}.rail article{font-size:14.5px;line-height:1.75}.rail article h3{font-family:"Hahmlet",serif;font-weight:300;font-size:18px;line-height:1.35;margin:0 0 10px}.rail article p{margin:0}.anno.nk::after{content:none}.anno.nk{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-bottom:0;padding:0}.anno.nk:hover,.anno.nk.on,.anno.nk:focus-visible{border-bottom:0}.rail .steps-n{list-style:none;margin:0;padding:0;counter-reset:st}.rail .steps-n li{margin:0 0 22px;padding-left:14px;border-left:1px solid var(--rule);color:rgba(233,227,214,.82);counter-increment:st}.rail .steps-n li:last-child{margin-bottom:0}.rail .steps-n b{display:flex;align-items:baseline;gap:10px;margin:0 0 6px;font-weight:600;font-size:1.06em;color:#9fb8a3}.rail .steps-n b::before{content:counter(st,decimal-leading-zero);font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11.5px;font-weight:400;letter-spacing:.04em;color:var(--sub)}@media(max-width:900px){.stw,.st.open .stw{grid-template-columns:minmax(0,1fr);column-gap:0;transition:none}.rail,.st.open .rail{opacity:1;visibility:visible;overflow:visible;position:fixed;left:0;right:0;bottom:0;top:auto;z-index:20;background:var(--char);border-top:1px solid var(--ivory);box-shadow:0 -12px 30px rgba(0,0,0,.45);transform:translateY(105%);transition:transform .25s}.st.open .rail{transform:none}.rail-in{width:auto;max-height:68svh;border-top:0;padding:14px max(4vw,16px) 24px}}.rc ol{margin:0;padding-left:1.3em}.rc li{margin:.4em 0}
+@media(max-width:900px){.rc>h2,.rc>.body{grid-column:1/13}}
 .ses-nav{display:flex;justify-content:space-between;gap:16px;padding-block:28px 40px;border-top:1px solid var(--rule);color:var(--sub)}
 @media(max-width:820px){.ses h1,.ses dl{grid-column:1/13}}
+.kb{margin:0}.kb dt{margin:0 0 6px;font-weight:600;color:#9fb8a3}.kb dd{margin:0 0 26px}.kb dd:last-of-type{margin-bottom:0}.kb ul{margin:0;padding-left:1.1em}.kb li{margin:.3em 0}.kb .flow{margin-top:18px}.rail .nfig{margin:18px 0 0}.rail .nfig iframe{display:block;width:100%;border:0;background:transparent;height:420px}.rail .nfig figcaption{margin-top:8px;font-size:12.5px;color:var(--sub);line-height:1.6}.err{display:grid;grid-template-columns:72px minmax(0,1fr) minmax(0,1fr);gap:10px;margin:8px 0 22px;max-width:860px;word-break:keep-all}.err .ax{font-size:12px;color:var(--sub);text-align:center;align-self:end;padding-bottom:2px}.err .ay{text-align:left;align-self:center;line-height:1.5}.err .c{border:1px solid var(--rule);padding:16px 16px 18px}.err .c b{display:block;font-family:"Hahmlet",serif;font-weight:400;font-size:19px;margin-bottom:10px}.err .c p{margin:0;font-size:14.5px;line-height:1.65}.err .c .sub{color:var(--sub)}.err .c .res{margin-top:10px;padding-top:10px;border-top:1px solid var(--rule)}.err .ok{display:flex;align-items:center;justify-content:center;border-style:dashed;color:var(--sub);font-size:14px;min-height:120px}.err .miss{border:1.5px solid #d9705f;background:rgba(217,112,95,.12)}.err .miss b{color:#ec8a78}.err .over{border-color:#d9b45a;background:rgba(217,180,90,.10)}.err .over b{color:#e3c072}.err .tag{display:none;font-size:11.5px;color:var(--sub);margin-bottom:8px}@media(max-width:600px){.err{grid-template-columns:1fr}.err .ax,.err>span:first-child,.err .ok{display:none}.err .tag{display:block}.err .miss{order:-1}}.rail .sup{margin-top:14px;padding-top:12px;border-top:1px solid var(--rule);color:var(--sub)}.kb .lbl{font-weight:500;margin-right:2px}.lim{max-width:860px;margin:18px 0 10px;word-break:keep-all}.lim .mk{position:relative;display:inline-block;transform:translateX(-50%);font-size:12px;color:var(--ivory);text-align:center;margin-bottom:6px}.lim .mk i{display:block;font-style:normal;font-size:10px;line-height:1.2}.lim .bar{display:grid;grid-template-columns:50% 33.333% 16.667%;min-height:66px;border:1px solid var(--rule)}.lim .z{display:flex;flex-direction:column;justify-content:center;padding:10px 12px;gap:2px}.lim .z b{font-weight:500;font-size:14.5px}.lim .z span{font-size:12.5px;color:var(--sub)}.lim .z2{border-left:1px solid #d9b45a;background:rgba(217,180,90,.14)}.lim .z2 b{color:#e3c072}.lim .z2 span{color:#c9ab6a}.lim .z3{border-left:1.5px solid #d9705f;background:rgba(217,112,95,.18)}.lim .z3 b{color:#ec8a78}.lim .sc{position:relative;height:42px;font-size:11.5px;color:var(--sub);margin-top:6px}.lim .sc span{position:absolute;top:0;line-height:1.5}.lim .sc .c{transform:translateX(-50%);text-align:center}@media(max-width:600px){.lim .z{padding:8px}.lim .z b{font-size:13px}.lim .z span{font-size:11.5px}}.sol{margin:14px 0 0;border-top:1px solid var(--rule)}.sol summary{cursor:pointer;list-style:none;padding:12px 0 4px;font-size:12.5px;color:var(--sub);letter-spacing:.02em}.sol summary::-webkit-details-marker{display:none}.sol summary::before{content:"▸";display:inline-block;width:1.2em;transition:transform .2s}.sol[open] summary::before{transform:rotate(90deg)}.sol summary:hover{color:var(--ivory)}.sol summary:focus-visible{outline:1px solid var(--ivory);outline-offset:3px}.sol>ul{margin-top:8px}.tx .sup{margin-top:14px;padding-top:12px;border-top:1px solid var(--rule);color:var(--sub)}.kb dd>p{margin:0 0 8px}.kb .nfig{margin:20px 0 0;max-width:860px}.kb .nfig iframe{display:block;width:100%;border:0;background:transparent;height:640px}.kb .nfig figcaption{margin-top:8px;font-size:12.5px;color:var(--sub);line-height:1.6}.rc ul{margin:0;padding-left:1.3em}.tx>p{margin:0}.tx>p+*,.tx>*+p{margin-top:1.1em}.tx>p+.flow{margin-top:1.6em}.tx>.kb+p{margin-top:1.8em}.rc .flow.f3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:760px}.tx .ex{font-size:15px;color:var(--sub)}@media(max-width:900px){.rc .flow.f3{grid-template-columns:1fr}}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:20px 0 0;max-width:980px}.pair .nfig{margin:0;max-width:none}.pair iframe{display:block;width:100%;border:0;background:transparent;height:420px}@media(max-width:700px){.pair{grid-template-columns:1fr}}
+.dtab{border-collapse:collapse;margin:18px 0 6px;font-size:15px;line-height:1.6;width:100%;max-width:980px}.dtab th,.dtab td{border-bottom:1px solid var(--rule);padding:8px 18px 8px 0;text-align:left;font-weight:400}.dtab th:first-child,.dtab td:first-child{width:50%}.dtab th{color:var(--sub);font-size:13px}.dtab td+td,.dtab th+th{text-align:right}.dtab b{font-weight:600}.rc .flow .pro,.rc .flow .con{display:block}.rc .flow .con{margin-top:6px;color:var(--sub)}.rc .flow.f3 b{font-size:18px;text-align:center;padding:0 8px;word-break:keep-all}.dtab.ct{font-size:14.5px}.dtab.ct th,.dtab.ct td{text-align:left;vertical-align:top;padding-right:22px}.dtab.ct th:first-child,.dtab.ct td:first-child{width:7.5em;white-space:nowrap}.dtab.ct td+td,.dtab.ct th+th{width:auto}@media(max-width:700px){.dtab.ct{font-size:13px}.dtab.ct th,.dtab.ct td{padding-right:10px}}.dtab+ul{margin-top:16px}.dtab tr.tot td{border-top:1px solid var(--ivory)}.src{font-size:12.5px;color:var(--sub);margin:4px 0 0}
+.dtab.sm{max-width:560px}.dtab.sm td+td,.dtab.sm th+th{text-align:left}.dtab.sm th:first-child,.dtab.sm td:first-child{width:6em}.rc .flow .tech{display:block;font-weight:600;color:var(--ivory);margin-bottom:4px}.dtab.cmp th,.dtab.cmp td{text-align:left;vertical-align:top}.dtab.cmp th:first-child,.dtab.cmp td:first-child{width:6.5em}.dtab.cmp td+td,.dtab.cmp th+th{width:auto}.rc .flow.f5{grid-template-columns:repeat(5,minmax(0,1fr))}.rc .flow.f5 b{font-size:16px;word-break:keep-all;text-align:center;padding:0 6px}.rc .flow li.hum b{border-color:#9fb8a3;color:#9fb8a3}.rc .flow li.hum .tech{color:#9fb8a3}@media(max-width:900px){.rc .flow.f5{grid-template-columns:1fr}}.kb ol.q{margin:0;padding-left:1.3em}.kb ol.q li{margin:.35em 0}.dtab.fac th,.dtab.fac td{text-align:left;vertical-align:top}.dtab.fac th:first-child,.dtab.fac td:first-child{width:auto;min-width:5em}.dtab.fac td+td,.dtab.fac th+th{width:auto}.sol .flow{margin-top:14px}.dtab.tl{max-width:640px}.dtab.tl th,.dtab.tl td{text-align:left}.dtab.tl th:first-child,.dtab.tl td:first-child{width:4.5em}.dtab.tl td:nth-child(2),.dtab.tl th:nth-child(2){width:10em}.kb .lim-h{font-weight:600;margin:14px 0 4px}.kb dd>p+ul{margin-top:8px}.kb code{font-family:var(--mono,monospace);font-size:.9em;padding:1px 6px;border:1px solid var(--rule);border-radius:3px}.trend{margin:14px 0 4px;max-width:640px}.trend iframe{display:block;width:100%;border:0;background:transparent;height:260px}
+.v01{margin:20px 0 22px}
+.v01 iframe{display:block;width:100%;border:0;background:transparent;height:420px}
+.five{margin:20px 0 24px;max-width:680px}
+.five iframe{display:block;width:100%;border:0;background:transparent;height:380px}
+.rc .snote{margin-top:16px;font-size:15px;line-height:1.75;color:var(--sub)}
+.rc .snote+.snote{margin-top:4px}
+.asm{margin:28px 0 26px}
+.asm iframe{display:block;width:100%;border:0;background:transparent;height:760px}
+.pc{margin:6px 0 16px;max-width:760px}
+.pc iframe{display:block;width:100%;border:0;background:transparent;height:240px}
+.dtab td[rowspan]{vertical-align:middle}
+.dtab.tools td:first-child,.dtab.tools th:first-child{width:auto}
+.dtab.tools th:first-child,.dtab.tools td[rowspan],.dtab.tools tr:last-child td:first-child{width:6.5em}
+.dtab.tools td,.dtab.tools th{white-space:nowrap}
+.dtab.tools td:last-child{white-space:normal}
+.wf3{margin:10px 0 18px;max-width:820px}
+.wf3 iframe{display:block;width:100%;border:0;background:transparent;height:360px}
+.rc .src{margin-top:10px;font-size:13px;line-height:1.6;color:var(--sub)}
+.rc .kb ol.hr{margin:12px 0 0;padding-left:1.3em}
+.rc .kb ol.hr li{margin:.4em 0}
+.five.mt iframe{height:540px}
+.five.mt{max-width:780px}
+.sol p{margin:12px 0 0}
+.sol p:first-of-type{margin-top:10px}
+.sol table+p{margin-top:14px}
+.smf{margin:20px 0 22px}
+.smf iframe{display:block;width:100%;border:0;background:transparent;height:300px}
+.taxf{margin:20px 0 22px}
+.taxf iframe{display:block;width:100%;border:0;background:transparent;height:640px}
+.dtab.cmp.w1 th:first-child,.dtab.cmp.w1 td:first-child{width:8em;white-space:nowrap}
+.dtab.cmp.w2 th:first-child,.dtab.cmp.w2 td:first-child{width:14em;white-space:nowrap}
+.dtab.cmp.st4 th:first-child,.dtab.cmp.st4 td:first-child{width:9em;white-space:nowrap}
+.dtab.cmp.st4 td:nth-child(2){width:auto}
+.ftp{margin:6px 0 16px}
+.ftp iframe{display:block;width:100%;border:0;background:transparent;height:300px}
+.cdsf{margin:20px 0 24px}
+.cdsf iframe{display:block;width:100%;border:0;background:transparent;height:420px}
+.dtab.fac.nw th:first-child,.dtab.fac.nw td:first-child{white-space:nowrap;width:8em}
+.dockf{margin:20px 0 22px;max-width:980px}
+.dockf iframe{display:block;width:100%;border:0;background:transparent;height:520px}
+.waitf{margin:16px 0 4px;max-width:860px}
+.waitf iframe{display:block;width:100%;border:0;background:transparent;height:200px}
+.dtab.fac.half th,.dtab.fac.half td{width:50%}
+.dtab.fac.nw th:first-child,.dtab.fac.nw td:first-child{width:auto}
+.candf{margin:16px 0 18px}
+.candf iframe{display:block;width:100%;border:0;background:transparent;height:720px}
+.prechf{margin:18px 0 6px}
+.prechf iframe{display:block;width:100%;border:0;background:transparent;height:460px}
+.lhf{margin:18px 0 6px;max-width:1100px}
+.lhf iframe{display:block;width:100%;border:0;background:transparent;height:340px}
+.tsf{margin:18px 0 14px;max-width:980px}
+.tsf iframe{display:block;width:100%;border:0;background:transparent;height:380px}
+.sbf{margin:18px 0 14px;max-width:980px}
+.sbf iframe{display:block;width:100%;border:0;background:transparent;height:300px}
+.ptf{margin:18px 0 14px;max-width:980px}
+.ptf iframe{display:block;width:100%;border:0;background:transparent;height:380px}
+.ntf{margin:18px 0 14px;max-width:980px}
+.ntf iframe{display:block;width:100%;border:0;background:transparent;height:340px}
+.tdf{margin:18px 0 14px;max-width:980px}
+.tdf iframe{display:block;width:100%;border:0;background:transparent;height:560px}
+.tgf{margin:6px 0 14px;max-width:980px}
+.tgf iframe{display:block;width:100%;border:0;background:transparent;height:380px}
+.dtab.cmp.tmp th:first-child,.dtab.cmp.tmp td:first-child{width:6.5em;white-space:nowrap}
+.dtab.cmp.tmp td:nth-child(2),.dtab.cmp.tmp th:nth-child(2){width:46%}
+.rail-body table.mt{border-collapse:collapse;width:100%;margin:8px 0 10px;font-size:13px;line-height:1.5}
+.rail-body table.mt th,.rail-body table.mt td{border-bottom:1px solid var(--rule);padding:4px 6px 4px 0;text-align:left;font-weight:400}
+.rail-body table.mt th{color:var(--sub);font-size:12px}
+.rail-body table.mt td+td,.rail-body table.mt th+th{text-align:right}
+.msf{margin:18px 0 6px;max-width:1100px}
+.msf iframe{display:block;width:100%;border:0;background:transparent;height:520px}
+.crf{margin:18px 0 6px;max-width:1100px}
+.crf iframe{display:block;width:100%;border:0;background:transparent;height:260px}
+.crf2{margin:18px 0 6px;max-width:1100px}
+.crf2 iframe{display:block;width:100%;border:0;background:transparent;height:280px}
+.awf,.alf{margin:18px 0 6px;max-width:1100px}
+.awf iframe{display:block;width:100%;border:0;background:transparent;height:460px}
+.alf iframe{display:block;width:100%;border:0;background:transparent;height:440px}
+.mhf,.lsf{margin:18px 0 6px;max-width:1100px}
+.mhf iframe{display:block;width:100%;border:0;background:transparent;height:480px}
+.lsf iframe{display:block;width:100%;border:0;background:transparent;height:680px}
+.axf{margin:18px 0 6px;max-width:1100px}
+.axf iframe{display:block;width:100%;border:0;background:transparent;height:560px}
+.cxf{margin:18px 0 6px;max-width:1100px}
+.cxf iframe{display:block;width:100%;border:0;background:transparent;height:420px}
+.tx details.qa{margin:6px 0 14px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.tx details.qa>summary{cursor:pointer;list-style:none;padding:10px 0;font-size:15px;color:var(--sub);display:flex;align-items:center;gap:8px}
+.tx details.qa>summary::-webkit-details-marker{display:none}
+.tx details.qa>summary::before{content:"+";font-family:"IBM Plex Mono",monospace;width:1em;color:var(--ivory)}
+.tx details.qa[open]>summary::before{content:"−"}
+.tx details.qa>summary:hover,.tx details.qa>summary:focus-visible{color:var(--ivory)}
+.tx details.qa .qa-b{padding:4px 0 12px}
+.tx .qx{margin:.2em 0 .6em}
+.tx table.bt{border-collapse:collapse;width:100%;max-width:760px;margin:6px 0 14px;font-size:16px;line-height:1.6}
+.tx table.bt th,.tx table.bt td{border-bottom:1px solid var(--rule);padding:8px 14px 8px 0;text-align:left;font-weight:400;vertical-align:top}
+.tx table.bt th{color:var(--sub);font-size:13px}
+.tx table.bt td:first-child{white-space:nowrap;color:var(--ivory)}
+.rail-body table.mt.lt td+td,.rail-body table.mt.lt th+th{text-align:left}
+.c3f{margin:18px 0 6px;max-width:1100px}
+.c3f iframe{display:block;width:100%;border:0;background:transparent;height:440px}
+.tx>figure+.kb{margin-top:2.2em}
+.kb ul.how{font-size:14.5px;line-height:1.7;color:var(--sub)}
+.kb ul.how li{margin:.15em 0}
+.c3c{margin:18px 0 6px;max-width:1100px}
+.c3c iframe{display:block;width:100%;border:0;background:transparent;height:600px}
+.kb dd>p.lbl{font-size:13px;color:var(--sub);margin:1.1em 0 .3em}
+.kb dd>p.fm{font-family:"IBM Plex Mono",monospace;font-size:16px;margin:.6em 0;padding:10px 14px;border-left:2px solid var(--rule)}
+.kb dd>p.fm sub{font-size:.7em}
+.kb dd>p.src{font-size:13px;color:var(--sub)}
+.kb dt .ex{display:inline-block;margin-left:8px;font-size:11.5px;font-weight:400;color:var(--sub);border:1px solid var(--rule);border-radius:4px;padding:1px 6px;vertical-align:2px}
+.kb dd>p.lbl .ex{margin-left:6px;font-size:11px;border:1px solid var(--rule);border-radius:4px;padding:1px 6px}
+.exb{border:1px solid #2a3847;border-left:3px solid #d0a866;border-radius:8px;background:#121c26;padding:12px 18px 6px;margin:12px 0 16px}.exb .exl{display:inline-block;font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.08em;color:#d0a866;border:1px solid #7a6338;border-radius:4px;padding:1px 7px;margin-bottom:6px}.exb figure{margin-left:0;margin-right:0}
+.flw{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:.4em 0 1em}.flw span{font-size:13px;border:1px solid #2a3847;background:#121c26;border-radius:5px;padding:3px 9px}.flw i{font-style:normal;color:#6b7782}.flv{display:flex;flex-direction:column;align-items:flex-start;gap:3px;margin:.4em 0 1em}.flv span{font-size:13px;border:1px solid #2a3847;background:#121c26;border-radius:5px;padding:3px 10px}.flv i{font-style:normal;color:#6b7782;padding-left:14px;line-height:1}.mx{display:inline-flex;align-items:center;gap:6px;font:12.5px ui-monospace,Menlo,monospace;margin:.3em 0 .8em}.mx .b{display:grid;gap:2px 10px;padding:2px 6px;border-left:1.5px solid #97a1a8;border-right:1.5px solid #97a1a8;border-radius:3px}
 </style>
 <header class="hd pg mono">
 <a class="mark" href="#home" style="text-transform:none;letter-spacing:0">교육 기록</a>
@@ -4077,9 +4198,46 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <h1>VLA와 로봇 Foundation Model 2</h1>
 <dl class="mono">
 <dt>차시</dt><dd>6 / 7</dd>
+<dt>강사</dt><dd>모상우</dd>
 </dl>
-<p class="note">아직 기록이 없어요.</p>
 </div>
+</section>
+<section class="rc pg st">
+<h2>VLA</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>VLA(Vision-Language-Action)의 개념</dt>
+<dd><ul><li>VLA는 사진과 언어 지시를 입력받아 로봇의 행동을 출력하는 모델이다.</li><li>VLM은 사진과 문장을 받아 설명 문장을 출력하지만, VLA는 같은 입력을 받아 설명 문장 대신 로봇이 실제로 수행할 행동을 출력한다.</li></ul>
+<div class="flw"><span>사진 + 언어 지시</span><i>→</i><span>VLA</span><i>→</i><span>로봇 행동</span></div>
+<div class="exb"><span class="exl">EX · OpenVLA</span><p style="margin:.2em 0 .4em;font-weight:700"><button type="button" class="anno" data-n="ovfig">OpenVLA 그림</button>으로 본 VLA의 입력과 출력</p>
+<figure class="c3c"><iframe class="nframe" src="postech/c02/s6b/arch.html" title="OpenVLA 그림. 입력 이미지와 언어 지시 Put eggplant in bowl이 시각 인코더와 토크나이저를 거쳐 Llama 2 언어 모델에 들어가고, 행동 디토크나이저를 거쳐 Δx, Δθ, ΔGrip 행동으로 출력된다." loading="lazy" scrolling="no"></iframe></figure>
+</div></dd>
+<dt>VLA의 학습과 입력</dt>
+<dd><p style="margin:.5em 0 .9em">VLA는 VLM이 학습한 물체와 언어의 관계를 그대로 활용하고, 행동을 출력하는 방법은 로봇 시연 자료로 추가 학습한다.</p>
+<table class="bt" style="max-width:none"><thead><tr><th>학습 자료</th><th>학습 내용</th></tr></thead><tbody>
+<tr><td>VLM의 이미지·텍스트 자료</td><td>물체와 언어의 관계</td></tr>
+<tr><td>로봇 시연 자료</td><td>행동 출력</td></tr>
+</tbody></table>
+<p style="margin:.5em 0 .9em">사진은 지금 어디에 어떤 물체가 있는지 알려 주고, 지시는 그중 어떤 물체를 어떻게 다룰지 알려 준다.</p>
+<table class="bt" style="max-width:none"><thead><tr><th>입력</th><th>역할</th></tr></thead><tbody>
+<tr><td>사진(관측)</td><td>현재 물체의 위치와 상태 파악</td></tr>
+<tr><td>지시(목적)</td><td>다룰 물체와 작업 지정</td></tr>
+</tbody></table>
+<p style="margin:.5em 0 .9em">관측과 목적에 따라 수행할 행동을 결정하는 함수를 로봇의 정책이라고 한다.</p></dd>
+<dt>로봇의 정책(Policy)</dt>
+<dd><p style="margin:.5em 0 .9em">정책은 관측과 목적에 따라 수행할 행동을 결정하는 <button type="button" class="anno" data-n="sp">함수</button>이다. <button type="button" class="anno" data-n="rl">강화학습</button>과 <button type="button" class="anno" data-n="il">모방학습</button>에서 공통으로 사용되는 개념이다.</p>
+<table class="bt" style="max-width:none"><thead><tr><th>구분</th><th>역할</th><th>예시</th></tr></thead><tbody>
+<tr><td>관측</td><td>현재 환경과 로봇의 상태에 관한 정보</td><td>가지와 그릇의 위치</td></tr>
+<tr><td>목적</td><td>로봇이 수행해야 할 작업</td><td>가지를 그릇에 넣기</td></tr>
+<tr><td>행동</td><td>현재 상태에서 작업 수행에 필요한 움직임</td><td>가지 방향으로 이동, 그리퍼 닫기</td></tr>
+</tbody></table>
+<div class="flw"><span>관측(사진) + 목적(지시)</span><i>→</i><span>정책</span><i>→</i><span>행동</span></div>
+<p style="margin:.5em 0 .9em">VLA에서는 관측 정보뿐만 아니라 언어 지시도 행동을 결정하는 조건으로 사용한다. 따라서 동일한 장면을 관측하더라도 언어 지시에 따라 예측하는 행동이 달라질 수 있다.</p></dd>
+<dt>로봇 파운데이션 모델(Robot Foundation Model)</dt>
+<dd><p style="margin:.5em 0 .9em">로봇 파운데이션 모델은 여러 작업에 다시 쓸 수 있는 행동 능력을 갖춘 기반 모델이다. 시각과 언어를 처리하는 능력에 로봇의 행동을 학습한 능력을 더해 만든다.</p></dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
 </section>
 <nav class="ses-nav pg" aria-label="차시 이동"><a class="mono" href="#physical-ai-c02-s6" style="text-decoration:none">← 6차시</a><a class="mono" href="#physical-ai-c02-s7" style="text-decoration:none">7차시 →</a></nav>
 </template>
@@ -4144,6 +4302,12 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <article data-n="task"><h3>대상 지정 방식에 따른 검출 과제</h3><p style="margin:0 0 .7em">Grounding DINO 원논문은 대상을 지정하는 방식에 따라 검출 과제를 다음과 같이 구분한다.</p><table class="mt lt"><thead><tr><th>과제</th><th>대상 지정 방식</th></tr></thead><tbody><tr><td>폐쇄 집합 객체 검출(Closed-set Object Detection)</td><td>학습 시 정의된 범주</td></tr><tr><td>개방 집합 객체 검출(Open-set Object Detection)</td><td>사용자가 입력한 새로운 범주 이름</td></tr><tr><td>지시 표현 이해(Referring Expression Comprehension)</td><td>특정 대상을 가리키는 문장</td></tr></tbody></table></article>
 <article data-n="coco"><h3>COCO(Common Objects in Context)</h3><p style="margin:0 0 .7em">객체 검출, 이미지 분할 등의 컴퓨터 비전 연구에 활용되는 이미지 데이터셋이다.</p><ul><li>객체 검출 과제에서는 사람, 자동차, 벤치 등 80개의 객체 클래스를 사용한다.</li><li>해당 클래스 목록을 기반으로 학습한 폐쇄 집합 객체 검출 모델은 목록에 없는 객체를 새로운 클래스로 출력하지 않는다.</li></ul></article>
 <article data-n="dino"><h3>Grounding DINO</h3><ul><li>기존 객체 검출 모델인 DINO에 시각 정보와 언어 정보를 연결하는 학습 방식을 결합한 모델이다.</li><li>검출된 각 바운딩 박스에 대해 입력 텍스트의 단어 또는 구문과의 대응 점수를 계산한다.</li><li>이러한 대응 점수를 바탕으로 검출된 영역이 입력 텍스트의 어떤 대상과 연결되는지 판단한다.</li></ul><p style="margin:.7em 0 0">※ 출처: Liu 외(2024), "Grounding DINO: Marrying DINO with Grounded Pre-Training for Open-Set Object Detection", ECCV 2024, arXiv:2303.05499</p></article>
+</template>
+<template id="notes-physical-ai-c02-s6b">
+<article data-n="ovfig"><h3>OpenVLA 그림 읽기</h3><table class="mt lt"><thead><tr><th>그림 표기</th><th>뜻</th></tr></thead><tbody><tr><td>Input Image</td><td>입력 이미지(카메라 사진)</td></tr><tr><td>Language Instruction</td><td>언어 지시</td></tr><tr><td>Δx</td><td>손의 이동</td></tr><tr><td>Δθ</td><td>손의 회전</td></tr><tr><td>ΔGrip</td><td>그리퍼 동작</td></tr><tr><td>7D Robot Action</td><td>7차원 로봇 행동 값</td></tr></tbody></table><p style="margin:.7em 0 .4em">그리퍼(Gripper)는 물체를 잡고 놓는 로봇의 집게 부분이다.</p><ul><li>두 손가락이 마주 보며 닫히는 집게형 그리퍼가 대표적이다.</li><li>물체의 형태와 작업의 목적에 따라 다양한 형태의 그리퍼를 사용한다.</li></ul></article>
+<article data-n="sp"><h3>확률적 정책(Stochastic Policy)</h3><p style="margin:0">확률적 정책은 주어진 관측 정보에 따라 각 행동을 선택할 확률 또는 확률분포를 나타낸다.</p><p style="margin:.6em 0;text-align:center;font-size:17px;font-family:'Times New Roman',serif;font-style:italic">π(a <span style="font-style:normal">|</span> o)</p><table class="mt lt"><thead><tr><th>기호</th><th>의미</th></tr></thead><tbody><tr><td>π</td><td>정책(Policy)</td></tr><tr><td>o</td><td>관측(Observation)</td></tr><tr><td>a</td><td>행동(Action)</td></tr><tr><td>|</td><td>주어진 조건을 나타내는 기호</td></tr></tbody></table><p style="margin:.8em 0 0">VLA와 같이 언어 지시를 추가적인 조건으로 사용하는 확률적 정책은 다음과 같이 표현할 수 있다.</p><p style="margin:.6em 0;text-align:center;font-size:17px;font-family:'Times New Roman',serif;font-style:italic">π(a <span style="font-style:normal">|</span> o, l)</p><p style="margin:0">여기서 l은 언어 지시(Language Instruction)를 나타낸다. 즉, 관측 정보와 언어 지시가 주어졌을 때 각 행동에 대한 확률분포를 나타낸다.</p><p style="margin:.6em 0 0">예를 들어 동일한 작업대를 관측하더라도 ‘빨간 부품을 집어라’와 ‘파란 부품을 집어라’라는 지시에 따라 행동의 확률분포가 달라질 수 있다.</p><p style="margin:.6em 0 0;font-size:12.5px;color:var(--sub)">※ 강의에서 직접 다루지 않은 보충 설명이다.</p></article>
+<article data-n="rl"><h3>강화학습(Reinforcement Learning)</h3><p style="margin:0">행동한 결과로 받는 보상을 바탕으로, 보상이 커지는 쪽으로 행동을 스스로 고쳐 가며 정책을 학습하는 방법이다. 정답 행동을 미리 주지 않고 시행착오로 배운다.</p><p style="margin:.6em 0 0;font-size:12.5px;color:var(--sub)">※ 강의에서 직접 다루지 않은 보충 설명이다.</p></article>
+<article data-n="il"><h3>모방학습(Imitation Learning)</h3><p style="margin:0">사람이나 전문가의 시연을 보고, 같은 상황에서 시연과 같은 행동을 하도록 정책을 학습하는 방법이다. 로봇 시연 자료로 행동을 배우는 VLA의 학습 방식이 여기에 해당한다.</p><p style="margin:.6em 0 0;font-size:12.5px;color:var(--sub)">※ 강의에서 직접 다루지 않은 보충 설명이다.</p></article>
 </template>
 <template id="notes-physical-ai-c02-s6">
 <article data-n="grip"><h3>그리퍼(Gripper)</h3><p style="margin:0 0 .7em">로봇 팔 끝에 장착되어 물체를 잡거나 놓는 역할을 하는 장치이다.</p><ul><li>두 손가락이 마주 보며 닫히는 집게형 그리퍼가 대표적이다.</li><li>물체의 형태와 작업의 목적에 따라 다양한 형태의 그리퍼를 사용한다.</li></ul></article>
