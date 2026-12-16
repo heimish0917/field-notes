@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>실감콘텐츠 인터랙션의 흐름</title>
+<style>
+html,body{margin:0;background:#0e1822;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;word-break:keep-all}
+.wrap{padding:4px 0}
+.cap{font-size:11.5px;color:#97a1a8;margin-top:10px;line-height:1.5}
+.mono{font-family:"JetBrains Mono","SFMono-Regular",Menlo,monospace;font-size:11px;letter-spacing:.02em}
+
+.fl{display:flex;gap:6px;align-items:stretch}
+.s{flex:1;border:1px solid #2a3847;border-radius:10px;padding:12px;background:#14212c;display:flex;flex-direction:column}
+.o{color:#97a1a8}.s b{font-size:16px;margin-top:4px}.pr{font-size:12px;color:#d9b48a;margin-top:3px}
+.d{font-size:12px;line-height:1.5;margin-top:8px}.r{font-size:11.5px;color:#97a1a8;line-height:1.5;margin-top:auto;padding-top:9px;border-top:1px solid #2a3847}
+.ar{align-self:center;color:#d9b48a}
+@media (max-width:560px){.fl{flex-direction:column}.ar{transform:rotate(90deg)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="fl"><div class="s"><span class="o mono">1차적 경험</span><b>다중감각</b><span class="pr">상황성의 원리</span><span class="d">여러 감각이 한 상황 속에서 함께 작동</span><span class="r">오감 경험·체험, 감각·인지 몰입</span></div><div class="ar">→</div><div class="s"><span class="o mono">2차적 경험</span><b>동시체험</b><span class="pr">연속성의 원리</span><span class="d">경험이 끊기지 않고 이어짐</span><span class="r">경험의 확장·변화, 활동성, 인지·소통</span></div><div class="ar">→</div><div class="s"><span class="o mono">3차적 경험</span><b>감각확장</b><span class="pr">변화성의 원리</span><span class="d">감각이 넓어지며 경험이 바뀜</span><span class="r">모든 경험의 확장, 지식 확장, 내적 변화</span></div></div><div class="cap">인터랙션은 한 유형에서만 나오지 않고 하나의 흐름으로 이어진다.</div>
+</div>
+<script>
+const post=()=>parent.postMessage({nframe:Math.ceil(document.querySelector(".wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.querySelector(".wrap"));post();
+</script>
+</body>
+</html>

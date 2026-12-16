@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>문화를 활용하는 세 가지 방법</title>
+<style>
+html,body{margin:0;background:#0e1822;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;word-break:keep-all}
+.wrap{padding:4px 0}
+.cap{font-size:11.5px;color:#97a1a8;margin-top:10px;line-height:1.5}
+.mono{font-family:"JetBrains Mono","SFMono-Regular",Menlo,monospace;font-size:11px;letter-spacing:.02em}
+
+.ms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.m{border:1px solid #2a3847;border-radius:10px;padding:13px;background:#14212c;display:flex;flex-direction:column}
+.m b{font-size:16px}.en{color:#d9b48a;margin-top:2px}.m p{font-size:12.5px;line-height:1.55;margin:9px 0 10px}
+.ex{font-size:12.5px;border-top:1px solid #2a3847;padding-top:9px;margin-top:auto}
+.tg{color:#97a1a8;margin-top:8px}
+@media (max-width:560px){.ms{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="ms"><div class="m"><b>전환</b><span class="en mono">Adaptation</span><p>매체나 장르를 바꿔 쓴다. 주로 이야기를 가져온다.</p><div class="ex">「목란사」 → 디즈니 「뮬란」</div><div class="tg mono">무엇을 가져오나 · 떼어 낸 전체</div></div><div class="m"><b>차용</b><span class="en mono">Borrowing</span><p>문화에서 떼어 낼 수 있는 소재·이미지 일부를 빌린다.</p><div class="ex">팽이 → 「탑블레이드」</div><div class="tg mono">무엇을 가져오나 · 일부 요소</div></div><div class="m"><b>응용</b><span class="en mono">Application</span><p>떼어 낼 수 없는 특성·구조·패턴을 활용한다.</p><div class="ex">전서체 → 2008 베이징 올림픽 픽토그램</div><div class="tg mono">무엇을 가져오나 · 특성·구조</div></div></div>
+</div>
+<script>
+const post=()=>parent.postMessage({nframe:Math.ceil(document.querySelector(".wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.querySelector(".wrap"));post();
+</script>
+</body>
+</html>

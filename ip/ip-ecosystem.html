@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IP 기반 엔터테인먼트 생태계의 다섯 국면</title>
+<style>
+html,body{margin:0;background:#0e1822;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;word-break:keep-all}
+.wrap{padding:4px 0}
+.cap{font-size:11.5px;color:#97a1a8;margin-top:10px;line-height:1.5}
+.mono{font-family:"JetBrains Mono","SFMono-Regular",Menlo,monospace;font-size:11px;letter-spacing:.02em}
+
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;position:relative}
+.p{border:1px solid #2a3847;border-radius:9px;padding:10px;background:#14212c;position:relative}
+.p+.p::before{content:"→";position:absolute;left:-8px;top:12px;transform:translateX(-50%);color:#d9b48a;font-size:12px}
+.n{color:#d9b48a}.p b{display:block;font-size:13.5px;margin-top:4px}.p span:last-child{display:block;font-size:11.5px;color:#97a1a8;margin-top:6px;line-height:1.45}
+.bar{margin-top:10px;border:1px dashed #4a5560;border-radius:8px;padding:8px 10px;font-size:12px;color:#97a1a8;line-height:1.6}.bar b{color:#e8e4da;font-weight:500}
+@media (max-width:620px){.flow{grid-template-columns:1fr 1fr}.p+.p::before{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="flow"><div class="p"><span class="n mono">1</span><b>원천 IP 확보</b><span>웹소설·웹툰 등 원천 IP 개발 체계</span></div><div class="p"><span class="n mono">2</span><b>플랫폼 확보</b><span>창작자와 향유자를 잇는 양면 시장</span></div><div class="p"><span class="n mono">3</span><b>제작 역량 결합</b><span>영상·공연 제작사, 연예 매니지먼트사</span></div><div class="p"><span class="n mono">4</span><b>IP 확장</b><span>거점 콘텐츠화, 방사형 전개</span></div><div class="p"><span class="n mono">5</span><b>플랫폼 기반 유통</b><span>스트리밍, 2차 콘텐츠, 구독경제</span></div></div><div class="bar"><b>바탕</b> 수직 계열화로 종합 엔터테인먼트 생태계를 만들고, 향유자의 참여·체험 데이터를 쓰며, 콘텐츠·미디어·플랫폼·기기의 경계를 가로지른다(Trans).</div>
+</div>
+<script>
+const post=()=>parent.postMessage({nframe:Math.ceil(document.querySelector(".wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.querySelector(".wrap"));post();
+</script>
+</body>
+</html>

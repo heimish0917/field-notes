@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IP 가치의 순환과 차별성의 3D</title>
+<style>
+html,body{margin:0;background:#0e1822;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;word-break:keep-all}
+.wrap{padding:4px 0}
+.cap{font-size:11.5px;color:#97a1a8;margin-top:10px;line-height:1.5}
+.mono{font-family:"JetBrains Mono","SFMono-Regular",Menlo,monospace;font-size:11px;letter-spacing:.02em}
+
+.blk{border:1px solid #2a3847;border-radius:12px;padding:14px}
+.hd{font-size:12px;color:#97a1a8;margin-bottom:10px}.hd b{color:#e8e4da;font-weight:600;margin-right:6px}
+.row{display:flex;align-items:stretch;gap:6px}
+.cy{flex:1;border:1.5px solid #e8e4da;border-radius:9px;padding:10px;background:#1d2b38}
+.cy b,.dx b{display:block;font-size:14.5px}.en{display:block;color:#d9b48a;margin-top:2px}.cy span:last-child,.dx span:last-child{display:block;font-size:12px;color:#97a1a8;margin-top:6px;line-height:1.45}
+.ar{align-self:center;color:#d9b48a;font-size:16px}
+.back{font-size:11.5px;color:#d9b48a;text-align:center;margin-top:8px;border-top:1px dashed #4a5560;padding-top:7px}
+.gap{height:12px}
+.d3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.dx{border:1px solid #2a3847;border-radius:9px;padding:10px;background:#14212c}
+@media (max-width:540px){.row{flex-direction:column}.ar{transform:rotate(90deg)}.d3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="blk"><div class="hd"><b>가치 생성의 순환</b>차례로 끝나는 단계가 아니라 되풀이된다</div><div class="row"><div class="cy"><b>지속</b><span class="en mono">Duration</span><span>향유 시간과 콘텐츠 수명을 늘린다</span></div><div class="ar">→</div><div class="cy"><b>강화</b><span class="en mono">Intensification</span><span>세계관 이해·애착·충성도를 깊게 한다</span></div><div class="ar">→</div><div class="cy"><b>확장</b><span class="en mono">Expansion</span><span>장르·플랫폼·시장·수익을 넓힌다</span></div></div><div class="back">↻ 성공한 확장은 향유를 다시 지속시키고 다음 전개를 강화한다</div></div><div class="gap"></div><div class="blk"><div class="hd"><b>차별성의 3D</b>IP의 고유성을 확인하고, 확장 전에 가능성을 점검한다</div><div class="d3"><div class="dx"><b>가치 있는</b><span class="en mono">Desirable</span><span>갖고 싶고 이야기하고 싶다</span></div><div class="dx"><b>독특한</b><span class="en mono">Distinctive</span><span>대체할 수 없고 바로 알아본다</span></div><div class="dx"><b>지속 가능한</b><span class="en mono">Durable</span><span>시간이 지나도 반복 노출을 견딘다</span></div></div></div>
+</div>
+<script>
+const post=()=>parent.postMessage({nframe:Math.ceil(document.querySelector(".wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.querySelector(".wrap"));post();
+</script>
+</body>
+</html>
