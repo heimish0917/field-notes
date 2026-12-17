@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fine-tuning의 한 번의 학습</title>
+<style>
+html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box}
+.wrap{padding:4px 0;display:flex;flex-direction:column;gap:12px}
+.pn{border:1px solid #2a3847;border-radius:10px;padding:14px 16px 16px}
+.hd{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.no{font:600 11px/1 ui-monospace,Menlo,monospace;color:#97a1a8;letter-spacing:.06em}
+.tt{font-size:14px;font-weight:700}
+.src2{margin:0;font-size:11px;color:#6b7782}
+.pp{border:1px solid #2a3847;border-radius:8px;background:#121c26;padding:12px}
+svg.f{width:100%;height:auto;display:block}
+svg.f text{font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;fill:#e8e4da}
+svg.f .s{fill:#97a1a8} svg.f .m{font-family:ui-monospace,Menlo,monospace} svg.f .a{fill:#f0d8a8} svg.f .b{font-weight:700}
+svg.f .ln{fill:none;stroke:#6b7782;stroke-width:1.2} svg.f .al{fill:none;stroke:#d0a866;stroke-width:1.6}
+svg.f .bx{fill:#0e1822;stroke:#2a3847} svg.f .ab{fill:#2a2214;stroke:#7a6338}
+[data-s]{transition:opacity .45s}.dim{opacity:.18}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.steps button{all:unset;cursor:pointer;font-size:11.5px;color:#6b7782;border-top:2px solid #2a3847;padding-top:6px;line-height:1.45}
+.steps button.on{color:#e8e4da;border-color:#d0a866}.steps button.done{color:#97a1a8;border-color:#5a4c30}
+.tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.tabs button{all:unset;cursor:pointer;font-size:12px;padding:3px 11px;border-radius:12px;border:1px solid #2a3847;color:#97a1a8}
+.tabs button.on{border-color:#d0a866;color:#e8e4da;background:#2a2214}
+
+</style></head><body><div class="wrap" id="wrap"><section class="pn">
+<div class="hd"><span class="no">10</span><span class="tt">Fine-tuning의 한 번의 학습</span></div>
+<div class="pp"><svg viewBox="0 0 760 230" class="f"><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6b7782"/></marker><marker id="aa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d0a866"/></marker></defs><g data-s="1"><rect x="10" y="20" width="170" height="190" rx="6" class="bx" style="fill:#121c26;stroke:#2a3847"/><text x="20" y="40" font-size="12" text-anchor="start" class="b">① 학습 자료</text><image href="x-scratch.svg" x="20" y="52" width="150" height="100" preserveAspectRatio="xMidYMid meet"/><rect x="30" y="166" width="130" height="30" rx="6" class="ab"/><text x="95" y="186" font-size="12" text-anchor="middle" class="a b">정답: 흠집</text></g><g data-s="2"><path d="M180 115H200" class="ln" marker-end="url(#ar)"/><rect x="204" y="20" width="210" height="190" rx="6" class="bx" style="fill:#121c26;stroke:#2a3847"/><text x="214" y="40" font-size="12" text-anchor="start" class="b">② 현재 예측</text><text x="214" y="83" font-size="11.5" text-anchor="start">정상</text><rect x="248" y="70" width="72" height="16" rx="3" fill="#d0a866"/><text x="325.5" y="83" font-size="10.5" text-anchor="start" class="m s">0.55</text><text x="214" y="117" font-size="11.5" text-anchor="start">흠집</text><rect x="248" y="104" width="39" height="16" rx="3" fill="#4a5866"/><text x="293.0" y="117" font-size="10.5" text-anchor="start" class="m s">0.30</text><text x="214" y="151" font-size="11.5" text-anchor="start">오염</text><rect x="248" y="138" width="20" height="16" rx="3" fill="#4a5866"/><text x="273.5" y="151" font-size="10.5" text-anchor="start" class="m s">0.15</text><text x="214" y="196" font-size="11" text-anchor="start" class="s">가정: 정상이 최고점</text></g><g data-s="3"><path d="M414 115H434" class="ln" marker-end="url(#ar)"/><rect x="438" y="20" width="140" height="190" rx="6" class="bx" style="fill:#121c26;stroke:#2a3847"/><text x="448" y="40" font-size="12" text-anchor="start" class="b">③ 정답과 비교</text><text x="508" y="110" font-size="16" text-anchor="middle" class="a b">오차</text><text x="508" y="134" font-size="10.5" text-anchor="middle" class="s">정답 흠집 ↔ 예측 정상</text></g><g data-s="4"><path d="M578 115H598" class="ln" marker-end="url(#ar)"/><rect x="602" y="20" width="148" height="190" rx="6" class="bx" style="fill:#121c26;stroke:#2a3847"/><text x="612" y="40" font-size="12" text-anchor="start" class="b">④ 가중치 수정</text><text x="676" y="104" font-size="11" text-anchor="middle" class="s">오차를 줄이는</text><text x="676" y="122" font-size="11" text-anchor="middle" class="s">방향으로 조금 갱신</text><text x="676" y="160" font-size="11.5" text-anchor="middle" class="a">여러 사진에서 반복</text></g></svg></div><div class="steps" id="steps"><button type="button" data-k="1">① 사진과 정답의 짝</button><button type="button" data-k="2">② 세 후보의 점수 계산</button><button type="button" data-k="3">③ 예측과 정답의 오차</button><button type="button" data-k="4">④ 가중치를 조금 갱신</button></div>
+</section>
+<p class="src2">강의의 네 단계 그림을 바탕으로 구성. 점수는 교육용 가상 값.</p>
+</div><script>
+const S=[...document.querySelectorAll("[data-s]")],B=[...document.querySelectorAll("#steps button")],N=B.length;let k=0,timer=0,hold=0;
+function show(n){k=n;S.forEach(e=>{const v=e.dataset.s.split(",").map(Number);e.classList.toggle("dim",e.dataset.only?!v.includes(n):Math.min(...v)>n)});B.forEach((b,i)=>{b.classList.toggle("on",i+1===n);b.classList.toggle("done",i+1<n)});if(window.onstep)onstep(n)}
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function loop(){clearTimeout(timer);timer=setTimeout(()=>{show(k>=N?1:k+1);loop()},k>=N?3800:2600)}
+B.forEach(b=>b.onclick=()=>{clearTimeout(timer);clearTimeout(hold);show(+b.dataset.k);if(!still)hold=setTimeout(loop,8000)});
+if(still)show(N);else{show(1);loop()}
+const post=()=>parent.postMessage({nframe:Math.ceil(document.getElementById("wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.getElementById("wrap"));post();
+</script></body></html>
