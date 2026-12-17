@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>요약만 읽고 가면 현장의 말을 따라가지 못한다</title>
+<style>
+html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box}
+.wrap{padding:4px 0;display:flex;flex-direction:column;gap:12px}
+.pn{border:1px solid #2a3847;border-radius:10px;padding:14px 16px 16px}
+.hd{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.no{font:600 11px/1 ui-monospace,Menlo,monospace;color:#97a1a8;letter-spacing:.06em}
+.tt{font-size:14px;font-weight:700}
+.src2{margin:0;font-size:11px;color:#6b7782}
+.pp{border:1px solid #2a3847;border-radius:8px;background:#121c26;padding:12px}
+svg.f{width:100%;height:auto;display:block}
+svg.f text{font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;fill:#e8e4da}
+svg.f .s{fill:#97a1a8} svg.f .m{font-family:ui-monospace,Menlo,monospace} svg.f .a{fill:#f0d8a8} svg.f .b{font-weight:700}
+svg.f .ln{fill:none;stroke:#6b7782;stroke-width:1.2} svg.f .al{fill:none;stroke:#d0a866;stroke-width:1.6}
+svg.f .bx{fill:#0e1822;stroke:#2a3847} svg.f .ab{fill:#2a2214;stroke:#7a6338}
+[data-s]{transition:opacity .45s}.dim{opacity:.18}
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.steps button{all:unset;cursor:pointer;font-size:11.5px;color:#6b7782;border-top:2px solid #2a3847;padding-top:6px;line-height:1.45}
+.steps button.on{color:#e8e4da;border-color:#d0a866}.steps button.done{color:#97a1a8;border-color:#5a4c30}
+.tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.tabs button{all:unset;cursor:pointer;font-size:12px;padding:3px 11px;border-radius:12px;border:1px solid #2a3847;color:#97a1a8}
+.tabs button.on{border-color:#d0a866;color:#e8e4da;background:#2a2214}
+
+.g{display:grid;gap:10px}.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.c5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.lbl{font-size:12px;color:#97a1a8;font-weight:700;margin:0 0 6px}
+.tag{display:flex;align-items:center;justify-content:center;text-align:center;border-radius:7px;padding:8px 8px;font-weight:700;font-size:13px;line-height:1.4}
+.row{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px;align-items:stretch;margin-bottom:6px}
+.row .v{background:#0e1822;border:1px solid #22303e;border-radius:7px;padding:8px 11px;font-size:13px;line-height:1.55}
+.q{background:#0e1822;border:1px solid #22303e;border-radius:7px;padding:9px 12px;font-size:13.5px;font-weight:700;text-align:center}
+.ar{color:#6b7782;text-align:center;font-size:15px}
+.note{margin-top:10px;background:#2a2214;border:1px solid #5a4c30;border-radius:7px;padding:8px 12px;font-size:13px;line-height:1.55}
+.note b{color:#f0d8a8}
+.shot{background:#0e1822;border:1px solid #2a3847;color:#d9d4c8;border-radius:7px;padding:11px 13px;font-size:12.5px;line-height:1.65}
+.shot b{color:#f2eee4}.shot table{border-collapse:collapse;width:100%;font-size:12px;margin-top:4px}.shot td,.shot th{overflow-wrap:break-word;border-bottom:1px solid #22303e;padding:6px 6px;text-align:left;vertical-align:top}.shot th{font-weight:700;color:#97a1a8;font-size:11.5px}
+.shot .hold td{background:#33280f}.shot .hold td:first-child{box-shadow:inset 3px 0 0 #e6be6a}
+.shot mark{background:none;color:#f3d28c;font-weight:700;border-bottom:1.5px solid #e6be6a;padding:0 1px}
+.shot .nw{white-space:nowrap}.shot .dim2{color:#97a1a8}
+.cap{font-size:12px;color:#97a1a8;margin-top:8px;text-align:center}
+.mini{display:inline-grid;grid-template-columns:auto 30px 30px;gap:3px 4px;font-size:10px;color:#97a1a8;align-items:center}
+.mini i{display:block;width:30px;height:11px;border-radius:2px;background:#26323f}.mini i.on{background:#e8789a}.mini i.dn{background:#2c6a5a}
+.minw{display:flex;justify-content:flex-end;margin-top:8px}
+@media(max-width:620px){.c2,.c3,.c5{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:86px minmax(0,1fr)}}
+
+</style></head><body><div class="wrap" id="wrap"><section class="pn">
+<div class="hd"><span class="no">02</span><span class="tt">요약만 읽고 가면 현장의 말을 따라가지 못한다</span></div>
+<div class="g c2"><div data-s="1"><p class="lbl">“제조업에 대해 알려줘”에 대한 AI의 답</p><div class="shot">제조업은 원재료나 부품을 가공·조립해 더 높은 가치의 제품으로 바꾸는 산업입니다.<br><b>분류</b><br>· 공정(장치) 산업: 철강, 화학, 정유, 반도체처럼 연속 공정으로 만드는 산업<br>· 조립(이산) 산업: 자동차, 전자, 기계, 의류처럼 개별 부품을 가공·조립하는 산업<br>· 생산 방식: 소품종 대량생산과 다품종 소량생산, 예측생산(MTS)과 주문생산(MTO)<br><b>가치사슬</b><br>기획·설계 → 조달 → 생산 → 품질검사 → 물류 → 판매·A/S</div><p class="cap">교과서 같은 요약</p></div><div data-s="2"><p class="lbl">첫 미팅에서 듣는 말</p><div style="margin-bottom:7px"><div class="tag" style="background:#2a1620;color:#e8789a;border:1px solid #6a3046">“이번 달 가동률이 왜 떨어졌죠?”</div></div><div style="margin-bottom:7px"><div class="tag" style="background:#1a222b;color:#c3ccd4;border:1px solid #3a4652">“불량률부터 잡아야 해요”</div></div><div style="margin-bottom:7px"><div class="tag" style="background:#12261f;color:#5fc6a8;border:1px solid #2c5a4a">“피킹 인원이 모자라요”</div></div><div style="margin-bottom:7px"><div class="tag" style="background:#14203a;color:#86aef0;border:1px solid #34507e">“출고 마감을 못 맞춰요”</div></div><p class="cap">뜻은 알아도 무엇으로 판단하는지는 모른다</p></div></div><div class="steps" id="steps"><button type="button" data-k="1">① 한 줄 질문으로 받은 요약</button><button type="button" data-k="2">② 미팅에서 오가는 말</button></div>
+</section>
+<p class="src2">강의 「산업 용어와 조사 질문 정리」 슬라이드를 바탕으로 다시 그림. 왼쪽 답은 강의 화면의 AI 답을 옮겨 적음.</p>
+</div><script>
+const S=[...document.querySelectorAll("[data-s]")],B=[...document.querySelectorAll("#steps button")],N=B.length;let k=0,timer=0,hold=0;
+function show(n){k=n;S.forEach(e=>{const v=e.dataset.s.split(",").map(Number);e.classList.toggle("dim",e.dataset.only?!v.includes(n):Math.min(...v)>n)});B.forEach((b,i)=>{b.classList.toggle("on",i+1===n);b.classList.toggle("done",i+1<n)});if(window.onstep)onstep(n)}
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function loop(){clearTimeout(timer);timer=setTimeout(()=>{show(k>=N?1:k+1);loop()},k>=N?3800:2600)}
+B.forEach(b=>b.onclick=()=>{clearTimeout(timer);clearTimeout(hold);show(+b.dataset.k);if(!still)hold=setTimeout(loop,8000)});
+if(still)show(N);else{show(1);loop()}
+const post=()=>parent.postMessage({nframe:Math.ceil(document.getElementById("wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.getElementById("wrap"));post();
+</script></body></html>
