@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>분류·검출·분할의 출력</title>
+<style>
+html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box}
+.wrap{padding:4px 0;display:flex;flex-direction:column;gap:12px}
+.pn{border:1px solid #2a3847;border-radius:10px;padding:14px 16px 16px}
+.hd{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.no{font:600 11px/1 ui-monospace,Menlo,monospace;color:#97a1a8;letter-spacing:.06em}
+.tt{font-size:14px;font-weight:700}
+.src2{margin:0;font-size:11px;color:#6b7782}
+.pp{border:1px solid #2a3847;border-radius:8px;background:#121c26;padding:12px}
+svg.f{width:100%;height:auto;display:block}
+svg.f text{font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;fill:#e8e4da}
+svg.f .s{fill:#97a1a8} svg.f .m{font-family:ui-monospace,Menlo,monospace} svg.f .a{fill:#f0d8a8} svg.f .b{font-weight:700}
+svg.f .ln{fill:none;stroke:#6b7782;stroke-width:1.2} svg.f .al{fill:none;stroke:#d0a866;stroke-width:1.6}
+svg.f .bx{fill:#0e1822;stroke:#2a3847} svg.f .ab{fill:#2a2214;stroke:#7a6338}
+[data-s]{transition:opacity .45s}.dim{opacity:.18}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.steps button{all:unset;cursor:pointer;font-size:11.5px;color:#6b7782;border-top:2px solid #2a3847;padding-top:6px;line-height:1.45}
+.steps button.on{color:#e8e4da;border-color:#d0a866}.steps button.done{color:#97a1a8;border-color:#5a4c30}
+.tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.tabs button{all:unset;cursor:pointer;font-size:12px;padding:3px 11px;border-radius:12px;border:1px solid #2a3847;color:#97a1a8}
+.tabs button.on{border-color:#d0a866;color:#e8e4da;background:#2a2214}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cl{border:1px solid #2a3847;border-radius:7px;background:#121c26;padding:6px}.cl img{width:100%;display:block}.cl p{margin:4px 0 2px;font-size:12px;text-align:center}.cl p b{color:#f0d8a8}.cl .s{color:#97a1a8;font-size:11px}@media(max-width:620px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head><body><div class="wrap" id="wrap"><section class="pn">
+<div class="hd"><span class="no">01</span><span class="tt">분류·검출·분할의 출력</span></div>
+<div class="g4"><div class="cl" data-s="1" data-only="1"><img src="v-classify.svg" alt=""><p><b>분류</b></p><p class="s">사진 전체에 이름 하나</p></div><div class="cl" data-s="2" data-only="1"><img src="v-semantic.svg" alt=""><p><b>의미 분할</b></p><p class="s">같은 종류는 같은 색</p></div><div class="cl" data-s="3" data-only="1"><img src="v-detect.svg" alt=""><p><b>검출</b></p><p class="s">물체마다 위치 박스</p></div><div class="cl" data-s="4" data-only="1"><img src="v-instance.svg" alt=""><p><b>개체 분할</b></p><p class="s">개체마다 다른 영역</p></div></div><div class="steps" id="steps"><button type="button" data-k="1">① 분류</button><button type="button" data-k="2">② 의미 분할</button><button type="button" data-k="3">③ 검출</button><button type="button" data-k="4">④ 개체 분할</button></div>
+</section>
+<p class="src2">강의에 인용된 컴퓨터 비전 과제 비교 그림(UMich CV lecture slides)의 구성을 부품 장면으로 바꾸어 다시 그림.</p>
+</div><script>
+const S=[...document.querySelectorAll("[data-s]")],B=[...document.querySelectorAll("#steps button")],N=B.length;let k=0,timer=0,hold=0;
+function show(n){k=n;S.forEach(e=>{const v=e.dataset.s.split(",").map(Number);e.classList.toggle("dim",e.dataset.only?!v.includes(n):Math.min(...v)>n)});B.forEach((b,i)=>{b.classList.toggle("on",i+1===n);b.classList.toggle("done",i+1<n)});if(window.onstep)onstep(n)}
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function loop(){clearTimeout(timer);timer=setTimeout(()=>{show(k>=N?1:k+1);loop()},k>=N?3800:2600)}
+B.forEach(b=>b.onclick=()=>{clearTimeout(timer);clearTimeout(hold);show(+b.dataset.k);if(!still)hold=setTimeout(loop,8000)});
+if(still)show(N);else{show(1);loop()}
+const post=()=>parent.postMessage({nframe:Math.ceil(document.getElementById("wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.getElementById("wrap"));post();
+</script></body></html>
