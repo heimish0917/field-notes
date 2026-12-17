@@ -1706,7 +1706,6 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <li class="lk"><a href="#physical-ai-c02-s4"><span class="mono">04</span><span class="t">Embedding: 텍스트·이미지를 벡터로 표현하기</span><span class="st mono">기록 완료</span></a></li>
 <li class="lk"><a href="#physical-ai-c02-s5"><span class="mono">05</span><span class="t">멀티모달 Foundation Model과 VLM</span><span class="st mono">기록 완료</span></a></li>
 <li class="lk"><a href="#physical-ai-c02-s6"><span class="mono">06</span><span class="t">VLA와 로봇 Foundation Model</span><span class="st mono">기록 전</span></a></li>
-<li class="lk"><a href="#physical-ai-c02-s6b"><span class="mono">06-2</span><span class="t">VLA와 로봇 Foundation Model 2</span><span class="st mono">기록 전</span></a></li>
 <li class="lk"><a href="#physical-ai-c02-s7"><span class="mono">07</span><span class="t">과제 요구사항에 따른 모델 비교·선택</span><span class="st mono">기록 전</span></a></li>
 </ol>
 </div>
@@ -3716,6 +3715,7 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <nav class="ses-nav pg" aria-label="차시 이동"><a class="mono" href="#physical-ai-c02-s4" style="text-decoration:none">← 4차시</a><a class="mono" href="#physical-ai-c02-s6" style="text-decoration:none">6차시 →</a></nav>
 </template>
 
+
 <template id="sub-physical-ai-c02-s6">
 <style>
 .ses{padding-block:clamp(28px,5vw,64px) clamp(40px,6vw,80px)}
@@ -3857,345 +3857,8 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 </header>
 <section class="ses pg">
 <div class="grid">
-<p class="kk mono">제2교과 AI 모델의 원리와 선택 / 6차시 (전체 12차시)</p>
+<p class="kk mono">제2교과 AI 모델의 원리와 선택 / 6차시 (전체 13차시)</p>
 <h1>VLA와 로봇 Foundation Model</h1>
-<dl class="mono">
-<dt>차시</dt><dd>6 / 7</dd>
-<dt>강사</dt><dd>모상우</dd>
-</dl>
-</div>
-</section>
-<section class="rc pg st">
-<h2>VLA</h2>
-<div class="body stw"><div class="tx">
-<dl class="kb">
-<dt>VLA(Vision-Language-Action)의 개념</dt>
-<dd><ul><li>VLM(Vision-Language Model)은 시각 정보와 언어 정보를 함께 처리하며, 이미지 분류, 이미지 검색, 이미지 기반 응답 생성 등에 활용된다.</li><li>VLA(Vision-Language-Action)는 시각 정보와 언어 지시를 입력받아 로봇이 수행할 행동을 출력하는 모델이다.</li></ul>
-<table class="bt" style="max-width:none"><thead><tr><th>구분</th><th>VLM</th><th>VLA</th></tr></thead><tbody>
-<tr><td>입력</td><td>이미지, 텍스트</td><td>카메라 이미지, 언어 지시</td></tr>
-<tr><td>출력</td><td>유사도 점수, 텍스트 응답 등</td><td>로봇 행동 값</td></tr>
-</tbody></table>
-<p style="margin:.5em 0 .9em">작업대를 촬영한 이미지와 ‘가지를 그릇에 넣어라’라는 지시를 입력하면, 응답 생성형 VLM은 작업 방법을 문장으로 설명하고 VLA는 작업 수행에 필요한 로봇의 행동을 출력한다.</p>
-<figure class="c3c"><iframe class="nframe" src="postech/c02/s6/vla6-io.html" title="가지와 그릇이 있는 카메라 이미지와 지시 가지를 그릇에 넣어라가 입력된다. VLM은 텍스트 응답을 출력하고, VLA는 손의 이동 Δx, 손의 회전 Δθ, 그리퍼 열고 닫기 ΔGrip으로 구성된 로봇 행동을 출력한다." loading="lazy" scrolling="no"></iframe></figure></dd>
-<dt>VLA의 입력과 출력</dt>
-<dd><p style="margin:1.1em 0 .4em;font-weight:700">입력</p>
-<ul><li>시각 정보(Vision): 카메라를 통해 관측한 물체와 주변 환경</li><li>언어 지시(Language): 로봇이 수행해야 할 작업에 대한 자연어 지시</li></ul>
-<p style="margin:1.1em 0 .4em;font-weight:700">출력</p>
-<ul><li>행동(Action): 로봇이 작업을 수행하는 데 필요한 이동, 회전, <button type="button" class="anno" data-n="grip">그리퍼</button> 조작 등의 행동 값</li></ul>
-<div class="flw"><span>카메라 이미지 + 언어 지시</span><i>→</i><span>VLA</span><i>→</i><span>로봇 행동</span></div>
-<p style="margin:.5em 0 .9em">로봇의 행동은 자연어 문장이 아닌 실제 움직임에 필요한 수치 형태로 출력된다. 행동 출력의 구성과 표현 방식은 모델과 로봇의 제어 방식에 따라 달라진다.</p></dd>
-<dt>로봇의 정책(Policy)</dt>
-<dd><p style="margin:.5em 0 .9em">로봇의 <button type="button" class="anno" data-n="pol">정책(Policy)</button>은 관측 정보를 바탕으로 수행할 행동을 결정하는 함수이다. VLA에서는 현재의 관측 정보와 언어로 지정된 작업을 함께 고려하여 행동을 결정한다.</p>
-<table class="bt" style="max-width:none"><thead><tr><th>구분</th><th>내용</th><th>예시</th></tr></thead><tbody>
-<tr><td>관측</td><td>현재 환경과 로봇의 상태에 관한 정보</td><td>가지와 그릇의 위치</td></tr>
-<tr><td>목적</td><td>로봇이 수행해야 할 작업</td><td>가지를 그릇에 넣기</td></tr>
-<tr><td>행동</td><td>현재 상태에서 작업 수행에 필요한 움직임</td><td>가지 방향으로 이동, 그리퍼 닫기</td></tr>
-</tbody></table>
-<div class="flw"><span>관측 + 언어 지시</span><i>→</i><span>정책(Policy)</span><i>→</i><span>행동</span></div>
-<p style="margin:.5em 0 .9em">VLA는 시각 정보와 언어 지시를 조건으로 로봇의 행동을 결정하는 정책 모델로 활용된다.</p></dd>
-<dt>로봇 파운데이션 모델(Robot Foundation Model)</dt>
-<dd><p style="margin:.5em 0 .9em">로봇 파운데이션 모델은 대규모의 다양한 로봇 작업 자료를 사전에 학습하여 여러 작업에 재사용할 수 있도록 구축한 기반 모델이다.</p>
-<table class="bt" style="max-width:none"><thead><tr><th>구분</th><th>작업별 모델</th><th>로봇 파운데이션 모델</th></tr></thead><tbody>
-<tr><td>학습 자료</td><td>특정 작업에 관한 자료</td><td>다양한 환경과 작업에 관한 자료</td></tr>
-<tr><td>학습 목적</td><td>특정 작업 수행</td><td>여러 작업에 활용할 수 있는 능력 학습</td></tr>
-<tr><td>새로운 작업 적용</td><td>작업에 맞는 별도의 학습</td><td>사전 학습된 능력 활용 또는 추가 학습</td></tr>
-</tbody></table>
-<p style="margin:.5em 0 .9em">VLA는 시각 정보와 언어 지시를 로봇의 행동에 연결하는 모델 유형이다. 다양한 환경과 작업을 학습하여 여러 로봇 작업에 활용할 수 있도록 구축한 VLA는 로봇 파운데이션 모델에 해당한다.</p></dd>
-</dl>
-</div>
-<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
-</section>
-<section class="rc pg st">
-<h2>관측과 지시</h2>
-<div class="body stw"><div class="tx">
-<dl class="kb">
-<dt>관측과 지시의 역할</dt>
-<dd><p style="margin:.5em 0 .9em">관측과 지시는 로봇의 행동을 결정하는 데 서로 다른 정보를 제공한다.</p>
-<table class="bt" style="max-width:none"><thead><tr><th>구분</th><th>역할</th></tr></thead><tbody>
-<tr><td>관측</td><td>물체의 위치와 상태 등 현재 상황에 관한 정보 제공</td></tr>
-<tr><td>지시</td><td>조작할 대상과 수행해야 할 작업 지정</td></tr>
-</tbody></table>
-<p style="margin:.5em 0 .9em">관측 정보만으로는 어떤 물체를 어떻게 조작해야 하는지 알 수 없으며, 언어 지시만으로는 물체의 현재 위치나 상태를 파악하기 어렵다. 따라서 로봇의 행동을 결정하기 위해서는 두 정보가 함께 필요하다.</p>
-<p style="margin:1.1em 0 .4em;font-weight:700">관측과 지시의 입력 처리</p>
-<p style="margin:.5em 0 .9em"><button type="button" class="anno" data-n="rt2">RT-2</button>는 시각 정보와 언어 지시를 함께 처리하여 로봇의 행동을 예측하는 VLA 모델이다.</p>
-<figure class="c3c"><iframe class="nframe" src="postech/c02/s6/vla6-rt2.html" title="RT-2 구조. 사진 묶음은 ViT를 거쳐 사진 토큰이 되고, 지시는 질문 문장의 task 자리에 들어가 지시 토큰이 된다. 대형 언어 모델은 두 입력을 함께 조건으로 행동 토큰을 예측하고, 이것이 로봇 행동이 된다." loading="lazy" scrolling="no"></iframe></figure>
-<ul><li>카메라 이미지는 시각 정보를 처리하는 경로로 입력된다.</li><li>언어 지시는 수행할 작업을 지정하는 텍스트로 입력된다.</li><li>두 정보는 함께 로봇의 행동을 예측하는 조건으로 사용된다.</li></ul></dd>
-<dt>관측과 지시에 따른 행동의 변화</dt>
-<dd><p style="margin:1.1em 0 .4em;font-weight:700">관측이 같고 지시가 다른 경우</p>
-<p style="margin:.5em 0 .9em">작업대에 빨간 부품과 파란 부품이 모두 놓여 있다면, 동일한 장면을 관측하더라도 언어 지시에 따라 집어야 할 대상이 달라진다.</p>
-<p style="margin:1.1em 0 .4em;font-weight:700">지시가 같고 관측이 다른 경우</p>
-<p style="margin:.5em 0 .9em">‘파란 부품을 집어라’라는 지시가 동일하더라도, 부품이 왼쪽에 있는지 오른쪽에 있는지에 따라 로봇 손의 이동 방향이 달라진다.</p>
-<figure class="c3c"><iframe class="nframe" src="postech/c02/s6/vla6-cond.html" title="같은 장면에서 지시를 빨간 부품과 파란 부품으로 바꾸면 손이 가는 대상이 달라지고, 같은 지시에서 파란 부품의 위치를 왼쪽과 오른쪽으로 바꾸면 손의 이동 방향이 달라진다." loading="lazy" scrolling="no"></iframe></figure>
-<p style="margin:.5em 0 .9em">지시는 수행해야 할 작업을 구분하는 조건이며, 관측은 해당 작업을 수행하기 위한 현재의 상황을 구분하는 조건이다.</p></dd>
-</dl>
-</div>
-<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
-</section>
-<section class="rc pg st">
-<h2>VLA의 학습과 실행</h2>
-<div class="body stw"><div class="tx">
-<dl class="kb">
-<dt>VLA의 학습</dt>
-<dd><p style="margin:.5em 0 .9em">VLM을 기반으로 구축하는 VLA는 사전 학습된 시각 및 언어 처리 능력을 활용하고, 로봇 시연 자료(Robot Demonstration)를 통해 작업 수행에 필요한 행동을 학습한다.</p>
-<table class="bt" style="max-width:none"><thead><tr><th>학습 자료</th><th>학습 내용</th></tr></thead><tbody>
-<tr><td>이미지와 텍스트 자료</td><td>물체의 종류와 특징, 공간적 관계, 언어 지시의 의미</td></tr>
-<tr><td>로봇 시연 자료</td><td>관측 정보와 언어 지시에 대응하는 로봇의 행동</td></tr>
-</tbody></table>
-<figure class="c3c"><iframe class="nframe" src="postech/c02/s6/vla6-arch.html" title="OpenVLA는 입력 이미지를 DinoV2와 SigLIP 시각 인코더와 MLP Projector로, 언어 지시를 Llama Tokenizer로 변환해 Llama 2 7B 언어 모델에 입력한다. 언어 모델이 예측한 행동 토큰은 Action De-Tokenizer를 거쳐 Δx, Δθ, ΔGrip의 7차원 로봇 행동이 된다." loading="lazy" scrolling="no"></iframe></figure>
-<p style="margin:.5em 0 .9em">이미지 속 물체를 인식하고 언어 지시의 의미를 이해하는 것만으로는 로봇의 실제 움직임을 결정하기 어렵다. 행동을 학습하기 위해서는 작업 과정에서 로봇이 관측한 정보와 실제로 수행한 행동이 함께 기록된 자료가 필요하다.</p>
-<p style="margin:.5em 0 .9em">일반적인 시연 영상에서는 작업의 진행 과정을 확인할 수 있지만, 로봇의 정확한 이동량이나 회전량, 그리퍼 제어 명령까지 파악하기는 어렵다.</p></dd>
-<dt>로봇 시연 자료의 구성</dt>
-<dd><ul><li>관측 정보: 작업 과정에서 수집한 카메라 이미지 등의 정보</li><li>언어 지시: 로봇이 수행하는 작업에 관한 설명</li><li>행동 정보: 각 시점에서 수행한 로봇의 이동, 회전, 그리퍼 동작 등</li></ul>
-<figure class="c3c"><iframe class="nframe" src="postech/c02/s6/vla6-demo.html" title="가지를 그릇에 넣는 시연 한 건을 접근, 집기, 이동, 놓기의 네 장면으로 펼친 그림. 각 장면마다 카메라 이미지(관측), 지시 가지를 그릇에 넣어라, 그 순간 수행한 행동이 한 묶음으로 기록된다." loading="lazy" scrolling="no"></iframe></figure>
-<p style="margin:.5em 0 .9em">물체를 다른 위치로 옮기는 작업에서도 작업의 진행에 따라 필요한 행동이 달라진다. 로봇이 행동을 수행하면 물체의 위치나 로봇의 자세 등 관측되는 상태가 변화하므로, 작업 전체에 동일한 언어 지시가 주어지더라도 각 시점의 관측 상태에 따라 대응하는 행동이 달라진다. VLA는 이러한 관측, 언어 지시, 행동 간의 관계를 학습한다.</p></dd>
-<dt>학습과 실행</dt>
-<dd><p style="margin:.5em 0 .9em">학습 단계에서는 시연 자료에 기록된 행동을 정답으로 사용하지만, 실행 단계에서는 학습된 정책을 바탕으로 행동을 예측한다.</p>
-<table class="bt" style="max-width:none"><thead><tr><th><button type="button" class="anno" data-n="tri">구분</button></th><th>학습</th><th>실행</th></tr></thead><tbody>
-<tr><td>입력</td><td>시연 자료의 관측 정보와 언어 지시</td><td>현재 관측 정보와 언어 지시</td></tr>
-<tr><td>정답 행동</td><td>시연 자료에 기록된 행동</td><td>제공되지 않음</td></tr>
-<tr><td>처리</td><td>예측 행동과 시연 행동을 바탕으로 모델의 파라미터 조정</td><td>학습된 정책을 바탕으로 행동 예측</td></tr>
-<tr><td>결과</td><td>학습된 정책</td><td>로봇 행동 값</td></tr>
-</tbody></table>
-<figure class="c3c"><iframe class="nframe" src="postech/c02/s6/vla6-learn.html" title="학습에서는 시연의 관측과 지시를 모델에 넣어 예측 행동을 기록된 행동과 비교하고 그 차이로 모델을 조정한다. 실행에서는 새 관측과 지시로 행동을 예측하고, 로봇이 움직인 뒤 바뀐 관측으로 다음 행동을 계산한다." loading="lazy" scrolling="no"></iframe></figure>
-<p style="margin:.5em 0 .9em">학습된 모델은 저장된 시연을 그대로 재생하는 것이 아니라, 현재 관측한 환경과 언어 지시에 대응하는 행동을 예측한다.</p></dd>
-<dt>시연 자료의 다양성</dt>
-<dd><ul><li>동일한 작업이라도 물체의 위치, 로봇의 자세, 주변 환경에 따라 필요한 행동이 달라진다.</li><li>한 위치에서 동일한 물체를 집는 시연만 반복하면 위치 변화에 따른 다양한 행동을 학습하기 어렵다.</li><li>여러 위치, 접근 자세, 물체 상태에서 수집한 시연 자료를 활용하면 환경과 상태의 변화에 대응하는 행동을 학습할 수 있다.</li></ul>
-<p style="margin:.5em 0 .9em">시연 자료를 구성할 때는 단순히 작업의 반복 횟수를 늘리는 것뿐만 아니라 어떤 환경과 상태, 행동이 자료에 포함되어 있는지도 고려해야 한다.</p></dd>
-<dt>OpenVLA의 학습과 실행</dt>
-<dd><p style="margin:.5em 0 .9em"><button type="button" class="anno" data-n="ovla">OpenVLA</button>는 2024년에 공개된 오픈소스 VLA 모델로, 사전 학습된 VLM을 기반으로 약 97만 건의 로봇 시연 자료를 학습하였다.</p>
-<figure class="c3c"><iframe class="nframe" src="postech/c02/s6/vla6-ovtrain.html" title="OpenVLA의 학습과 실행. 970k 로봇 에피소드를 학습 자료로 Llama 2 7B와 ViT로 된 기반 VLM을 로봇 행동으로 미세조정하고, 학습된 모델은 Wipe the table 같은 새 지시에 Δx, Δθ, ΔGrip 행동을 예측한다." loading="lazy" scrolling="no"></iframe></figure>
-<p style="margin:1.1em 0 .4em;font-weight:700">학습</p>
-<p style="margin:.5em 0 .9em">다양한 로봇 작업에서 수집한 시연 자료를 활용하여 사전 학습된 VLM을 미세조정(Fine-tuning)한다.</p>
-<div class="flw"><span>대규모 로봇 시연 자료 + 사전 학습된 VLM</span><i>→</i><span>미세조정</span><i>→</i><span>OpenVLA</span></div>
-<p style="margin:1.1em 0 .4em;font-weight:700">실행</p>
-<p style="margin:.5em 0 .9em">학습된 모델에 현재의 카메라 이미지와 새로운 작업 지시를 입력하여 로봇의 행동을 예측한다.</p>
-<div class="flw"><span>현재 관측 정보 + 언어 지시</span><i>→</i><span>OpenVLA</span><i>→</i><span>로봇 행동 값</span></div>
-<p style="margin:.5em 0 .9em">로봇이 예측된 행동을 수행한 이후에는 변화한 환경을 다시 관측하여 다음 행동을 예측한다.</p>
-<div class="flw"><span>관측</span><i>→</i><span>행동 결정</span><i>→</i><span>행동 수행</span><i>→</i><span>새로운 관측</span><i>→</i><span>…</span></div>
-<p style="margin:.5em 0 .9em">이처럼 행동 수행 이후의 상태를 다시 관측하고 이를 다음 행동에 반영하는 방식을 폐루프 제어(Closed-loop Control)라고 한다.</p></dd>
-<dt>관측과 행동의 동기화</dt>
-<dd><p style="margin:.5em 0 .9em">로봇 시연 자료에서 관측 정보와 행동 정보는 시간에 따라 기록된다. 각 시점에서 관측한 상태와 해당 상태에서 수행한 행동이 올바르게 대응되어야 한다.</p>
-<table class="bt" style="max-width:none"><thead><tr><th>관측 정보</th><th>대응시킨 행동</th><th>판단</th></tr></thead><tbody>
-<tr><td>0.0초: 로봇 손이 부품 앞에 위치</td><td>0.0초: 부품에 접근</td><td>올바른 대응</td></tr>
-<tr><td>1.0초: 그리퍼가 부품을 잡은 상태</td><td>1.0초: 부품 들어 올리기</td><td>올바른 대응</td></tr>
-<tr><td>0.0초: 로봇 손이 부품 앞에 위치</td><td>3.0초: 부품을 통에 놓기</td><td>잘못된 대응</td></tr>
-</tbody></table>
-<figure class="c3c"><iframe class="nframe" src="postech/c02/s6/vla6-sync.html" title="0.0초, 1.0초, 3.0초 장면과 각 시점의 행동. 0.0초 관측에 0.0초 접근, 1.0초 관측에 1.0초 들어 올리기를 대응시키면 올바른 대응이고, 0.0초 관측에 3.0초 놓기를 대응시키면 잘못된 대응이다." loading="lazy" scrolling="no"></iframe></figure>
-<p style="margin:.3em 0 .9em;font-size:12.5px;color:var(--sub)">※ 위 시간과 장면은 관측과 행동의 동기화 원리를 설명하기 위한 가상의 예시이다.</p>
-<p style="margin:.5em 0 .9em">부품을 통에 놓는 행동 자체는 올바른 행동이지만, 부품을 아직 잡지 않은 상태에서 수행할 행동으로 기록하면 잘못된 학습 자료가 된다.</p>
-<p style="margin:.5em 0 .9em">모델은 시연 자료에서 실제로 연결된 관측과 행동의 관계를 학습하므로, 두 정보의 시간적 대응 관계가 중요하다.</p>
-<p style="margin:1.1em 0 .4em;font-weight:700">시연 자료 수집 및 처리 시 고려 사항</p>
-<ul><li>카메라와 로봇 제어 장치에서 별도로 수집한 정보를 공통된 시간 기준으로 동기화</li><li>시연 자료를 분할하거나 여러 기록을 통합할 때 관측 정보와 행동 정보의 시간적 대응 관계 유지</li></ul></dd>
-</dl>
-</div>
-<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
-</section>
-<section class="rc pg st">
-<h2>행동의 표현</h2>
-<div class="body stw"><div class="tx">
-<dl class="kb">
-<dt>시각·언어 과제와 로봇 행동의 공동 학습</dt>
-<dd><p style="margin:.5em 0 .9em">로봇 시연 자료만으로 다양한 물체의 특징과 언어 표현의 의미를 학습하기에는 한계가 있다. 웹 기반 시각·언어 자료와 로봇 시연 자료를 함께 학습하는 방식은 시각 및 언어 처리 능력을 로봇 행동 학습에 활용하기 위한 방법 중 하나이다.</p>
-<p style="margin:.5em 0 .9em">두 자료는 학습에 사용되는 정답의 형태에서 차이가 있다.</p>
-<table class="bt" style="max-width:none"><thead><tr><th>구분</th><th>학습 과제</th><th>정답</th></tr></thead><tbody>
-<tr><td>웹 기반 시각·언어 자료</td><td>이미지에 어떤 동물이 있는지 응답</td><td>텍스트</td></tr>
-<tr><td>로봇 시연 자료</td><td>물체를 집어 다른 위치로 이동</td><td>이동량, 회전량, 그리퍼 조작 값 등</td></tr>
-</tbody></table>
-<p style="margin:.5em 0 .9em">언어 모델은 토큰 단위로 출력을 생성하므로, 로봇의 행동 값도 토큰으로 표현하면 서로 다른 유형의 과제를 하나의 모델에서 학습할 수 있다.</p>
-<p style="margin:.5em 0 .9em">RT-2는 이러한 방식을 활용하여 웹 기반 시각·언어 과제와 로봇 행동 예측 과제를 함께 학습한다.</p>
-<figure class="c3c"><iframe class="nframe" src="postech/c02/s6/vla6-cotrain.html" title="RT-2의 공동 학습. 웹의 시각·언어 질문과 답, 로봇 시연의 지시와 행동 숫자를 함께 학습하고, 학습된 모델이 출력한 행동 토큰을 이동·회전 값으로 변환해 로봇을 제어한다." loading="lazy" scrolling="no"></iframe></figure>
-<p style="margin:.5em 0 .9em">예를 들어 ‘빨간 부품을 집어라’라는 지시를 수행하는 과정에서는 시각 및 언어 처리 능력과 로봇 행동을 학습한 능력이 함께 활용된다.</p>
-<table class="bt" style="max-width:none"><thead><tr><th>구분</th><th>활용 예시</th><th>학습 자료</th></tr></thead><tbody>
-<tr><td>언어 이해</td><td>‘빨간 부품’과 ‘붉은 부품’이 유사한 의미임을 파악</td><td>웹 기반 시각·언어 자료</td></tr>
-<tr><td>시각 정보 처리</td><td>이미지에서 지시가 가리키는 부품의 위치 파악</td><td>웹 기반 시각·언어 자료</td></tr>
-<tr><td>행동 생성</td><td>부품의 위치에 따라 로봇 손을 이동하고 그리퍼를 조작</td><td>로봇 시연 자료</td></tr>
-</tbody></table></dd>
-<dt>행동 값의 구성</dt>
-<dd><p style="margin:.5em 0 .9em">‘부품을 집어라’라는 언어 지시는 수행해야 할 작업을 지정하지만, 실제 로봇을 움직이기 위해서는 이동 방향과 거리, 자세의 변화, 그리퍼 동작 등의 구체적인 행동 값이 필요하다.</p>
-<p style="margin:.5em 0 .9em">로봇 팔의 행동을 표현하는 사례로 RT-2에서는 하나의 행동을 총 8개의 값으로 구성한다.</p>
-<figure class="c3c"><iframe class="nframe" src="postech/c02/s6/vla6-act8.html" title="RT-2의 행동 출력 여덟 칸. 종료 여부 1칸, 이동 3칸, 회전 3칸, 그리퍼 1칸." loading="lazy" scrolling="no"></iframe></figure>
-<table class="bt" style="max-width:none"><thead><tr><th><button type="button" class="anno" data-n="rta">구성</button></th><th>값의 수</th><th>내용</th></tr></thead><tbody>
-<tr><td>종료 여부</td><td>1</td><td>작업의 지속 또는 종료 여부</td></tr>
-<tr><td>이동</td><td>3</td><td>X, Y, Z축 방향의 위치 변화량</td></tr>
-<tr><td>회전</td><td>3</td><td>X, Y, Z축에 대한 회전 변화량</td></tr>
-<tr><td>그리퍼 동작</td><td>1</td><td>그리퍼의 열림과 닫힘을 제어하는 값</td></tr>
-</tbody></table>
-<p style="margin:.5em 0 .9em">위와 같은 행동 출력은 로봇 손의 목표 위치 및 자세 변화량을 나타낸다. 이를 실제 관절 움직임으로 변환하는 과정은 로봇 제어기가 담당할 수 있다.</p>
-<p style="margin:.5em 0 .9em">행동 출력의 구성은 모델과 로봇의 제어 방식에 따라 달라진다.</p>
-<ul><li>로봇 손의 위치와 자세 변화량을 출력하는 방식</li><li>로봇의 관절 위치를 직접 출력하는 방식</li><li>여러 시점의 행동을 함께 출력하는 방식</li></ul>
-<p style="margin:.5em 0 .9em">모델의 행동 출력을 실제 로봇 제어에 활용하려면 각 값이 나타내는 물리량, 단위, 좌표계 등의 기준이 일치해야 한다.</p></dd>
-<dt>행동 토큰(Action Token)</dt>
-<dd><p style="margin:.5em 0 .9em">행동 토큰은 로봇의 행동을 모델이 처리하고 예측할 수 있도록 토큰 형태로 표현한 것이다.</p>
-<p style="margin:.5em 0 .9em">로봇의 이동량과 회전량은 연속적인 수치로 표현되지만, 언어 모델은 이산적인 토큰 단위로 출력을 생성한다. RT-2와 OpenVLA에서는 행동 값을 토큰으로 변환하여 언어 모델의 출력 방식으로 로봇 행동을 예측한다.</p>
-<p style="margin:1.1em 0 .4em;font-weight:700"><button type="button" class="anno" data-n="disc">행동 값의 이산화(Discretization)</button></p>
-<p style="margin:.5em 0 .9em">연속적인 행동 값의 범위를 여러 구간으로 나누고, 각 구간을 특정 토큰에 대응시키는 방식이다.</p>
-<div class="flw"><span>연속적인 행동 값</span><i>→</i><span>이산화</span><i>→</i><span>행동 토큰</span></div>
-<p style="margin:1.1em 0 .4em;font-weight:700">학습과 실행</p>
-<table class="bt" style="max-width:none"><thead><tr><th>구분</th><th>처리 방식</th></tr></thead><tbody>
-<tr><td>학습</td><td>시연 자료에 기록된 행동 값을 토큰으로 변환하고, 해당 토큰을 예측하도록 모델을 학습</td></tr>
-<tr><td>실행</td><td>모델이 예측한 행동 토큰을 사전에 정의된 대응 규칙에 따라 수치 형태의 행동 값으로 변환</td></tr>
-</tbody></table>
-<div class="flw"><span>현재 관측 정보 + 언어 지시</span><i>→</i><span>모델</span><i>→</i><span>행동 토큰</span><i>→</i><span>행동 디토크나이저(Action De-Tokenizer)</span><i>→</i><span>로봇 행동 값</span></div>
-<p style="margin:.5em 0 .9em">행동 디토크나이저는 모델이 예측한 행동 토큰을 실제 로봇 제어에 필요한 수치로 변환하는 역할을 한다.</p>
-<p style="margin:1.1em 0 .4em;font-weight:700">OpenVLA의 구성 요소</p>
-<p style="margin:.5em 0 .9em">OpenVLA는 사전 학습된 VLM의 구조를 활용하여 이미지와 언어 지시를 처리하고, 언어 모델이 로봇의 행동을 나타내는 토큰을 예측하도록 학습한다.</p>
-<table class="bt" style="max-width:none"><thead><tr><th><button type="button" class="anno" data-n="ovn">구성 요소</button></th><th>역할</th></tr></thead><tbody>
-<tr><td>시각 인코더</td><td>입력 이미지의 시각적 특징 추출</td></tr>
-<tr><td>연결부</td><td>추출된 시각적 특징을 언어 모델이 처리할 수 있는 형태로 변환</td></tr>
-<tr><td>토크나이저</td><td>입력된 언어 지시를 텍스트 토큰으로 변환</td></tr>
-<tr><td>언어 모델</td><td>시각 정보와 언어 지시를 바탕으로 행동 토큰 예측</td></tr>
-<tr><td>행동 디토크나이저</td><td>예측된 행동 토큰을 로봇의 행동 값으로 변환</td></tr>
-</tbody></table></dd>
-</dl>
-</div>
-<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
-</section>
-<nav class="ses-nav pg" aria-label="차시 이동"><a class="mono" href="#physical-ai-c02-s5" style="text-decoration:none">← 5차시</a><a class="mono" href="#physical-ai-c02-s6b" style="text-decoration:none">6차시 2 →</a></nav>
-</template>
-
-<template id="sub-physical-ai-c02-s6b">
-<style>
-.ses{padding-block:clamp(28px,5vw,64px) clamp(40px,6vw,80px)}
-.ses .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;border-top:1px solid var(--rule);padding-top:18px}
-.ses .kk{grid-column:1/13;color:var(--sub)}
-.ses h1{grid-column:1/8;font-family:"Hahmlet",serif;font-weight:300;font-size:clamp(28px,3.6vw,46px);line-height:1.25;letter-spacing:-.03em}
-.ses dl{grid-column:9/13;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 18px;margin:0}
-.ses dt{color:var(--sub)}
-.ses dd{margin:0;text-transform:none;letter-spacing:0;font-family:"Pretendard",sans-serif;font-size:14px}
-.ses .note{grid-column:1/13;margin-top:clamp(40px,6vw,80px);padding:28px 0;border-top:1px solid var(--ivory);border-bottom:1px solid var(--rule);color:var(--sub)}
-.rc{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px 16px;padding-block:clamp(32px,3.5vw,48px);border-top:1px solid var(--rule)}
-.rc>h2{grid-column:1/4;font-family:"Hahmlet",serif;font-weight:300;font-size:clamp(22px,2.2vw,28px);letter-spacing:-.02em;line-height:1.3}
-.rc>.body{grid-column:4/13;font-size:18px;line-height:1.9}
-.rc p+ol,.rc ol+p{margin-top:1em}.rc .ul{border-bottom:1px dashed color-mix(in srgb,var(--ivory) 55%,transparent);padding-bottom:3px}.rc.has-memo>.body{grid-column:4/10}.rc>.memo{grid-column:10/13;align-self:start;margin-top:6px;padding-left:20px;border-left:1px solid var(--rule);font-size:16px;line-height:1.8;color:var(--sub)}.rc .memo .mono{display:block;margin-bottom:.6em;font-size:13px;color:var(--ivory)}@media(max-width:900px){.rc.has-memo>.body,.rc>.memo{grid-column:1/13}.rc>.memo{padding:1em 0 0;border-left:0;border-top:1px dashed var(--rule)}}.rc .memo .mono{margin-right:.8em;font-size:12px}.rc .flow{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 22px;word-break:keep-all}.rc .flow li{margin:0;position:relative}.rc .flow .mono{display:block;font-size:13px;color:var(--sub);margin-bottom:8px}.rc .flow b{display:flex;align-items:center;justify-content:center;height:76px;border:1px solid var(--ivory);font-family:"Hahmlet",serif;font-weight:400;font-size:21px}.rc .flow li:not(:last-child) b::after{content:"→";position:absolute;right:-18px;color:var(--sub);font-size:13px;font-weight:400}.rc .flow p{margin-top:14px;font-size:15px;line-height:1.7}.rc .mlist{list-style:none;padding:0;margin:0}.rc .mlist li{margin:0 0 .7em}.rc .mlist b{display:block;font-weight:400;color:var(--ivory)}@media(max-width:900px){.rc .flow{grid-template-columns:1fr;gap:28px}.rc .flow li:not(:last-child) b::after{content:"↓";right:auto;left:50%;top:auto;bottom:-24px}}.stw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,0fr);column-gap:0;align-items:start;transition:grid-template-columns .55s cubic-bezier(.3,.7,.2,1),column-gap .55s cubic-bezier(.3,.7,.2,1)}.st.open .stw{grid-template-columns:minmax(0,2.4fr) minmax(0,1fr);column-gap:clamp(24px,3vw,44px)}.anno{all:unset;cursor:pointer;border-bottom:1px dashed color-mix(in srgb,var(--ivory) 55%,transparent);padding-bottom:1px;transition:background .15s}.anno::after{content:attr(data-k);font-family:"IBM Plex Mono",monospace;font-size:.6em;vertical-align:super;margin-left:2px;color:var(--sub)}.anno:hover,.anno:focus-visible,.anno.on{background:color-mix(in srgb,var(--ivory) 12%,transparent);border-bottom:1px solid var(--ivory)}.anno:focus-visible{outline:1px solid var(--ivory);outline-offset:2px}.rail{overflow:hidden;position:sticky;top:72px;align-self:start;opacity:0;visibility:hidden;transform:translateX(18px);transition:opacity .45s ease,transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s linear .45s}.st.open .rail{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s}.rail-in{width:max(100%,260px);max-height:calc(100svh - 96px);overflow:auto;border-top:1px solid var(--ivory);padding-top:14px;padding-right:6px}.rail-body.swap{animation:swap .35s ease}@keyframes swap{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}.rail-h{display:flex;justify-content:space-between;align-items:center;color:var(--sub);margin-bottom:16px;font-size:12px}.rail-x{display:inline-block;background:none;border:1px solid var(--rule);color:var(--ivory);font:inherit;padding:6px 12px;cursor:pointer;min-height:36px}.rail article{font-size:14.5px;line-height:1.75}.rail article h3{font-family:"Hahmlet",serif;font-weight:300;font-size:18px;line-height:1.35;margin:0 0 10px}.rail article p{margin:0}.anno.nk::after{content:none}.anno.nk{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-bottom:0;padding:0}.anno.nk:hover,.anno.nk.on,.anno.nk:focus-visible{border-bottom:0}.rail .steps-n{list-style:none;margin:0;padding:0;counter-reset:st}.rail .steps-n li{margin:0 0 22px;padding-left:14px;border-left:1px solid var(--rule);color:rgba(233,227,214,.82);counter-increment:st}.rail .steps-n li:last-child{margin-bottom:0}.rail .steps-n b{display:flex;align-items:baseline;gap:10px;margin:0 0 6px;font-weight:600;font-size:1.06em;color:#9fb8a3}.rail .steps-n b::before{content:counter(st,decimal-leading-zero);font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11.5px;font-weight:400;letter-spacing:.04em;color:var(--sub)}@media(max-width:900px){.stw,.st.open .stw{grid-template-columns:minmax(0,1fr);column-gap:0;transition:none}.rail,.st.open .rail{opacity:1;visibility:visible;overflow:visible;position:fixed;left:0;right:0;bottom:0;top:auto;z-index:20;background:var(--char);border-top:1px solid var(--ivory);box-shadow:0 -12px 30px rgba(0,0,0,.45);transform:translateY(105%);transition:transform .25s}.st.open .rail{transform:none}.rail-in{width:auto;max-height:68svh;border-top:0;padding:14px max(4vw,16px) 24px}}.rc ol{margin:0;padding-left:1.3em}.rc li{margin:.4em 0}
-@media(max-width:900px){.rc>h2,.rc>.body{grid-column:1/13}}
-.ses-nav{display:flex;justify-content:space-between;gap:16px;padding-block:28px 40px;border-top:1px solid var(--rule);color:var(--sub)}
-@media(max-width:820px){.ses h1,.ses dl{grid-column:1/13}}
-.kb{margin:0}.kb dt{margin:0 0 6px;font-weight:600;color:#9fb8a3}.kb dd{margin:0 0 26px}.kb dd:last-of-type{margin-bottom:0}.kb ul{margin:0;padding-left:1.1em}.kb li{margin:.3em 0}.kb .flow{margin-top:18px}.rail .nfig{margin:18px 0 0}.rail .nfig iframe{display:block;width:100%;border:0;background:transparent;height:420px}.rail .nfig figcaption{margin-top:8px;font-size:12.5px;color:var(--sub);line-height:1.6}.err{display:grid;grid-template-columns:72px minmax(0,1fr) minmax(0,1fr);gap:10px;margin:8px 0 22px;max-width:860px;word-break:keep-all}.err .ax{font-size:12px;color:var(--sub);text-align:center;align-self:end;padding-bottom:2px}.err .ay{text-align:left;align-self:center;line-height:1.5}.err .c{border:1px solid var(--rule);padding:16px 16px 18px}.err .c b{display:block;font-family:"Hahmlet",serif;font-weight:400;font-size:19px;margin-bottom:10px}.err .c p{margin:0;font-size:14.5px;line-height:1.65}.err .c .sub{color:var(--sub)}.err .c .res{margin-top:10px;padding-top:10px;border-top:1px solid var(--rule)}.err .ok{display:flex;align-items:center;justify-content:center;border-style:dashed;color:var(--sub);font-size:14px;min-height:120px}.err .miss{border:1.5px solid #d9705f;background:rgba(217,112,95,.12)}.err .miss b{color:#ec8a78}.err .over{border-color:#d9b45a;background:rgba(217,180,90,.10)}.err .over b{color:#e3c072}.err .tag{display:none;font-size:11.5px;color:var(--sub);margin-bottom:8px}@media(max-width:600px){.err{grid-template-columns:1fr}.err .ax,.err>span:first-child,.err .ok{display:none}.err .tag{display:block}.err .miss{order:-1}}.rail .sup{margin-top:14px;padding-top:12px;border-top:1px solid var(--rule);color:var(--sub)}.kb .lbl{font-weight:500;margin-right:2px}.lim{max-width:860px;margin:18px 0 10px;word-break:keep-all}.lim .mk{position:relative;display:inline-block;transform:translateX(-50%);font-size:12px;color:var(--ivory);text-align:center;margin-bottom:6px}.lim .mk i{display:block;font-style:normal;font-size:10px;line-height:1.2}.lim .bar{display:grid;grid-template-columns:50% 33.333% 16.667%;min-height:66px;border:1px solid var(--rule)}.lim .z{display:flex;flex-direction:column;justify-content:center;padding:10px 12px;gap:2px}.lim .z b{font-weight:500;font-size:14.5px}.lim .z span{font-size:12.5px;color:var(--sub)}.lim .z2{border-left:1px solid #d9b45a;background:rgba(217,180,90,.14)}.lim .z2 b{color:#e3c072}.lim .z2 span{color:#c9ab6a}.lim .z3{border-left:1.5px solid #d9705f;background:rgba(217,112,95,.18)}.lim .z3 b{color:#ec8a78}.lim .sc{position:relative;height:42px;font-size:11.5px;color:var(--sub);margin-top:6px}.lim .sc span{position:absolute;top:0;line-height:1.5}.lim .sc .c{transform:translateX(-50%);text-align:center}@media(max-width:600px){.lim .z{padding:8px}.lim .z b{font-size:13px}.lim .z span{font-size:11.5px}}.sol{margin:14px 0 0;border-top:1px solid var(--rule)}.sol summary{cursor:pointer;list-style:none;padding:12px 0 4px;font-size:12.5px;color:var(--sub);letter-spacing:.02em}.sol summary::-webkit-details-marker{display:none}.sol summary::before{content:"▸";display:inline-block;width:1.2em;transition:transform .2s}.sol[open] summary::before{transform:rotate(90deg)}.sol summary:hover{color:var(--ivory)}.sol summary:focus-visible{outline:1px solid var(--ivory);outline-offset:3px}.sol>ul{margin-top:8px}.tx .sup{margin-top:14px;padding-top:12px;border-top:1px solid var(--rule);color:var(--sub)}.kb dd>p{margin:0 0 8px}.kb .nfig{margin:20px 0 0;max-width:860px}.kb .nfig iframe{display:block;width:100%;border:0;background:transparent;height:640px}.kb .nfig figcaption{margin-top:8px;font-size:12.5px;color:var(--sub);line-height:1.6}.rc ul{margin:0;padding-left:1.3em}.tx>p{margin:0}.tx>p+*,.tx>*+p{margin-top:1.1em}.tx>p+.flow{margin-top:1.6em}.tx>.kb+p{margin-top:1.8em}.rc .flow.f3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:760px}.tx .ex{font-size:15px;color:var(--sub)}@media(max-width:900px){.rc .flow.f3{grid-template-columns:1fr}}
-.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:20px 0 0;max-width:980px}.pair .nfig{margin:0;max-width:none}.pair iframe{display:block;width:100%;border:0;background:transparent;height:420px}@media(max-width:700px){.pair{grid-template-columns:1fr}}
-.dtab{border-collapse:collapse;margin:18px 0 6px;font-size:15px;line-height:1.6;width:100%;max-width:980px}.dtab th,.dtab td{border-bottom:1px solid var(--rule);padding:8px 18px 8px 0;text-align:left;font-weight:400}.dtab th:first-child,.dtab td:first-child{width:50%}.dtab th{color:var(--sub);font-size:13px}.dtab td+td,.dtab th+th{text-align:right}.dtab b{font-weight:600}.rc .flow .pro,.rc .flow .con{display:block}.rc .flow .con{margin-top:6px;color:var(--sub)}.rc .flow.f3 b{font-size:18px;text-align:center;padding:0 8px;word-break:keep-all}.dtab.ct{font-size:14.5px}.dtab.ct th,.dtab.ct td{text-align:left;vertical-align:top;padding-right:22px}.dtab.ct th:first-child,.dtab.ct td:first-child{width:7.5em;white-space:nowrap}.dtab.ct td+td,.dtab.ct th+th{width:auto}@media(max-width:700px){.dtab.ct{font-size:13px}.dtab.ct th,.dtab.ct td{padding-right:10px}}.dtab+ul{margin-top:16px}.dtab tr.tot td{border-top:1px solid var(--ivory)}.src{font-size:12.5px;color:var(--sub);margin:4px 0 0}
-.dtab.sm{max-width:560px}.dtab.sm td+td,.dtab.sm th+th{text-align:left}.dtab.sm th:first-child,.dtab.sm td:first-child{width:6em}.rc .flow .tech{display:block;font-weight:600;color:var(--ivory);margin-bottom:4px}.dtab.cmp th,.dtab.cmp td{text-align:left;vertical-align:top}.dtab.cmp th:first-child,.dtab.cmp td:first-child{width:6.5em}.dtab.cmp td+td,.dtab.cmp th+th{width:auto}.rc .flow.f5{grid-template-columns:repeat(5,minmax(0,1fr))}.rc .flow.f5 b{font-size:16px;word-break:keep-all;text-align:center;padding:0 6px}.rc .flow li.hum b{border-color:#9fb8a3;color:#9fb8a3}.rc .flow li.hum .tech{color:#9fb8a3}@media(max-width:900px){.rc .flow.f5{grid-template-columns:1fr}}.kb ol.q{margin:0;padding-left:1.3em}.kb ol.q li{margin:.35em 0}.dtab.fac th,.dtab.fac td{text-align:left;vertical-align:top}.dtab.fac th:first-child,.dtab.fac td:first-child{width:auto;min-width:5em}.dtab.fac td+td,.dtab.fac th+th{width:auto}.sol .flow{margin-top:14px}.dtab.tl{max-width:640px}.dtab.tl th,.dtab.tl td{text-align:left}.dtab.tl th:first-child,.dtab.tl td:first-child{width:4.5em}.dtab.tl td:nth-child(2),.dtab.tl th:nth-child(2){width:10em}.kb .lim-h{font-weight:600;margin:14px 0 4px}.kb dd>p+ul{margin-top:8px}.kb code{font-family:var(--mono,monospace);font-size:.9em;padding:1px 6px;border:1px solid var(--rule);border-radius:3px}.trend{margin:14px 0 4px;max-width:640px}.trend iframe{display:block;width:100%;border:0;background:transparent;height:260px}
-.v01{margin:20px 0 22px}
-.v01 iframe{display:block;width:100%;border:0;background:transparent;height:420px}
-.five{margin:20px 0 24px;max-width:680px}
-.five iframe{display:block;width:100%;border:0;background:transparent;height:380px}
-.rc .snote{margin-top:16px;font-size:15px;line-height:1.75;color:var(--sub)}
-.rc .snote+.snote{margin-top:4px}
-.asm{margin:28px 0 26px}
-.asm iframe{display:block;width:100%;border:0;background:transparent;height:760px}
-.pc{margin:6px 0 16px;max-width:760px}
-.pc iframe{display:block;width:100%;border:0;background:transparent;height:240px}
-.dtab td[rowspan]{vertical-align:middle}
-.dtab.tools td:first-child,.dtab.tools th:first-child{width:auto}
-.dtab.tools th:first-child,.dtab.tools td[rowspan],.dtab.tools tr:last-child td:first-child{width:6.5em}
-.dtab.tools td,.dtab.tools th{white-space:nowrap}
-.dtab.tools td:last-child{white-space:normal}
-.wf3{margin:10px 0 18px;max-width:820px}
-.wf3 iframe{display:block;width:100%;border:0;background:transparent;height:360px}
-.rc .src{margin-top:10px;font-size:13px;line-height:1.6;color:var(--sub)}
-.rc .kb ol.hr{margin:12px 0 0;padding-left:1.3em}
-.rc .kb ol.hr li{margin:.4em 0}
-.five.mt iframe{height:540px}
-.five.mt{max-width:780px}
-.sol p{margin:12px 0 0}
-.sol p:first-of-type{margin-top:10px}
-.sol table+p{margin-top:14px}
-.smf{margin:20px 0 22px}
-.smf iframe{display:block;width:100%;border:0;background:transparent;height:300px}
-.taxf{margin:20px 0 22px}
-.taxf iframe{display:block;width:100%;border:0;background:transparent;height:640px}
-.dtab.cmp.w1 th:first-child,.dtab.cmp.w1 td:first-child{width:8em;white-space:nowrap}
-.dtab.cmp.w2 th:first-child,.dtab.cmp.w2 td:first-child{width:14em;white-space:nowrap}
-.dtab.cmp.st4 th:first-child,.dtab.cmp.st4 td:first-child{width:9em;white-space:nowrap}
-.dtab.cmp.st4 td:nth-child(2){width:auto}
-.ftp{margin:6px 0 16px}
-.ftp iframe{display:block;width:100%;border:0;background:transparent;height:300px}
-.cdsf{margin:20px 0 24px}
-.cdsf iframe{display:block;width:100%;border:0;background:transparent;height:420px}
-.dtab.fac.nw th:first-child,.dtab.fac.nw td:first-child{white-space:nowrap;width:8em}
-.dockf{margin:20px 0 22px;max-width:980px}
-.dockf iframe{display:block;width:100%;border:0;background:transparent;height:520px}
-.waitf{margin:16px 0 4px;max-width:860px}
-.waitf iframe{display:block;width:100%;border:0;background:transparent;height:200px}
-.dtab.fac.half th,.dtab.fac.half td{width:50%}
-.dtab.fac.nw th:first-child,.dtab.fac.nw td:first-child{width:auto}
-.candf{margin:16px 0 18px}
-.candf iframe{display:block;width:100%;border:0;background:transparent;height:720px}
-.prechf{margin:18px 0 6px}
-.prechf iframe{display:block;width:100%;border:0;background:transparent;height:460px}
-.lhf{margin:18px 0 6px;max-width:1100px}
-.lhf iframe{display:block;width:100%;border:0;background:transparent;height:340px}
-.tsf{margin:18px 0 14px;max-width:980px}
-.tsf iframe{display:block;width:100%;border:0;background:transparent;height:380px}
-.sbf{margin:18px 0 14px;max-width:980px}
-.sbf iframe{display:block;width:100%;border:0;background:transparent;height:300px}
-.ptf{margin:18px 0 14px;max-width:980px}
-.ptf iframe{display:block;width:100%;border:0;background:transparent;height:380px}
-.ntf{margin:18px 0 14px;max-width:980px}
-.ntf iframe{display:block;width:100%;border:0;background:transparent;height:340px}
-.tdf{margin:18px 0 14px;max-width:980px}
-.tdf iframe{display:block;width:100%;border:0;background:transparent;height:560px}
-.tgf{margin:6px 0 14px;max-width:980px}
-.tgf iframe{display:block;width:100%;border:0;background:transparent;height:380px}
-.dtab.cmp.tmp th:first-child,.dtab.cmp.tmp td:first-child{width:6.5em;white-space:nowrap}
-.dtab.cmp.tmp td:nth-child(2),.dtab.cmp.tmp th:nth-child(2){width:46%}
-.rail-body table.mt{border-collapse:collapse;width:100%;margin:8px 0 10px;font-size:13px;line-height:1.5}
-.rail-body table.mt th,.rail-body table.mt td{border-bottom:1px solid var(--rule);padding:4px 6px 4px 0;text-align:left;font-weight:400}
-.rail-body table.mt th{color:var(--sub);font-size:12px}
-.rail-body table.mt td+td,.rail-body table.mt th+th{text-align:right}
-.msf{margin:18px 0 6px;max-width:1100px}
-.msf iframe{display:block;width:100%;border:0;background:transparent;height:520px}
-.crf{margin:18px 0 6px;max-width:1100px}
-.crf iframe{display:block;width:100%;border:0;background:transparent;height:260px}
-.crf2{margin:18px 0 6px;max-width:1100px}
-.crf2 iframe{display:block;width:100%;border:0;background:transparent;height:280px}
-.awf,.alf{margin:18px 0 6px;max-width:1100px}
-.awf iframe{display:block;width:100%;border:0;background:transparent;height:460px}
-.alf iframe{display:block;width:100%;border:0;background:transparent;height:440px}
-.mhf,.lsf{margin:18px 0 6px;max-width:1100px}
-.mhf iframe{display:block;width:100%;border:0;background:transparent;height:480px}
-.lsf iframe{display:block;width:100%;border:0;background:transparent;height:680px}
-.axf{margin:18px 0 6px;max-width:1100px}
-.axf iframe{display:block;width:100%;border:0;background:transparent;height:560px}
-.cxf{margin:18px 0 6px;max-width:1100px}
-.cxf iframe{display:block;width:100%;border:0;background:transparent;height:420px}
-.tx details.qa{margin:6px 0 14px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
-.tx details.qa>summary{cursor:pointer;list-style:none;padding:10px 0;font-size:15px;color:var(--sub);display:flex;align-items:center;gap:8px}
-.tx details.qa>summary::-webkit-details-marker{display:none}
-.tx details.qa>summary::before{content:"+";font-family:"IBM Plex Mono",monospace;width:1em;color:var(--ivory)}
-.tx details.qa[open]>summary::before{content:"−"}
-.tx details.qa>summary:hover,.tx details.qa>summary:focus-visible{color:var(--ivory)}
-.tx details.qa .qa-b{padding:4px 0 12px}
-.tx .qx{margin:.2em 0 .6em}
-.tx table.bt{border-collapse:collapse;width:100%;max-width:760px;margin:6px 0 14px;font-size:16px;line-height:1.6}
-.tx table.bt th,.tx table.bt td{border-bottom:1px solid var(--rule);padding:8px 14px 8px 0;text-align:left;font-weight:400;vertical-align:top}
-.tx table.bt th{color:var(--sub);font-size:13px}
-.tx table.bt td:first-child{white-space:nowrap;color:var(--ivory)}
-.rail-body table.mt.lt td+td,.rail-body table.mt.lt th+th{text-align:left}
-.c3f{margin:18px 0 6px;max-width:1100px}
-.c3f iframe{display:block;width:100%;border:0;background:transparent;height:440px}
-.tx>figure+.kb{margin-top:2.2em}
-.kb ul.how{font-size:14.5px;line-height:1.7;color:var(--sub)}
-.kb ul.how li{margin:.15em 0}
-.c3c{margin:18px 0 6px;max-width:1100px}
-.c3c iframe{display:block;width:100%;border:0;background:transparent;height:600px}
-.kb dd>p.lbl{font-size:13px;color:var(--sub);margin:1.1em 0 .3em}
-.kb dd>p.fm{font-family:"IBM Plex Mono",monospace;font-size:16px;margin:.6em 0;padding:10px 14px;border-left:2px solid var(--rule)}
-.kb dd>p.fm sub{font-size:.7em}
-.kb dd>p.src{font-size:13px;color:var(--sub)}
-.kb dt .ex{display:inline-block;margin-left:8px;font-size:11.5px;font-weight:400;color:var(--sub);border:1px solid var(--rule);border-radius:4px;padding:1px 6px;vertical-align:2px}
-.kb dd>p.lbl .ex{margin-left:6px;font-size:11px;border:1px solid var(--rule);border-radius:4px;padding:1px 6px}
-.exb{border:1px solid #2a3847;border-left:3px solid #d0a866;border-radius:8px;background:#121c26;padding:12px 18px 6px;margin:12px 0 16px}.exb .exl{display:inline-block;font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.08em;color:#d0a866;border:1px solid #7a6338;border-radius:4px;padding:1px 7px;margin-bottom:6px}.exb figure{margin-left:0;margin-right:0}
-.flw{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:.4em 0 1em}.flw span{font-size:13px;border:1px solid #2a3847;background:#121c26;border-radius:5px;padding:3px 9px}.flw i{font-style:normal;color:#6b7782}.flv{display:flex;flex-direction:column;align-items:flex-start;gap:3px;margin:.4em 0 1em}.flv span{font-size:13px;border:1px solid #2a3847;background:#121c26;border-radius:5px;padding:3px 10px}.flv i{font-style:normal;color:#6b7782;padding-left:14px;line-height:1}.mx{display:inline-flex;align-items:center;gap:6px;font:12.5px ui-monospace,Menlo,monospace;margin:.3em 0 .8em}.mx .b{display:grid;gap:2px 10px;padding:2px 6px;border-left:1.5px solid #97a1a8;border-right:1.5px solid #97a1a8;border-radius:3px}
-</style>
-<header class="hd pg mono">
-<a class="mark" href="#home" style="text-transform:none;letter-spacing:0">교육 기록</a>
-<nav aria-label="기록"><a href="#physical-ai-c02">← 제2교과</a><span style="color:var(--sub)">No. 003 · 제2교과 · 6차시 2</span></nav>
-<span class="r">2026.12.07 공개</span>
-</header>
-<section class="ses pg">
-<div class="grid">
-<p class="kk mono">제2교과 AI 모델의 원리와 선택 / 6차시 2 (전체 13차시)</p>
-<h1>VLA와 로봇 Foundation Model 2</h1>
 <dl class="mono">
 <dt>차시</dt><dd>6 / 7</dd>
 <dt>강사</dt><dd>모상우</dd>
@@ -4210,16 +3873,16 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <dd><ul><li>VLM(Vision-Language Model)은 시각 정보와 언어 정보를 함께 처리하며, 이미지 분류, 이미지 검색, 이미지 기반 응답 생성 등에 활용된다.</li><li>VLA(Vision-Language-Action)는 시각 정보와 언어 지시를 입력받아 로봇이 수행할 행동을 출력하는 모델이다.</li></ul><table class="bt" style="max-width:none"><thead><tr><th>구분</th><th>VLM</th><th>VLA</th></tr></thead><tbody>
 <tr><td>입력</td><td>이미지, 텍스트</td><td>카메라 이미지, 언어 지시</td></tr>
 <tr><td>출력</td><td>유사도 점수, 텍스트 응답 등</td><td>로봇 행동 값</td></tr>
-</tbody></table><p style="margin:.5em 0 .9em">예를 들어 작업대를 촬영한 이미지와 ‘가지를 그릇에 넣어라’라는 지시를 입력하면, 응답 생성형 VLM은 작업 방법을 문장으로 설명하고 VLA는 작업 수행에 필요한 로봇의 행동을 출력한다.</p><figure class="c3c"><iframe class="nframe" src="postech/c02/s6b/io.html" title="같은 사진과 지시를 받아 VLM은 설명 문장을, VLA는 손의 이동·회전·그리퍼 동작 값을 출력한다." loading="lazy" scrolling="no"></iframe></figure><p style="margin:.5em 0 .9em">로봇 팔의 경우 행동 출력에는 손의 이동, 회전, <button type="button" class="anno" data-n="grip">그리퍼</button> 동작 등이 포함된다. 행동 출력의 구성과 표현 방식은 로봇의 구조와 제어 방식에 따라 달라진다.</p></dd>
+</tbody></table><p style="margin:.5em 0 .9em">예를 들어 작업대를 촬영한 이미지와 ‘가지를 그릇에 넣어라’라는 지시를 입력하면, 응답 생성형 VLM은 작업 방법을 문장으로 설명하고 VLA는 작업 수행에 필요한 로봇의 행동을 출력한다.</p><figure class="c3c"><iframe class="nframe" src="postech/c02/s6/io.html" title="같은 사진과 지시를 받아 VLM은 설명 문장을, VLA는 손의 이동·회전·그리퍼 동작 값을 출력한다." loading="lazy" scrolling="no"></iframe></figure><p style="margin:.5em 0 .9em">로봇 팔의 경우 행동 출력에는 손의 이동, 회전, <button type="button" class="anno" data-n="grip">그리퍼</button> 동작 등이 포함된다. 행동 출력의 구성과 표현 방식은 로봇의 구조와 제어 방식에 따라 달라진다.</p></dd>
 <dt>관측과 언어 지시</dt>
 <dd><p style="margin:.5em 0 .9em">VLA에서 시각 정보와 언어 지시는 행동을 결정하는 데 서로 다른 정보를 제공한다.</p><table class="bt" style="max-width:none"><thead><tr><th>구분</th><th>역할</th><th>예시</th></tr></thead><tbody>
 <tr><td>관측</td><td>현재 환경과 물체의 위치 및 상태 파악</td><td>작업대에 놓인 가지와 그릇의 위치</td></tr>
 <tr><td>언어 지시</td><td>조작할 대상과 수행해야 할 작업 지정</td><td>가지를 그릇에 넣기</td></tr>
-</tbody></table><p style="margin:.5em 0 .9em">관측 정보만으로는 어떤 물체를 어떻게 조작해야 하는지 알 수 없으며, 언어 지시만으로는 물체의 현재 위치나 상태를 파악하기 어렵다. 따라서 로봇의 행동을 결정하기 위해서는 두 정보가 함께 필요하다.</p><ul><li><b>관측이 같고 지시가 다른 경우:</b> 동일한 작업대에 빨간 부품과 파란 부품이 놓여 있더라도 지시에 따라 집어야 할 대상이 달라진다.</li><li><b>지시가 같고 관측이 다른 경우:</b> ‘파란 부품을 집어라’라는 지시가 동일하더라도 부품의 위치에 따라 로봇 손의 이동 방향이 달라진다.</li></ul><figure class="c3c"><iframe class="nframe" src="postech/c02/s6b/cond.html" title="같은 장면에서 지시가 다르면 집을 부품이 달라지고, 같은 지시에서 부품 위치가 다르면 손의 이동 방향이 달라진다." loading="lazy" scrolling="no"></iframe></figure></dd>
+</tbody></table><p style="margin:.5em 0 .9em">관측 정보만으로는 어떤 물체를 어떻게 조작해야 하는지 알 수 없으며, 언어 지시만으로는 물체의 현재 위치나 상태를 파악하기 어렵다. 따라서 로봇의 행동을 결정하기 위해서는 두 정보가 함께 필요하다.</p><ul><li><b>관측이 같고 지시가 다른 경우:</b> 동일한 작업대에 빨간 부품과 파란 부품이 놓여 있더라도 지시에 따라 집어야 할 대상이 달라진다.</li><li><b>지시가 같고 관측이 다른 경우:</b> ‘파란 부품을 집어라’라는 지시가 동일하더라도 부품의 위치에 따라 로봇 손의 이동 방향이 달라진다.</li></ul><figure class="c3c"><iframe class="nframe" src="postech/c02/s6/cond.html" title="같은 장면에서 지시가 다르면 집을 부품이 달라지고, 같은 지시에서 부품 위치가 다르면 손의 이동 방향이 달라진다." loading="lazy" scrolling="no"></iframe></figure></dd>
 <dt>로봇의 정책(Policy)</dt>
 <dd><p style="margin:.5em 0 .9em">현재의 관측 정보와 작업 목적을 바탕으로 수행할 행동을 결정하는 <button type="button" class="anno" data-n="sp">함수</button>를 정책(Policy)이라고 한다. <button type="button" class="anno" data-n="rl">강화학습</button>과 <button type="button" class="anno" data-n="il">모방학습</button>에서 공통으로 사용되는 개념이다.</p><div class="flw"><span>관측 정보 + 언어 지시</span><i>→</i><span>정책(Policy)</span><i>→</i><span>행동</span></div><p style="margin:.5em 0 .9em">VLA는 시각 정보와 언어 지시를 조건으로 로봇의 행동을 결정하는 정책 모델로 활용된다.</p></dd>
 <dt>관측과 지시의 처리</dt>
-<dd><p style="margin:.5em 0 .9em">관측 정보와 언어 지시는 각각 시각 정보와 텍스트의 형태로 입력된다. 모델은 서로 다른 형태의 입력을 처리하고, 이를 함께 고려하여 행동을 예측한다.</p><div class="exb"><span class="exl">EX · RT-2</span><p style="margin:.2em 0 .4em;font-weight:700"><button type="button" class="anno" data-n="rt2">RT-2</button>의 입력 처리</p><figure class="c3c"><iframe class="nframe" src="postech/c02/s6b/rt2.html" title="RT-2 구조 그림. 사진 묶음은 시각 인코더로, 지시 문장은 언어 입력으로 들어가 두 입력이 함께 행동 예측의 조건이 된다." loading="lazy" scrolling="no"></iframe></figure><ul><li>카메라 이미지: 시각 인코더를 통해 현재 환경에 관한 시각적 특징 추출</li><li>언어 지시: 수행할 작업을 지정하는 텍스트 입력</li><li>행동 예측: 시각 정보와 언어 지시를 함께 조건으로 사용하여 로봇의 행동 예측</li></ul><p style="margin:.5em 0 .9em">RT-2에서는 이미지와 언어 지시가 서로 다른 입력 경로를 거쳐 언어 모델에 전달된다. 두 입력은 현재 환경과 수행해야 할 작업에 관한 정보를 제공하며, 행동 예측의 조건으로 함께 활용된다.</p></div></dd>
+<dd><p style="margin:.5em 0 .9em">관측 정보와 언어 지시는 각각 시각 정보와 텍스트의 형태로 입력된다. 모델은 서로 다른 형태의 입력을 처리하고, 이를 함께 고려하여 행동을 예측한다.</p><div class="exb"><span class="exl">EX · RT-2</span><p style="margin:.2em 0 .4em;font-weight:700"><button type="button" class="anno" data-n="rt2">RT-2</button>의 입력 처리</p><figure class="c3c"><iframe class="nframe" src="postech/c02/s6/rt2.html" title="RT-2 구조 그림. 사진 묶음은 시각 인코더로, 지시 문장은 언어 입력으로 들어가 두 입력이 함께 행동 예측의 조건이 된다." loading="lazy" scrolling="no"></iframe></figure><ul><li>카메라 이미지: 시각 인코더를 통해 현재 환경에 관한 시각적 특징 추출</li><li>언어 지시: 수행할 작업을 지정하는 텍스트 입력</li><li>행동 예측: 시각 정보와 언어 지시를 함께 조건으로 사용하여 로봇의 행동 예측</li></ul><p style="margin:.5em 0 .9em">RT-2에서는 이미지와 언어 지시가 서로 다른 입력 경로를 거쳐 언어 모델에 전달된다. 두 입력은 현재 환경과 수행해야 할 작업에 관한 정보를 제공하며, 행동 예측의 조건으로 함께 활용된다.</p></div></dd>
 </dl>
 </div>
 <aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
@@ -4234,18 +3897,18 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <tr><td>로봇 시연 자료</td><td>관측 정보와 언어 지시에 대응하는 로봇의 행동</td></tr>
 </tbody></table><p style="margin:.5em 0 .9em">이미지 속 물체를 인식하고 언어 지시의 의미를 이해하는 것만으로는 로봇의 실제 움직임을 결정하기 어렵다.</p><p style="margin:.5em 0 .9em">일반적인 시연 영상에서는 작업의 진행 과정을 확인할 수 있지만, 로봇의 정확한 이동량이나 회전량, 그리퍼 제어 명령까지 파악하기는 어렵다. 따라서 행동을 학습하기 위해서는 관측 정보와 실제 행동이 함께 기록된 자료가 필요하다.</p></dd>
 <dt>로봇 시연 자료의 구성</dt>
-<dd><ul><li>관측 정보: 작업 과정에서 수집한 카메라 이미지 등의 정보</li><li>언어 지시: 로봇이 수행하는 작업에 관한 설명</li><li>행동 정보: 각 시점에서 수행한 로봇의 이동, 회전, 그리퍼 동작 등</li></ul><figure class="c3c"><iframe class="nframe" src="postech/c02/s6b/demo.html" title="가지를 그릇에 넣는 시연을 시간 순서로 펼친 예. 지시는 같지만 장면마다 기록된 행동이 다르다." loading="lazy" scrolling="no"></iframe></figure><p style="margin:.5em 0 .9em">동일한 언어 지시가 유지되더라도 작업의 진행에 따라 관측 정보와 필요한 행동은 달라진다.</p><p style="margin:.5em 0 .9em">예를 들어 물체를 옮기는 작업에서 물체를 집기 전에는 로봇 손을 물체 방향으로 이동해야 하지만, 물체를 집은 이후에는 목적지 방향으로 이동해야 한다.</p><p style="margin:.5em 0 .9em">VLA는 시연 과정에서 수집한 각 시점의 관측 정보와 언어 지시에 대응하는 행동을 학습한다.</p></dd>
+<dd><ul><li>관측 정보: 작업 과정에서 수집한 카메라 이미지 등의 정보</li><li>언어 지시: 로봇이 수행하는 작업에 관한 설명</li><li>행동 정보: 각 시점에서 수행한 로봇의 이동, 회전, 그리퍼 동작 등</li></ul><figure class="c3c"><iframe class="nframe" src="postech/c02/s6/demo.html" title="가지를 그릇에 넣는 시연을 시간 순서로 펼친 예. 지시는 같지만 장면마다 기록된 행동이 다르다." loading="lazy" scrolling="no"></iframe></figure><p style="margin:.5em 0 .9em">동일한 언어 지시가 유지되더라도 작업의 진행에 따라 관측 정보와 필요한 행동은 달라진다.</p><p style="margin:.5em 0 .9em">예를 들어 물체를 옮기는 작업에서 물체를 집기 전에는 로봇 손을 물체 방향으로 이동해야 하지만, 물체를 집은 이후에는 목적지 방향으로 이동해야 한다.</p><p style="margin:.5em 0 .9em">VLA는 시연 과정에서 수집한 각 시점의 관측 정보와 언어 지시에 대응하는 행동을 학습한다.</p></dd>
 <dt>학습과 실행</dt>
 <dd><p style="margin:.5em 0 .9em">학습 단계에서는 시연 자료에 기록된 행동을 정답으로 사용하지만, 실행 단계에서는 학습된 정책을 바탕으로 행동을 예측한다.</p><table class="bt" style="max-width:none"><thead><tr><th>구분</th><th>학습</th><th>실행</th></tr></thead><tbody>
 <tr><td>입력</td><td>시연 자료의 관측 정보와 언어 지시</td><td>현재 관측 정보와 언어 지시</td></tr>
 <tr><td>정답 행동</td><td>시연 자료에 기록된 행동</td><td>제공되지 않음</td></tr>
 <tr><td>처리</td><td>예측 행동과 시연 행동을 바탕으로 모델의 파라미터 조정</td><td>학습된 정책을 바탕으로 행동 예측</td></tr>
 <tr><td>결과</td><td>학습된 정책</td><td>로봇 행동 값</td></tr>
-</tbody></table><p style="margin:.5em 0 .9em">학습된 모델은 저장된 시연을 그대로 재생하는 것이 아니라, 현재의 관측 정보와 언어 지시에 대응하는 행동을 예측한다.</p><div class="exb"><span class="exl">EX · OpenVLA</span><p style="margin:.2em 0 .4em;font-weight:700"><button type="button" class="anno" data-n="ovla">OpenVLA</button>의 학습과 실행</p><p style="margin:.5em 0 .9em">OpenVLA는 2024년에 공개된 오픈소스 VLA 모델로, 사전 학습된 VLM에 약 97만 건의 로봇 시연 자료를 추가 학습하였다.</p><figure class="c3c"><iframe class="nframe" src="postech/c02/s6b/ovtrain.html" title="OpenVLA 그림. 여러 로봇의 시연 자료로 VLM을 미세조정하고, 학습한 모델이 현재 관측과 지시로 행동을 예측한다." loading="lazy" scrolling="no"></iframe></figure><ul><li>학습 단계에서는 여러 로봇 작업의 시연 자료를 활용하여 사전 학습된 VLM을 미세조정(Fine-tuning)한다.</li><li>실행 단계에서는 현재의 관측 정보와 언어 지시를 입력받아 로봇의 행동을 예측한다.</li></ul><p style="margin:.5em 0 .9em">로봇이 행동을 수행하면 환경과 로봇의 상태가 변화하므로, <button type="button" class="anno" data-n="cl">변화한 상태를 다시 관측하여 다음 행동을 예측한다</button>.</p></div></dd>
+</tbody></table><p style="margin:.5em 0 .9em">학습된 모델은 저장된 시연을 그대로 재생하는 것이 아니라, 현재의 관측 정보와 언어 지시에 대응하는 행동을 예측한다.</p><div class="exb"><span class="exl">EX · OpenVLA</span><p style="margin:.2em 0 .4em;font-weight:700"><button type="button" class="anno" data-n="ovla">OpenVLA</button>의 학습과 실행</p><p style="margin:.5em 0 .9em">OpenVLA는 2024년에 공개된 오픈소스 VLA 모델로, 사전 학습된 VLM에 약 97만 건의 로봇 시연 자료를 추가 학습하였다.</p><figure class="c3c"><iframe class="nframe" src="postech/c02/s6/ovtrain.html" title="OpenVLA 그림. 여러 로봇의 시연 자료로 VLM을 미세조정하고, 학습한 모델이 현재 관측과 지시로 행동을 예측한다." loading="lazy" scrolling="no"></iframe></figure><ul><li>학습 단계에서는 여러 로봇 작업의 시연 자료를 활용하여 사전 학습된 VLM을 미세조정(Fine-tuning)한다.</li><li>실행 단계에서는 현재의 관측 정보와 언어 지시를 입력받아 로봇의 행동을 예측한다.</li></ul><p style="margin:.5em 0 .9em">로봇이 행동을 수행하면 환경과 로봇의 상태가 변화하므로, <button type="button" class="anno" data-n="cl">변화한 상태를 다시 관측하여 다음 행동을 예측한다</button>.</p></div></dd>
 <dt>시연 자료의 다양성</dt>
 <dd><ul><li>동일한 작업이라도 물체의 위치, 로봇의 자세, 주변 환경에 따라 필요한 행동이 달라진다.</li><li>특정 위치나 상태에서 수집한 시연 자료만으로는 환경 변화에 따른 다양한 행동을 학습하기 어렵다.</li><li>여러 위치, 접근 자세, 물체 상태에서 시연 자료를 수집하여 다양한 관측 정보와 행동 간의 관계를 학습하도록 구성한다.</li></ul><p style="margin:.5em 0 .9em">시연 자료를 구성할 때는 단순히 작업의 반복 횟수를 늘리는 것뿐만 아니라 학습 자료에 포함되는 환경, 상태, 행동의 다양성도 고려해야 한다.</p></dd>
 <dt>관측과 행동의 동기화</dt>
-<dd><p style="margin:.5em 0 .9em">로봇 시연 자료에서는 각 시점의 관측 정보와 해당 상태에서 수행할 행동이 올바르게 대응되어야 한다.</p><figure class="c3c"><iframe class="nframe" src="postech/c02/s6b/sync.html" title="0초 관측에 0초 접근, 1초 관측에 1초 들어 올리기를 붙인 것은 올바르고, 0초 관측에 3초 놓기를 붙인 것은 잘못된 대응이다." loading="lazy" scrolling="no"></iframe></figure><p style="margin:.5em 0 .9em">예를 들어 로봇 손이 부품에 접근하고 있는 0초의 관측 정보에 3초 이후의 놓기 행동을 대응시키면, 부품에 아직 접근하고 있는 상태에서 그리퍼를 열도록 학습할 수 있다.</p><p style="margin:.5em 0 .9em">놓기 자체는 잘못된 행동이 아니지만, 해당 행동이 필요한 상태와 올바르게 연결되지 않았다는 점에서 잘못된 학습 자료가 된다. 사람은 긴 영상의 앞뒤 맥락을 짐작할 수 있지만, 모델이 학습하는 정답은 자료에서 실제로 연결된 값이다.</p><ul><li>카메라와 로봇 제어 장치에서 별도로 수집한 정보는 공통된 시간 기준으로 동기화한다.</li><li>시연 자료를 분할하거나 여러 기록을 통합하는 경우에도 관측 정보와 행동 정보의 시간적 대응 관계를 유지해야 한다.</li></ul></dd>
+<dd><p style="margin:.5em 0 .9em">로봇 시연 자료에서는 각 시점의 관측 정보와 해당 상태에서 수행할 행동이 올바르게 대응되어야 한다.</p><figure class="c3c"><iframe class="nframe" src="postech/c02/s6/sync.html" title="0초 관측에 0초 접근, 1초 관측에 1초 들어 올리기를 붙인 것은 올바르고, 0초 관측에 3초 놓기를 붙인 것은 잘못된 대응이다." loading="lazy" scrolling="no"></iframe></figure><p style="margin:.5em 0 .9em">예를 들어 로봇 손이 부품에 접근하고 있는 0초의 관측 정보에 3초 이후의 놓기 행동을 대응시키면, 부품에 아직 접근하고 있는 상태에서 그리퍼를 열도록 학습할 수 있다.</p><p style="margin:.5em 0 .9em">놓기 자체는 잘못된 행동이 아니지만, 해당 행동이 필요한 상태와 올바르게 연결되지 않았다는 점에서 잘못된 학습 자료가 된다. 사람은 긴 영상의 앞뒤 맥락을 짐작할 수 있지만, 모델이 학습하는 정답은 자료에서 실제로 연결된 값이다.</p><ul><li>카메라와 로봇 제어 장치에서 별도로 수집한 정보는 공통된 시간 기준으로 동기화한다.</li><li>시연 자료를 분할하거나 여러 기록을 통합하는 경우에도 관측 정보와 행동 정보의 시간적 대응 관계를 유지해야 한다.</li></ul></dd>
 </dl>
 </div>
 <aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
@@ -4260,7 +3923,7 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <tr><td>회전</td><td>로봇 손의 자세 변화량</td></tr>
 <tr><td>그리퍼 동작</td><td>물체를 잡거나 놓기 위한 조작 값</td></tr>
 <tr><td>종료 여부</td><td>작업의 지속 또는 종료 여부</td></tr>
-</tbody></table><div class="exb"><span class="exl">EX · RT-2</span><p style="margin:.2em 0 .4em;font-weight:700">RT-2의 <button type="button" class="anno" data-n="rta">행동 출력</button></p><figure class="c3c"><iframe class="nframe" src="postech/c02/s6b/act8.html" title="RT-2의 행동 값 8칸. 종료 여부 1칸, 이동량 3칸, 회전량 3칸, 그리퍼 1칸." loading="lazy" scrolling="no"></iframe></figure><p style="margin:.5em 0 .9em">RT-2에서는 이동과 회전을 각각 3개의 값으로 표현하고, 그리퍼 동작과 종료 여부를 포함하여 하나의 행동을 총 8개의 값으로 구성한다.</p></div><p style="margin:.5em 0 .9em">위와 같은 행동 출력은 로봇 손의 목표 위치 및 자세 변화량 등을 나타낸다. 이를 실제 로봇의 관절 움직임으로 변환하는 과정은 로봇 제어기가 담당할 수 있다.</p><p style="margin:.5em 0 .9em">행동 출력의 표현 방식은 모델과 로봇에 따라 달라진다.</p><ul><li>로봇 손의 위치와 자세 변화량을 출력하는 방식</li><li>로봇의 관절 위치를 직접 출력하는 방식</li><li>여러 시점의 행동을 함께 출력하는 방식</li></ul></dd>
+</tbody></table><div class="exb"><span class="exl">EX · RT-2</span><p style="margin:.2em 0 .4em;font-weight:700">RT-2의 <button type="button" class="anno" data-n="rta">행동 출력</button></p><figure class="c3c"><iframe class="nframe" src="postech/c02/s6/act8.html" title="RT-2의 행동 값 8칸. 종료 여부 1칸, 이동량 3칸, 회전량 3칸, 그리퍼 1칸." loading="lazy" scrolling="no"></iframe></figure><p style="margin:.5em 0 .9em">RT-2에서는 이동과 회전을 각각 3개의 값으로 표현하고, 그리퍼 동작과 종료 여부를 포함하여 하나의 행동을 총 8개의 값으로 구성한다.</p></div><p style="margin:.5em 0 .9em">위와 같은 행동 출력은 로봇 손의 목표 위치 및 자세 변화량 등을 나타낸다. 이를 실제 로봇의 관절 움직임으로 변환하는 과정은 로봇 제어기가 담당할 수 있다.</p><p style="margin:.5em 0 .9em">행동 출력의 표현 방식은 모델과 로봇에 따라 달라진다.</p><ul><li>로봇 손의 위치와 자세 변화량을 출력하는 방식</li><li>로봇의 관절 위치를 직접 출력하는 방식</li><li>여러 시점의 행동을 함께 출력하는 방식</li></ul></dd>
 <dt>행동 토큰(Action Token)</dt>
 <dd><p style="margin:.5em 0 .9em">로봇의 이동량이나 회전량은 연속적인 수치로 표현된다. 반면 언어 모델은 이산적인 토큰 단위로 출력을 생성한다. 토큰은 모델이 한 번에 선택하는 출력 단위이다.</p><p style="margin:.5em 0 .9em">행동 토큰은 로봇의 행동 값을 언어 모델이 처리하고 예측할 수 있도록 토큰 형태로 표현한 것이다.</p><p style="margin:.5em 0 .9em">RT-2와 OpenVLA는 행동 값을 토큰으로 변환하여 언어 모델의 출력 방식으로 로봇 행동을 예측한다.</p><p style="margin:1.1em 0 .4em;font-weight:700">행동 값의 <button type="button" class="anno" data-n="disc">이산화(Discretization)</button></p><p style="margin:.5em 0 .9em">이산화는 연속적인 값의 범위를 여러 구간으로 나누고 각 구간을 특정 토큰에 대응시키는 과정이다.</p><table class="bt" style="max-width:none"><thead><tr><th>이동량의 구간</th><th>대응 토큰</th></tr></thead><tbody>
 <tr><td>0cm 이상 1cm 미만</td><td>Token A</td></tr>
@@ -4271,7 +3934,7 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <tr><td>실행</td><td>모델이 예측한 행동 토큰을 수치 형태의 행동 값으로 변환</td></tr>
 </tbody></table><div class="flw"><span>학습: 로봇 행동 값</span><i>→</i><span>이산화</span><i>→</i><span>행동 토큰</span></div><div class="flw"><span>실행: 예측된 행동 토큰</span><i>→</i><span>행동 디토크나이저</span><i>→</i><span>로봇 행동 값</span></div></dd>
 <dt>행동 토큰의 처리</dt>
-<dd><p style="margin:.5em 0 .9em">언어 모델에서 로봇의 행동을 예측하기 위해서는 이미지와 언어 지시를 처리하고, 이에 대응하는 행동 토큰을 생성한 뒤 다시 실제 행동 값으로 변환하는 과정이 필요하다.</p><div class="exb"><span class="exl">EX · OpenVLA</span><p style="margin:.2em 0 .4em;font-weight:700"><button type="button" class="anno" data-n="ovfig">OpenVLA의 구조</button></p><figure class="c3c"><iframe class="nframe" src="postech/c02/s6b/arch.html" title="OpenVLA 그림. 입력 이미지와 언어 지시 Put eggplant in bowl이 시각 인코더와 토크나이저를 거쳐 Llama 2 언어 모델에 들어가고, 행동 디토크나이저를 거쳐 Δx, Δθ, ΔGrip 행동으로 출력된다." loading="lazy" scrolling="no"></iframe></figure><table class="bt" style="max-width:none"><thead><tr><th><button type="button" class="anno" data-n="ovn">구성 요소</button></th><th>역할</th></tr></thead><tbody>
+<dd><p style="margin:.5em 0 .9em">언어 모델에서 로봇의 행동을 예측하기 위해서는 이미지와 언어 지시를 처리하고, 이에 대응하는 행동 토큰을 생성한 뒤 다시 실제 행동 값으로 변환하는 과정이 필요하다.</p><div class="exb"><span class="exl">EX · OpenVLA</span><p style="margin:.2em 0 .4em;font-weight:700"><button type="button" class="anno" data-n="ovfig">OpenVLA의 구조</button></p><figure class="c3c"><iframe class="nframe" src="postech/c02/s6/arch.html" title="OpenVLA 그림. 입력 이미지와 언어 지시 Put eggplant in bowl이 시각 인코더와 토크나이저를 거쳐 Llama 2 언어 모델에 들어가고, 행동 디토크나이저를 거쳐 Δx, Δθ, ΔGrip 행동으로 출력된다." loading="lazy" scrolling="no"></iframe></figure><table class="bt" style="max-width:none"><thead><tr><th><button type="button" class="anno" data-n="ovn">구성 요소</button></th><th>역할</th></tr></thead><tbody>
 <tr><td>시각 인코더</td><td>입력 이미지의 시각적 특징 추출</td></tr>
 <tr><td>연결부</td><td>시각적 특징을 언어 모델이 처리할 수 있는 형태로 변환</td></tr>
 <tr><td>토크나이저</td><td>입력된 언어 지시를 텍스트 토큰으로 변환</td></tr>
@@ -4296,7 +3959,7 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <dd><p style="margin:.5em 0 .9em">로봇 시연 자료만으로 다양한 물체의 특징과 언어 표현의 의미를 학습하기에는 한계가 있다. 시각·언어 모델에서 학습한 지식을 활용하면 물체와 언어에 관한 모든 정보를 로봇 시연 자료만으로 학습할 필요가 줄어든다.</p><p style="margin:.5em 0 .9em">시각·언어 과제와 로봇 행동 예측 과제를 함께 학습하기 위해서는 서로 다른 형태의 출력을 하나의 모델에서 처리할 수 있어야 한다.</p><table class="bt" style="max-width:none"><thead><tr><th>구분</th><th>학습 과제</th><th>정답의 형태</th></tr></thead><tbody>
 <tr><td>웹 기반 시각·언어 자료</td><td>이미지에 관한 질문에 응답</td><td>텍스트</td></tr>
 <tr><td>로봇 시연 자료</td><td>관측과 지시에 대응하는 행동 예측</td><td>로봇 행동 값</td></tr>
-</tbody></table><div class="exb"><span class="exl">EX · RT-2</span><p style="margin:.2em 0 .4em;font-weight:700">RT-2의 공동 학습</p><figure class="c3c"><iframe class="nframe" src="postech/c02/s6b/cotrain.html" title="RT-2 그림. 웹의 시각·언어 과제와 로봇 시연을 한 모델에서 함께 학습하고, 행동을 토큰으로 출력한다." loading="lazy" scrolling="no"></iframe></figure><p style="margin:.5em 0 .9em">RT-2는 로봇의 행동 값을 토큰으로 표현하여 웹 기반 시각·언어 과제와 로봇 행동 예측 과제를 동일한 모델에서 함께 학습한다.</p><p style="margin:.5em 0 .9em">행동 값과 텍스트를 모두 토큰 형태로 표현하므로 언어 모델의 출력 방식을 두 과제에 활용할 수 있다.</p></div><p style="margin:.5em 0 .9em">예를 들어 ‘빨간 부품을 집어라’라는 지시를 수행하는 과정에서는 다음과 같은 능력이 함께 활용된다.</p><table class="bt" style="max-width:none"><thead><tr><th>구분</th><th>활용 내용</th></tr></thead><tbody>
+</tbody></table><div class="exb"><span class="exl">EX · RT-2</span><p style="margin:.2em 0 .4em;font-weight:700">RT-2의 공동 학습</p><figure class="c3c"><iframe class="nframe" src="postech/c02/s6/cotrain.html" title="RT-2 그림. 웹의 시각·언어 과제와 로봇 시연을 한 모델에서 함께 학습하고, 행동을 토큰으로 출력한다." loading="lazy" scrolling="no"></iframe></figure><p style="margin:.5em 0 .9em">RT-2는 로봇의 행동 값을 토큰으로 표현하여 웹 기반 시각·언어 과제와 로봇 행동 예측 과제를 동일한 모델에서 함께 학습한다.</p><p style="margin:.5em 0 .9em">행동 값과 텍스트를 모두 토큰 형태로 표현하므로 언어 모델의 출력 방식을 두 과제에 활용할 수 있다.</p></div><p style="margin:.5em 0 .9em">예를 들어 ‘빨간 부품을 집어라’라는 지시를 수행하는 과정에서는 다음과 같은 능력이 함께 활용된다.</p><table class="bt" style="max-width:none"><thead><tr><th>구분</th><th>활용 내용</th></tr></thead><tbody>
 <tr><td>언어 이해</td><td>‘빨간 부품’과 ‘붉은 부품’이 유사한 의미임을 파악</td></tr>
 <tr><td>시각 정보 처리</td><td>이미지에서 지시가 가리키는 부품의 위치 파악</td></tr>
 <tr><td>행동 생성</td><td>부품의 위치에 따라 로봇 손을 이동하고 그리퍼를 조작</td></tr>
@@ -4306,7 +3969,7 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <tr><td>학습 자료</td><td>다양한 환경과 작업의 자료</td><td>특정 환경과 작업의 시연 자료</td></tr>
 <tr><td>학습 목적</td><td>여러 작업에 활용할 수 있는 능력 학습</td><td>대상 작업에 필요한 행동 학습</td></tr>
 <tr><td>결과</td><td>기반 모델</td><td>대상 작업에 적응한 모델</td></tr>
-</tbody></table><p style="margin:.5em 0 .9em">물체를 집어 옮기는 작업과 서랍을 조작하는 작업은 모두 물체를 잡는 행동을 포함하지만, 이후에 필요한 움직임은 서로 다르다.</p><p style="margin:.5em 0 .9em">물체는 잡은 이후 여러 방향으로 옮길 수 있지만, 서랍은 구조물에 의해 이동 가능한 방향이 제한된다. 작업 적응에서는 이러한 대상 작업의 특성과 제약 조건을 시연 자료를 통해 추가로 학습한다.</p><div class="exb"><span class="exl">EX · GR00T N1</span><p style="margin:.2em 0 .4em;font-weight:700"><button type="button" class="anno" data-n="groot">GR00T N1</button>의 사전 학습 및 작업별 평가</p><figure class="c3c"><iframe class="nframe" src="postech/c02/s6b/adapt.html" title="GR00T N1 평가 그림. 사전 학습 뒤에는 피망 양손 전달과 복숭아 넣기를, 작업별 추가 학습 뒤에는 물체 집기와 서랍 조작을 평가한다." loading="lazy" scrolling="no"></iframe></figure><ul><li>사전 학습 이후의 평가: 여러 작업의 자료를 통해 학습한 능력을 다양한 로봇 작업에서 평가</li><li>작업별 추가 학습 이후의 평가: 물체 집기, 서랍 조작 등 대상 작업의 시연 자료를 추가로 학습하고 평가</li></ul></div><p style="margin:.5em 0 .9em">사전 학습과 작업 적응을 구분함으로써 다양한 작업에 활용할 수 있는 능력과 특정 작업에 필요한 행동을 각각 학습할 수 있다.</p></dd>
+</tbody></table><p style="margin:.5em 0 .9em">물체를 집어 옮기는 작업과 서랍을 조작하는 작업은 모두 물체를 잡는 행동을 포함하지만, 이후에 필요한 움직임은 서로 다르다.</p><p style="margin:.5em 0 .9em">물체는 잡은 이후 여러 방향으로 옮길 수 있지만, 서랍은 구조물에 의해 이동 가능한 방향이 제한된다. 작업 적응에서는 이러한 대상 작업의 특성과 제약 조건을 시연 자료를 통해 추가로 학습한다.</p><div class="exb"><span class="exl">EX · GR00T N1</span><p style="margin:.2em 0 .4em;font-weight:700"><button type="button" class="anno" data-n="groot">GR00T N1</button>의 사전 학습 및 작업별 평가</p><figure class="c3c"><iframe class="nframe" src="postech/c02/s6/adapt.html" title="GR00T N1 평가 그림. 사전 학습 뒤에는 피망 양손 전달과 복숭아 넣기를, 작업별 추가 학습 뒤에는 물체 집기와 서랍 조작을 평가한다." loading="lazy" scrolling="no"></iframe></figure><ul><li>사전 학습 이후의 평가: 여러 작업의 자료를 통해 학습한 능력을 다양한 로봇 작업에서 평가</li><li>작업별 추가 학습 이후의 평가: 물체 집기, 서랍 조작 등 대상 작업의 시연 자료를 추가로 학습하고 평가</li></ul></div><p style="margin:.5em 0 .9em">사전 학습과 작업 적응을 구분함으로써 다양한 작업에 활용할 수 있는 능력과 특정 작업에 필요한 행동을 각각 학습할 수 있다.</p></dd>
 </dl>
 </div>
 <aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
@@ -4319,7 +3982,7 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <dd><p style="margin:.5em 0 .9em">복잡한 로봇 작업을 수행하기 위해서는 어떤 작업을 먼저 수행할지 결정하는 과정과 해당 작업을 실제 움직임으로 구현하는 과정을 구분해야 한다.</p><table class="bt" style="max-width:none"><thead><tr><th>구분</th><th>작업 계획(Planning)</th><th>행동 실행(Execution)</th></tr></thead><tbody>
 <tr><td>결정 대상</td><td>수행할 작업과 순서</td><td>작업 수행에 필요한 움직임</td></tr>
 <tr><td>예시</td><td>서랍 열기 → 물체 집기</td><td>손잡이 방향으로 이동하고 그리퍼 닫기</td></tr>
-</tbody></table><p style="margin:.5em 0 .9em">로봇이 물체를 집는 동작을 정확하게 수행하더라도 닫힌 서랍 안의 물체를 바로 집을 수는 없다. 먼저 서랍을 여는 작업이 필요하다.</p><div class="exb"><span class="exl">EX · SayCan</span><p style="margin:.2em 0 .4em;font-weight:700"><button type="button" class="anno" data-n="saycan">SayCan</button>의 서랍 작업</p><figure class="c3c"><iframe class="nframe" src="postech/c02/s6b/drawer.html" title="서랍에서 간식을 가져오는 작업의 네 장면. 간식을 꺼내 든 뒤 조리대에 잠시 놓고, 빈손으로 서랍을 닫은 다음 간식을 다시 집는다." loading="lazy" scrolling="no"></iframe></figure><p style="margin:.5em 0 .9em">서랍에서 간식을 가져오는 작업에서는 간식을 꺼내고 전달하는 것뿐만 아니라 열린 서랍을 닫는 과정도 필요하다.</p><div class="flw"><span>간식 꺼내기</span><i>→</i><span>조리대에 잠시 내려놓기</span><i>→</i><span>서랍 닫기</span><i>→</i><span>간식 다시 집기</span><i>→</i><span>사용자에게 전달</span></div><p style="margin:.5em 0 .9em">간식을 잠시 내려놓는 행동은 최종 목표를 수행하기 위한 중간 단계이다. 손에 간식을 쥔 상태에서는 같은 손으로 서랍을 닫기 어렵기 때문이다.</p></div><p style="margin:.5em 0 .9em">작업 계획에서는 최종 목표뿐만 아니라 각 작업을 수행하기 위해 먼저 충족되어야 하는 조건도 고려해야 한다.</p><p style="margin:1.1em 0 .4em;font-weight:700">작업 계획과 행동 실행의 오류</p><table class="bt" style="max-width:none"><thead><tr><th>상황</th><th>오류의 유형</th></tr></thead><tbody>
+</tbody></table><p style="margin:.5em 0 .9em">로봇이 물체를 집는 동작을 정확하게 수행하더라도 닫힌 서랍 안의 물체를 바로 집을 수는 없다. 먼저 서랍을 여는 작업이 필요하다.</p><div class="exb"><span class="exl">EX · SayCan</span><p style="margin:.2em 0 .4em;font-weight:700"><button type="button" class="anno" data-n="saycan">SayCan</button>의 서랍 작업</p><figure class="c3c"><iframe class="nframe" src="postech/c02/s6/drawer.html" title="서랍에서 간식을 가져오는 작업의 네 장면. 간식을 꺼내 든 뒤 조리대에 잠시 놓고, 빈손으로 서랍을 닫은 다음 간식을 다시 집는다." loading="lazy" scrolling="no"></iframe></figure><p style="margin:.5em 0 .9em">서랍에서 간식을 가져오는 작업에서는 간식을 꺼내고 전달하는 것뿐만 아니라 열린 서랍을 닫는 과정도 필요하다.</p><div class="flw"><span>간식 꺼내기</span><i>→</i><span>조리대에 잠시 내려놓기</span><i>→</i><span>서랍 닫기</span><i>→</i><span>간식 다시 집기</span><i>→</i><span>사용자에게 전달</span></div><p style="margin:.5em 0 .9em">간식을 잠시 내려놓는 행동은 최종 목표를 수행하기 위한 중간 단계이다. 손에 간식을 쥔 상태에서는 같은 손으로 서랍을 닫기 어렵기 때문이다.</p></div><p style="margin:.5em 0 .9em">작업 계획에서는 최종 목표뿐만 아니라 각 작업을 수행하기 위해 먼저 충족되어야 하는 조건도 고려해야 한다.</p><p style="margin:1.1em 0 .4em;font-weight:700">작업 계획과 행동 실행의 오류</p><table class="bt" style="max-width:none"><thead><tr><th>상황</th><th>오류의 유형</th></tr></thead><tbody>
 <tr><td>부품을 넣기 전에 덮개를 닫음</td><td>작업 순서의 오류</td></tr>
 <tr><td>부품을 넣는 순서는 맞지만 제대로 끼우지 못함</td><td>행동 실행의 오류</td></tr>
 </tbody></table><p style="margin:.5em 0 .9em">전체 작업이 실패했다는 결과는 같더라도 오류가 발생한 단계에 따라 수정해야 하는 내용이 달라진다.</p></dd>
@@ -4332,7 +3995,7 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <dd><p style="margin:.5em 0 .9em">스킬(Skill)은 물체 찾기, 접근하기, 집기, 내려놓기 등 로봇이 수행할 수 있도록 구현된 개별 작업 단위이다.</p><p style="margin:.5em 0 .9em">여러 스킬을 선택하고 조합하여 하나의 복잡한 작업을 수행하는 방식에서는 현재 작업의 목적과 실행 가능성을 함께 평가한다.</p><div class="exb"><span class="exl">EX · SayCan</span><p style="margin:.2em 0 .4em;font-weight:700">SayCan의 스킬 선택</p><p style="margin:.5em 0 .9em">SayCan은 언어 모델과 <button type="button" class="anno" data-n="vf">가치 함수</button>를 활용하여 다음에 수행할 스킬을 선택한다.</p><table class="bt" style="max-width:none"><thead><tr><th>구성 요소</th><th>역할</th></tr></thead><tbody>
 <tr><td>언어 모델</td><td>작업 목표와 이전 수행 단계에 따른 스킬의 목적 적합성 평가</td></tr>
 <tr><td>가치 함수</td><td>현재 상태에서 해당 스킬을 성공적으로 수행할 가능성 평가</td></tr>
-</tbody></table><p style="margin:.5em 0 .9em">스킬 선택 점수 = 목적 적합성 점수 × 실행 가능성 점수</p><figure class="c3c"><iframe class="nframe" src="postech/c02/s6b/saycan.html" title="SayCan의 점수 결합. 처음에는 사과 찾기가 0.48로 선택되고, 찾기에 성공한 뒤에는 사과 집기가 0.72로 선택된다." loading="lazy" scrolling="no"></iframe></figure><p style="margin:1.1em 0 .4em;font-weight:700">초기 상태</p><table class="bt" style="max-width:none"><thead><tr><th>후보 스킬</th><th>목적 적합성</th><th>실행 가능성</th><th>선택 점수</th></tr></thead><tbody>
+</tbody></table><p style="margin:.5em 0 .9em">스킬 선택 점수 = 목적 적합성 점수 × 실행 가능성 점수</p><figure class="c3c"><iframe class="nframe" src="postech/c02/s6/saycan.html" title="SayCan의 점수 결합. 처음에는 사과 찾기가 0.48로 선택되고, 찾기에 성공한 뒤에는 사과 집기가 0.72로 선택된다." loading="lazy" scrolling="no"></iframe></figure><p style="margin:1.1em 0 .4em;font-weight:700">초기 상태</p><table class="bt" style="max-width:none"><thead><tr><th>후보 스킬</th><th>목적 적합성</th><th>실행 가능성</th><th>선택 점수</th></tr></thead><tbody>
 <tr><td>사과 집기</td><td>0.9</td><td>0.1</td><td>0.09</td></tr>
 <tr><td>사과 찾기</td><td>0.6</td><td>0.8</td><td>0.48</td></tr>
 <tr><td>음료수 집기</td><td>0.1</td><td>0.9</td><td>0.09</td></tr>
@@ -4344,7 +4007,7 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <dd><p style="margin:.5em 0 .9em">VLA는 시각 정보와 언어 지시를 처리하는 모듈과 실제 로봇의 행동을 생성하는 모듈을 분리하여 구성할 수 있다.</p><table class="bt" style="max-width:none"><thead><tr><th>구분</th><th>역할</th></tr></thead><tbody>
 <tr><td>시각·언어 처리 모듈</td><td>현재 환경과 작업 목적에 관한 특징 추출</td></tr>
 <tr><td>행동 생성 모듈</td><td>추출된 특징과 로봇의 현재 상태를 바탕으로 행동 생성</td></tr>
-</tbody></table><p style="margin:.5em 0 .9em">동일한 환경과 언어 지시가 주어지더라도 로봇의 관절 위치나 그리퍼 상태에 따라 필요한 움직임은 달라진다.</p><p style="margin:.5em 0 .9em">예를 들어 로봇 팔이 몸 가까이 접혀 있는 상태와 대상 물체 근처까지 뻗어 있는 상태에서는 동일한 물체를 집기 위해 필요한 움직임이 서로 다르다. 따라서 행동 생성 과정에는 로봇 자체의 상태 정보도 필요하다.</p><div class="exb"><span class="exl">EX · GR00T N1</span><p style="margin:.2em 0 .4em;font-weight:700">GR00T N1의 구조</p><figure class="c3c"><iframe class="nframe" src="postech/c02/s6b/groot.html" title="GR00T N1 그림. 사진과 지시가 System 2로 들어가 특징을 만들고, System 1이 특징과 로봇 상태를 받아 연속된 행동을 생성한다." loading="lazy" scrolling="no"></iframe></figure><table class="bt" style="max-width:none"><thead><tr><th>구성 요소</th><th>역할</th></tr></thead><tbody>
+</tbody></table><p style="margin:.5em 0 .9em">동일한 환경과 언어 지시가 주어지더라도 로봇의 관절 위치나 그리퍼 상태에 따라 필요한 움직임은 달라진다.</p><p style="margin:.5em 0 .9em">예를 들어 로봇 팔이 몸 가까이 접혀 있는 상태와 대상 물체 근처까지 뻗어 있는 상태에서는 동일한 물체를 집기 위해 필요한 움직임이 서로 다르다. 따라서 행동 생성 과정에는 로봇 자체의 상태 정보도 필요하다.</p><div class="exb"><span class="exl">EX · GR00T N1</span><p style="margin:.2em 0 .4em;font-weight:700">GR00T N1의 구조</p><figure class="c3c"><iframe class="nframe" src="postech/c02/s6/groot.html" title="GR00T N1 그림. 사진과 지시가 System 2로 들어가 특징을 만들고, System 1이 특징과 로봇 상태를 받아 연속된 행동을 생성한다." loading="lazy" scrolling="no"></iframe></figure><table class="bt" style="max-width:none"><thead><tr><th>구성 요소</th><th>역할</th></tr></thead><tbody>
 <tr><td>System 2</td><td>카메라 이미지와 언어 지시를 처리하여 특징 추출</td></tr>
 <tr><td>System 1</td><td>전달받은 특징과 로봇의 상태를 바탕으로 연속적인 행동 생성</td></tr>
 </tbody></table><p style="margin:.5em 0 .9em">System 2에서 추출한 시각 및 언어 특징은 System 1의 행동 생성 조건으로 사용된다.</p><p style="margin:.5em 0 .9em">System 1은 학습을 통해 행동을 생성하는 모델이며, 생성된 행동을 실제 모터의 움직임으로 구현하는 하드웨어 제어기와는 구분된다.</p></div></dd>
@@ -4352,7 +4015,7 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <dd><p style="margin:.5em 0 .9em">행동 묶음은 현재의 관측 정보를 바탕으로 이어지는 여러 시점의 행동을 함께 예측한 출력이다.</p><table class="bt" style="max-width:none"><thead><tr><th>구분</th><th>출력</th></tr></thead><tbody>
 <tr><td>단일 행동 예측</td><td>하나의 시점에서 수행할 행동</td></tr>
 <tr><td>행동 묶음 예측</td><td>이어지는 여러 시점의 행동</td></tr>
-</tbody></table><p style="margin:.5em 0 .9em">행동 묶음을 예측하는 방식에서는 예측한 행동 전체를 실행하지 않고, 일부 행동만 수행한 뒤 새로운 관측 정보를 바탕으로 다음 행동 묶음을 다시 예측할 수 있다.</p><div class="exb"><span class="exl">EX · Diffusion Policy</span><p style="margin:.2em 0 .4em;font-weight:700"><button type="button" class="anno" data-n="dp">Diffusion Policy</button>의 행동 묶음</p><figure class="c3c"><iframe class="nframe" src="postech/c02/s6b/chunk.html" title="Diffusion Policy 그림. 관측으로 예측 범위 Tp만큼의 행동 묶음을 만들고, 앞의 Ta개만 실행한 뒤 새 관측으로 다시 예측한다." loading="lazy" scrolling="no"></iframe></figure><table class="bt" style="max-width:none"><thead><tr><th>구분</th><th>의미</th></tr></thead><tbody>
+</tbody></table><p style="margin:.5em 0 .9em">행동 묶음을 예측하는 방식에서는 예측한 행동 전체를 실행하지 않고, 일부 행동만 수행한 뒤 새로운 관측 정보를 바탕으로 다음 행동 묶음을 다시 예측할 수 있다.</p><div class="exb"><span class="exl">EX · Diffusion Policy</span><p style="margin:.2em 0 .4em;font-weight:700"><button type="button" class="anno" data-n="dp">Diffusion Policy</button>의 행동 묶음</p><figure class="c3c"><iframe class="nframe" src="postech/c02/s6/chunk.html" title="Diffusion Policy 그림. 관측으로 예측 범위 Tp만큼의 행동 묶음을 만들고, 앞의 Ta개만 실행한 뒤 새 관측으로 다시 예측한다." loading="lazy" scrolling="no"></iframe></figure><table class="bt" style="max-width:none"><thead><tr><th>구분</th><th>의미</th></tr></thead><tbody>
 <tr><td>관측 범위</td><td>행동 예측에 사용하는 관측 정보의 시간 범위</td></tr>
 <tr><td>예측 범위(Tp)</td><td>모델이 한 번에 예측하는 행동의 범위</td></tr>
 <tr><td>실행 범위(Ta)</td><td>예측한 행동 중 실제로 수행하는 범위</td></tr>
@@ -4377,7 +4040,7 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <div class="body stw"><div class="tx">
 <dl class="kb">
 <dt>원격조작과 동작 리타게팅</dt>
-<dd><p style="margin:.5em 0 .9em">로봇의 행동을 학습시키기 위해서는 해당 로봇이 수행할 수 있는 행동이 기록된 시연 자료가 필요하다.</p><p style="margin:.5em 0 .9em">사람과 로봇은 관절의 개수, 길이, 구조, 가동 범위 등이 서로 다르므로 사람의 움직임을 로봇의 관절 제어 값으로 그대로 사용할 수 없다.</p><p style="margin:.5em 0 .9em">사람의 동작을 로봇이 수행할 수 있는 형태로 변환하는 과정을 <button type="button" class="anno" data-n="rtg">동작 리타게팅(Motion Retargeting)</button>이라고 한다.</p><div class="exb"><span class="exl">EX · GR00T N1</span><p style="margin:.2em 0 .4em;font-weight:700">GR00T N1의 시연 자료 수집</p><figure class="c3c"><iframe class="nframe" src="postech/c02/s6b/teleop.html" title="GR00T N1 원격조작 그림. 사람의 손 움직임을 장비로 캡처해 로봇 자세로 대응시키고, 로봇이 실행하는 동안 관측과 몸 상태와 행동을 기록한다." loading="lazy" scrolling="no"></iframe></figure><div class="flw"><span>원격조작</span><i>→</i><span>사람의 동작 캡처</span><i>→</i><span>동작 리타게팅</span><i>→</i><span>로봇 동작 수행</span><i>→</i><span>시연 자료 기록</span></div><p style="margin:.5em 0 .9em">사람의 움직임을 로봇의 구조에 맞게 변환하고, 로봇이 동작하는 과정에서 학습에 필요한 정보를 기록한다.</p><ul><li>관측 정보: 카메라 이미지 및 주변 환경 정보</li><li>로봇 상태: 관절 위치, 손과 팔의 자세, 그리퍼 상태 등</li><li>행동 정보: 해당 로봇이 실제로 수행한 행동</li></ul><p style="margin:.5em 0 .9em">사람의 움직임 자체가 아니라 로봇의 구조와 제어 방식에 맞게 변환된 행동을 기록하여 학습 자료로 활용한다.</p></div></dd>
+<dd><p style="margin:.5em 0 .9em">로봇의 행동을 학습시키기 위해서는 해당 로봇이 수행할 수 있는 행동이 기록된 시연 자료가 필요하다.</p><p style="margin:.5em 0 .9em">사람과 로봇은 관절의 개수, 길이, 구조, 가동 범위 등이 서로 다르므로 사람의 움직임을 로봇의 관절 제어 값으로 그대로 사용할 수 없다.</p><p style="margin:.5em 0 .9em">사람의 동작을 로봇이 수행할 수 있는 형태로 변환하는 과정을 <button type="button" class="anno" data-n="rtg">동작 리타게팅(Motion Retargeting)</button>이라고 한다.</p><div class="exb"><span class="exl">EX · GR00T N1</span><p style="margin:.2em 0 .4em;font-weight:700">GR00T N1의 시연 자료 수집</p><figure class="c3c"><iframe class="nframe" src="postech/c02/s6/teleop.html" title="GR00T N1 원격조작 그림. 사람의 손 움직임을 장비로 캡처해 로봇 자세로 대응시키고, 로봇이 실행하는 동안 관측과 몸 상태와 행동을 기록한다." loading="lazy" scrolling="no"></iframe></figure><div class="flw"><span>원격조작</span><i>→</i><span>사람의 동작 캡처</span><i>→</i><span>동작 리타게팅</span><i>→</i><span>로봇 동작 수행</span><i>→</i><span>시연 자료 기록</span></div><p style="margin:.5em 0 .9em">사람의 움직임을 로봇의 구조에 맞게 변환하고, 로봇이 동작하는 과정에서 학습에 필요한 정보를 기록한다.</p><ul><li>관측 정보: 카메라 이미지 및 주변 환경 정보</li><li>로봇 상태: 관절 위치, 손과 팔의 자세, 그리퍼 상태 등</li><li>행동 정보: 해당 로봇이 실제로 수행한 행동</li></ul><p style="margin:.5em 0 .9em">사람의 움직임 자체가 아니라 로봇의 구조와 제어 방식에 맞게 변환된 행동을 기록하여 학습 자료로 활용한다.</p></div></dd>
 <dt>다른 로봇에 모델을 적용하는 경우</dt>
 <dd><p style="margin:.5em 0 .9em">기존 모델에서 학습한 시각 및 언어 처리 능력은 다른 로봇에 적용할 때도 활용할 수 있다. 그러나 로봇의 구조가 달라지면 필요한 상태 정보와 행동 값의 표현 방식도 달라진다.</p><table class="bt" style="max-width:none"><thead><tr><th>구분</th><th>내용</th></tr></thead><tbody>
 <tr><td>재사용할 수 있는 능력</td><td>물체 인식, 언어 이해, 작업 목적 파악</td></tr>
@@ -4402,7 +4065,7 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <tr><td>기준</td><td>현재 위치</td><td>사전에 정의한 기준점</td></tr>
 <tr><td>명령의 의미</td><td>현재 위치에서 이동할 거리</td><td>도달해야 할 목표 위치</td></tr>
 <tr><td>동일한 명령 반복</td><td>변화량이 누적됨</td><td>동일한 목표 위치로 이동</td></tr>
-</tbody></table><figure class="c3c"><iframe class="nframe" src="postech/c02/s6b/relabs.html" title="현재 위치 10cm에서 상대 변화량 +3은 13cm로, 절대 위치 3은 3cm로 간다. 같은 값을 반복하면 상대 변화량만 결과가 쌓인다." loading="lazy" scrolling="no"></iframe></figure><p style="margin:.5em 0 .9em">현재 로봇 손의 위치가 기준점에서 10cm인 상태에서 3cm라는 행동 값을 전달한 경우 다음과 같이 해석된다.</p><table class="bt" style="max-width:none"><thead><tr><th>구분</th><th>첫 번째 실행</th><th>두 번째 실행</th></tr></thead><tbody>
+</tbody></table><figure class="c3c"><iframe class="nframe" src="postech/c02/s6/relabs.html" title="현재 위치 10cm에서 상대 변화량 +3은 13cm로, 절대 위치 3은 3cm로 간다. 같은 값을 반복하면 상대 변화량만 결과가 쌓인다." loading="lazy" scrolling="no"></iframe></figure><p style="margin:.5em 0 .9em">현재 로봇 손의 위치가 기준점에서 10cm인 상태에서 3cm라는 행동 값을 전달한 경우 다음과 같이 해석된다.</p><table class="bt" style="max-width:none"><thead><tr><th>구분</th><th>첫 번째 실행</th><th>두 번째 실행</th></tr></thead><tbody>
 <tr><td>상대 변화량 +3cm</td><td>10 + 3 = 13cm</td><td>13 + 3 = 16cm</td></tr>
 <tr><td>절대 위치 3cm</td><td>3cm</td><td>3cm</td></tr>
 </tbody></table><p style="margin:.5em 0 .9em">동일한 수치와 단위를 사용하더라도 행동 값을 어떤 기준으로 해석하는지에 따라 실제 로봇의 움직임은 달라진다.</p><p style="margin:1.1em 0 .4em;font-weight:700">행동 값의 표현 및 제어 기준</p><table class="bt" style="max-width:none"><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody>
@@ -4412,7 +4075,7 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <tr><td>방향</td><td>각 좌표축의 방향</td></tr>
 </tbody></table><p style="margin:.6em 0 0;font-size:12.5px;color:var(--sub)">※ 강의는 cm와 mm, 카메라 기준과 로봇 기준의 예를 들었으며, rad·degree와 작업 공간 좌표계는 보충한 내용이다.</p><p style="margin:.5em 0 .9em">모델이 언어 지시를 올바르게 이해하더라도 행동 값의 표현 기준이 로봇의 제어 방식과 일치하지 않으면 의도한 움직임을 수행하기 어렵다.</p></dd>
 <dt>피드백(Feedback)</dt>
-<dd><p style="margin:.5em 0 .9em">피드백은 로봇의 행동 수행 이후 변화한 환경과 로봇의 상태를 다시 관측하여 이후 행동 결정에 반영하는 과정이다.</p><div class="flw"><span>행동 예측</span><i>→</i><span>행동 수행</span><i>→</i><span>결과 관측</span><i>→</i><span>다음 행동 결정</span></div><p style="margin:.5em 0 .9em">로봇이 집기 명령을 수행했다는 기록만으로는 실제 물체를 성공적으로 잡았는지 판단할 수 없다.</p><figure class="c3c"><iframe class="nframe" src="postech/c02/s6b/feedback.html" title="같은 집기 명령이 끝났어도 빈손이면 다시 접근하고, 부품을 잡았으면 옮기기로 넘어간다." loading="lazy" scrolling="no"></iframe></figure><table class="bt" style="max-width:none"><thead><tr><th>관측 결과</th><th>다음 행동</th></tr></thead><tbody>
+<dd><p style="margin:.5em 0 .9em">피드백은 로봇의 행동 수행 이후 변화한 환경과 로봇의 상태를 다시 관측하여 이후 행동 결정에 반영하는 과정이다.</p><div class="flw"><span>행동 예측</span><i>→</i><span>행동 수행</span><i>→</i><span>결과 관측</span><i>→</i><span>다음 행동 결정</span></div><p style="margin:.5em 0 .9em">로봇이 집기 명령을 수행했다는 기록만으로는 실제 물체를 성공적으로 잡았는지 판단할 수 없다.</p><figure class="c3c"><iframe class="nframe" src="postech/c02/s6/feedback.html" title="같은 집기 명령이 끝났어도 빈손이면 다시 접근하고, 부품을 잡았으면 옮기기로 넘어간다." loading="lazy" scrolling="no"></iframe></figure><table class="bt" style="max-width:none"><thead><tr><th>관측 결과</th><th>다음 행동</th></tr></thead><tbody>
 <tr><td>물체가 작업대에 남아 있음</td><td>물체에 다시 접근</td></tr>
 <tr><td>물체를 성공적으로 잡은 상태</td><td>목적지 방향으로 이동</td></tr>
 </tbody></table><p style="margin:.5em 0 .9em">행동 명령의 수행 여부와 실제 작업 결과는 서로 다른 정보이므로 작업 결과를 별도로 확인해야 한다.</p><p style="margin:.5em 0 .9em">작업의 성공 여부를 판단하기 위해 필요한 관측 정보는 과제에 따라 달라진다. 부품이 제대로 결합되었는지처럼 이미지에서 확인하기 어려운 작업은 별도의 센서나 확인 절차가 필요할 수 있다.</p></dd>
@@ -4428,7 +4091,7 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <tr><td><button type="button" class="anno" data-n="mcs">모델</button></td><td>관측 정보와 작업 지시에 따른 행동 목표 예측</td></tr>
 <tr><td>제어기</td><td>행동 목표를 실제 로봇의 움직임으로 구현</td></tr>
 <tr><td>안전계통</td><td>위험 조건 감지 및 실행 제한 또는 차단</td></tr>
-</tbody></table><figure class="c3c"><iframe class="nframe" src="postech/c02/s6b/safety.html" title="모델이 행동 목표를 제안하고 제어기가 장치를 움직이며, 울타리로 분리한 작업 구역에서 안전계통이 위험할 때 실행을 차단한다." loading="lazy" scrolling="no"></iframe></figure><p style="margin:.5em 0 .9em">모델이 작업 목적에 적합한 행동을 예측하는 것과 실제 로봇이 해당 행동을 안전하게 수행하는 것은 별개의 문제이다.</p><p style="margin:.5em 0 .9em">언어 모델의 목적 적합성 점수나 VLA의 행동 예측 결과는 물리적인 안전을 보장하지 않는다. 안전계통은 모델의 판단과 별도로 위험 조건을 감지하고, 필요한 경우 로봇의 동작을 제한하거나 중단하는 역할을 수행한다.</p></dd>
+</tbody></table><figure class="c3c"><iframe class="nframe" src="postech/c02/s6/safety.html" title="모델이 행동 목표를 제안하고 제어기가 장치를 움직이며, 울타리로 분리한 작업 구역에서 안전계통이 위험할 때 실행을 차단한다." loading="lazy" scrolling="no"></iframe></figure><p style="margin:.5em 0 .9em">모델이 작업 목적에 적합한 행동을 예측하는 것과 실제 로봇이 해당 행동을 안전하게 수행하는 것은 별개의 문제이다.</p><p style="margin:.5em 0 .9em">언어 모델의 목적 적합성 점수나 VLA의 행동 예측 결과는 물리적인 안전을 보장하지 않는다. 안전계통은 모델의 판단과 별도로 위험 조건을 감지하고, 필요한 경우 로봇의 동작을 제한하거나 중단하는 역할을 수행한다.</p></dd>
 </dl>
 </div>
 <aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
@@ -4447,7 +4110,7 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 </div>
 <aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
 </section>
-<nav class="ses-nav pg" aria-label="차시 이동"><a class="mono" href="#physical-ai-c02-s6" style="text-decoration:none">← 6차시</a><a class="mono" href="#physical-ai-c02-s7" style="text-decoration:none">7차시 →</a></nav>
+<nav class="ses-nav pg" aria-label="차시 이동"><a class="mono" href="#physical-ai-c02-s5" style="text-decoration:none">← 5차시</a><a class="mono" href="#physical-ai-c02-s7" style="text-decoration:none">7차시 →</a></nav>
 </template>
 <template id="sub-physical-ai-c02-s7">
 <style>
@@ -4477,7 +4140,7 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <p class="note">아직 기록이 없어요.</p>
 </div>
 </section>
-<nav class="ses-nav pg" aria-label="차시 이동"><a class="mono" href="#physical-ai-c02-s6b" style="text-decoration:none">← 6차시 2</a><span></span></nav>
+<nav class="ses-nav pg" aria-label="차시 이동"><a class="mono" href="#physical-ai-c02-s6" style="text-decoration:none">← 6차시</a><span></span></nav>
 </template>
 
 <template id="notes-physical-ai-c02-s4">
@@ -4511,7 +4174,7 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <article data-n="coco"><h3>COCO(Common Objects in Context)</h3><p style="margin:0 0 .7em">객체 검출, 이미지 분할 등의 컴퓨터 비전 연구에 활용되는 이미지 데이터셋이다.</p><ul><li>객체 검출 과제에서는 사람, 자동차, 벤치 등 80개의 객체 클래스를 사용한다.</li><li>해당 클래스 목록을 기반으로 학습한 폐쇄 집합 객체 검출 모델은 목록에 없는 객체를 새로운 클래스로 출력하지 않는다.</li></ul></article>
 <article data-n="dino"><h3>Grounding DINO</h3><ul><li>기존 객체 검출 모델인 DINO에 시각 정보와 언어 정보를 연결하는 학습 방식을 결합한 모델이다.</li><li>검출된 각 바운딩 박스에 대해 입력 텍스트의 단어 또는 구문과의 대응 점수를 계산한다.</li><li>이러한 대응 점수를 바탕으로 검출된 영역이 입력 텍스트의 어떤 대상과 연결되는지 판단한다.</li></ul><p style="margin:.7em 0 0">※ 출처: Liu 외(2024), "Grounding DINO: Marrying DINO with Grounded Pre-Training for Open-Set Object Detection", ECCV 2024, arXiv:2303.05499</p></article>
 </template>
-<template id="notes-physical-ai-c02-s6b">
+<template id="notes-physical-ai-c02-s6">
 <article data-n="ovfig"><h3>OpenVLA 그림 읽기</h3><table class="mt lt"><thead><tr><th>그림 표기</th><th>뜻</th></tr></thead><tbody><tr><td>Input Image</td><td>입력 이미지(카메라 사진)</td></tr><tr><td>Language Instruction</td><td>언어 지시</td></tr><tr><td>Δx</td><td>손의 이동</td></tr><tr><td>Δθ</td><td>손의 회전</td></tr><tr><td>ΔGrip</td><td>그리퍼 동작</td></tr><tr><td>7D Robot Action</td><td>7차원 로봇 행동 값</td></tr></tbody></table></article>
 <article data-n="sp"><h3>확률적 정책(Stochastic Policy)</h3><p style="margin:0">확률적 정책은 주어진 관측 정보에 따라 각 행동을 선택할 확률 또는 확률분포를 나타낸다.</p><p style="margin:.6em 0;text-align:center;font-size:17px;font-family:'Times New Roman',serif;font-style:italic">π(a <span style="font-style:normal">|</span> o)</p><table class="mt lt"><thead><tr><th>기호</th><th>의미</th></tr></thead><tbody><tr><td>π</td><td>정책(Policy)</td></tr><tr><td>o</td><td>관측(Observation)</td></tr><tr><td>a</td><td>행동(Action)</td></tr><tr><td>|</td><td>주어진 조건을 나타내는 기호</td></tr></tbody></table><p style="margin:.8em 0 0">VLA와 같이 언어 지시를 추가적인 조건으로 사용하는 확률적 정책은 다음과 같이 표현할 수 있다.</p><p style="margin:.6em 0;text-align:center;font-size:17px;font-family:'Times New Roman',serif;font-style:italic">π(a <span style="font-style:normal">|</span> o, l)</p><p style="margin:0">여기서 l은 언어 지시(Language Instruction)를 나타낸다. 즉, 관측 정보와 언어 지시가 주어졌을 때 각 행동에 대한 확률분포를 나타낸다.</p><p style="margin:.6em 0 0">예를 들어 동일한 작업대를 관측하더라도 ‘빨간 부품을 집어라’와 ‘파란 부품을 집어라’라는 지시에 따라 행동의 확률분포가 달라질 수 있다.</p><p style="margin:.6em 0 0;font-size:12.5px;color:var(--sub)">※ 강의에서 직접 다루지 않은 보충 설명이다.</p></article>
 <article data-n="rl"><h3>강화학습(Reinforcement Learning)</h3><p style="margin:0">행동한 결과로 받는 보상을 바탕으로, 보상이 커지는 쪽으로 행동을 스스로 고쳐 가며 정책을 학습하는 방법이다. 정답 행동을 미리 주지 않고 시행착오로 배운다.</p><p style="margin:.6em 0 0;font-size:12.5px;color:var(--sub)">※ 강의에서 직접 다루지 않은 보충 설명이다.</p></article>
@@ -4530,16 +4193,6 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <article data-n="grip"><h3>그리퍼(Gripper)</h3><p style="margin:0 0 .5em">물체를 잡고 놓는 로봇의 집게 부분이다.</p><ul><li>두 손가락이 마주 보며 닫히는 집게형 그리퍼가 대표적이다.</li><li>물체의 형태와 작업의 목적에 따라 다양한 형태의 그리퍼를 사용한다.</li></ul></article>
 <article data-n="pta"><h3>사전 학습과 작업 적응의 영문 명칭</h3><table class="mt lt"><thead><tr><th>본문</th><th>영문</th></tr></thead><tbody><tr><td>사전 학습</td><td>Pre-training</td></tr><tr><td>작업 적응</td><td>Task Adaptation</td></tr><tr><td>작업별 추가 학습</td><td>Post-training</td></tr></tbody></table></article>
 <article data-n="mcs"><h3>모델·제어기·안전계통의 영문 명칭</h3><table class="mt lt"><thead><tr><th>본문</th><th>영문</th></tr></thead><tbody><tr><td>모델</td><td>Model</td></tr><tr><td>제어기</td><td>Controller</td></tr><tr><td>안전계통</td><td>Safety System</td></tr></tbody></table></article>
-</template>
-<template id="notes-physical-ai-c02-s6">
-<article data-n="grip"><h3>그리퍼(Gripper)</h3><p style="margin:0 0 .7em">로봇 팔 끝에 장착되어 물체를 잡거나 놓는 역할을 하는 장치이다.</p><ul><li>두 손가락이 마주 보며 닫히는 집게형 그리퍼가 대표적이다.</li><li>물체의 형태와 작업의 목적에 따라 다양한 형태의 그리퍼를 사용한다.</li></ul></article>
-<article data-n="pol"><h3>정책(Policy)</h3><p style="margin:0 0 .7em">강화학습(Reinforcement Learning)과 모방학습(Imitation Learning)에서 공통으로 사용되는 개념이다.</p><p style="margin:0 0 .7em">관측 정보에 따른 행동의 확률분포를 나타내는 정책은 다음과 같이 표현한다.</p><p style="margin:0 0 .7em;font:14px ui-monospace,Menlo,monospace">π(a | o)</p><table class="mt lt"><thead><tr><th>기호</th><th>의미</th></tr></thead><tbody><tr><td>π</td><td>정책(Policy)</td></tr><tr><td>a</td><td>행동(Action)</td></tr><tr><td>o</td><td>관측(Observation)</td></tr></tbody></table><p style="margin:.7em 0 .7em">언어 지시를 조건으로 사용하는 확률적 정책은 다음과 같이 표현한다.</p><p style="margin:0 0 .7em;font:14px ui-monospace,Menlo,monospace">π(a | o, l)</p><p style="margin:0 0 .7em">l은 언어 지시(Language Instruction)를 나타낸다. 동일한 관측 정보가 주어지더라도 언어 지시에 따라 행동의 예측 결과가 달라질 수 있다.</p><p style="margin:0">본문 표의 목적은 Goal, 지시는 Instruction에 해당한다.</p></article>
-<article data-n="ovn"><h3>OpenVLA 구성 요소의 영문 명칭</h3><table class="mt lt"><thead><tr><th>본문</th><th>도식</th></tr></thead><tbody><tr><td>시각 인코더</td><td>DINOv2, SigLIP</td></tr><tr><td>연결부</td><td>MLP Projector</td></tr><tr><td>토크나이저</td><td>Tokenizer</td></tr><tr><td>언어 모델</td><td>Llama 2 7B</td></tr><tr><td>행동 디토크나이저</td><td>Action De-Tokenizer</td></tr></tbody></table></article>
-<article data-n="rta"><h3>RT-2 행동 값의 영문 명칭</h3><table class="mt lt"><thead><tr><th>본문</th><th>영문</th></tr></thead><tbody><tr><td>종료 여부</td><td>Termination (Terminate or continue)</td></tr><tr><td>이동</td><td>Translation (Δ Pos X·Y·Z)</td></tr><tr><td>회전</td><td>Rotation (Δ Rot X·Y·Z)</td></tr><tr><td>그리퍼 동작</td><td>Gripper</td></tr></tbody></table></article>
-<article data-n="disc"><h3>이산화(Discretization)</h3><p style="margin:0 0 .7em">연속적인 값을 정해진 개수의 구간으로 나누고, 각 구간에 번호를 붙여 표현하는 방법이다.</p><p style="margin:0">RT-2와 OpenVLA는 행동의 각 차원을 256개 구간으로 나누어 토큰으로 표현한다.</p><p style="margin:.7em 0 0">※ 출처: Brohan 외(2023), arXiv:2307.15818 / Kim 외(2024), arXiv:2406.09246</p></article>
-<article data-n="rt2"><h3>RT-2</h3><p style="margin:0 0 .7em">웹 기반 시각·언어 학습과 로봇 행동 학습을 결합한 VLA 모델이다.</p><p style="margin:0">※ 출처: Brohan 외(2023), <i>RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control</i>, arXiv:2307.15818</p></article>
-<article data-n="ovla"><h3>OpenVLA</h3><p style="margin:0 0 .7em">2024년에 공개된 오픈소스 Vision-Language-Action 모델이다.</p><table class="mt lt"><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>모델 규모</td><td>70억(7B) 파라미터</td></tr><tr><td>학습 자료</td><td>로봇 시연 약 97만 건</td></tr><tr><td>시각 인코더</td><td>DINOv2, SigLIP</td></tr><tr><td>언어 모델</td><td>Llama 2 7B</td></tr><tr><td>출력</td><td>7차원 로봇 행동 값</td></tr></tbody></table><p style="margin:.7em 0 0">※ 출처: Kim 외(2024), <i>OpenVLA: An Open-Source Vision-Language-Action Model</i>, arXiv:2406.09246</p></article>
-<article data-n="tri"><h3>학습과 실행의 영문 명칭</h3><p style="margin:0">학습은 Training, 실행은 Inference에 해당한다.</p></article>
 </template>
 <template id="notes-physical-ai-c02-s3">
 <article data-n="ctx"><h3>Context</h3><ul><li>교수님은 Context를 "모델이 그 순간 받는 종이 한 장"에 비유했다.</li><li>모델은 질문 하나에 답할 때마다 교대하는 전화 상담원과 같아서, 다음 상담원에게는 맥락을 처음부터 다시 설명해야 한다.</li></ul></article>
@@ -6558,7 +6211,8 @@ function fitTitle(){
 }
 function route(){
   const slug=location.hash.slice(1);
-  const SUB={'postech-special-s01':'실시간 특강 1회차 현업자가 들려주는 AI 활용과 취업 이야기','physical-ai-c02':'제2교과 AI 모델의 원리와 선택','physical-ai-c02-s1':'제2교과 1차시 토큰과 언어모델의 예측','physical-ai-c02-s2':'제2교과 2차시 Transformer와 Attention','physical-ai-c02-s3':'제2교과 3차시 Context의 구성','physical-ai-c02-s4':'제2교과 4차시 Embedding: 텍스트·이미지를 벡터로 표현하기','physical-ai-c02-s5':'제2교과 5차시 멀티모달 Foundation Model과 VLM','physical-ai-c02-s6':'제2교과 6차시 VLA와 로봇 Foundation Model','physical-ai-c02-s6b':'제2교과 6차시 2 VLA와 로봇 Foundation Model 2','physical-ai-c02-s7':'제2교과 7차시 과제 요구사항에 따른 모델 비교·선택','manabe-room-a':'「생성의 조건」 전시실 A','manabe-room-b':'「과거의 지속」 전시실 B','manabe-room-c':'「응답과 응답 사이」 전시실 C','physical-ai-c01':'제1교과 산업·업무와 AI 적용 기회','physical-ai-c01-s1':'제1교과 1차시 제조 가치사슬과 현장의 업무','physical-ai-c01-s2':'제1교과 2차시 피지컬 AI의 적용 범위와 현장 도입 조건','physical-ai-c01-s3':'제1교과 3차시 AI·ML·Foundation Model의 역할','physical-ai-c01-s4':'제1교과 4차시 AI 제품의 다섯 요소','physical-ai-c01-s5':'제1교과 5차시 AI Taxonomy로 업무의 적용 기회 찾기','physical-ai-c01-s6':'제1교과 6차시 적용 후보의 효과·데이터·실행 가능성 비교'};
+  if(location.hash==='#physical-ai-c02-s6b')location.replace('#physical-ai-c02-s6');
+  const SUB={'postech-special-s01':'실시간 특강 1회차 현업자가 들려주는 AI 활용과 취업 이야기','physical-ai-c02':'제2교과 AI 모델의 원리와 선택','physical-ai-c02-s1':'제2교과 1차시 토큰과 언어모델의 예측','physical-ai-c02-s2':'제2교과 2차시 Transformer와 Attention','physical-ai-c02-s3':'제2교과 3차시 Context의 구성','physical-ai-c02-s4':'제2교과 4차시 Embedding: 텍스트·이미지를 벡터로 표현하기','physical-ai-c02-s5':'제2교과 5차시 멀티모달 Foundation Model과 VLM','physical-ai-c02-s6':'제2교과 6차시 VLA와 로봇 Foundation Model','physical-ai-c02-s7':'제2교과 7차시 과제 요구사항에 따른 모델 비교·선택','manabe-room-a':'「생성의 조건」 전시실 A','manabe-room-b':'「과거의 지속」 전시실 B','manabe-room-c':'「응답과 응답 사이」 전시실 C','physical-ai-c01':'제1교과 산업·업무와 AI 적용 기회','physical-ai-c01-s1':'제1교과 1차시 제조 가치사슬과 현장의 업무','physical-ai-c01-s2':'제1교과 2차시 피지컬 AI의 적용 범위와 현장 도입 조건','physical-ai-c01-s3':'제1교과 3차시 AI·ML·Foundation Model의 역할','physical-ai-c01-s4':'제1교과 4차시 AI 제품의 다섯 요소','physical-ai-c01-s5':'제1교과 5차시 AI Taxonomy로 업무의 적용 기회 찾기','physical-ai-c01-s6':'제1교과 6차시 적용 후보의 효과·데이터·실행 가능성 비교'};
   if(SUB[slug]){view.replaceChildren(document.getElementById('sub-'+slug).content.cloneNode(true));document.body.className='dark';document.title=SUB[slug];onHome=false;setupNotes(slug);window.scrollTo(0,0);return}
   const rec=RECORDS.find(r=>r.slug===slug);
   if(!rec&&slug==='records'&&onHome){document.getElementById('records').scrollIntoView({behavior:'smooth'});return}
