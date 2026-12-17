@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>로봇 시연 자료의 구성</title>
+<style>
+html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box}
+.wrap{padding:4px 0;display:flex;flex-direction:column;gap:12px}
+.pn{border:1px solid #2a3847;border-radius:10px;padding:14px 16px 16px}
+.hd{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.no{font:600 11px/1 ui-monospace,Menlo,monospace;color:#97a1a8;letter-spacing:.06em}
+.tt{font-size:14px;font-weight:700}
+.sub{font-size:12px;color:#97a1a8;margin-left:auto}
+.src2{margin:0;font-size:11px;color:#6b7782}
+.fin{font-size:13.5px;font-weight:700;border-top:1px dashed #2a3847;padding-top:12px;margin-top:14px}
+.hl{color:#d0a866;font-weight:700}
+
+
+
+
+.dg{display:grid;grid-template-columns:52px repeat(4,minmax(0,1fr));gap:8px;align-items:stretch}
+.rl{font-size:11.5px;color:#97a1a8;font-weight:600;display:flex;align-items:center}
+.ch{font-size:11px;color:#97a1a8;text-align:center;font-weight:600;padding-bottom:2px;transition:color .4s}
+.c{border:1px solid #2a3847;border-radius:7px;background:#121c26;padding:6px;transition:opacity .4s,border-color .4s;display:flex;align-items:center;justify-content:center;text-align:center}
+.c .ai,.c svg{width:100%;height:auto;display:block;border-radius:4px}
+.c.ins{font-size:12px;color:#e8e4da;border-style:dashed;padding:8px 6px}
+.c.act{font-size:12px;color:#f0d8a8;background:#2a2214;border-color:#7a6338;line-height:1.45;padding:8px 6px}
+.col-dim{opacity:.3}
+.c.on{border-color:#d0a866}.ch.on{color:#d0a866}
+.tl{grid-column:2/6;display:flex;align-items:center;gap:6px;font-size:11px;color:#6b7782;margin-top:2px}
+.tl i{flex:1;height:1px;background:#2a3847}
+#steps{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+#steps button{all:unset;cursor:pointer;font-size:11.5px;padding:3px 10px;border-radius:12px;border:1px solid #2a3847;color:#97a1a8}
+#steps button.on{border-color:#d0a866;color:#e8e4da;background:#2a2214}
+.note{font-size:12.5px;color:#c9c4b8;margin:12px 0 0;border-top:1px dashed #2a3847;padding-top:10px}
+@media(max-width:620px){.dg{grid-template-columns:40px repeat(4,minmax(0,1fr));gap:5px}.c.ins,.c.act{font-size:10.5px}}
+</style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gMetal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef2f5"/><stop offset=".45" stop-color="#c3ccd4"/><stop offset="1" stop-color="#8e9aa6"/></linearGradient>
+<linearGradient id="gMetalV" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8e9aa6"/><stop offset=".5" stop-color="#dfe5ea"/><stop offset="1" stop-color="#9aa6b1"/></linearGradient>
+<linearGradient id="gDark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a6673"/><stop offset="1" stop-color="#2a323b"/></linearGradient>
+<linearGradient id="gDarkV" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a323b"/><stop offset=".5" stop-color="#55616d"/><stop offset="1" stop-color="#2a323b"/></linearGradient>
+<radialGradient id="gHub" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#c9d1d8"/><stop offset="1" stop-color="#6f7c88"/></radialGradient>
+<radialGradient id="gHubD" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#7d8994"/><stop offset="1" stop-color="#1f262d"/></radialGradient>
+<linearGradient id="gWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a6e50"/><stop offset="1" stop-color="#5e4a35"/></linearGradient>
+<linearGradient id="gWoodTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b08d66"/><stop offset="1" stop-color="#8a6e50"/></linearGradient>
+<linearGradient id="gCab" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4b535c"/><stop offset="1" stop-color="#3a4149"/></linearGradient>
+<linearGradient id="gCounter" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9d4ca"/><stop offset="1" stop-color="#a7a196"/></linearGradient>
+<linearGradient id="gRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e56a5c"/><stop offset="1" stop-color="#a2372d"/></linearGradient>
+<linearGradient id="gBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6aa0e6"/><stop offset="1" stop-color="#2f5fa8"/></linearGradient>
+<linearGradient id="gYellow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2d36b"/><stop offset="1" stop-color="#b8922e"/></linearGradient>
+<linearGradient id="gSnack" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0c94a"/><stop offset="1" stop-color="#c58d1f"/></linearGradient>
+<linearGradient id="gSkin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0cfa8"/><stop offset="1" stop-color="#c99a70"/></linearGradient>
+<linearGradient id="gGlove" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4c5866"/><stop offset="1" stop-color="#252c34"/></linearGradient>
+<linearGradient id="gWhite" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f6f8"/><stop offset="1" stop-color="#b9c2ca"/></linearGradient>
+<linearGradient id="gScreen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e3a55"/><stop offset="1" stop-color="#0f1e2c"/></linearGradient>
+<linearGradient id="gWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22303c"/><stop offset="1" stop-color="#1a252f"/></linearGradient>
+<pattern id="pMesh" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 0L7 7M7 0L0 7" stroke="#c9a948" stroke-width=".6" opacity=".55"/></pattern>
+<filter id="fSh" x="-20%" y="-20%" width="140%" height="160%"><feGaussianBlur stdDeviation="2.2"/></filter>
+</defs></svg><div class="wrap" id="wrap"><section class="pn">
+<div class="hd"><span class="no">04</span><span class="tt">로봇 시연 자료의 구성</span><span class="sub">시연 한 건을 시간 순서로 펼친 예</span></div>
+<div class="dg" id="dg"></div>
+<div id="steps"></div>
+</section>
+<p class="src2">가지를 그릇에 넣는 작업을 예로 든 설명용 가상 장면이며, 실제 시연 자료의 형식과는 다를 수 있다.</p>
+</div><script>
+const S=[
+ {h:"① 접근",g:[60,30],open:1,e:"table",a:"가지 쪽으로 이동<br>그리퍼 열림"},
+ {h:"② 집기",g:[60,58],open:0,e:"hold",a:"그리퍼 닫기"},
+ {h:"③ 이동",g:[150,34],open:0,e:"hold",a:"그릇 쪽으로 이동<br>닫힘 유지"},
+ {h:"④ 놓기",g:[150,34],open:1,e:"bowl",a:"그리퍼 열기"}];
+function eggplant(x,y,r){return `<g transform="rotate(${r} ${x} ${y})"><ellipse cx="${x}" cy="${y}" rx="22" ry="8" fill="#6b3d8a"/><path d="M${x+20} ${y-3} l9 -3 l-2 5 z" fill="#4f7a3a"/></g>`}
+function scene(s){return `<img class="ai" src="d-demo${S.indexOf(s)+1}.svg" alt="">`}
+const dg=document.getElementById("dg");let h='<div></div>';
+S.forEach((s,i)=>h+=`<div class="ch" data-i="${i}">${s.h}</div>`);
+h+='<div class="rl">관측</div>';S.forEach((s,i)=>h+=`<div class="c" data-i="${i}">${scene(s)}</div>`);
+h+='<div class="rl">지시</div>';S.forEach((s,i)=>h+=`<div class="c ins" data-i="${i}">가지를 그릇에 넣어라</div>`);
+h+='<div class="rl">행동</div>';S.forEach((s,i)=>h+=`<div class="c act" data-i="${i}">${s.a}</div>`);
+h+='<div class="tl"><span>시간</span><i></i><span>→</span></div>';
+dg.innerHTML=h;
+const st=document.getElementById("steps");st.innerHTML=S.map((s,i)=>`<button type="button" data-i="${i}">${s.h}</button>`).join("")+'<button type="button" data-i="-1">전체</button>';
+const B=[...st.querySelectorAll("button")];let cur=-1,timer=0,hold=0;
+function set(n){cur=n;B.forEach(b=>b.classList.toggle("on",+b.dataset.i===n));
+ dg.querySelectorAll("[data-i]").forEach(el=>{const i=+el.dataset.i;el.classList.toggle("col-dim",n>=0&&i!==n);el.classList.toggle("on",i===n)})}
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function loop(){clearTimeout(timer);timer=setTimeout(()=>{set(cur>=3?-1:cur+1);loop()},cur<0?3000:2200)}
+B.forEach(b=>b.onclick=()=>{clearTimeout(timer);clearTimeout(hold);set(+b.dataset.i);if(!still)hold=setTimeout(loop,8000)});
+set(-1);if(!still)loop();
+const post=()=>parent.postMessage({nframe:Math.ceil(document.getElementById("wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.getElementById("wrap"));post();
+</script></body></html>
