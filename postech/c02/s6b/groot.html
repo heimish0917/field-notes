@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GR00T N1의 두 모듈</title>
+<style>
+html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box}
+.wrap{padding:4px 0;display:flex;flex-direction:column;gap:12px}
+.pn{border:1px solid #2a3847;border-radius:10px;padding:14px 16px 16px}
+.hd{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.no{font:600 11px/1 ui-monospace,Menlo,monospace;color:#97a1a8;letter-spacing:.06em}
+.tt{font-size:14px;font-weight:700}
+.src2{margin:0;font-size:11px;color:#6b7782}
+.pp{border:1px solid #2a3847;border-radius:8px;background:#121c26;padding:12px}
+svg.f{width:100%;height:auto;display:block}
+svg.f text{font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;fill:#e8e4da}
+svg.f .s{fill:#97a1a8} svg.f .m{font-family:ui-monospace,Menlo,monospace} svg.f .a{fill:#f0d8a8} svg.f .b{font-weight:700}
+svg.f .ln{fill:none;stroke:#6b7782;stroke-width:1.2} svg.f .al{fill:none;stroke:#d0a866;stroke-width:1.6}
+svg.f .bx{fill:#0e1822;stroke:#2a3847} svg.f .ab{fill:#2a2214;stroke:#7a6338}
+[data-s]{transition:opacity .45s}.dim{opacity:.18}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.steps button{all:unset;cursor:pointer;font-size:11.5px;color:#6b7782;border-top:2px solid #2a3847;padding-top:6px;line-height:1.45}
+.steps button.on{color:#e8e4da;border-color:#d0a866}.steps button.done{color:#97a1a8;border-color:#5a4c30}
+.tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.tabs button{all:unset;cursor:pointer;font-size:12px;padding:3px 11px;border-radius:12px;border:1px solid #2a3847;color:#97a1a8}
+.tabs button.on{border-color:#d0a866;color:#e8e4da;background:#2a2214}
+
+</style></head><body><div class="wrap" id="wrap"><section class="pn">
+<div class="hd"><span class="no">13</span><span class="tt">GR00T N1의 두 모듈</span></div>
+<div class="pp"><svg viewBox="0 0 760 300" class="f"><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6b7782"/></marker><marker id="aa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d0a866"/></marker></defs><defs>
+<linearGradient id="gMetal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef2f5"/><stop offset=".45" stop-color="#c3ccd4"/><stop offset="1" stop-color="#8e9aa6"/></linearGradient>
+<linearGradient id="gMetalV" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8e9aa6"/><stop offset=".5" stop-color="#dfe5ea"/><stop offset="1" stop-color="#9aa6b1"/></linearGradient>
+<linearGradient id="gDark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a6673"/><stop offset="1" stop-color="#2a323b"/></linearGradient>
+<linearGradient id="gDarkV" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a323b"/><stop offset=".5" stop-color="#55616d"/><stop offset="1" stop-color="#2a323b"/></linearGradient>
+<radialGradient id="gHub" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#c9d1d8"/><stop offset="1" stop-color="#6f7c88"/></radialGradient>
+<radialGradient id="gHubD" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#7d8994"/><stop offset="1" stop-color="#1f262d"/></radialGradient>
+<linearGradient id="gWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a6e50"/><stop offset="1" stop-color="#5e4a35"/></linearGradient>
+<linearGradient id="gWoodTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b08d66"/><stop offset="1" stop-color="#8a6e50"/></linearGradient>
+<linearGradient id="gCab" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4b535c"/><stop offset="1" stop-color="#3a4149"/></linearGradient>
+<linearGradient id="gCounter" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9d4ca"/><stop offset="1" stop-color="#a7a196"/></linearGradient>
+<linearGradient id="gRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e56a5c"/><stop offset="1" stop-color="#a2372d"/></linearGradient>
+<linearGradient id="gBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6aa0e6"/><stop offset="1" stop-color="#2f5fa8"/></linearGradient>
+<linearGradient id="gYellow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2d36b"/><stop offset="1" stop-color="#b8922e"/></linearGradient>
+<linearGradient id="gSnack" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0c94a"/><stop offset="1" stop-color="#c58d1f"/></linearGradient>
+<linearGradient id="gSkin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0cfa8"/><stop offset="1" stop-color="#c99a70"/></linearGradient>
+<linearGradient id="gGlove" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4c5866"/><stop offset="1" stop-color="#252c34"/></linearGradient>
+<linearGradient id="gWhite" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f6f8"/><stop offset="1" stop-color="#b9c2ca"/></linearGradient>
+<linearGradient id="gScreen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e3a55"/><stop offset="1" stop-color="#0f1e2c"/></linearGradient>
+<linearGradient id="gWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22303c"/><stop offset="1" stop-color="#1a252f"/></linearGradient>
+<pattern id="pMesh" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 0L7 7M7 0L0 7" stroke="#c9a948" stroke-width=".6" opacity=".55"/></pattern>
+<filter id="fSh" x="-20%" y="-20%" width="140%" height="160%"><feGaussianBlur stdDeviation="2.2"/></filter>
+</defs><g data-s="1"><rect x="10" y="10" width="160" height="80" rx="6" class="bx" style="fill:#121c26;stroke:#2a3847"/><rect x="15" y="15" width="150" height="66" rx="4" fill="#0f1822"/><image href="a-groot-obs.svg" x="15" y="15" width="150" height="66" preserveAspectRatio="xMidYMid meet"/><text x="90" y="86" font-size="10.5" text-anchor="middle" class="s">이미지 관측</text><rect x="10" y="104" width="160" height="60" rx="6" class="bx"/><text x="20" y="122" font-size="10.5" text-anchor="start" class="s">언어 지시</text><text x="20" y="141" font-size="12" text-anchor="start">부품을 집어</text><text x="20" y="157" font-size="12" text-anchor="start">노란 통에 넣어라</text><g><rect x="196" y="22" width="16" height="6" rx="1.5" fill="#8f7ad6"/><rect x="196" y="31" width="16" height="6" rx="1.5" fill="#8f7ad6"/><rect x="196" y="40" width="16" height="6" rx="1.5" fill="#8f7ad6"/><rect x="196" y="49" width="16" height="6" rx="1.5" fill="#8f7ad6"/><rect x="196" y="58" width="16" height="6" rx="1.5" fill="#8f7ad6"/><rect x="196" y="67" width="16" height="6" rx="1.5" fill="#8f7ad6"/></g><g><rect x="196" y="112" width="16" height="6" rx="1.5" fill="#4f8bd6"/><rect x="196" y="121" width="16" height="6" rx="1.5" fill="#4f8bd6"/><rect x="196" y="130" width="16" height="6" rx="1.5" fill="#4f8bd6"/><rect x="196" y="139" width="16" height="6" rx="1.5" fill="#4f8bd6"/><rect x="196" y="148" width="16" height="6" rx="1.5" fill="#4f8bd6"/></g><path d="M170 50H192" class="ln" marker-end="url(#ar)"/><path d="M170 134H192" class="ln" marker-end="url(#ar)"/><rect x="228" y="14" width="130" height="152" rx="10" class="bx" style="fill:#1d2a3c;stroke:#4a6a8f"/><text x="293" y="74" font-size="12" text-anchor="middle" class="b">Vision-Language</text><text x="293" y="90" font-size="12" text-anchor="middle" class="b">Model</text><text x="293" y="116" font-size="12" text-anchor="middle" class="a">System 2</text><path d="M212 50H226" class="ln" marker-end="url(#ar)"/><path d="M212 134H226" class="ln" marker-end="url(#ar)"/></g><g data-s="2"><rect x="372" y="22" width="12" height="20" fill="#b48ae0"/><rect x="372" y="44" width="12" height="20" fill="#8f7ad6"/><rect x="372" y="66" width="12" height="20" fill="#6f8be0"/><rect x="372" y="88" width="12" height="20" fill="#4f9cc8"/><rect x="372" y="110" width="12" height="20" fill="#5fb08a"/><rect x="372" y="132" width="12" height="20" fill="#d0a866"/><path d="M358 90H368" class="ln" marker-end="url(#ar)"/><path d="M386 90H414" class="ln" marker-end="url(#ar)"/><text x="378" y="168" font-size="11" text-anchor="middle" class="a">특징</text></g><g data-s="3"><rect x="10" y="186" width="160" height="92" rx="6" class="bx"/><text x="20" y="204" font-size="10.5" text-anchor="start" class="s">로봇 상태</text><text x="20" y="226" font-size="11.5" text-anchor="start">관절 위치·속도</text><text x="20" y="244" font-size="11.5" text-anchor="start">몸체 위치</text><text x="20" y="262" font-size="11.5" text-anchor="start">손끝 자세</text><rect x="196" y="226" width="16" height="8" rx="1.5" fill="#c0463c"/><path d="M170 230H192" class="ln" marker-end="url(#ar)"/><path d="M212 230H414" class="ln" marker-end="url(#ar)"/><rect x="418" y="14" width="150" height="266" rx="10" class="bx" style="fill:#1d2a3c;stroke:#4a6a8f"/><text x="493" y="60" font-size="12" text-anchor="middle" class="b">Diffusion</text><text x="493" y="76" font-size="12" text-anchor="middle" class="b">Transformer</text><text x="493" y="102" font-size="12" text-anchor="middle" class="a">System 1</text><rect x="458" y="150" width="12" height="10" rx="1.5" fill="none" stroke="#d0a866"/><rect x="458" y="164" width="12" height="10" rx="1.5" fill="none" stroke="#d0a866"/><rect x="458" y="178" width="12" height="10" rx="1.5" fill="none" stroke="#d0a866"/><rect x="458" y="192" width="12" height="10" rx="1.5" fill="none" stroke="#d0a866"/><rect x="458" y="206" width="12" height="10" rx="1.5" fill="none" stroke="#d0a866"/><rect x="458" y="220" width="12" height="10" rx="1.5" fill="none" stroke="#d0a866"/><rect x="482" y="150" width="12" height="10" rx="1.5" fill="none" stroke="#d0a866"/><rect x="482" y="164" width="12" height="10" rx="1.5" fill="none" stroke="#d0a866"/><rect x="482" y="178" width="12" height="10" rx="1.5" fill="none" stroke="#d0a866"/><rect x="482" y="192" width="12" height="10" rx="1.5" fill="none" stroke="#d0a866"/><rect x="482" y="206" width="12" height="10" rx="1.5" fill="none" stroke="#d0a866"/><rect x="482" y="220" width="12" height="10" rx="1.5" fill="none" stroke="#d0a866"/><rect x="506" y="150" width="12" height="10" rx="1.5" fill="none" stroke="#d0a866"/><rect x="506" y="164" width="12" height="10" rx="1.5" fill="none" stroke="#d0a866"/><rect x="506" y="178" width="12" height="10" rx="1.5" fill="none" stroke="#d0a866"/><rect x="506" y="192" width="12" height="10" rx="1.5" fill="none" stroke="#d0a866"/><rect x="506" y="206" width="12" height="10" rx="1.5" fill="none" stroke="#d0a866"/><rect x="506" y="220" width="12" height="10" rx="1.5" fill="none" stroke="#d0a866"/><text x="493" y="252" font-size="10.5" text-anchor="middle" class="s">행동 토큰 생성</text></g><g data-s="4"><path d="M568 160H598" class="al" marker-end="url(#aa)"/><rect x="604" y="110" width="18" height="12" rx="2" fill="#d0a866"/><rect x="604" y="126" width="18" height="12" rx="2" fill="#d0a866"/><rect x="604" y="142" width="18" height="12" rx="2" fill="#d0a866"/><rect x="604" y="158" width="18" height="12" rx="2" fill="#d0a866"/><rect x="604" y="174" width="18" height="12" rx="2" fill="#d0a866"/><rect x="604" y="190" width="18" height="12" rx="2" fill="#d0a866"/><text x="613" y="222" font-size="10.5" text-anchor="middle" class="a">연속된</text><text x="613" y="236" font-size="10.5" text-anchor="middle" class="a">행동</text><path d="M626 160H648" class="ln" marker-end="url(#ar)"/><image href="a-humanoid.svg" x="655" y="58" width="92" height="160" preserveAspectRatio="xMidYMid meet"/><text x="700" y="236" font-size="10.5" text-anchor="middle" class="s">모터 동작</text></g></svg></div><div class="steps" id="steps"><button type="button" data-k="1">① 사진·지시가 System 2로</button><button type="button" data-k="2">② 장면과 목적의 특징 전달</button><button type="button" data-k="3">③ 특징 + 몸 상태가 System 1로</button><button type="button" data-k="4">④ 연속된 행동 출력</button></div>
+</section>
+<p class="src2">GR00T N1 구조 그림(NVIDIA, 2025)을 바탕으로 다시 그림.</p>
+</div><script>
+const S=[...document.querySelectorAll("[data-s]")],B=[...document.querySelectorAll("#steps button")],N=B.length;let k=0,timer=0,hold=0;
+function show(n){k=n;S.forEach(e=>{const v=e.dataset.s.split(",").map(Number);e.classList.toggle("dim",e.dataset.only?!v.includes(n):Math.min(...v)>n)});B.forEach((b,i)=>{b.classList.toggle("on",i+1===n);b.classList.toggle("done",i+1<n)});if(window.onstep)onstep(n)}
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function loop(){clearTimeout(timer);timer=setTimeout(()=>{show(k>=N?1:k+1);loop()},k>=N?3800:2600)}
+B.forEach(b=>b.onclick=()=>{clearTimeout(timer);clearTimeout(hold);show(+b.dataset.k);if(!still)hold=setTimeout(loop,8000)});
+if(still)show(N);else{show(1);loop()}
+const post=()=>parent.postMessage({nframe:Math.ceil(document.getElementById("wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.getElementById("wrap"));post();
+</script></body></html>
