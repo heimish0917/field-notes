@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>확인된 정보라도 고객 결정과 무관하면 배경 지식이다</title>
+<style>
+html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box}
+.wrap{padding:4px 0;display:flex;flex-direction:column;gap:12px}
+.pn{border:1px solid #2a3847;border-radius:10px;padding:14px 16px 16px}
+.hd{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.no{font:600 11px/1 ui-monospace,Menlo,monospace;color:#97a1a8;letter-spacing:.06em}
+.tt{font-size:14px;font-weight:700}
+.src2{margin:0;font-size:11px;color:#6b7782}
+.pp{border:1px solid #2a3847;border-radius:8px;background:#121c26;padding:12px}
+svg.f{width:100%;height:auto;display:block}
+svg.f text{font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;fill:#e8e4da}
+svg.f .s{fill:#97a1a8} svg.f .m{font-family:ui-monospace,Menlo,monospace} svg.f .a{fill:#f0d8a8} svg.f .b{font-weight:700}
+svg.f .ln{fill:none;stroke:#6b7782;stroke-width:1.2} svg.f .al{fill:none;stroke:#d0a866;stroke-width:1.6}
+svg.f .bx{fill:#0e1822;stroke:#2a3847} svg.f .ab{fill:#2a2214;stroke:#7a6338}
+[data-s]{transition:opacity .45s}.dim{opacity:.18}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.steps button{all:unset;cursor:pointer;font-size:11.5px;color:#6b7782;border-top:2px solid #2a3847;padding-top:6px;line-height:1.45}
+.steps button.on{color:#e8e4da;border-color:#d0a866}.steps button.done{color:#97a1a8;border-color:#5a4c30}
+.tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.tabs button{all:unset;cursor:pointer;font-size:12px;padding:3px 11px;border-radius:12px;border:1px solid #2a3847;color:#97a1a8}
+.tabs button.on{border-color:#d0a866;color:#e8e4da;background:#2a2214}
+
+.g{display:grid;gap:10px}.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.c5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.lbl{font-size:12px;color:#97a1a8;font-weight:700;margin:0 0 6px}
+.tag{display:flex;align-items:center;justify-content:center;text-align:center;border-radius:7px;padding:8px 8px;font-weight:700;font-size:13px;line-height:1.4}
+.row{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px;align-items:stretch;margin-bottom:6px}
+.row .v{background:#0e1822;border:1px solid #22303e;border-radius:7px;padding:8px 11px;font-size:13px;line-height:1.55}
+.q{background:#0e1822;border:1px solid #22303e;border-radius:7px;padding:9px 12px;font-size:13.5px;font-weight:700;text-align:center}
+.ar{color:#6b7782;text-align:center;font-size:15px}
+.note{margin-top:10px;background:#2a2214;border:1px solid #5a4c30;border-radius:7px;padding:8px 12px;font-size:13px;line-height:1.55}
+.note b{color:#f0d8a8}
+.shot{background:#0e1822;border:1px solid #2a3847;color:#d9d4c8;border-radius:7px;padding:11px 13px;font-size:12.5px;line-height:1.65}
+.shot b{color:#f2eee4}.shot table{border-collapse:collapse;width:100%;font-size:12px;margin-top:4px}.shot td,.shot th{overflow-wrap:break-word;border-bottom:1px solid #22303e;padding:6px 6px;text-align:left;vertical-align:top}.shot th{font-weight:700;color:#97a1a8;font-size:11.5px}
+.shot .hold td{background:#33280f}.shot .hold td:first-child{box-shadow:inset 3px 0 0 #e6be6a}
+.shot mark{background:none;color:#f3d28c;font-weight:700;border-bottom:1.5px solid #e6be6a;padding:0 1px}
+.shot .nw{white-space:nowrap}.shot .dim2{color:#97a1a8}
+.cap{font-size:12px;color:#97a1a8;margin-top:8px;text-align:center}
+.mini{display:inline-grid;grid-template-columns:auto 30px 30px;gap:3px 4px;font-size:10px;color:#97a1a8;align-items:center}
+.mini i{display:block;width:30px;height:11px;border-radius:2px;background:#26323f}.mini i.on{background:#e8789a}.mini i.dn{background:#2c6a5a}
+.minw{display:flex;justify-content:flex-end;margin-top:8px}
+@media(max-width:620px){.c2,.c3,.c5{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:86px minmax(0,1fr)}}
+
+.ft{border-collapse:collapse;width:100%;font-size:12.5px}
+.ft th{font-size:12px;color:#97a1a8;text-align:left;padding:6px 7px;border-bottom:1px solid #2a3847}
+.ft td{padding:7px 7px;border-bottom:1px solid #1c2733;vertical-align:top;line-height:1.5;overflow-wrap:break-word}
+.vt{display:inline-block;border-radius:10px;padding:2px 10px;font-size:12px;font-weight:700;white-space:nowrap}
+.vt.ok{background:#12261f;color:#5fc6a8;border:1px solid #2c5a4a}.vt.df{background:#2a2214;color:#e6be6a;border:1px solid #6a5630}
+.vt.no{background:#2a1620;color:#e8789a;border:1px solid #6a3046}.vt.hy{background:#14203a;color:#86aef0;border:1px solid #34507e}
+.vt.bg{background:#1a222b;color:#c3ccd4;border:1px solid #3a4652}
+.prog{display:flex;justify-content:flex-end;gap:4px;flex-wrap:wrap;margin-top:10px;font-size:10.5px}
+.prog span{border-radius:9px;padding:1px 8px;background:#1a222b;color:#6b7782}.prog span.on{background:#6a3046;color:#ffd0dc;font-weight:700}.prog span.dn{background:#163029;color:#7fcab0}
+.prog .lb{background:none;color:#6b7782}.prog span.son{background:#2a3847;color:#e8e4da;font-weight:700}
+.kv{display:grid;grid-template-columns:90px minmax(0,1fr);gap:6px;margin-bottom:6px}
+.kv>div:first-child{background:#1a222b;border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;text-align:center;padding:6px}
+.kv>div:last-child{background:#0e1822;border:1px solid #22303e;border-radius:6px;padding:8px 10px;font-size:13px;line-height:1.5}
+.big{font-size:20px;font-weight:700;text-align:center;margin:4px 0}
+
+</style></head><body><div class="wrap" id="wrap"><section class="pn">
+<div class="hd"><span class="no">14</span><span class="tt">확인된 정보라도 고객 결정과 무관하면 배경 지식이다</span></div>
+<div data-s="1"><div class="note" style="background:#12261f;border-color:#2c5a4a"><b style="color:#5fc6a8">물은 것</b> “다음 주에 국내 중소 물류센터 고객을 만난다고 가정하고, 쓸모 있는 카드와 배경 지식으로 나눠줘”</div></div><div class="g" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:start;margin-top:10px"><div data-s="1"><div class="shot"><b>① 카드 분류</b><table class="ft" style="margin-top:6px"><tr><th>구분</th><th>카드</th><th>이유</th></tr><tr><td>고객 결정에 쓸모</td><td>1. 피킹~포장이 작업시간의 60~70% (미확인)</td><td>어느 공정부터 손댈지 정하는 근거입니다.</td></tr><tr><td></td><td>2. 피킹·포장이 가장 덜 자동화 (수치 미확인)</td><td>1번과 짝을 이뤄 우선순위를 정합니다.</td></tr><tr><td></td><td>6. 인증 센터는 약 1% (확인)</td><td>고객이 동종 업계에서 어디쯤인지 보여줍니다.</td></tr><tr><td></td><td>8. 해외 대형 자동화 센터 폐쇄 (확인)</td><td>물량 대비 과투자 위험을 보여주는 실제 사례입니다.</td></tr><tr><td></td><td>9. 회수 기간·물동량·운영 중단 (미확인)</td><td>고객의 판단 기준 자체를 다룹니다.</td></tr><tr><td>배경 지식</td><td>3. 공장 소재 투입·배출은 사람 (미확인)</td><td>제조 현장 이야기입니다.</td></tr><tr><td></td><td>4. 중소 공장은 기초 단계 (확인)</td><td>제조 조사라서 비유로만 쓸 수 있습니다.</td></tr><tr><td></td><td>5. 로봇 밀도 세계 1위 (확인)</td><td><mark>제조업 국가 지표입니다.</mark></td></tr><tr><td></td><td>7. 중국은 정책이 설치를 이끈다</td><td>고객이 바꿀 수 없는 해외 환경입니다.</td></tr></table></div></div><div><div data-s="2"><div style="background:#12261f;border:1px solid #2c5a4a;border-radius:8px;padding:12px;margin-bottom:8px"><p style="margin:0;font-weight:700;color:#5fc6a8;font-size:16px">쓸모 있음 · 1·2·6·8·9</p><p style="margin:4px 0 0;font-size:13px">고객이 어느 공정부터, 얼마나 투자할지에 이어진다</p></div></div><div data-s="3"><div style="background:#1a222b;border:1px solid #3a4652;border-radius:8px;padding:12px;margin-bottom:8px"><p style="margin:0;font-weight:700;font-size:16px">배경 지식 · 3·4·5·7</p><p style="margin:4px 0 0;font-size:13px">확인됐어도 제조 지표 · 해외 환경이라 고객 결정과 거리</p></div></div><div data-s="4"><div style="background:#2a1620;border:1px solid #6a3046;border-radius:8px;padding:12px"><p style="margin:0;font-weight:700;color:#e8789a;font-size:16px">미확인인데 쓸모 있음 · 1·2·9</p><p style="margin:4px 0 0;font-size:13px">버리지 않고 미팅 질문으로 돌린다</p></div></div></div></div><p class="cap">국내 중소 물류센터 고객 기준 · 로봇 밀도 1위는 확인됐지만 배경 지식이다</p><div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px"><div class="prog"><span class="lb">검증 단계</span><span class="">1 쪼개기</span><span class="">2 추적</span><span class="">3 대조</span><span class="">4 판정</span><span class="son">5 거르기</span></div><div class="prog" style="margin-top:0"><span class="dn">검색</span><span class="on">가리기</span><span class="">인사이트</span><span class="">문제 정의</span></div></div><div class="steps" id="steps"><button type="button" data-k="1">① 고객을 정해 나누기</button><button type="button" data-k="2">② 쓸모 있음</button><button type="button" data-k="3">③ 배경 지식</button><button type="button" data-k="4">④ 미확인인데 쓸모 있음</button></div>
+</section>
+<p class="src2">강의 「주장·출처·수치·날짜의 대조」 슬라이드를 바탕으로 다시 그림. 답 화면은 강의에 나온 AI 답을 옮겨 적음.</p>
+</div><script>
+const S=[...document.querySelectorAll("[data-s]")],B=[...document.querySelectorAll("#steps button")],N=B.length;let k=0,timer=0,hold=0;
+function show(n){k=n;S.forEach(e=>{const v=e.dataset.s.split(",").map(Number);e.classList.toggle("dim",e.dataset.only?!v.includes(n):Math.min(...v)>n)});B.forEach((b,i)=>{b.classList.toggle("on",i+1===n);b.classList.toggle("done",i+1<n)});if(window.onstep)onstep(n)}
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function loop(){clearTimeout(timer);timer=setTimeout(()=>{show(k>=N?1:k+1);loop()},k>=N?3800:2600)}
+B.forEach(b=>b.onclick=()=>{clearTimeout(timer);clearTimeout(hold);show(+b.dataset.k);if(!still)hold=setTimeout(loop,8000)});
+if(still)show(N);else{show(1);loop()}
+const post=()=>parent.postMessage({nframe:Math.ceil(document.getElementById("wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.getElementById("wrap"));post();
+</script></body></html>
