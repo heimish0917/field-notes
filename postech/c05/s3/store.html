@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>평균 측정값을 구할 때 읽는 부분</title>
+<style>
+html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box}
+.wrap{padding:4px 0;display:flex;flex-direction:column;gap:12px}
+.pn{border:1px solid #2a3847;border-radius:10px;padding:14px 16px 16px}
+.hd{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.no{font:600 11px/1 ui-monospace,Menlo,monospace;color:#97a1a8;letter-spacing:.06em}
+.tt{font-size:14px;font-weight:700}
+.src2{margin:0;font-size:11px;color:#6b7782}
+.pp{border:1px solid #2a3847;border-radius:8px;background:#121c26;padding:12px}
+svg.f{width:100%;height:auto;display:block}
+svg.f text{font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;fill:#e8e4da}
+svg.f .s{fill:#97a1a8} svg.f .m{font-family:ui-monospace,Menlo,monospace} svg.f .a{fill:#f0d8a8} svg.f .b{font-weight:700}
+svg.f .ln{fill:none;stroke:#6b7782;stroke-width:1.2} svg.f .al{fill:none;stroke:#d0a866;stroke-width:1.6}
+svg.f .bx{fill:#0e1822;stroke:#2a3847} svg.f .ab{fill:#2a2214;stroke:#7a6338}
+[data-s]{transition:opacity .45s}.dim{opacity:.18}
+.steps{display:grid;grid-template-columns:repeat(0,minmax(0,1fr));gap:8px;margin-top:12px}
+.steps button{all:unset;cursor:pointer;font-size:11.5px;color:#6b7782;border-top:2px solid #2a3847;padding-top:6px;line-height:1.45}
+.steps button.on{color:#e8e4da;border-color:#d0a866}.steps button.done{color:#97a1a8;border-color:#5a4c30}
+.tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.tabs button{all:unset;cursor:pointer;font-size:12px;padding:3px 11px;border-radius:12px;border:1px solid #2a3847;color:#97a1a8}
+.tabs button.on{border-color:#d0a866;color:#e8e4da;background:#2a2214}
+.fl{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:start;gap:0 10px}
+.fl.f3{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr)}
+.fl .s{display:flex;flex-direction:column;align-items:center;gap:8px}
+.fl .n{font:700 13px ui-monospace,Menlo,monospace;color:#97a1a8}
+.fl .b{display:flex;align-items:center;justify-content:center;width:100%;height:58px;white-space:nowrap;background:#1a222b;border:1px solid #3a4652;border-radius:6px;font-weight:700;font-size:15px;color:#e8e4da}
+.fl .o{font-size:12.5px;color:#97a1a8;white-space:nowrap;text-align:center}
+.fl .a{color:#6b7782;font-size:18px;margin-top:16px}
+.st2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-bottom:22px}
+.st2 h4{margin:0 0 8px;font-size:13px;font-weight:700;color:#e8e4da}
+.st2 h4 span{font-weight:400;color:#97a1a8;margin-left:6px}
+.gt{width:100%;border-collapse:collapse;font-size:13px}
+.gt td{border:1px solid #3a4652;padding:7px 9px;white-space:nowrap;font-family:ui-monospace,Menlo,monospace}
+.gt td.h{font-family:inherit;color:#97a1a8}
+.gt .em{outline:2px solid #e8e4da;outline-offset:-2px}
+.gt tr.em td{border-top:2px solid #e8e4da;border-bottom:2px solid #e8e4da}
+.gt tr.em td:first-child{border-left:2px solid #e8e4da}.gt tr.em td:last-child{border-right:2px solid #e8e4da}
+.gt td.ec{border-left:2px solid #e8e4da;border-right:2px solid #e8e4da}
+.gt tr:first-child td.ec{border-top:2px solid #e8e4da}.gt tr:last-child td.ec{border-bottom:2px solid #e8e4da}
+.cap{font-size:12.5px;color:#97a1a8;margin:0 0 10px}
+@media(max-width:760px){.fl,.fl.f3{grid-template-columns:1fr;justify-items:center;gap:6px}.fl .a{margin:0;transform:rotate(90deg)}.fl .s{width:min(280px,100%)}.st2{grid-template-columns:1fr}}
+</style></head><body><div class="wrap" id="wrap"><section class="pn">
+<div class="hd"><span class="no">01</span><span class="tt">평균 측정값을 구할 때 읽는 부분</span></div>
+<div class="st2"><div><h4>행 저장<span>한 기록씩 모음</span></h4><table class="gt"><tr><td class="h">기록</td><td class="h">설비</td><td class="h ec">측정값 (mm)</td></tr><tr><td>R01</td><td>EQ-01</td><td class="ec">10.0</td></tr><tr><td>R02</td><td>EQ-01</td><td class="ec">10.2</td></tr><tr><td>R03</td><td>EQ-02</td><td class="ec">9.8</td></tr></table></div><div><h4>열 저장<span>같은 항목끼리 모음</span></h4><table class="gt"><tr><td class="h">기록</td><td>R01 · R02 · R03</td></tr><tr><td class="h">설비</td><td>EQ-01 · EQ-01 · EQ-02</td></tr><tr class="em"><td class="h">측정값 (mm)</td><td>10.0 · 10.2 · 9.8</td></tr></table></div></div><p class="cap">실제 BigQuery의 집계 흐름</p><div class="fl f3"><div class="s"><div class="b">측정값 열 읽기</div></div><span class="a">→</span><div class="s"><div class="b">데이터를 나눠 병렬 집계</div></div><span class="a">→</span><div class="s"><div class="b">부분 집계 결과 합치기</div></div></div>
+</section>
+</div><script>
+
+const post=()=>parent.postMessage({nframe:Math.ceil(document.getElementById("wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.getElementById("wrap"));post();
+</script></body></html>
