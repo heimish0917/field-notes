@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>사서 B: 뜻이 가까운 조각을 찾음</title>
+<style>
+html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box}
+.wrap{padding:4px 0;display:flex;flex-direction:column;gap:12px}
+.pn{border:1px solid #2a3847;border-radius:10px;padding:14px 16px 16px}
+.hd{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.no{font:600 11px/1 ui-monospace,Menlo,monospace;color:#97a1a8;letter-spacing:.06em}
+.tt{font-size:14px;font-weight:700}
+.src2{margin:0;font-size:11px;color:#6b7782}
+.pp{border:1px solid #2a3847;border-radius:8px;background:#121c26;padding:12px}
+svg.f{width:100%;height:auto;display:block}
+svg.f text{font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;fill:#e8e4da}
+svg.f .s{fill:#97a1a8} svg.f .m{font-family:ui-monospace,Menlo,monospace} svg.f .a{fill:#f0d8a8} svg.f .b{font-weight:700}
+svg.f .ln{fill:none;stroke:#6b7782;stroke-width:1.2} svg.f .al{fill:none;stroke:#d0a866;stroke-width:1.6}
+svg.f .bx{fill:#0e1822;stroke:#2a3847} svg.f .ab{fill:#2a2214;stroke:#7a6338}
+[data-s]{transition:opacity .45s}.dim{opacity:.18}
+.steps{display:grid;grid-template-columns:repeat(0,minmax(0,1fr));gap:8px;margin-top:12px}
+.steps button{all:unset;cursor:pointer;font-size:11.5px;color:#6b7782;border-top:2px solid #2a3847;padding-top:6px;line-height:1.45}
+.steps button.on{color:#e8e4da;border-color:#d0a866}.steps button.done{color:#97a1a8;border-color:#5a4c30}
+.tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.tabs button{all:unset;cursor:pointer;font-size:12px;padding:3px 11px;border-radius:12px;border:1px solid #2a3847;color:#97a1a8}
+.tabs button.on{border-color:#d0a866;color:#e8e4da;background:#2a2214}
+.bx{background:#1a222b;border:1px solid #3a4652;border-radius:6px;padding:0 10px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;white-space:nowrap;font-size:13.5px;font-weight:600;color:#e8e4da;height:44px;min-width:0}
+.bx.em{border-color:#e8e4da}
+.k{font-size:12.5px;color:#97a1a8;white-space:nowrap}
+.ar{color:#6b7782;font-size:16px;display:flex;align-items:center;justify-content:center}
+.vb{display:flex;flex-direction:column;gap:0}
+.lane{border:1px solid #2a3847;border-radius:8px;background:#121c26;padding:10px 12px;display:grid;grid-template-columns:7em minmax(0,1fr);align-items:center;gap:10px}
+.lane .t{font-size:13px;font-weight:700;white-space:nowrap}
+.row4{display:grid;grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr) 20px minmax(0,1fr) 20px minmax(0,1fr);align-items:center}
+.row4 .bx{width:100%}
+.down{display:grid;grid-template-columns:7em minmax(0,1fr);gap:10px;padding:0 12px}
+.down .r{display:grid;grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr) 20px minmax(0,1fr) 20px minmax(0,1fr)}
+.down .r span{grid-column:7;text-align:center;color:#6b7782;font-size:16px;line-height:26px}
+@media(max-width:760px){.lane{grid-template-columns:1fr}.down{grid-template-columns:1fr}.down .r{display:none}
+.row4{grid-template-columns:1fr;gap:4px}.row4 .ar{transform:rotate(90deg);height:18px}}
+</style></head><body><div class="wrap" id="wrap"><section class="pn">
+<div class="hd"><span class="no">01</span><span class="tt">사서 B: 뜻이 가까운 조각을 찾음</span></div>
+<div class="vb"><div class="lane"><div class="t">미리 해 둠</div><div class="row4"><div class="bx">글 서랍의 문서</div><span class="ar">→</span><div class="bx">조각 16개</div><span class="ar">→</span><div class="bx">Embedding 모델</div><span class="ar">→</span><div class="bx">조각 16개의 주소록</div></div></div><div class="down"><div></div><div class="r"><span>↓</span></div></div><div class="lane"><div class="t">질문이 오면</div><div class="row4"><div class="bx">지우 씨의 질문</div><span class="ar">→</span><div class="bx">같은 모델</div><span class="ar">→</span><div class="bx">질문의 주소</div><span class="ar">→</span><div class="bx em">가까운 순서로 5건</div></div></div></div>
+</section>
+</div><script>
+
+const post=()=>parent.postMessage({nframe:Math.ceil(document.getElementById("wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.getElementById("wrap"));post();
+</script></body></html>
