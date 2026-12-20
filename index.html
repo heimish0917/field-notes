@@ -1768,7 +1768,7 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <div class="cl-h mono" aria-hidden="true"><span>차시</span><span>강의명</span><span style="text-align:right">기록</span></div>
 <ol class="cl">
 <li class="lk"><a href="#physical-ai-c03-s1"><span class="mono">01</span><span class="t">산업 용어와 조사 질문 정리</span><span class="st mono">기록 완료</span></a></li>
-<li><span class="mono">02</span><span class="t">주장·출처·수치·날짜의 대조</span><span class="st mono">기록 전</span></li>
+<li class="lk"><a href="#physical-ai-c03-s2"><span class="mono">02</span><span class="t">주장·출처·수치·날짜의 대조</span><span class="st mono">기록 완료</span></a></li>
 <li><span class="mono">03</span><span class="t">CLUE: 바꿀 결정과 행동 선정</span><span class="st mono">기록 전</span></li>
 <li><span class="mono">04</span><span class="t">사업 질문을 검증 가능한 연구 질문으로 전환</span><span class="st mono">기록 전</span></li>
 <li><span class="mono">05</span><span class="t">Profit Curve: 기술 성능과 업무 성과의 관계</span><span class="st mono">기록 전</span></li>
@@ -1918,7 +1918,7 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 .flw{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:.4em 0 1em}.flw span{font-size:13px;border:1px solid #2a3847;background:#121c26;border-radius:5px;padding:3px 9px}.flw i{font-style:normal;color:#6b7782}.flv{display:flex;flex-direction:column;align-items:flex-start;gap:3px;margin:.4em 0 1em}.flv span{font-size:13px;border:1px solid #2a3847;background:#121c26;border-radius:5px;padding:3px 10px}.flv i{font-style:normal;color:#6b7782;padding-left:14px;line-height:1}.mx{display:inline-flex;align-items:center;gap:6px;font:12.5px ui-monospace,Menlo,monospace;margin:.3em 0 .8em}.mx .b{display:grid;gap:2px 10px;padding:2px 6px;border-left:1.5px solid #97a1a8;border-right:1.5px solid #97a1a8;border-radius:3px}
 .aiq{background:#0b1118;border:1px solid #2a3847;border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-size:14px;line-height:1.75;color:#c9d1d9}
 .aiql{display:block;font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.06em;color:#8b98a5;margin-bottom:4px}
-.aiq .aqt{font-size:13px;line-height:1.6;margin:6px 0 2px;width:100%;table-layout:fixed}.aiq .aqt td,.aiq .aqt th{padding:6px 10px 6px 0;white-space:normal!important;overflow-wrap:anywhere;word-break:keep-all}.aiq .aqt th:first-child{width:46%}
+.aiq .aqt{font-size:13px;line-height:1.6;margin:6px 0 2px;width:100%}.aiq .aqt td,.aiq .aqt th{padding:6px 10px 6px 0;white-space:normal!important;overflow-wrap:anywhere;word-break:keep-all}
 .ex2{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}@media(max-width:900px){.ex2{grid-template-columns:1fr}}
 .rc .bt:not(.aqt) td:first-child{white-space:nowrap}
 </style>
@@ -2118,9 +2118,294 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 </div>
 <aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
 </section>
-<nav class="ses-nav pg" aria-label="차시 이동"><span></span><span></span></nav>
+<nav class="ses-nav pg" aria-label="차시 이동"><span></span><a class="mono" href="#physical-ai-c03-s2" style="text-decoration:none">2차시 →</a></nav>
 </template>
 <template id="notes-physical-ai-c03-s1">
+</template>
+<template id="sub-physical-ai-c03-s2">
+<style>
+.ses{padding-block:clamp(28px,5vw,64px) clamp(40px,6vw,80px)}
+.ses .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;border-top:1px solid var(--rule);padding-top:18px}
+.ses .kk{grid-column:1/13;color:var(--sub)}
+.ses h1{grid-column:1/8;font-family:"Hahmlet",serif;font-weight:300;font-size:clamp(28px,3.6vw,46px);line-height:1.25;letter-spacing:-.03em}
+.ses dl{grid-column:9/13;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 18px;margin:0}
+.ses dt{color:var(--sub)}
+.ses dd{margin:0;text-transform:none;letter-spacing:0;font-family:"Pretendard",sans-serif;font-size:14px}
+.ses .note{grid-column:1/13;margin-top:clamp(40px,6vw,80px);padding:28px 0;border-top:1px solid var(--ivory);border-bottom:1px solid var(--rule);color:var(--sub)}
+.rc{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px 16px;padding-block:clamp(32px,3.5vw,48px);border-top:1px solid var(--rule)}
+.rc>h2{grid-column:1/4;font-family:"Hahmlet",serif;font-weight:300;font-size:clamp(22px,2.2vw,28px);letter-spacing:-.02em;line-height:1.3}
+.rc>.body{grid-column:4/13;font-size:18px;line-height:1.9}
+.rc p+ol,.rc ol+p{margin-top:1em}.rc .ul{border-bottom:1px dashed color-mix(in srgb,var(--ivory) 55%,transparent);padding-bottom:3px}.rc.has-memo>.body{grid-column:4/10}.rc>.memo{grid-column:10/13;align-self:start;margin-top:6px;padding-left:20px;border-left:1px solid var(--rule);font-size:16px;line-height:1.8;color:var(--sub)}.rc .memo .mono{display:block;margin-bottom:.6em;font-size:13px;color:var(--ivory)}@media(max-width:900px){.rc.has-memo>.body,.rc>.memo{grid-column:1/13}.rc>.memo{padding:1em 0 0;border-left:0;border-top:1px dashed var(--rule)}}.rc .memo .mono{margin-right:.8em;font-size:12px}.rc .flow{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 22px;word-break:keep-all}.rc .flow li{margin:0;position:relative}.rc .flow .mono{display:block;font-size:13px;color:var(--sub);margin-bottom:8px}.rc .flow b{display:flex;align-items:center;justify-content:center;height:76px;border:1px solid var(--ivory);font-family:"Hahmlet",serif;font-weight:400;font-size:21px}.rc .flow li:not(:last-child) b::after{content:"→";position:absolute;right:-18px;color:var(--sub);font-size:13px;font-weight:400}.rc .flow p{margin-top:14px;font-size:15px;line-height:1.7}.rc .mlist{list-style:none;padding:0;margin:0}.rc .mlist li{margin:0 0 .7em}.rc .mlist b{display:block;font-weight:400;color:var(--ivory)}@media(max-width:900px){.rc .flow{grid-template-columns:1fr;gap:28px}.rc .flow li:not(:last-child) b::after{content:"↓";right:auto;left:50%;top:auto;bottom:-24px}}.stw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,0fr);column-gap:0;align-items:start;transition:grid-template-columns .55s cubic-bezier(.3,.7,.2,1),column-gap .55s cubic-bezier(.3,.7,.2,1)}.st.open .stw{grid-template-columns:minmax(0,2.4fr) minmax(0,1fr);column-gap:clamp(24px,3vw,44px)}.anno{all:unset;cursor:pointer;border-bottom:1px dashed color-mix(in srgb,var(--ivory) 55%,transparent);padding-bottom:1px;transition:background .15s}.anno::after{content:attr(data-k);font-family:"IBM Plex Mono",monospace;font-size:.6em;vertical-align:super;margin-left:2px;color:var(--sub)}.anno:hover,.anno:focus-visible,.anno.on{background:color-mix(in srgb,var(--ivory) 12%,transparent);border-bottom:1px solid var(--ivory)}.anno:focus-visible{outline:1px solid var(--ivory);outline-offset:2px}.rail{overflow:hidden;position:sticky;top:72px;align-self:start;opacity:0;visibility:hidden;transform:translateX(18px);transition:opacity .45s ease,transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s linear .45s}.st.open .rail{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s}.rail-in{width:max(100%,260px);max-height:calc(100svh - 96px);overflow:auto;border-top:1px solid var(--ivory);padding-top:14px;padding-right:6px}.rail-body.swap{animation:swap .35s ease}@keyframes swap{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}.rail-h{display:flex;justify-content:space-between;align-items:center;color:var(--sub);margin-bottom:16px;font-size:12px}.rail-x{display:inline-block;background:none;border:1px solid var(--rule);color:var(--ivory);font:inherit;padding:6px 12px;cursor:pointer;min-height:36px}.rail article{font-size:14.5px;line-height:1.75}.rail article h3{font-family:"Hahmlet",serif;font-weight:300;font-size:18px;line-height:1.35;margin:0 0 10px}.rail article p{margin:0}.anno.nk::after{content:none}.anno.nk{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-bottom:0;padding:0}.anno.nk:hover,.anno.nk.on,.anno.nk:focus-visible{border-bottom:0}.rail .steps-n{list-style:none;margin:0;padding:0;counter-reset:st}.rail .steps-n li{margin:0 0 22px;padding-left:14px;border-left:1px solid var(--rule);color:rgba(233,227,214,.82);counter-increment:st}.rail .steps-n li:last-child{margin-bottom:0}.rail .steps-n b{display:flex;align-items:baseline;gap:10px;margin:0 0 6px;font-weight:600;font-size:1.06em;color:#9fb8a3}.rail .steps-n b::before{content:counter(st,decimal-leading-zero);font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11.5px;font-weight:400;letter-spacing:.04em;color:var(--sub)}@media(max-width:900px){.stw,.st.open .stw{grid-template-columns:minmax(0,1fr);column-gap:0;transition:none}.rail,.st.open .rail{opacity:1;visibility:visible;overflow:visible;position:fixed;left:0;right:0;bottom:0;top:auto;z-index:20;background:var(--char);border-top:1px solid var(--ivory);box-shadow:0 -12px 30px rgba(0,0,0,.45);transform:translateY(105%);transition:transform .25s}.st.open .rail{transform:none}.rail-in{width:auto;max-height:68svh;border-top:0;padding:14px max(4vw,16px) 24px}}.rc ol{margin:0;padding-left:1.3em}.rc li{margin:.4em 0}
+@media(max-width:900px){.rc>h2,.rc>.body{grid-column:1/13}}
+.ses-nav{display:flex;justify-content:space-between;gap:16px;padding-block:28px 40px;border-top:1px solid var(--rule);color:var(--sub)}
+@media(max-width:820px){.ses h1,.ses dl{grid-column:1/13}}
+.kb{margin:0}.kb dt{margin:0 0 6px;font-weight:600;color:#9fb8a3}.kb dd{margin:0 0 26px}.kb dd:last-of-type{margin-bottom:0}.kb ul{margin:0;padding-left:1.1em}.kb li{margin:.3em 0}.kb .flow{margin-top:18px}.rail .nfig{margin:18px 0 0}.rail .nfig iframe{display:block;width:100%;border:0;background:transparent;height:420px}.rail .nfig figcaption{margin-top:8px;font-size:12.5px;color:var(--sub);line-height:1.6}.err{display:grid;grid-template-columns:72px minmax(0,1fr) minmax(0,1fr);gap:10px;margin:8px 0 22px;max-width:860px;word-break:keep-all}.err .ax{font-size:12px;color:var(--sub);text-align:center;align-self:end;padding-bottom:2px}.err .ay{text-align:left;align-self:center;line-height:1.5}.err .c{border:1px solid var(--rule);padding:16px 16px 18px}.err .c b{display:block;font-family:"Hahmlet",serif;font-weight:400;font-size:19px;margin-bottom:10px}.err .c p{margin:0;font-size:14.5px;line-height:1.65}.err .c .sub{color:var(--sub)}.err .c .res{margin-top:10px;padding-top:10px;border-top:1px solid var(--rule)}.err .ok{display:flex;align-items:center;justify-content:center;border-style:dashed;color:var(--sub);font-size:14px;min-height:120px}.err .miss{border:1.5px solid #d9705f;background:rgba(217,112,95,.12)}.err .miss b{color:#ec8a78}.err .over{border-color:#d9b45a;background:rgba(217,180,90,.10)}.err .over b{color:#e3c072}.err .tag{display:none;font-size:11.5px;color:var(--sub);margin-bottom:8px}@media(max-width:600px){.err{grid-template-columns:1fr}.err .ax,.err>span:first-child,.err .ok{display:none}.err .tag{display:block}.err .miss{order:-1}}.rail .sup{margin-top:14px;padding-top:12px;border-top:1px solid var(--rule);color:var(--sub)}.kb .lbl{font-weight:500;margin-right:2px}.lim{max-width:860px;margin:18px 0 10px;word-break:keep-all}.lim .mk{position:relative;display:inline-block;transform:translateX(-50%);font-size:12px;color:var(--ivory);text-align:center;margin-bottom:6px}.lim .mk i{display:block;font-style:normal;font-size:10px;line-height:1.2}.lim .bar{display:grid;grid-template-columns:50% 33.333% 16.667%;min-height:66px;border:1px solid var(--rule)}.lim .z{display:flex;flex-direction:column;justify-content:center;padding:10px 12px;gap:2px}.lim .z b{font-weight:500;font-size:14.5px}.lim .z span{font-size:12.5px;color:var(--sub)}.lim .z2{border-left:1px solid #d9b45a;background:rgba(217,180,90,.14)}.lim .z2 b{color:#e3c072}.lim .z2 span{color:#c9ab6a}.lim .z3{border-left:1.5px solid #d9705f;background:rgba(217,112,95,.18)}.lim .z3 b{color:#ec8a78}.lim .sc{position:relative;height:42px;font-size:11.5px;color:var(--sub);margin-top:6px}.lim .sc span{position:absolute;top:0;line-height:1.5}.lim .sc .c{transform:translateX(-50%);text-align:center}@media(max-width:600px){.lim .z{padding:8px}.lim .z b{font-size:13px}.lim .z span{font-size:11.5px}}.sol{margin:14px 0 0;border-top:1px solid var(--rule)}.sol summary{cursor:pointer;list-style:none;padding:12px 0 4px;font-size:12.5px;color:var(--sub);letter-spacing:.02em}.sol summary::-webkit-details-marker{display:none}.sol summary::before{content:"▸";display:inline-block;width:1.2em;transition:transform .2s}.sol[open] summary::before{transform:rotate(90deg)}.sol summary:hover{color:var(--ivory)}.sol summary:focus-visible{outline:1px solid var(--ivory);outline-offset:3px}.sol>ul{margin-top:8px}.tx .sup{margin-top:14px;padding-top:12px;border-top:1px solid var(--rule);color:var(--sub)}.kb dd>p{margin:0 0 8px}.kb .nfig{margin:20px 0 0;max-width:860px}.kb .nfig iframe{display:block;width:100%;border:0;background:transparent;height:640px}.kb .nfig figcaption{margin-top:8px;font-size:12.5px;color:var(--sub);line-height:1.6}.rc ul{margin:0;padding-left:1.3em}.tx>p{margin:0}.tx>p+*,.tx>*+p{margin-top:1.1em}.tx>p+.flow{margin-top:1.6em}.tx>.kb+p{margin-top:1.8em}.rc .flow.f3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:760px}.tx .ex{font-size:15px;color:var(--sub)}@media(max-width:900px){.rc .flow.f3{grid-template-columns:1fr}}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:20px 0 0;max-width:980px}.pair .nfig{margin:0;max-width:none}.pair iframe{display:block;width:100%;border:0;background:transparent;height:420px}@media(max-width:700px){.pair{grid-template-columns:1fr}}
+.dtab{border-collapse:collapse;margin:18px 0 6px;font-size:15px;line-height:1.6;width:100%;max-width:980px}.dtab th,.dtab td{border-bottom:1px solid var(--rule);padding:8px 18px 8px 0;text-align:left;font-weight:400}.dtab th:first-child,.dtab td:first-child{width:50%}.dtab th{color:var(--sub);font-size:13px}.dtab td+td,.dtab th+th{text-align:right}.dtab b{font-weight:600}.rc .flow .pro,.rc .flow .con{display:block}.rc .flow .con{margin-top:6px;color:var(--sub)}.rc .flow.f3 b{font-size:18px;text-align:center;padding:0 8px;word-break:keep-all}.dtab.ct{font-size:14.5px}.dtab.ct th,.dtab.ct td{text-align:left;vertical-align:top;padding-right:22px}.dtab.ct th:first-child,.dtab.ct td:first-child{width:7.5em;white-space:nowrap}.dtab.ct td+td,.dtab.ct th+th{width:auto}@media(max-width:700px){.dtab.ct{font-size:13px}.dtab.ct th,.dtab.ct td{padding-right:10px}}.dtab+ul{margin-top:16px}.dtab tr.tot td{border-top:1px solid var(--ivory)}.src{font-size:12.5px;color:var(--sub);margin:4px 0 0}
+.dtab.sm{max-width:560px}.dtab.sm td+td,.dtab.sm th+th{text-align:left}.dtab.sm th:first-child,.dtab.sm td:first-child{width:6em}.rc .flow .tech{display:block;font-weight:600;color:var(--ivory);margin-bottom:4px}.dtab.cmp th,.dtab.cmp td{text-align:left;vertical-align:top}.dtab.cmp th:first-child,.dtab.cmp td:first-child{width:6.5em}.dtab.cmp td+td,.dtab.cmp th+th{width:auto}.rc .flow.f5{grid-template-columns:repeat(5,minmax(0,1fr))}.rc .flow.f5 b{font-size:16px;word-break:keep-all;text-align:center;padding:0 6px}.rc .flow li.hum b{border-color:#9fb8a3;color:#9fb8a3}.rc .flow li.hum .tech{color:#9fb8a3}@media(max-width:900px){.rc .flow.f5{grid-template-columns:1fr}}.kb ol.q{margin:0;padding-left:1.3em}.kb ol.q li{margin:.35em 0}.dtab.fac th,.dtab.fac td{text-align:left;vertical-align:top}.dtab.fac th:first-child,.dtab.fac td:first-child{width:auto;min-width:5em}.dtab.fac td+td,.dtab.fac th+th{width:auto}.sol .flow{margin-top:14px}.dtab.tl{max-width:640px}.dtab.tl th,.dtab.tl td{text-align:left}.dtab.tl th:first-child,.dtab.tl td:first-child{width:4.5em}.dtab.tl td:nth-child(2),.dtab.tl th:nth-child(2){width:10em}.kb .lim-h{font-weight:600;margin:14px 0 4px}.kb dd>p+ul{margin-top:8px}.kb code{font-family:var(--mono,monospace);font-size:.9em;padding:1px 6px;border:1px solid var(--rule);border-radius:3px}.trend{margin:14px 0 4px;max-width:640px}.trend iframe{display:block;width:100%;border:0;background:transparent;height:260px}
+.v01{margin:20px 0 22px}
+.v01 iframe{display:block;width:100%;border:0;background:transparent;height:420px}
+.five{margin:20px 0 24px;max-width:680px}
+.five iframe{display:block;width:100%;border:0;background:transparent;height:380px}
+.rc .snote{margin-top:16px;font-size:15px;line-height:1.75;color:var(--sub)}
+.rc .snote+.snote{margin-top:4px}
+.asm{margin:28px 0 26px}
+.asm iframe{display:block;width:100%;border:0;background:transparent;height:760px}
+.pc{margin:6px 0 16px;max-width:760px}
+.pc iframe{display:block;width:100%;border:0;background:transparent;height:240px}
+.dtab td[rowspan]{vertical-align:middle}
+.dtab.tools td:first-child,.dtab.tools th:first-child{width:auto}
+.dtab.tools th:first-child,.dtab.tools td[rowspan],.dtab.tools tr:last-child td:first-child{width:6.5em}
+.dtab.tools td,.dtab.tools th{white-space:nowrap}
+.dtab.tools td:last-child{white-space:normal}
+.wf3{margin:10px 0 18px;max-width:820px}
+.wf3 iframe{display:block;width:100%;border:0;background:transparent;height:360px}
+.rc .src{margin-top:10px;font-size:13px;line-height:1.6;color:var(--sub)}
+.rc .kb ol.hr{margin:12px 0 0;padding-left:1.3em}
+.rc .kb ol.hr li{margin:.4em 0}
+.five.mt iframe{height:540px}
+.five.mt{max-width:780px}
+.sol p{margin:12px 0 0}
+.sol p:first-of-type{margin-top:10px}
+.sol table+p{margin-top:14px}
+.smf{margin:20px 0 22px}
+.smf iframe{display:block;width:100%;border:0;background:transparent;height:300px}
+.taxf{margin:20px 0 22px}
+.taxf iframe{display:block;width:100%;border:0;background:transparent;height:640px}
+.dtab.cmp.w1 th:first-child,.dtab.cmp.w1 td:first-child{width:8em;white-space:nowrap}
+.dtab.cmp.w2 th:first-child,.dtab.cmp.w2 td:first-child{width:14em;white-space:nowrap}
+.dtab.cmp.st4 th:first-child,.dtab.cmp.st4 td:first-child{width:9em;white-space:nowrap}
+.dtab.cmp.st4 td:nth-child(2){width:auto}
+.ftp{margin:6px 0 16px}
+.ftp iframe{display:block;width:100%;border:0;background:transparent;height:300px}
+.cdsf{margin:20px 0 24px}
+.cdsf iframe{display:block;width:100%;border:0;background:transparent;height:420px}
+.dtab.fac.nw th:first-child,.dtab.fac.nw td:first-child{white-space:nowrap;width:8em}
+.dockf{margin:20px 0 22px;max-width:980px}
+.dockf iframe{display:block;width:100%;border:0;background:transparent;height:520px}
+.waitf{margin:16px 0 4px;max-width:860px}
+.waitf iframe{display:block;width:100%;border:0;background:transparent;height:200px}
+.dtab.fac.half th,.dtab.fac.half td{width:50%}
+.dtab.fac.nw th:first-child,.dtab.fac.nw td:first-child{width:auto}
+.candf{margin:16px 0 18px}
+.candf iframe{display:block;width:100%;border:0;background:transparent;height:720px}
+.prechf{margin:18px 0 6px}
+.prechf iframe{display:block;width:100%;border:0;background:transparent;height:460px}
+.lhf{margin:18px 0 6px;max-width:1100px}
+.lhf iframe{display:block;width:100%;border:0;background:transparent;height:340px}
+.tsf{margin:18px 0 14px;max-width:980px}
+.tsf iframe{display:block;width:100%;border:0;background:transparent;height:380px}
+.sbf{margin:18px 0 14px;max-width:980px}
+.sbf iframe{display:block;width:100%;border:0;background:transparent;height:300px}
+.ptf{margin:18px 0 14px;max-width:980px}
+.ptf iframe{display:block;width:100%;border:0;background:transparent;height:380px}
+.ntf{margin:18px 0 14px;max-width:980px}
+.ntf iframe{display:block;width:100%;border:0;background:transparent;height:340px}
+.tdf{margin:18px 0 14px;max-width:980px}
+.tdf iframe{display:block;width:100%;border:0;background:transparent;height:560px}
+.tgf{margin:6px 0 14px;max-width:980px}
+.tgf iframe{display:block;width:100%;border:0;background:transparent;height:380px}
+.dtab.cmp.tmp th:first-child,.dtab.cmp.tmp td:first-child{width:6.5em;white-space:nowrap}
+.dtab.cmp.tmp td:nth-child(2),.dtab.cmp.tmp th:nth-child(2){width:46%}
+.rail-body table.mt{border-collapse:collapse;width:100%;margin:8px 0 10px;font-size:13px;line-height:1.5}
+.rail-body table.mt th,.rail-body table.mt td{border-bottom:1px solid var(--rule);padding:4px 6px 4px 0;text-align:left;font-weight:400}
+.rail-body table.mt th{color:var(--sub);font-size:12px}
+.rail-body table.mt td+td,.rail-body table.mt th+th{text-align:right}
+.msf{margin:18px 0 6px;max-width:1100px}
+.msf iframe{display:block;width:100%;border:0;background:transparent;height:520px}
+.crf{margin:18px 0 6px;max-width:1100px}
+.crf iframe{display:block;width:100%;border:0;background:transparent;height:260px}
+.crf2{margin:18px 0 6px;max-width:1100px}
+.crf2 iframe{display:block;width:100%;border:0;background:transparent;height:280px}
+.awf,.alf{margin:18px 0 6px;max-width:1100px}
+.awf iframe{display:block;width:100%;border:0;background:transparent;height:460px}
+.alf iframe{display:block;width:100%;border:0;background:transparent;height:440px}
+.mhf,.lsf{margin:18px 0 6px;max-width:1100px}
+.mhf iframe{display:block;width:100%;border:0;background:transparent;height:480px}
+.lsf iframe{display:block;width:100%;border:0;background:transparent;height:680px}
+.axf{margin:18px 0 6px;max-width:1100px}
+.axf iframe{display:block;width:100%;border:0;background:transparent;height:560px}
+.cxf{margin:18px 0 6px;max-width:1100px}
+.cxf iframe{display:block;width:100%;border:0;background:transparent;height:420px}
+.tx details.qa{margin:6px 0 14px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.tx details.qa>summary{cursor:pointer;list-style:none;padding:10px 0;font-size:15px;color:var(--sub);display:flex;align-items:center;gap:8px}
+.tx details.qa>summary::-webkit-details-marker{display:none}
+.tx details.qa>summary::before{content:"+";font-family:"IBM Plex Mono",monospace;width:1em;color:var(--ivory)}
+.tx details.qa[open]>summary::before{content:"−"}
+.tx details.qa>summary:hover,.tx details.qa>summary:focus-visible{color:var(--ivory)}
+.tx details.qa .qa-b{padding:4px 0 12px}
+.tx .qx{margin:.2em 0 .6em}
+.tx table.bt{border-collapse:collapse;width:100%;max-width:760px;margin:6px 0 14px;font-size:16px;line-height:1.6}
+.tx table.bt th,.tx table.bt td{border-bottom:1px solid var(--rule);padding:8px 14px 8px 0;text-align:left;font-weight:400;vertical-align:top}
+.tx table.bt th{color:var(--sub);font-size:13px}
+.tx table.bt td:first-child{white-space:nowrap;color:var(--ivory)}
+.rail-body table.mt.lt td+td,.rail-body table.mt.lt th+th{text-align:left}
+.c3f{margin:18px 0 6px;max-width:1100px}
+.c3f iframe{display:block;width:100%;border:0;background:transparent;height:440px}
+.tx>figure+.kb{margin-top:2.2em}
+.kb ul.how{font-size:14.5px;line-height:1.7;color:var(--sub)}
+.kb ul.how li{margin:.15em 0}
+.c3c{margin:18px 0 6px;max-width:1100px}
+.exb{max-width:1100px;box-sizing:border-box}
+.c3c iframe{display:block;width:100%;border:0;background:transparent;height:600px}
+.kb dd>p.lbl{font-size:13px;color:var(--sub);margin:1.1em 0 .3em}
+.kb dd>p.fm{font-family:"IBM Plex Mono",monospace;font-size:16px;margin:.6em 0;padding:10px 14px;border-left:2px solid var(--rule)}
+.kb dd>p.fm sub{font-size:.7em}
+.kb dd>p.src{font-size:13px;color:var(--sub)}
+.kb dt .ex{display:inline-block;margin-left:8px;font-size:11.5px;font-weight:400;color:var(--sub);border:1px solid var(--rule);border-radius:4px;padding:1px 6px;vertical-align:2px}
+.kb dd>p.lbl .ex{margin-left:6px;font-size:11px;border:1px solid var(--rule);border-radius:4px;padding:1px 6px}
+.exb{border:1px solid #2a3847;border-left:3px solid #d0a866;border-radius:8px;background:#121c26;padding:12px 18px 6px;margin:12px 0 16px}.exb .exl{display:inline-block;font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.08em;color:#d0a866;border:1px solid #7a6338;border-radius:4px;padding:1px 7px;margin-bottom:6px}.exb figure{margin-left:0;margin-right:0}
+.flw{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:.4em 0 1em}.flw span{font-size:13px;border:1px solid #2a3847;background:#121c26;border-radius:5px;padding:3px 9px}.flw i{font-style:normal;color:#6b7782}.flv{display:flex;flex-direction:column;align-items:flex-start;gap:3px;margin:.4em 0 1em}.flv span{font-size:13px;border:1px solid #2a3847;background:#121c26;border-radius:5px;padding:3px 10px}.flv i{font-style:normal;color:#6b7782;padding-left:14px;line-height:1}.mx{display:inline-flex;align-items:center;gap:6px;font:12.5px ui-monospace,Menlo,monospace;margin:.3em 0 .8em}.mx .b{display:grid;gap:2px 10px;padding:2px 6px;border-left:1.5px solid #97a1a8;border-right:1.5px solid #97a1a8;border-radius:3px}
+.aiq{background:#0b1118;border:1px solid #2a3847;border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-size:14px;line-height:1.75;color:#c9d1d9}
+.aiql{display:block;font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.06em;color:#8b98a5;margin-bottom:4px}
+.aiq .aqt{font-size:13px;line-height:1.6;margin:6px 0 2px;width:100%}.aiq .aqt td,.aiq .aqt th{padding:6px 10px 6px 0;white-space:normal!important;overflow-wrap:anywhere;word-break:keep-all}
+.ex2{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}@media(max-width:900px){.ex2{grid-template-columns:1fr}}
+.rc .bt:not(.aqt) td:first-child{white-space:nowrap}
+</style>
+<header class="hd pg mono">
+<a class="mark" href="#home" style="text-transform:none;letter-spacing:0">교육 기록</a>
+<nav aria-label="기록"><a href="#physical-ai-c03">← 제3교과</a><span style="color:var(--sub)">No. 003 · 제3교과 · 2차시</span></nav>
+<span class="r">2026.12.20 공개</span>
+</header>
+<section class="ses pg">
+<div class="grid">
+<p class="kk mono">제3교과 도메인 조사와 사업 문제정의 / 2차시 (전체 14차시)</p>
+<h1>주장·출처·수치·날짜의 대조</h1>
+<dl class="mono">
+<dt>차시</dt><dd>2 / 9</dd>
+<dt>강사</dt><dd>안예지 ((주)디자이노블 책임연구원)</dd>
+</dl>
+</div>
+</section>
+<section class="rc pg st">
+<h2>AI 조사 결과는 확인 전 초안</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>조사가 끝나고 남은 것</dt>
+<dd><ul><li>AI로 처음 보는 산업을 조사할 때는 알아야 할 것 정하기, 조건 넣어 묻기, 되묻기, 나란히 놓고 정리, 저장하고 맡기기의 다섯 단계를 따른다.</li><li>이 순서만 따라가도 처음 보는 산업의 윤곽은 꽤 빨리 잡을 수 있다.</li><li>되묻기 단계에서는 모르는 용어를 판단 기준까지 물었다.</li><li>나란히 놓는 단계에서는 네 칸을 비교해 한 칸에만 나온 내용을 질문 카드로 따로 뽑았다.</li><li>그 끝에는 네 칸 답, 용어 노트, 아직 확인 전인 질문 카드 9장이 남는다.</li><li>산업은 파악했지만 출처와 수치는 아직 확인하지 않은 상태이다.</li><li>검증 단계에서는 새 내용을 넓게 찾기보다 이미 찾은 내용을 하나씩 확인하는 데 집중한다.</li><li>질문 카드가 확인 작업의 재료가 된다.</li></ul></dd>
+<dt>확인 없이 쓰면 고객 앞에서 신뢰를 잃는다</dt>
+<dd><ul><li>실무에서는 숫자 하나 때문에 대화가 막히는 경우가 생각보다 많다.</li><li>고객이 「그 숫자는 어디서 나온 거죠?」라고 물었을 때 답하지 못하면 그 뒤의 제안도 잘 들리지 않는다.</li><li>현장 담당자는 자기 현장의 숫자를 누구보다 잘 알기 때문에 어긋난 숫자는 금방 눈에 띈다.</li><li>한 번 신뢰가 흔들리면 다시 귀 기울이게 만들기까지 꽤 오래 걸린다.</li><li>그래서 검색 결과를 쓰기 전에 두 가지를 먼저 묻는다.</li></ul><table class="bt" style="max-width:1100px"><thead><tr><th>질문</th><th>확인할 것</th></tr></thead><tbody><tr><td>믿을 수 있나?</td><td>어디서 나온 정보이고, 지금도 맞는가</td></tr><tr><td>쓸모 있나?</td><td>고객의 결정을 바꾸는 정보인가</td></tr></tbody></table><ul><li>두 질문을 통과한 정보로 사업 전략을 세우는 데까지 간다.</li></ul><div class="exb"><span class="exl">EX · 공장·물류센터 조사에서 AI가 채운 네 칸 답의 일부</span><table class="bt" style="max-width:none"><thead><tr><th>구분</th><th>국내</th><th>해외</th></tr></thead><tbody><tr><td>제조업</td><td>로봇 밀도 세계 1위<br>중소 공장은 기초 단계<br>투입·배출은 사람 손</td><td>중국은 정책이 주도<br>장벽은 통합(SI) 비용</td></tr><tr><td>유통업</td><td>피킹~포장 60~70%<br>인증 센터 약 1%<br>회수 기간을 먼저 본다</td><td>자동화 센터 폐쇄 사례<br>피킹·상하차부터 자동화</td></tr></tbody></table><ul><li>모두 AI가 낸 답이고, 출처와 수치는 아직 확인 전이다.</li><li>이 초안을 그대로 고객 미팅에 가져가면 숫자 하나에서 대화가 막힐 수 있다.</li></ul></div></dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>검증한 정보로 사업 문제를 정의하는 흐름</h2>
+<div class="body stw"><div class="tx">
+<figure class="c3c"><iframe class="nframe" src="postech/c03/s2/parts.html" title="AI로 다시 검색하기, 유의미한 정보 가리기, 전략적 인사이트 도출, 사업 문제로 정의하기의 네 부분과 부분마다 남는 결과물." loading="lazy" scrolling="no"></iframe></figure><ul><li>AI로 다시 검색해 확인하고, 쓸 정보를 가려내고, 인사이트를 거쳐 사업 문제를 정의한다.</li><li>부분마다 결과물이 하나씩 남는다.</li><li>출발점은 조사 단계의 검색 결과와 질문 카드이다.</li><li>도착점은 고객에게 가져갈 사업 문제 한 문장과 미팅 질문 3개이다.</li><li>이것을 모으면 고객 미팅에 들고 갈 하나의 기획안이 된다.</li></ul><div class="exb"><span class="exl">EX · 공장·물류센터 조사</span><ul><li>공장과 물류센터를 조사하며 만든 질문 카드 9장으로 처음부터 끝까지 진행한다.</li></ul></div>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>주장·출처·수치·날짜의 네 질문</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>검색 결과마다 던지는 네 가지 질문</dt>
+<dd><ul><li>주장, 출처, 수치, 날짜는 검색 결과마다 다시 던지는 네 가지 질문이다.</li></ul><table class="bt" style="max-width:1100px"><thead><tr><th>구분</th><th>질문</th><th>확인할 것</th></tr></thead><tbody><tr><td>주장</td><td>정확히 무엇을 말하나?</td><td>사실인가, 전망인가, 추론인가</td></tr><tr><td>출처</td><td>누가 처음 말했나?</td><td>원자료인가, 옮겨 온 것인가</td></tr><tr><td>수치</td><td>무엇을 어떻게 잰 숫자인가?</td><td>단위, 대상 범위, 잰 방식</td></tr><tr><td>날짜</td><td>언제 기준인가?</td><td>기준 연도와 발표일, 그 뒤의 변화</td></tr></tbody></table><ul><li>네 질문을 통과한 정보만 전략의 근거로 쓴다.</li><li>네 질문은 AI에게 되묻는 말로도 그대로 쓸 수 있다.</li><li>이 정보를 처음 발표한 기관이 어디인지, 어떤 대상을 어떻게 분석한 값인지, 더 최근 자료가 있는지를 묻는 식이다.</li></ul></dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>AI 답변 검증 5단계</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>쪼개기, 추적, 대조, 판정, 거르기</dt>
+<dd><ul><li>네 질문을 실제로 쓰는 순서를 하나의 흐름으로 묶으면 AI 답변 검증 5단계가 된다.</li><li>답을 주장으로 쪼개고, 원자료를 추적하고, 대조해서 판정한 뒤, 쓸모로 거른다.</li></ul><table class="bt" style="max-width:1100px"><thead><tr><th>단계</th><th>핵심 질문</th><th>AI에게</th><th>내가</th><th>결과</th></tr></thead><tbody><tr><td>1 쪼개기</td><td>무엇을 주장하나?</td><td>답을 주장 단위로 나눠 목록으로</td><td>검증할 주장 고르기</td><td>주장 목록</td></tr><tr><td>2 추적</td><td>누가 처음 말했나?</td><td>원자료와 링크 찾기</td><td>링크를 직접 열기</td><td>원자료 · 기준 연도</td></tr><tr><td>3 대조</td><td>다른 자료도 같나?</td><td>반대 근거와 다른 연도 찾기</td><td>단위와 기준일 맞추기</td><td>같은 점 · 다른 점</td></tr><tr><td>4 판정</td><td>믿을 수 있나?</td><td>판정 초안과 이유 쓰기</td><td>최종 판정 내리기</td><td>판정과 이유</td></tr><tr><td>5 거르기</td><td>쓸모 있나?</td><td>고객 기준으로 나누기</td><td>만날 고객 정하기</td><td>쓸 정보 목록</td></tr></tbody></table><ul><li>쪼개기는 AI의 답을 주장 하나씩 나누는 단계이다.</li><li>한 문단 안에도 순위와 숫자, 원인이 섞여 있어서 나눠야 하나씩 확인할 수 있다.</li><li>추적은 그 주장을 처음 말한 원자료를 찾는 단계이다.</li><li>대조는 반대 근거나 다른 연도 자료와 맞대 보는 단계이다.</li><li>판정에서는 확인됨, 다름, 미확인 중 하나를 이유와 함께 정한다.</li><li>거르기에서는 확인된 정보 중에서도 우리 고객에게 쓸모 있는 것만 남긴다.</li><li>각 단계의 결과는 그대로 다음 단계의 재료가 된다.</li><li>다름이나 미확인이 나오면 추적으로 돌아가 다시 찾거나, 고객에게 확인할 내용으로 남긴다.</li></ul></dd>
+<dt>검증은 판정에서 끝나지 않고 쓸모까지 본다</dt>
+<dd><ul><li>검증은 판정에서 끝나지 않고 고객에게 쓸모 있는지까지 봐야 끝난다.</li></ul><div class="exb"><span class="exl">EX · 「한국은 로봇 밀도 세계 1위」를 끝까지 검증하기</span><table class="bt" style="max-width:none"><thead><tr><th>단계</th><th>내용</th><th>결과</th></tr></thead><tbody><tr><td>1 쪼개기</td><td>「한국은 로봇 밀도 세계 1위」를 순위(1위)와 수치(1,066대) 두 주장으로 나눈다</td><td>주장 2개</td></tr><tr><td>2 추적</td><td>원자료는 IFR 세계로봇보고서. 2025년 기준, 2026.11.12 발표</td><td>원자료 찾음</td></tr><tr><td>3 대조</td><td>직전 발표는 1,220대(2024년 기준)라 숫자는 줄었다. 계산 방식에 따라 순위가 크게 바뀌는 나라도 있다</td><td>흐름 확인</td></tr><tr><td>4 판정</td><td>1위는 사실이다. 숫자는 기준 연도와 감소 흐름을 함께 적는다</td><td>확인됨</td></tr><tr><td>5 거르기</td><td>제조업 국가 지표라 국내 중소 물류센터 고객의 결정은 바꾸지 않는다</td><td>배경 지식</td></tr></tbody></table><ul><li>마지막 거르기에서 이 정보는 근거가 아니라 배경 지식으로 둔다.</li><li>확인된 정보라도 고객의 결정을 바꾸지 않으면 근거가 아니라 배경 지식이다.</li></ul></div></dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>1부. AI로 다시 검색하기</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>쪼개기: 맞는지 묻지 않고 근거를 찾게 한다</dt>
+<dd><ul><li>조사할 때는 칸 하나를 놓고 넓게 찾아 달라고 했다면, 검증할 때는 답을 주장 하나씩 나눠 그 근거를 찾게 한다.</li><li>「이거 맞지?」처럼 답을 정해 두고 물으면 AI는 동의하는 쪽으로 기울기 쉽다.</li><li>사용자의 말에 맞춰 주려는 경향 때문이며, 질문보다 단정하는 말로 물을 때 이 경향이 더 커진다는 연구도 있다.</li><li>그래서 주장이 맞는지 틀린지를 묻지 않고, 처음 발표한 원자료와 반대 근거, 더 최신 자료를 찾게 한 뒤 판정을 이유와 함께 받는다.</li><li>「못 찾으면 못 찾았다고 말해 달라」는 문장도 꼭 넣는다.</li><li>이 한 줄이 있어야 AI가 빈칸을 마음대로 지어내지 않는다.</li></ul><table class="bt" style="max-width:1100px"><thead><tr><th>구분</th><th>찾는 검색</th><th>확인하는 검색</th></tr></thead><tbody><tr><td>목적</td><td>새 산업의 윤곽을 잡는다</td><td>결과 하나가 맞는지 본다</td></tr><tr><td>묻는 단위</td><td>칸 하나(업종 × 지역)</td><td>주장 하나</td></tr><tr><td>묻는 말</td><td>「현황을 찾아줘」</td><td>「원자료와 반대 근거를 찾아줘」</td></tr><tr><td>좋은 답</td><td>넓고 정리된 답</td><td>원자료 링크, 기준 연도, 반대 근거</td></tr><tr><td>끝나는 때</td><td>네 칸이 채워지면</td><td>확인됨 · 다름 · 미확인 판정이 나오면</td></tr></tbody></table></dd>
+<dt>추적: 원자료가 없는 수치는 근거로 쓰지 않는다</dt>
+<dd><ul><li>그럴듯한 숫자도 출처를 따라가 보면 중간에 끊기는 경우가 꽤 있다.</li><li>실무에서는 기사나 기고문에서 본 숫자를 출처 없이 옮겨 써서 발표 자료에 그대로 들어가는 일이 흔하다.</li><li>숫자를 쓰기 전에 처음 낸 곳까지 따라가 보는 습관이 중요하다.</li><li>비슷한 숫자가 자료마다 다르게 나온다면 그 자체가 아직 근거가 약하다는 신호이다.</li><li>원자료가 없는 수치는 아무리 그럴듯해도 근거에서 뺀다.</li></ul><div class="exb"><span class="exl">EX · 「피킹~포장이 작업시간의 60~70%」 추적</span><div class="aiq"><span class="aiql">되물은 말</span>처음 발표한 기관과 문서, 링크를 찾아줘. 옮긴 것이면 원자료를 따로. 못 찾으면 못 찾았다고</div><div class="aiq"><span class="aiql">AI 답</span>판정: 다름<br>2023년 언론 기고에 60~70% 문장이 실제로 있지만, '국내' 물류센터로 한정한 표현이 아니고 수치의 원자료도 찾지 못했습니다.<br>옮긴 곳 (찾은 가장 이른 출처)<br>· 매체·문서: 한국경제 긱스(Geeks) 기고, 「물류창고 노동자 350만명을 대체할 '자동화'의 비밀 [긱스]」<br>· 글쓴이: 필자는 유비쿼스인베스트먼트의 김태호 팀장으로, 긱스 지면에서 물류 자동화 시장 흐름을 정리한 글입니다.<br>· 발행일: 2023.07.17 16:01. 한경의 다른 기사 페이지에 표시된 날짜이고, 기사 번호로 보면 7월 14일 등록분으로 추정됩니다.<br>· 링크: https://www.hankyung.com/article/2023071458961<br>원자료<br>· 못 찾았습니다. 검색에 잡힌 발췌문에는 이 수치에 기관·보고서 출처가 붙어 있지 않습니다.<br>· 같은 문장을 쓴 더 이른 문서나 통계·조사 보고서도 검색되지 않았습니다.</div><table class="bt" style="max-width:none"><thead><tr><th>답에서 읽어 낸 것</th><th></th></tr></thead><tbody><tr><td>옮긴 곳</td><td>한경 긱스 기고 · 투자사 팀장 · 2023.7</td></tr><tr><td>원자료</td><td>찾지 못함 · 수치에 기관 · 보고서 출처 없음</td></tr><tr><td>범위</td><td>「국내」 한정 표현 없음 · 해외 사례와 함께 서술</td></tr></tbody></table><ul><li>비슷한 숫자를 다른 자료에서 찾아 달라고도 했지만, 자료마다 범위가 달라 하나로 맞출 수 없었다.</li><li>AI는 이 주장을 「다름」으로 판정했지만 강사는 「미확인」으로 판정했다.</li><li>숫자의 원자료가 없으면 근거로 쓰지 않는다는 원칙 때문이다.</li></ul></div></dd>
+<dt>대조: 반대 근거까지 찾아야 숫자의 흐름이 보인다</dt>
+<dd><ul><li>반대 근거를 물을 때는 뒷받침하는 자료와 다른 결과를 보인 자료를 양쪽 나란히 보여 달라고 한다.</li><li>나란히 놓여야 무엇이 같고 무엇이 다른지 한눈에 보인다.</li><li>숫자마다 기준 연도를 붙여 달라는 말도 같이 넣어 두면 다음 단계가 훨씬 편해진다.</li><li>실무에서는 맞다는 자료만 모아 보고서를 쓰는 일이 흔하지만, 고객은 반대쪽 자료를 이미 알고 있는 경우가 많다.</li><li>반대 근거를 먼저 알고 들어가면 질문이 왔을 때 당황하지 않고 답할 수 있다.</li></ul><div class="exb"><span class="exl">EX · 「한국은 로봇 밀도 세계 1위」 대조</span><div class="aiq"><span class="aiql">AI 답</span>판정: 확인됨. 1,066대는 IFR의 최신 공식 수치이고 한국이 1위인 것도 맞습니다. 다만 이 숫자는 2025년 기준이고, 직전 발표치(2024년 기준 1,220대)보다 낮아서 "증가했다"는 식으로 쓰면 틀립니다.<table class="bt aqt" style="max-width:none"><thead><tr><th>구분</th><th>자료</th><th>수치</th><th>기준 연도</th><th>발표일</th></tr></thead><tbody><tr><td>뒷받침</td><td>IFR 보도자료 (World Robotics 2026)</td><td>한국 1,066대로 1위, 싱가포르 873대, 독일 469대, 세계 평균 152대</td><td>2025년</td><td>보고서 2026-09-24, 밀도 보도자료 2026-11-12</td></tr><tr><td>뒷받침</td><td>IFR 보도자료 (World Robotics 2025)</td><td>한국 1,220대, 1위</td><td>2024년</td><td>2026-04-08</td></tr><tr><td>다른 결과</td><td>A3(미국 자동화협회) 분석</td><td>1,220대에서 1,066대로 12.6% 줄어든 것처럼 보임. IFR은 감소 이유를 설명하지 않았고, 판(edition)이 다른 수치끼리는 직접 비교가 어려울 수 있음</td><td>2024년 대 2025년</td><td>날짜 표기 없음 (IFR 11월 발표 뒤)</td></tr><tr><td>다른 결과</td><td>IFR 과거 발표</td><td>싱가포르 918대로 1위, 한국 868대로 2위</td><td>2019년</td><td>2021-01-27</td></tr><tr><td>다른 해석 (지표 한계)</td><td>IFR의 중국 수치 변동</td><td>470대, 3위 → 166대, 22위 → 193대, 19위. 고용 통계를 갱신한 결과로, 분모(종사자 수)에 따라 순위가 크게 바뀜</td><td>2023 → 2024 → 2025년</td><td>2024-11-20, 2026-04-08, 2026-11-12</td></tr><tr><td>다른 해석 (의미)</td><td>산업연구원 분석 (뉴스토마토 보도)</td><td>로봇산업 종합경쟁력 72.9점으로 6개국 중 최하위, 핵심부품 국산화율 44%</td><td>보도 원문에 명시 없음</td><td>2026-10-29</td></tr></tbody></table></div><ul><li>1위는 맞고, 2025년 기준 1,066대(2026.11 발표)이다.</li><li>직전 발표 1,220대보다 낮아서 「늘었다」로 쓰면 틀린다.</li><li>중국은 분모만 바뀌어도 3위에서 22위로 바뀌어 지표의 한계를 보여 준다.</li><li>「세계 1위」는 확인됐지만, 숫자의 흐름과 의미는 반대쪽 자료가 함께 알려 준다.</li><li>맞다는 자료만 찾았다면 놓쳤을 내용이다.</li></ul></div></dd>
+<dt>대조: 기준 연도와 검색 언어를 바꿔 본다</dt>
+<dd><ul><li>같은 지표도 연도별로 다시 물으면 숫자가 어떻게 움직였는지 보이고, 기준 연도와 발표일이 다르다는 것도 알게 된다.</li><li>숫자에는 기준 연도와 발표일을 둘 다 붙여 두어야 나중에 다른 자료와 맞대 볼 때 헷갈리지 않는다.</li><li>원문으로 찾은 사례는 회사 발표인지 언론 보도인지도 함께 표시한다.</li><li>해외 사례는 원문 언어로 찾아보는 것이 좋다.</li><li>오래된 사례라도 숫자가 분명하면 지금 고객과 이야기할 때 좋은 재료가 된다.</li><li>질문의 조건 하나만 바꿔도 놓친 자료가 다시 보인다.</li></ul><div class="exb"><span class="exl">EX · 로봇 밀도 카드와 해외 센터 폐쇄 카드</span><p class="lbl" style="margin:.2em 0 .4em">최신 자료 · 한국 로봇 밀도 카드</p><table class="bt" style="max-width:none"><thead><tr><th>기준 연도</th><th>수치</th><th>발표일</th></tr></thead><tbody><tr><td>2023</td><td>1,012대</td><td>2024.11.20</td></tr><tr><td>2024</td><td>1,220대</td><td>2026.4.8</td></tr><tr><td>2025</td><td>1,066대</td><td>2026.11.12</td></tr></tbody></table><ul><li>기준 연도와 발표일은 다르므로 숫자에는 둘 다 붙인다.</li></ul><p class="lbl" style="margin:.8em 0 .4em">원문 언어 · 출처 없던 「해외 자동화 센터 폐쇄 사례」 카드</p><div class="aiq"><span class="aiql">AI 답</span>판정: 확인됨. 다만 "물량이 모자라"라고 직접 말한 회사는 Webvan뿐이고, Kroger와 Sobeys의 공식 표현은 "재무 기대 미달"과 "시장 규모·성장 부족"입니다.<table class="bt aqt" style="max-width:none"><thead><tr><th>회사 (시설)</th><th>발표일</th><th>폐쇄일</th><th>회사가 밝힌 이유</th><th>출처 (구분)</th></tr></thead><tbody><tr><td>Kroger (미국) Ocado 로봇 물류센터 3곳: 위스콘신 Pleasant Prairie, 메릴랜드 Frederick, 플로리다 Groveland</td><td>2025-11-18</td><td>2026년 1월 예정. Pleasant Prairie는 1월에 운영을 줄이고 2026-02-01 완전 폐쇄로 신고됨</td><td>전면 검토 결과, 자동화 네트워크가 “not meeting financial expectations”였다는 설명. 손상차손 등 약 26억 달러를 반영하고, 자동화 센터는 수요 밀도가 높은 지역에서만 계속 운영</td><td>Kroger 보도자료 (PR Newswire): 회사 발표<br>Supply Chain Dive, CBS 58: 언론 보도</td></tr></tbody></table>…</div><ul><li>영문 원문으로 다시 찾자 회사, 날짜, 이유가 붙은 실제 사례가 3건 나왔다.</li><li>그중 하나는 20여 년 전 사례인 Webvan(미국, 2001)으로, 하루 처리 용량 8,000건, 손익분기 3,000건, 실제 주문 2,160건이었다.</li><li>물량이 손익분기점에 못 미쳤다는 숫자가 분명하게 남아 있어 지금도 자주 인용된다.</li><li>출처 없던 「실패 사례」가 회사, 날짜, 이유가 붙은 사례 3건으로 바뀌었다.</li></ul></div></dd>
+<dt>판정: AI는 출처를 찾아 주고, 판정은 사람이 내린다</dt>
+<dd><ul><li>출처를 찾고 모으는 일은 AI가 잘한다.</li><li>하지만 AI도 원문을 다 열지 못하고, 없는 문서나 열리지 않는 링크를 낼 수 있다.</li><li>그래서 원문을 확인하고 최종 판정을 내리는 일은 사람이 한다.</li><li>단위 하나, 기준 연도 하나만 달라도 전혀 다른 이야기가 되므로 숫자는 원문에서 한 번 더 확인한다.</li><li>조사 때 저장한 지침을 켜 두면 출처, 기준 연도, 확인 한계가 답에 붙어 나와 확인이 훨씬 빨라진다.</li></ul><table class="bt" style="max-width:1100px"><thead><tr><th>AI에게 맡길 것</th><th>내가 할 것</th></tr></thead><tbody><tr><td>출처 후보 찾기</td><td>링크를 직접 열어 보기</td></tr><tr><td>여러 언어로 찾기</td><td>숫자 · 단위를 원문과 맞춰 보기</td></tr><tr><td>반대 근거 모으기</td><td>기준 연도 확인하기</td></tr><tr><td>판정 초안 쓰기</td><td>최종 판정 내리기</td></tr></tbody></table><div class="exb"><span class="exl">EX · 실제 답에서 AI가 밝힌 한계</span><div class="aiq"><span class="aiql">AI 답 · 확인 한계</span>한경 기사 본문은 사이트 차단으로 직접 열지 못했고, 검색 결과에 표시된 발췌문으로 확인했습니다. 본문에 각주나 그래프 출처가 있는지는 링크에서 직접 봐야 합니다.</div></div></dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>2부. 유의미한 정보 가리기</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>거름망 두 개</dt>
+<dd><figure class="c3c"><iframe class="nframe" src="postech/c03/s2/sieve.html" title="검색 결과가 믿을 수 있나를 보는 거름망 1과 쓸모 있나를 보는 거름망 2를 차례로 지나 유의미한 정보가 된다." loading="lazy" scrolling="no"></iframe></figure><ul><li>쓸 정보를 가려내는 일은 검증 5단계의 판정과 거르기에 해당한다.</li><li>첫 번째 거름망은 믿을 수 있는가이며, 주장, 출처, 수치, 날짜로 거른다.</li><li>두 번째 거름망은 고객에게 쓸모 있는가이며, 고객의 결정을 바꿀 수 있는 핵심 정보인지를 본다.</li><li>믿을 수 없는 정보는 쓸모를 따질 필요가 없고, 믿을 수 있어도 고객과 상관없으면 시간만 쓰게 되므로 이 순서로 거른다.</li><li>두 번 거르고 나면 미팅에 들고 갈 정보가 훨씬 단단해진다.</li><li>둘 다 통과해야 쓸 만한 정보이고, 하나만 통과한 정보도 버리지 않는다.</li><li>하나만 통과한 정보는 배경 지식으로 두거나 고객에게 물어볼 질문으로 따로 적어 둔다.</li></ul></dd>
+<dt>주장과 출처: AI의 추론과 옮겨 온 정보는 사실로 쓰지 않는다</dt>
+<dd><ul><li>주장 칸에서는 사실인지 추론인지를 가린다.</li><li>AI가 추론을 사실처럼 말하는 경우는 생각보다 자주 있다.</li><li>문장이 자연스러워서 읽는 사람이 구분하기 어렵다.</li><li>되물을 때 사실과 전망, 추론을 나눠 달라고 하면 AI가 스스로 구분해서 표시해 준다.</li><li>확인된 사실은 출처와 함께 적어 두면 그대로 근거가 된다.</li><li>미팅에서 고객이 물었을 때 바로 근거를 보여 줄 수 있어야 하기 때문이다.</li><li>출처 칸에서는 처음 말한 곳인지 옮겨 온 곳인지를 본다.</li><li>원출처를 끝내 찾지 못하면 그 정보는 미확인으로 분류한다.</li><li>추론과 옮겨 온 정보는 버리지 않고 미팅에서 확인할 질문으로 돌린다.</li></ul><div class="exb"><span class="exl">EX · 카드 9 「센터장은 회수 기간을 먼저 본다」와 카드 3 「소재 투입·배출은 사람 손」</span><div class="aiq"><span class="aiql">AI 답 · 카드 9의 근거가 된 답</span>센터장에게 피킹은 사람이 가장 많이 붙는 공정 중 하나이면서, 출고 마감과 오배송을 좌우하는 공정입니다. 그래서 로봇을 볼 때도 "신기술인가"보다 "인원, 마감, 오류 숫자가 실제로 바뀌는가"를 봅니다.<br>가장 먼저 따지는 세 가지는 이렇습니다.<br>1. 몇 년 안에 본전을 뽑는가: 줄어드는 인건비·채용 비용과 도입비·유지비를 비교합니다. 임차 센터나 3PL이면 화주 계약 기간 안에 회수되는지가 기준이 됩니다.<br>2. 우리 상품과 물동량에 맞는가: 취급 상품의 형태(박스, 비닐, 비정형)와 SKU 수를 로봇이 감당하는지 봅니다. 성수기 물량에서도 처리량과 정확도가 사람 수준 이상으로 나오는지도 확인합니다.<br>3. 지금 운영을 멈추지 않고 붙일 수 있는가: 기존 WMS와 연동되는지, 레이아웃을 얼마나 바꿔야 하는지 따집니다.<br>…</div><ul><li>이 답 끝에 AI는 설문으로 확인한 것이 아니라 추론이라고 밝혔다.</li><li>다시 검색해도 국내 원자료는 없었고, 해외 설문에서 ROI 63%, 회수 기간 52%만 확인됐다.</li></ul><table class="bt" style="max-width:none"><thead><tr><th>카드 3</th><th></th></tr></thead><tbody><tr><td>주장</td><td>공장 소재 투입 · 배출은 아직 사람이 한다</td></tr><tr><td>처음 말한 곳</td><td>로봇산업진흥원 설명 → 찾지 못함</td></tr><tr><td>옮긴 곳</td><td>2021년경 언론 기사 → 찾지 못함</td></tr><tr><td>다시 찾은 것</td><td>2023 컨설팅 사례집 속 개별 사례 1건</td></tr></tbody></table><ul><li>두 카드 모두 미확인으로 판정했다.</li></ul></div></dd>
+<dt>수치와 날짜: 단위와 기준일이 다른 숫자는 고쳐서 쓴다</dt>
+<dd><ul><li>수치와 날짜 칸은 더 꼼꼼하게 본다.</li><li>두 숫자를 나눠 비율을 만들 때 분자와 분모의 날짜 기준이 다르면 계산은 맞아도 의미는 틀린 숫자가 생긴다.</li><li>이런 숫자일수록 보고서에서 더 눈에 띄기 때문에 한 번 더 검토하고 넘어간다.</li><li>같은 기관의 숫자인데도 발표 시점에 따라 값이 다를 수 있다.</li><li>숫자 옆에는 항상 몇 년 기준이고 언제 발표인지를 같이 적는다.</li><li>이런 숫자는 버리기보다 단위를 붙이고 범위와 기준일을 같이 적어 고쳐서 쓴다.</li><li>단위, 대상, 기준일이 다른 숫자를 섞으면 그럴듯한 숫자가 생긴다.</li></ul><div class="exb"><span class="exl">EX · 카드 2 「피킹 31.2 · 포장 22.7」과 카드 6 「인증 센터 약 1%」</span><table class="bt" style="max-width:none"><thead><tr><th>구분</th><th>카드 2 · 수치</th><th>카드 6 · 날짜</th></tr></thead><tbody><tr><td>숫자</td><td>피킹 31.2 · 포장 22.7</td><td>62곳 ÷ 5,970건 ≈ 1%</td></tr><tr><td>확인한 것</td><td>%가 아니라 「점」 단위 점수일 가능성</td><td>기관 발표가 아니라 두 숫자를 나눈 계산값</td></tr><tr><td>원자료</td><td>한국노동연구원 고용영향평가브리프 2024년 7호를 찾았다. 범주는 「피킹 및 분류」, 「포장 및 라벨링」이고, 대상은 물류센터 전체가 아니라 택배업 3유형이다</td><td>분자는 맞고 분모가 흔들린다. 인증 62곳은 2025년까지 누적(전자신문 2026.1.26)이고, 등록 창고 수는 조회 화면마다 5,257 / 4,786 / 6,012건으로 다르며 매일 갱신된다</td></tr><tr><td>고쳐 쓰기</td><td>PDF 표를 직접 열어 확인한 뒤 쓴다</td><td>「1.0~1.3%, 2025년 기준」처럼 범위와 날짜로 쓴다</td></tr></tbody></table></div></dd>
+<dt>질문 카드 9장을 다시 판정한 결과</dt>
+<dd><ul><li>검증해 보면 그대로 쓸 수 있는 정보는 많지 않다.</li><li>판정표를 받으면 이유 칸부터 읽는다.</li><li>왜 그렇게 판정했는지가 적혀 있어서 원문에서 무엇을 확인해야 할지가 보인다.</li><li>AI가 「확인됨(보정)」이라고 한 카드는 고쳐 쓸 카드로 따로 분류한다.</li><li>미확인 카드의 대부분은 공정별 비중이나 회수 기간처럼 현장의 숫자이다.</li><li>이런 숫자는 공개 자료로는 잘 나오지 않아 결국 현장 담당자에게 직접 들어야 한다.</li><li>그렇다고 실패한 조사는 아니며, 확인된 것은 근거로 쓰고, 다른 것은 고쳐서 쓰고, 미확인은 고객에게 직접 확인할 내용으로 남긴다.</li></ul><div class="exb"><span class="exl">EX · 질문 카드 9장 재검색 (2026.11.24)</span><div class="aiq"><span class="aiql">AI 답 · 판정표 일부</span>9장 중 5장(4·5·6·7·8)은 원자료를 확인했고, 4장(1·2·3·9)은 확인하지 못했습니다. 확인된 5장 중 4장(4·6·7·8)도 표현이나 수치에 보정이 필요합니다.<table class="bt aqt" style="max-width:none"><thead><tr><th>번호</th><th>주장</th><th>원자료(기관·문서·날짜)</th><th>판정</th><th>한 줄 이유</th></tr></thead><tbody><tr><td>1</td><td>국내 물류센터 피킹~포장이 현장 작업시간의 60~70%</td><td>해당 2023년 기고문 못 찾음. 유사 자료: 국내 학술논문, ZDNet Korea 인터뷰(2023-10)</td><td>미확인</td><td>찾은 것은 피킹 공정만 따져 창고 운영비의 55% 가량이라는 논문 서술과 운영비 절반 이상이 피킹에 든다는 로봇업체 대표 발언뿐이라, '작업시간·피킹~포장' 조건과 다릅니다.</td></tr><tr><td>2</td><td>국내 물류센터는 피킹·포장이 가장 덜 자동화(피킹 31.2, 포장 22.7)</td><td>한국노동연구원 「KLI 고용영향평가브리프」 2024년 제7호(통권 46호) '물류산업 혁신정책이 고용에 미치는 영향', 박찬임 2024-11-27</td><td>미확인 (문서는 확인)</td><td>브리프 자체는 연구원 목록에 2024-11-27자로 올라 있습니다. PDF 열람이 차단돼 31.2·22.7은 보지 못했습니다. 검색 발췌로는 택배 터미널·풀필먼트 유형별 '점' 단위 점수이고, 하차·입출고가 최고라는 데까지만 보입니다.</td></tr><tr><td>3</td><td>공장 소재 투입·배출은 아직 사람이 한다</td><td>로봇산업진흥원 설명과 2021년경 재인용 기사 모두 못 찾음. 유사 자료: 2023년 로봇 엔지니어링 컨설팅 사례집</td><td>미확인</td><td>기어 부품 가공에서 작업자가 직접 넣고 빼는 개별 사례만 나와, 일반화할 근거로는 부족합니다.</td></tr><tr><td>4</td><td>중소 공장 자동화는 아직 기초 단계</td><td>중소벤처기업부·스마트제조혁신추진단 「제1차 스마트제조혁신 실태조사」, 2025-04-28 발표(2023년 기준)</td><td>확인됨 (표현 보정)</td><td>도입률은 19.5%에 그치고, 도입한 곳도 넷 중 셋(75.5%)이 기초 수준입니다. 다만 '자동화'가 아니라 스마트공장(디지털화) 수준 조사입니다.</td></tr></tbody></table>…</div><p class="lbl" style="margin:.8em 0 .4em">강사의 최종 판정</p><table class="bt" style="max-width:none"><thead><tr><th>번호</th><th>카드</th><th>판정</th></tr></thead><tbody><tr><td>1</td><td>피킹~포장 60~70%</td><td>미확인</td></tr><tr><td>2</td><td>피킹 · 포장 자동화 최저</td><td>미확인</td></tr><tr><td>3</td><td>소재 투입 · 배출은 사람 손</td><td>미확인</td></tr><tr><td>4</td><td>중소 공장 기초 단계</td><td>다름</td></tr><tr><td>5</td><td>로봇 밀도 1위 · 1,066대</td><td>확인됨</td></tr><tr><td>6</td><td>인증 약 1%</td><td>다름</td></tr><tr><td>7</td><td>중국은 정책 주도</td><td>다름</td></tr><tr><td>8</td><td>해외 센터 폐쇄</td><td>다름</td></tr><tr><td>9</td><td>센터장은 회수 기간 먼저</td><td>미확인</td></tr></tbody></table><ul><li>AI가 「확인됨(보정)」이라고 한 4장은 고쳐 쓰는 「다름」으로 분류했다.</li><li>그 결과 확인 1장, 수정 4장, 미확인 4장이 되어 9장 중 8장은 그대로 쓰면 안 되는 카드였다.</li><li>확인 없이 엮었다면 흔들리는 근거 위에 전략을 세울 뻔했다.</li></ul></div></dd>
+<dt>거르기: 확인된 정보라도 고객 결정과 무관하면 배경 지식이다</dt>
+<dd><ul><li>쓸모를 판단하려면 고객부터 정해야 한다.</li><li>같은 정보도 만날 고객이 공장이면 쓸모가 있고, 물류센터면 배경 지식이 될 수 있다.</li><li>배경 지식이라고 버리지는 않으며, 미팅 초반에 시장 상황을 짧게 설명할 때는 오히려 유용할 수 있다.</li><li>반대로 아직 미확인인데도 쓸모 있는 정보가 있다.</li><li>어느 공정부터 손댈지, 회수 기간을 얼마나 볼지 같은 내용이며, 이런 정보는 버리지 않고 미팅 질문으로 돌린다.</li><li>확인됐는지와 쓸모 있는지는 따로 판단한다.</li></ul><div class="exb"><span class="exl">EX · 국내 중소 물류센터 고객 기준으로 거르기</span><div class="aiq"><span class="aiql">물은 말</span>다음 주에 국내 중소 물류센터 고객을 만난다고 가정하고, 쓸모 있는 카드와 배경 지식으로 나눠줘</div><div class="aiq"><span class="aiql">AI 답 · ① 카드 분류</span><table class="bt aqt" style="max-width:none"><thead><tr><th>구분</th><th>카드</th><th>이유</th></tr></thead><tbody><tr><td>고객 결정에 쓸모</td><td>1. 피킹~포장이 작업시간의 60~70% (미확인)</td><td>어느 공정부터 손댈지 정하는 근거입니다.</td></tr><tr><td></td><td>2. 피킹·포장이 가장 덜 자동화 (수치 미확인)</td><td>1번과 짝을 이뤄 우선순위를 정합니다.</td></tr><tr><td></td><td>6. 인증 센터는 약 1% (확인)</td><td>고객이 동종 업계에서 어디쯤인지 보여줍니다.</td></tr><tr><td></td><td>8. 해외 대형 자동화 센터 폐쇄 (확인)</td><td>물량 대비 과투자 위험을 보여주는 실제 사례입니다.</td></tr><tr><td></td><td>9. 회수 기간·물동량·운영 중단 (미확인)</td><td>고객의 판단 기준 자체를 다룹니다.</td></tr><tr><td>배경 지식</td><td>3. 공장 소재 투입·배출은 사람 (미확인)</td><td>제조 현장 이야기입니다.</td></tr><tr><td></td><td>4. 중소 공장은 기초 단계 (확인)</td><td>제조 조사라서 비유로만 쓸 수 있습니다.</td></tr><tr><td></td><td>5. 로봇 밀도 세계 1위 (확인)</td><td>제조업 국가 지표입니다.</td></tr><tr><td></td><td>7. 중국은 정책이 설치를 이끈다</td><td>고객이 바꿀 수 없는 해외 환경입니다.</td></tr></tbody></table></div><ul><li>쓸모 있는 카드(1·2·6·8·9)는 고객이 어느 공정부터, 얼마나 투자할지로 이어진다.</li><li>배경 지식 카드(3·4·5·7)는 확인됐어도 제조 지표나 해외 환경이라 고객 결정과 거리가 있다.</li><li>로봇 밀도 세계 1위는 사실로 확인됐지만 물류센터 고객의 결정을 바꾸지 않아 배경 지식으로 분류됐다.</li><li>1·2·9번은 미확인인데 쓸모 있는 카드라 버리지 않고 미팅 질문으로 돌린다.</li></ul></div></dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>3부. 전략적 인사이트 도출</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>지금, 바뀌는 중, 적용으로 나누면 빈칸이 보인다</dt>
+<dd><ul><li>쓸모 있는 정보를 지금, 바뀌는 중, 적용의 세 칸에 나눠 놓으면 어디가 단단하고 어디가 비어 있는지 보인다.</li><li>세 칸은 「지금 현장은 이렇다, 이렇게 바뀌고 있다, 그래서 이렇게 적용하면 좋겠다」의 순서이다.</li><li>고객에게 이야기를 전하는 순서와 같아서 사업 문제 문장을 쓸 때 그대로 뼈대가 된다.</li><li>빈칸은 다시 검색해 근거를 찾거나, 공개 자료로 찾을 수 없는 내용이면 고객에게 직접 확인해서 채운다.</li><li>어느 쪽인지 표시해 두면 다음에 할 일이 분명해진다.</li><li>빈칸은 실패가 아니라 다음에 찾을 목록이다.</li></ul><div class="exb"><span class="exl">EX · 쓸모 있는 카드를 세 칸에 나누기</span><div class="aiq"><span class="aiql">AI 답 · ② 쓸모 있는 카드: 지금 / 바뀌는 중 / 적용</span><table class="bt aqt" style="max-width:none"><thead><tr><th>지금</th><th>바뀌는 중</th><th>적용</th></tr></thead><tbody><tr><td>6번: 인증 센터는 등록 창고의 약 1%입니다.</td><td>8번: 대형 고정형 자동화가 수익 문제로 축소되고 있습니다. Kroger는 2025년 11월에 3곳 폐쇄를 발표했습니다. 다만 수요가 촘촘한 지역 시설은 성과가 낫다는 것이 경영진 평가입니다.</td><td>8번: 설비를 고르기 전에 물량이 고정비를 채우는지부터 봅니다.</td></tr><tr><td>1번: 작업시간이 피킹~포장에 몰려 있습니다. (미확인)</td><td>6번 추세: 누적 인증은 40곳(2023), 51곳(2024), 62곳(2025) 순으로 불어났습니다.</td><td>9번: 회수 기간, 물동량 적합, 운영 중단 여부를 점검합니다. 미확인이므로 주장하지 말고 질문으로 씁니다.</td></tr><tr><td>2번: 그 공정이 가장 덜 자동화돼 있습니다. (수치 미확인)</td><td></td><td>6번: 인증을 받으면 대출이자 0.5~2%p를 지원받을 길이 열립니다. 카드에는 없고 검증하면서 본 내용입니다.</td></tr></tbody></table><br>'바뀌는 중' 칸이 얇습니다. 국내 중소 물류센터의 변화(인건비, 임대형 로봇 등)를 다룬 카드가 없어 조사 공백으로 남습니다.</div><ul><li>실제로 「바뀌는 중」 칸의 근거가 가장 얕았고, AI도 스스로 이 칸이 얇다고 표시했다.</li><li>이 칸이 다음 조사 목록이 된다.</li></ul></div></dd>
+<dt>정보 하나만 보면 정반대 결론에 이를 수 있다</dt>
+<dd><ul><li>눈에 띄는 숫자 하나만 보고 시장을 판단하면 정반대 결론이 나온다.</li><li>실무에서 정반대 결론이 나오는 것은 대부분 이런 경우이다.</li><li>정보를 나란히 놓는 대조가 이런 실수를 막는 가장 간단한 방법이다.</li><li>단위가 다른 숫자를 함께 놓을 때는 직접 비교하지 않고 방향만 읽는다.</li><li>재는 방식이 다르면 어느 쪽이 크다고 말할 수 없지만, 같은 방향을 가리키는지 다른 방향을 가리키는지는 볼 수 있다.</li><li>왜 엇갈리는지, 왜 겹치는지가 인사이트의 재료가 된다.</li></ul><div class="exb"><span class="exl">EX · 엇갈리는 정보와 겹치는 정보</span><table class="bt" style="max-width:none"><thead><tr><th>구분</th><th>정보</th><th>읽은 방향</th></tr></thead><tbody><tr><td>엇갈리는 정보</td><td>로봇 밀도 세계 1위만 보면 「한국은 자동화가 끝난 시장이다」<br>함께 놓으면: 중소 제조기업 스마트공장 도입 19.5% · 그중 75.5%가 기초, 물류센터 인증은 등록 창고의 약 1%</td><td>「평균은 앞서 있지만 현장 대다수는 출발선」</td></tr><tr><td>겹치는 정보</td><td>크로거 · 재무 기대 미달로 자동화 센터 3곳 폐쇄<br>웹밴 · 처리 용량 8,000건에 실제 주문 2,160건<br>해외 설문 · ROI와 회수 기간이 평가 기준 1 · 2위</td><td>같은 쪽을 가리킨다 → 「물량과 회수가 먼저」</td></tr></tbody></table><ul><li>로봇 밀도와 인증 비율은 재는 방식이 달라 직접 비교하지 않고 방향만 읽었다.</li></ul></div></dd>
+<dt>인사이트는 정보를 엮어 고객에게 의미를 말한다</dt>
+<dd><ul><li>요약은 정보 하나를 다시 말하는 데 그친다.</li><li>인사이트는 정보 둘 이상을 엮어 고객에게 무슨 뜻인지까지 간다.</li><li>요약도 쓸모는 있지만, 요약만 모으면 고객이 왜 이 이야기를 들어야 하는지가 빠지고, 그 빈자리를 채우는 것이 인사이트이다.</li><li>인사이트를 쓰고 나면 「그래서」 뒤를 소리 내어 읽어 본다.</li><li>고객이 듣고 고개를 끄덕일 이야기인지, 기술 설명에 그치는지가 바로 보인다.</li><li>기술 이야기로 끝나면 아직 한 걸음이 남은 것이고, 「그래서」 뒤에 고객에게 어떤 의미인지가 나와야 인사이트이다.</li></ul><div class="exb"><span class="exl">EX · 크로거 자동화 센터 폐쇄</span><table class="bt" style="max-width:none"><thead><tr><th>구분</th><th>문장</th></tr></thead><tbody><tr><td>요약</td><td>「크로거가 자동화 센터 3곳을 닫았다.」 · 정보 하나를 다시 말했다</td></tr><tr><td>인사이트</td><td>「해외 대형 사업자도 자동화 센터를 닫았는데, 사유는 기술 고장이 아니라 재무 기대 미달이었다. 그래서 고객이 먼저 따질 것은 '어떤 설비인가'가 아니라 '우리 물량이 그 고정비를 채우는가'다.」</td></tr></tbody></table><ul><li>인사이트 문장은 Claude가 낸 인사이트 후보 3번이다.</li><li>정보 둘 이상을 엮고 고객에게 무슨 뜻인지까지 갔다.</li></ul></div></dd>
+<dt>인사이트는 「A인데 B다. 그래서 C다」로 쓴다</dt>
+<dd><ul><li>인사이트를 쓰는 틀은 「A인데 B다. 그래서 C다」이다.</li><li>C 자리에는 기술 설명이 아니라 고객에게 어떤 의미인지가 들어가야 한다.</li><li>틀이 단순해 보여도 직접 써 보면 생각보다 어렵다.</li><li>인사이트에는 근거 카드 번호와 확인 수준을 함께 단다.</li><li>근거 번호를 붙이는 이유는 고객이 「그건 어디서 나온 이야기죠?」라고 물으면 바로 근거를 꺼내 보여 주기 위해서이다.</li><li>확인 수준이 다르면 미팅에서 하는 말도 다르다.</li><li>미확인에 기댄 인사이트는 단정하지 말고 고객에게 확인할 내용으로 남긴다.</li></ul><div class="exb"><span class="exl">EX · Claude가 낸 인사이트 후보</span><div class="aiq"><span class="aiql">AI 답 · ③ 인사이트 후보 5개</span>1. 스마트물류센터 인증을 받은 곳은 등록 창고의 약 1%인데, 중소 제조 현장도 스마트공장 도입 기업 넷 중 셋이 기초 단계다. 그래서 고객은 뒤처진 것이 아니라 대다수와 같은 출발선에 있고, 서두르기보다 순서를 고를 여유가 있다.<br>· 근거: 6, 4 (둘 다 확인). 4번은 제조 조사라 비유로만 씁니다.<br>2. 한국은 로봇 밀도 세계 1위인데, 물류센터 인증은 1% 수준이다. 그래서 "한국은 자동화 강국"이라는 말은 고객 현장 이야기가 아니고, 참고할 동종 선례가 적으니 첫 도입은 작게 검증하는 편이 안전하다.<br>· 근거: 5, 6 (둘 다 확인). 인증이 없어도 자동화한 센터가 있을 수 있어 1%는 하한선입니다.<br>3. 자본이 넉넉한 해외 대형 사업자도 자동화 센터를 닫았는데, 사유는 기술 고장이 아니라 재무 기대 미달이었다. 그래서 고객이 먼저 따질 것은 "어떤 설비인가"가 아니라 "우리 물량이 그 고정비를 채우는가"이고, 물량이 흔들리면 줄일 수 있는 방식이 유리하다.<br>· 근거: 8 (확인), 9 (미확인, 보조).<br>4. [미확인 카드에만 의존] 작업시간은 피킹~포장에 몰려 있는데, 바로 그 공정이 가장 덜 자동화돼 있다. 그래서 고객에게는 인력 부담이 가장 큰 곳이 곧 개선 여지가 가장 큰 곳이고, 센터 전체가 아니라 한 공정만 봐도 된다.<br>· 근거: 1, 2 (둘 다 미확인). …</div><ul><li>후보마다 「근거: 6, 4」, 「근거: 8, 9」처럼 근거 카드 번호가 붙었다.</li><li>확인 수준도 「둘 다 확인」, 「9 (미확인, 보조)」처럼 함께 적혔다.</li><li>후보 4·5에는 AI가 스스로 「[미확인 카드에만 의존]」이라고 표시했다.</li></ul></div></dd>
+<dt>확인된 답을 달면 조사 질문이 진입 전략이 된다</dt>
+<dd><ul><li>조사할 때 고객이 물을 네 질문으로 조사 질문을 세웠다.</li><li>여기에 확인한 답을 달면 그대로 어디부터, 왜 지금, 누구부터, 어떻게 들어갈지를 묻는 전략 질문이 된다.</li><li>실무에서 진입 전략을 세울 때도 결국 이 네 가지를 묻는다.</li><li>조사 단계에서 질문을 잘 세워 두면 전략 단계에서 처음부터 다시 시작하지 않아도 된다.</li><li>확인 수준이 다른 답이 섞여 있는 것이 실제 현장에서도 자연스러운 모습이다.</li><li>가설로 남은 칸은 고객에게 직접 확인할 부분이다.</li><li>조사가 끝났다고 질문이 사라지지 않고 더 구체적인 질문으로 바뀌며, 이 변화가 조사를 잘했다는 가장 좋은 신호이다.</li></ul><div class="exb"><span class="exl">EX · 물류센터 고객을 위한 진입 전략 초안</span><table class="bt" style="max-width:none"><thead><tr><th>조사 질문</th><th>전략 질문</th><th>확인된 답으로 쓴 전략 (초안)</th><th>확인 수준</th></tr></thead><tbody><tr><td>어디에 사람 손이 많이 가나</td><td>→ 어디부터 들어가나</td><td>피킹 · 포장 구간 (근거 미확인 · 미팅에서 확인)</td><td>가설</td></tr><tr><td>왜 바꾸려 하나</td><td>→ 왜 지금인가</td><td>사람을 구하기 어려워서 (네 칸 공통)</td><td></td></tr><tr><td>지금 얼마나 바뀌었나</td><td>→ 누구부터 만나나</td><td>인증 약 1% · 대다수가 같은 출발선</td><td>확인됨</td></tr><tr><td>무엇이 막고 있나</td><td>→ 어떻게 들어가나</td><td>물량이 고정비를 채우는지부터, 작게 조정 가능한 방식</td><td>확인됨</td></tr></tbody></table><ul><li>누구부터와 어떻게는 확인된 근거가 있지만, 어디부터는 근거가 약해 가설로 남았다.</li><li>어디부터 손대고 싶은지는 고객이 가장 잘 알고 있다.</li></ul></div></dd>
+<dt>후보는 AI가 내고, 고르는 기준은 사람이 정한다</dt>
+<dd><ul><li>인사이트 후보는 AI에게 받아도 되지만, 그중에서 고르는 일은 사람이 한다.</li><li>고르는 기준은 네 가지이다.</li></ul><table class="bt" style="max-width:1100px"><thead><tr><th>고르는 기준</th></tr></thead><tbody><tr><td>근거가 두 개 이상인가</td></tr><tr><td>「그래서」 뒤가 고객 이야기인가</td></tr><tr><td>미확인에만 기대지 않는가</td></tr><tr><td>우리가 만날 고객에 해당하는가</td></tr></tbody></table><ul><li>기준을 미리 정해 두면 팀원과 함께 고를 때도 좋고, 왜 골랐는지 설명할 수 있다.</li><li>AI가 낸 후보가 아무리 많아도 기준이 있으면 금방 추릴 수 있다.</li><li>고르지 않은 후보도 따로 적어 두고, 나중에 근거가 생기면 다시 꺼내 쓴다.</li><li>고객 확인이 필요한 후보도 마찬가지로 남겨 둔다.</li></ul><div class="exb"><span class="exl">EX · Claude 후보 5개를 거른 결과</span><table class="bt" style="max-width:none"><thead><tr><th>후보</th><th>내용</th><th>결과</th></tr></thead><tbody><tr><td>1</td><td>출발선 · 인증 1% + 중소 공장 기초</td><td>선택</td></tr><tr><td>2</td><td>「자동화 강국」은 고객 이야기 아님</td><td>보류</td></tr><tr><td>3</td><td>물량이 고정비를 채우는가</td><td>선택</td></tr><tr><td>4</td><td>피킹 · 포장이 첫 기회 (미확인)</td><td>가설로 선택</td></tr><tr><td>5</td><td>센터장 판단 기준 (미확인)</td><td>미팅 질문</td></tr></tbody></table><ul><li>5개 중 3개를 골랐다.</li><li>4번은 근거가 약하지만 고객에게 가장 직접적이라 버리지 않고 가설로 남겨 미팅에서 확인한다.</li></ul></div></dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>4부. 사업 문제로 정의하기</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>사업 문제는 고객 상황을 한 문장으로 쓴다</dt>
+<dd><ul><li>사업 문제는 「피킹 로봇을 만든다」 같은 기술 과제가 아니다.</li><li>누가 어떤 작업에서 어떤 부담을 지고 있는데 왜 아직 바꾸지 못했는지를 말하는 문장이다.</li></ul><p class="fm">[누가]는 [어느 작업]에 [어떤 부담]을 지고 있지만, [이유] 때문에 아직 바꾸지 못했다. 그래서 [적용 방향]을 검토한다.</p><ul><li>누가, 어느 작업, 어떤 부담, 이유, 적용 방향 순서로 채운다.</li><li>틀을 쓰면 빠진 칸이 한눈에 보인다.</li><li>이유 칸이 비어 있으면 고객이 왜 아직 바꾸지 않았는지 모른다는 뜻이며, 그 이유는 고객을 만나 직접 확인한다.</li><li>적용 방향만 먼저 채워져 있다면 문제보다 해결책을 먼저 정해 버린 것은 아닌지 의심해 본다.</li><li>처음 쓸 때는 문장이 길어져도 괜찮다.</li><li>칸을 다 채운 다음에 줄이면 되며, 처음부터 짧게 쓰려고 하면 이유 칸처럼 중요한 부분이 빠지기 쉽다.</li><li>문장은 「도입한다」가 아니라 「검토한다」로 끝난다.</li><li>아직 해결책을 정한 것이 아니라 문제를 정의한 단계이기 때문이다.</li><li>근거가 절반이어도 괜찮으며, 어느 구절이 가설인지 알고 미팅에 들고 가면 된다.</li><li>어느 구절이 확인됐고 어느 구절이 가설인지 알면 미팅에서 무엇을 말하고 무엇을 물을지가 분명해진다.</li></ul><div class="exb"><span class="exl">EX · 국내 중소 물류센터의 사업 문제</span><ul><li>고른 인사이트 3개로 틀을 채워 달라고 했다.</li></ul><div class="aiq"><span class="aiql">AI 답 · 사업 문제 정의</span>국내 중소 물류센터(6번·확인, 4번·확인이나 제조 조사라 비유)는 피킹~포장 작업(2번·수치 미확인)에 작업시간과 인력이 몰리는 부담(1번·미확인)을 지고 있지만, 물량이 설비 고정비를 채울지 확신하기 어렵고(8번·확인이나 해외 사례, 9번·미확인) 참고할 동종 선례가 드물기(6번·확인) 때문에 아직 바꾸지 못했다. 그래서 센터 전체가 아니라 한 공정 범위에서, 물량 변동에 맞춰 조정할 수 있는 방식이 맞는지(8번·확인, 1·2번·미확인)를 검토한다.<br>확인된 근거로 서 있는 구절은 [누가]와 [이유]의 절반뿐입니다. [어느 작업]과 [어떤 부담]은 전부 미확인 카드에 기대고 있어, 지금 이 문장은 가설입니다. 8번도 공시상 폐쇄 사유가 재무 기대 미달인 해외 대형 사례라서, 국내 중소 센터에 그대로 옮길 수 있는지는 따로 확인이 필요합니다.</div><ul><li>짧게 줄이면 「중소 물류센터는 물량이 불확실해 자동화를 미룬다」는 내용이다.</li><li>구절마다 근거 카드 번호와 확인 수준이 괄호로 붙었다.</li><li>확인된 구절은 [누가]와 [이유]의 절반이고, [어느 작업]과 [어떤 부담]은 가설 구절이다.</li><li>AI는 스스로 지금 이 문장은 가설이라고 평가했다.</li></ul></div></dd>
+<dt>근거가 없는 부분은 가설로 두고 고객에게 묻는다</dt>
+<dd><ul><li>문장을 쓰고 나면 네 가지로 점검한다.</li></ul><table class="bt" style="max-width:1100px"><thead><tr><th>점검 네 가지</th></tr></thead><tbody><tr><td>1. 고객이 특정됐나</td></tr><tr><td>2. 구절마다 근거가 붙었나</td></tr><tr><td>3. 「도입한다」가 아니라 「검토한다」인가</td></tr><tr><td>4. 가설인 구절을 질문으로 돌렸나</td></tr></tbody></table><ul><li>점검은 문장을 고칠 때마다 다시 한다.</li><li>고객의 답을 듣고 구절을 바꾸면 그 구절의 근거도 새로 붙기 때문이다.</li><li>가설로 남은 부분은 고객에게 확인할 질문 3개로 바꿔 둔다.</li><li>질문은 공정별 인원, 수작업 공정, 바꾸지 못한 이유를 미팅에서 확인하는 내용이다.</li><li>예, 아니요로 끝나는 질문은 피한다.</li><li>어디에, 얼마나, 왜를 묻는 질문이어야 고객이 자기 현장 이야기를 꺼내고, 그 이야기가 다음 조사의 재료가 된다.</li><li>답에 따라 문장의 [어느 작업], [어떤 부담], [이유]를 고객이 말한 내용으로 바꿔 끼운다.</li><li>근거가 없는 부분을 억지로 채우지 않고 고객에게 물을 질문으로 바꾼다.</li></ul><div class="exb"><span class="exl">EX · 미확인 카드를 대신하는 미팅 질문 3개</span><div class="aiq"><span class="aiql">AI 답 · 미팅에서 물어볼 질문 3개</span>1. 1번 카드 대체: 하루 작업 인원과 시간을 공정별로 나누면 어디에 가장 많이 들어갑니까? 피킹과 포장이 그중 얼마나 됩니까?<br>2. 2번 카드 대체: 지금 설비나 시스템이 들어가 있는 공정은 어디이고, 여전히 전부 사람 손으로 하는 공정은 어디입니까?<br>3. 9번 카드 대체: 그동안 바꾸지 못한 가장 큰 이유는 무엇입니까? 회수 기간, 성수기와 비수기의 물량 차이, 작업을 멈춰야 하는 부담 중 어느 것이 가장 걸립니까?<br>1·2번 답이 피킹~포장이 아니면 [어느 작업]과 [어떤 부담]을 고객이 말한 공정으로 바꾸면 되고, 3번 답이 [이유] 구절을 확정합니다.</div><ul><li>고객 미팅용 한 장에는 문제 한 문장, 인사이트 3개, 근거 출처 · 날짜, 미팅 질문 3개를 담는다.</li></ul></div></dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>실습: 조사 결과 하나를 검증해 인사이트로 만들기</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>하나 고르기, 다시 검색하기, 판정하고 엮기</dt>
+<dd><ul><li>내가 조사한 결과 중 숫자가 들어간 주장 하나를 골라 직접 해 본다.</li><li>세 단계로 줄였지만 검증 5단계를 그대로 따라가는 순서이다.</li></ul><table class="bt" style="max-width:1100px"><thead><tr><th>단계</th><th>할 일</th></tr></thead><tbody><tr><td>1. 하나 고르기</td><td>쪼개기: 숫자가 있는 주장 하나</td></tr><tr><td>2. 다시 검색하기</td><td>추적과 대조: 원자료, 반대 근거</td></tr><tr><td>3. 판정하고 엮기</td><td>판정 후 확인된 정보와 엮어 한 문장</td></tr></tbody></table><div class="aiq"><span class="aiql">프롬프트</span>아래 주장을 다시 검색해서 원자료와 반대 근거를 찾아줘.<br>확인됨 / 다름 / 미확인으로 판정하고, 확인된 다른 정보 하나와 엮어<br>A인데 B다, 그래서 C다 형식의 인사이트를 하나 써줘. 근거와 날짜를 함께 달아줘.<br>[내 질문 카드 붙여넣기]</div><ul><li>프롬프트를 그대로 붙여 넣고 주장만 바꾸면 된다.</li><li>판정이 나오면 확인된 다른 정보 하나와 엮어 「A인데 B다. 그래서 C다」 형식으로 인사이트 한 문장을 직접 써 본다.</li><li>판정이 미확인으로 나와도 괜찮다.</li><li>공개 자료로는 확인할 수 없다는 것을 알게 된 것도 하나의 결과이다.</li><li>처음에는 판정이 대부분 미확인으로 나올 수 있다.</li><li>중요한 것은 결과보다 AI에게 근거를 찾게 하고 판정은 내가 내리는 순서를 몸에 익히는 일이다.</li><li>AI가 확인됨이라고 해도 링크를 직접 열어 보고 숫자가 맞는지 한 번은 맞춰 본다.</li></ul></dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>확인된 것은 쓰고, 못 한 것은 고객에게 묻는다</h2>
+<div class="body stw"><div class="tx">
+<ul><li>AI로 찾은 결과를 검증 5단계로 확인하고, 거름망 두 개로 쓸 정보를 가리고, 인사이트를 거쳐 사업 문제를 한 문장으로 정의한다.</li><li>확인된 것은 문장에 근거로 쓰고, 확인하지 못한 것은 고객에게 묻는다.</li><li>AI 덕분에 찾는 속도는 크게 빨라졌지만, 무엇을 믿고 무엇을 쓸지는 여전히 사람이 판단해야 한다.</li><li>쪼개기, 추적, 대조, 판정, 거르기의 검증 5단계가 그 판단을 돕는다.</li></ul>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<nav class="ses-nav pg" aria-label="차시 이동"><a class="mono" href="#physical-ai-c03-s1" style="text-decoration:none">← 1차시</a><span></span></nav>
+</template>
+<template id="notes-physical-ai-c03-s2">
 </template>
 
 
@@ -6904,7 +7189,7 @@ function fitTitle(){
 function route(){
   const slug=location.hash.slice(1);
   if(location.hash==='#physical-ai-c02-s6b')location.replace('#physical-ai-c02-s6');
-  const SUB={'postech-special-s01':'실시간 특강 1회차 현업자가 들려주는 AI 활용과 취업 이야기','physical-ai-c02':'제2교과 AI 모델의 원리와 선택','physical-ai-c03':'제3교과 도메인 조사와 사업 문제정의','physical-ai-c03-s1':'제3교과 1차시 산업 용어와 조사 질문 정리','physical-ai-c02-s1':'제2교과 1차시 토큰과 언어모델의 예측','physical-ai-c02-s2':'제2교과 2차시 Transformer와 Attention','physical-ai-c02-s3':'제2교과 3차시 Context의 구성','physical-ai-c02-s4':'제2교과 4차시 Embedding: 텍스트·이미지를 벡터로 표현하기','physical-ai-c02-s5':'제2교과 5차시 멀티모달 Foundation Model과 VLM','physical-ai-c02-s6':'제2교과 6차시 VLA와 로봇 Foundation Model','physical-ai-c02-s7':'제2교과 7차시 과제 요구사항에 따른 모델 비교·선택','manabe-room-a':'「생성의 조건」 전시실 A','manabe-room-b':'「과거의 지속」 전시실 B','manabe-room-c':'「응답과 응답 사이」 전시실 C','physical-ai-c01':'제1교과 산업·업무와 AI 적용 기회','physical-ai-c01-s1':'제1교과 1차시 제조 가치사슬과 현장의 업무','physical-ai-c01-s2':'제1교과 2차시 피지컬 AI의 적용 범위와 현장 도입 조건','physical-ai-c01-s3':'제1교과 3차시 AI·ML·Foundation Model의 역할','physical-ai-c01-s4':'제1교과 4차시 AI 제품의 다섯 요소','physical-ai-c01-s5':'제1교과 5차시 AI Taxonomy로 업무의 적용 기회 찾기','physical-ai-c01-s6':'제1교과 6차시 적용 후보의 효과·데이터·실행 가능성 비교'};
+  const SUB={'postech-special-s01':'실시간 특강 1회차 현업자가 들려주는 AI 활용과 취업 이야기','physical-ai-c02':'제2교과 AI 모델의 원리와 선택','physical-ai-c03':'제3교과 도메인 조사와 사업 문제정의','physical-ai-c03-s2':'제3교과 2차시 주장·출처·수치·날짜의 대조','physical-ai-c03-s1':'제3교과 1차시 산업 용어와 조사 질문 정리','physical-ai-c02-s1':'제2교과 1차시 토큰과 언어모델의 예측','physical-ai-c02-s2':'제2교과 2차시 Transformer와 Attention','physical-ai-c02-s3':'제2교과 3차시 Context의 구성','physical-ai-c02-s4':'제2교과 4차시 Embedding: 텍스트·이미지를 벡터로 표현하기','physical-ai-c02-s5':'제2교과 5차시 멀티모달 Foundation Model과 VLM','physical-ai-c02-s6':'제2교과 6차시 VLA와 로봇 Foundation Model','physical-ai-c02-s7':'제2교과 7차시 과제 요구사항에 따른 모델 비교·선택','manabe-room-a':'「생성의 조건」 전시실 A','manabe-room-b':'「과거의 지속」 전시실 B','manabe-room-c':'「응답과 응답 사이」 전시실 C','physical-ai-c01':'제1교과 산업·업무와 AI 적용 기회','physical-ai-c01-s1':'제1교과 1차시 제조 가치사슬과 현장의 업무','physical-ai-c01-s2':'제1교과 2차시 피지컬 AI의 적용 범위와 현장 도입 조건','physical-ai-c01-s3':'제1교과 3차시 AI·ML·Foundation Model의 역할','physical-ai-c01-s4':'제1교과 4차시 AI 제품의 다섯 요소','physical-ai-c01-s5':'제1교과 5차시 AI Taxonomy로 업무의 적용 기회 찾기','physical-ai-c01-s6':'제1교과 6차시 적용 후보의 효과·데이터·실행 가능성 비교'};
   if(SUB[slug]){view.replaceChildren(document.getElementById('sub-'+slug).content.cloneNode(true));document.body.className='dark';document.title=SUB[slug];onHome=false;setupNotes(slug);window.scrollTo(0,0);return}
   const rec=RECORDS.find(r=>r.slug===slug);
   if(!rec&&slug==='records'&&onHome){document.getElementById('records').scrollIntoView({behavior:'smooth'});return}
