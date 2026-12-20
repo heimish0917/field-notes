@@ -1332,7 +1332,7 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <li class="lk"><a href="#physical-ai-c01"><span class="mono">01</span><span class="t">산업·업무와 AI 적용 기회</span><span class="h mono">6차시</span><span class="st mono">기록 완료 ↗</span></a></li>
 <li class="lk"><a href="#physical-ai-c02"><span class="mono">02</span><span class="t">AI 모델의 원리와 선택</span><span class="h mono">7차시</span><span class="st mono">기록 완료 ↗</span></a></li>
 <li class="lk"><a href="#physical-ai-c03"><span class="mono">03</span><span class="t">도메인 조사와 사업 문제정의</span><span class="h mono">9차시</span><span class="st mono">기록 완료 ↗</span></a></li>
-<li><span class="mono">04</span><span class="t">판단 온톨로지와 서비스 설계</span><span class="h mono">10차시</span><span class="st mono">준비 중</span></li>
+<li class="lk"><a href="#physical-ai-c04"><span class="mono">04</span><span class="t">판단 온톨로지와 서비스 설계</span><span class="h mono">10차시</span><span class="st mono">기록 중 ↗</span></a></li>
 <li><span class="mono">05</span><span class="t">현장 데이터의 질의와 검증</span><span class="h mono">6차시</span><span class="st mono">준비 중</span></li>
 <li><span class="mono">06</span><span class="t">문서 검색과 현장 RAG</span><span class="h mono">7차시</span><span class="st mono">준비 중</span></li>
 <li><span class="mono">07</span><span class="t">Agent와 Harness 구현</span><span class="h mono">6차시</span><span class="st mono">준비 중</span></li>
@@ -1780,6 +1780,476 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 </div>
 </section>
 <footer class="pg" style="padding-block:28px 40px;color:var(--sub)"><a class="mono" href="#postech-physical-ai" style="text-decoration:none">← 교과 목록</a></footer>
+</template>
+<template id="sub-physical-ai-c04">
+<style>
+.ss{max-width:none!important;font-size:16px!important;line-height:1.75!important}
+.cl-h,.cl li.lk>a{display:grid;grid-template-columns:56px minmax(0,1fr) 72px;gap:16px;align-items:baseline}
+.cl-h{padding:10px 0;border-top:1px solid var(--ivory);border-bottom:1px solid var(--rule);color:var(--sub)}
+.cl{list-style:none;margin:0;padding:0}
+.cl li{border-bottom:1px solid var(--rule)}
+.cl li:not(.lk){display:grid;grid-template-columns:56px minmax(0,1fr) 72px;gap:16px;align-items:baseline;padding:18px 0}
+.cl li.lk>a{padding:18px 0;color:inherit;text-decoration:none}
+.cl li.lk>a:hover{background:#ffffff08}
+.cl .t{font-family:"Hahmlet",serif;font-size:clamp(18px,1.8vw,22px);line-height:1.4;letter-spacing:-.02em}
+.cl .st{color:var(--sub);text-align:right}
+@media(max-width:600px){.cl-h{display:none}.cl li:not(.lk),.cl li.lk>a{grid-template-columns:40px minmax(0,1fr);gap:4px 12px}.cl li .h,.cl li .st{grid-column:2}.cl .st{text-align:left}}
+.cr{padding-block:clamp(28px,5vw,64px) 0}
+.cr .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;border-top:1px solid var(--rule);padding-top:18px}
+.cr .kk{grid-column:1/13;color:var(--sub)}
+.cr h1{grid-column:1/8;font-family:"Hahmlet",serif;font-weight:300;font-size:clamp(30px,4vw,52px);line-height:1.2;letter-spacing:-.03em}
+.cr dl{grid-column:9/13;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 18px;margin:0}
+.cr dt{color:var(--sub)}
+.cr dd{margin:0;text-transform:none;letter-spacing:0;font-family:"Pretendard",sans-serif;font-size:14px}
+@media(max-width:820px){.cr h1,.cr dl{grid-column:1/13}}
+.cs{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px 16px;padding-block:clamp(48px,6vw,88px);border-bottom:1px solid var(--rule)}
+.cs>header{grid-column:1/4}
+.cs>header h2{font-family:"Instrument Serif",serif;font-style:italic;font-size:clamp(32px,3.6vw,48px);line-height:1;text-transform:uppercase;letter-spacing:-.01em}
+.cs>header .ko{display:block;font-family:"Hahmlet",serif;font-size:17px;color:var(--sub);margin-top:10px}
+.cs>.body{grid-column:4/13;font-size:17px;line-height:2;max-width:40em}
+@media(max-width:900px){.cs>header,.cs>.body{grid-column:1/13}}
+.gl{list-style:none;margin:0;padding:0;counter-reset:g}
+.gl li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.gl li:first-child{border-top:1px solid var(--ivory)}
+.gl li::before{counter-increment:g;content:"0" counter(g);font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--sub);padding-top:6px}
+.cs .lead{color:var(--sub);margin-bottom:14px}
+</style>
+<header class="hd pg mono">
+<a class="mark" href="#home" style="text-transform:none;letter-spacing:0">교육 기록</a>
+<nav aria-label="기록"><a href="#postech-physical-ai">← AI 기초이론교육</a><span style="color:var(--sub)">No. 004 · 제4교과</span></nav>
+<span class="r">2026.12.20 공개</span>
+</header>
+<section class="cr pg">
+<div class="grid">
+<p class="kk mono">제4교과 / 10</p>
+<h1>판단 온톨로지와 서비스 설계</h1>
+<dl class="mono">
+<dt>차시</dt><dd>10차시 (전체 23~32차시, 차시당 약 31~51분 VOD)</dd>
+<dt>강사</dt><dd>신기영</dd>
+<dt>형태</dt><dd>LMS 온라인 VOD</dd>
+</dl>
+</div>
+</section>
+<section class="cs pg">
+<header><h2>Sessions</h2><span class="ko">차시</span></header>
+<div class="body ss">
+<div class="cl-h mono" aria-hidden="true"><span>차시</span><span>강의명</span><span style="text-align:right">기록</span></div>
+<ol class="cl">
+<li class="lk"><a href="#physical-ai-c04-s1"><span class="mono">01</span><span class="t">데이터·관계도·판단 온톨로지의 차이</span><span class="st mono">기록 완료</span></a></li>
+<li><span class="mono">02</span><span class="t">업무 판단 하나에서 시작하는 판단 캔버스</span><span class="st mono">기록 전</span></li>
+<li><span class="mono">03</span><span class="t">객체 식별자·기준 시점·업무 용어의 정렬</span><span class="st mono">기록 전</span></li>
+<li><span class="mono">04</span><span class="t">근거·규칙·예외와 정보 공백 구분</span><span class="st mono">기록 전</span></li>
+<li><span class="mono">05</span><span class="t">업무 상태의 변화와 다음 행동 설계</span><span class="st mono">기록 전</span></li>
+<li><span class="mono">06</span><span class="t">권한·사람 승인·중단과 되돌림 기준</span><span class="st mono">기록 전</span></li>
+<li><span class="mono">07</span><span class="t">판단 근거와 사람의 수정 이유를 남기는 기록</span><span class="st mono">기록 전</span></li>
+<li><span class="mono">08</span><span class="t">실행 결과에 따른 규칙·예외의 갱신</span><span class="st mono">기록 전</span></li>
+<li><span class="mono">09</span><span class="t">사용자 화면과 뒤의 업무를 잇는 서비스 설계</span><span class="st mono">기록 전</span></li>
+<li><span class="mono">10</span><span class="t">서비스 설계와 기술 아키텍처의 대응</span><span class="st mono">기록 전</span></li>
+</ol>
+</div>
+</section>
+<footer class="pg" style="padding-block:28px 40px;color:var(--sub)"><a class="mono" href="#postech-physical-ai" style="text-decoration:none">← 교과 목록</a></footer>
+</template>
+<template id="sub-physical-ai-c04-s1">
+<style>
+.ses{padding-block:clamp(28px,5vw,64px) clamp(40px,6vw,80px)}
+.ses .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;border-top:1px solid var(--rule);padding-top:18px}
+.ses .kk{grid-column:1/13;color:var(--sub)}
+.ses h1{grid-column:1/8;font-family:"Hahmlet",serif;font-weight:300;font-size:clamp(28px,3.6vw,46px);line-height:1.25;letter-spacing:-.03em}
+.ses dl{grid-column:9/13;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 18px;margin:0}
+.ses dt{color:var(--sub)}
+.ses dd{margin:0;text-transform:none;letter-spacing:0;font-family:"Pretendard",sans-serif;font-size:14px}
+.ses .note{grid-column:1/13;margin-top:clamp(40px,6vw,80px);padding:28px 0;border-top:1px solid var(--ivory);border-bottom:1px solid var(--rule);color:var(--sub)}
+.rc{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px 16px;padding-block:clamp(32px,3.5vw,48px);border-top:1px solid var(--rule)}
+.rc>h2{grid-column:1/4;font-family:"Hahmlet",serif;font-weight:300;font-size:clamp(22px,2.2vw,28px);letter-spacing:-.02em;line-height:1.3}
+.rc>.body{grid-column:4/13;font-size:18px;line-height:1.9}
+.rc p+ol,.rc ol+p{margin-top:1em}.rc .ul{border-bottom:1px dashed color-mix(in srgb,var(--ivory) 55%,transparent);padding-bottom:3px}.rc.has-memo>.body{grid-column:4/10}.rc>.memo{grid-column:10/13;align-self:start;margin-top:6px;padding-left:20px;border-left:1px solid var(--rule);font-size:16px;line-height:1.8;color:var(--sub)}.rc .memo .mono{display:block;margin-bottom:.6em;font-size:13px;color:var(--ivory)}@media(max-width:900px){.rc.has-memo>.body,.rc>.memo{grid-column:1/13}.rc>.memo{padding:1em 0 0;border-left:0;border-top:1px dashed var(--rule)}}.rc .memo .mono{margin-right:.8em;font-size:12px}.rc .flow{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 22px;word-break:keep-all}.rc .flow li{margin:0;position:relative}.rc .flow .mono{display:block;font-size:13px;color:var(--sub);margin-bottom:8px}.rc .flow b{display:flex;align-items:center;justify-content:center;height:76px;border:1px solid var(--ivory);font-family:"Hahmlet",serif;font-weight:400;font-size:21px}.rc .flow li:not(:last-child) b::after{content:"→";position:absolute;right:-18px;color:var(--sub);font-size:13px;font-weight:400}.rc .flow p{margin-top:14px;font-size:15px;line-height:1.7}.rc .mlist{list-style:none;padding:0;margin:0}.rc .mlist li{margin:0 0 .7em}.rc .mlist b{display:block;font-weight:400;color:var(--ivory)}@media(max-width:900px){.rc .flow{grid-template-columns:1fr;gap:28px}.rc .flow li:not(:last-child) b::after{content:"↓";right:auto;left:50%;top:auto;bottom:-24px}}.stw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,0fr);column-gap:0;align-items:start;transition:grid-template-columns .55s cubic-bezier(.3,.7,.2,1),column-gap .55s cubic-bezier(.3,.7,.2,1)}.st.open .stw{grid-template-columns:minmax(0,2.4fr) minmax(0,1fr);column-gap:clamp(24px,3vw,44px)}.anno{all:unset;cursor:pointer;border-bottom:1px dashed color-mix(in srgb,var(--ivory) 55%,transparent);padding-bottom:1px;transition:background .15s}.anno::after{content:attr(data-k);font-family:"IBM Plex Mono",monospace;font-size:.6em;vertical-align:super;margin-left:2px;color:var(--sub)}.anno:hover,.anno:focus-visible,.anno.on{background:color-mix(in srgb,var(--ivory) 12%,transparent);border-bottom:1px solid var(--ivory)}.anno:focus-visible{outline:1px solid var(--ivory);outline-offset:2px}.rail{overflow:hidden;position:sticky;top:72px;align-self:start;opacity:0;visibility:hidden;transform:translateX(18px);transition:opacity .45s ease,transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s linear .45s}.st.open .rail{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s}.rail-in{width:max(100%,260px);max-height:calc(100svh - 96px);overflow:auto;border-top:1px solid var(--ivory);padding-top:14px;padding-right:6px}.rail-body.swap{animation:swap .35s ease}@keyframes swap{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}.rail-h{display:flex;justify-content:space-between;align-items:center;color:var(--sub);margin-bottom:16px;font-size:12px}.rail-x{display:inline-block;background:none;border:1px solid var(--rule);color:var(--ivory);font:inherit;padding:6px 12px;cursor:pointer;min-height:36px}.rail article{font-size:14.5px;line-height:1.75}.rail article h3{font-family:"Hahmlet",serif;font-weight:300;font-size:18px;line-height:1.35;margin:0 0 10px}.rail article p{margin:0}.anno.nk::after{content:none}.anno.nk{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-bottom:0;padding:0}.anno.nk:hover,.anno.nk.on,.anno.nk:focus-visible{border-bottom:0}.rail .steps-n{list-style:none;margin:0;padding:0;counter-reset:st}.rail .steps-n li{margin:0 0 22px;padding-left:14px;border-left:1px solid var(--rule);color:rgba(233,227,214,.82);counter-increment:st}.rail .steps-n li:last-child{margin-bottom:0}.rail .steps-n b{display:flex;align-items:baseline;gap:10px;margin:0 0 6px;font-weight:600;font-size:1.06em;color:#9fb8a3}.rail .steps-n b::before{content:counter(st,decimal-leading-zero);font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11.5px;font-weight:400;letter-spacing:.04em;color:var(--sub)}@media(max-width:900px){.stw,.st.open .stw{grid-template-columns:minmax(0,1fr);column-gap:0;transition:none}.rail,.st.open .rail{opacity:1;visibility:visible;overflow:visible;position:fixed;left:0;right:0;bottom:0;top:auto;z-index:20;background:var(--char);border-top:1px solid var(--ivory);box-shadow:0 -12px 30px rgba(0,0,0,.45);transform:translateY(105%);transition:transform .25s}.st.open .rail{transform:none}.rail-in{width:auto;max-height:68svh;border-top:0;padding:14px max(4vw,16px) 24px}}.rc ol{margin:0;padding-left:1.3em}.rc li{margin:.4em 0}
+@media(max-width:900px){.rc>h2,.rc>.body{grid-column:1/13}}
+.ses-nav{display:flex;justify-content:space-between;gap:16px;padding-block:28px 40px;border-top:1px solid var(--rule);color:var(--sub)}
+@media(max-width:820px){.ses h1,.ses dl{grid-column:1/13}}
+.kb{margin:0}.kb dt{margin:0 0 6px;font-weight:600;color:#9fb8a3}.kb dd{margin:0 0 26px}.kb dd:last-of-type{margin-bottom:0}.kb ul{margin:0;padding-left:1.1em}.kb li{margin:.3em 0}.kb .flow{margin-top:18px}.rail .nfig{margin:18px 0 0}.rail .nfig iframe{display:block;width:100%;border:0;background:transparent;height:420px}.rail .nfig figcaption{margin-top:8px;font-size:12.5px;color:var(--sub);line-height:1.6}.err{display:grid;grid-template-columns:72px minmax(0,1fr) minmax(0,1fr);gap:10px;margin:8px 0 22px;max-width:860px;word-break:keep-all}.err .ax{font-size:12px;color:var(--sub);text-align:center;align-self:end;padding-bottom:2px}.err .ay{text-align:left;align-self:center;line-height:1.5}.err .c{border:1px solid var(--rule);padding:16px 16px 18px}.err .c b{display:block;font-family:"Hahmlet",serif;font-weight:400;font-size:19px;margin-bottom:10px}.err .c p{margin:0;font-size:14.5px;line-height:1.65}.err .c .sub{color:var(--sub)}.err .c .res{margin-top:10px;padding-top:10px;border-top:1px solid var(--rule)}.err .ok{display:flex;align-items:center;justify-content:center;border-style:dashed;color:var(--sub);font-size:14px;min-height:120px}.err .miss{border:1.5px solid #d9705f;background:rgba(217,112,95,.12)}.err .miss b{color:#ec8a78}.err .over{border-color:#d9b45a;background:rgba(217,180,90,.10)}.err .over b{color:#e3c072}.err .tag{display:none;font-size:11.5px;color:var(--sub);margin-bottom:8px}@media(max-width:600px){.err{grid-template-columns:1fr}.err .ax,.err>span:first-child,.err .ok{display:none}.err .tag{display:block}.err .miss{order:-1}}.rail .sup{margin-top:14px;padding-top:12px;border-top:1px solid var(--rule);color:var(--sub)}.kb .lbl{font-weight:500;margin-right:2px}.lim{max-width:860px;margin:18px 0 10px;word-break:keep-all}.lim .mk{position:relative;display:inline-block;transform:translateX(-50%);font-size:12px;color:var(--ivory);text-align:center;margin-bottom:6px}.lim .mk i{display:block;font-style:normal;font-size:10px;line-height:1.2}.lim .bar{display:grid;grid-template-columns:50% 33.333% 16.667%;min-height:66px;border:1px solid var(--rule)}.lim .z{display:flex;flex-direction:column;justify-content:center;padding:10px 12px;gap:2px}.lim .z b{font-weight:500;font-size:14.5px}.lim .z span{font-size:12.5px;color:var(--sub)}.lim .z2{border-left:1px solid #d9b45a;background:rgba(217,180,90,.14)}.lim .z2 b{color:#e3c072}.lim .z2 span{color:#c9ab6a}.lim .z3{border-left:1.5px solid #d9705f;background:rgba(217,112,95,.18)}.lim .z3 b{color:#ec8a78}.lim .sc{position:relative;height:42px;font-size:11.5px;color:var(--sub);margin-top:6px}.lim .sc span{position:absolute;top:0;line-height:1.5}.lim .sc .c{transform:translateX(-50%);text-align:center}@media(max-width:600px){.lim .z{padding:8px}.lim .z b{font-size:13px}.lim .z span{font-size:11.5px}}.sol{margin:14px 0 0;border-top:1px solid var(--rule)}.sol summary{cursor:pointer;list-style:none;padding:12px 0 4px;font-size:12.5px;color:var(--sub);letter-spacing:.02em}.sol summary::-webkit-details-marker{display:none}.sol summary::before{content:"▸";display:inline-block;width:1.2em;transition:transform .2s}.sol[open] summary::before{transform:rotate(90deg)}.sol summary:hover{color:var(--ivory)}.sol summary:focus-visible{outline:1px solid var(--ivory);outline-offset:3px}.sol>ul{margin-top:8px}.tx .sup{margin-top:14px;padding-top:12px;border-top:1px solid var(--rule);color:var(--sub)}.kb dd>p{margin:0 0 8px}.kb .nfig{margin:20px 0 0;max-width:860px}.kb .nfig iframe{display:block;width:100%;border:0;background:transparent;height:640px}.kb .nfig figcaption{margin-top:8px;font-size:12.5px;color:var(--sub);line-height:1.6}.rc ul{margin:0;padding-left:1.3em}.tx>p{margin:0}.tx>p+*,.tx>*+p{margin-top:1.1em}.tx>p+.flow{margin-top:1.6em}.tx>.kb+p{margin-top:1.8em}.rc .flow.f3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:760px}.tx .ex{font-size:15px;color:var(--sub)}@media(max-width:900px){.rc .flow.f3{grid-template-columns:1fr}}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:20px 0 0;max-width:980px}.pair .nfig{margin:0;max-width:none}.pair iframe{display:block;width:100%;border:0;background:transparent;height:420px}@media(max-width:700px){.pair{grid-template-columns:1fr}}
+.dtab{border-collapse:collapse;margin:18px 0 6px;font-size:15px;line-height:1.6;width:100%;max-width:980px}.dtab th,.dtab td{border-bottom:1px solid var(--rule);padding:8px 18px 8px 0;text-align:left;font-weight:400}.dtab th:first-child,.dtab td:first-child{width:50%}.dtab th{color:var(--sub);font-size:13px}.dtab td+td,.dtab th+th{text-align:right}.dtab b{font-weight:600}.rc .flow .pro,.rc .flow .con{display:block}.rc .flow .con{margin-top:6px;color:var(--sub)}.rc .flow.f3 b{font-size:18px;text-align:center;padding:0 8px;word-break:keep-all}.dtab.ct{font-size:14.5px}.dtab.ct th,.dtab.ct td{text-align:left;vertical-align:top;padding-right:22px}.dtab.ct th:first-child,.dtab.ct td:first-child{width:7.5em;white-space:nowrap}.dtab.ct td+td,.dtab.ct th+th{width:auto}@media(max-width:700px){.dtab.ct{font-size:13px}.dtab.ct th,.dtab.ct td{padding-right:10px}}.dtab+ul{margin-top:16px}.dtab tr.tot td{border-top:1px solid var(--ivory)}.src{font-size:12.5px;color:var(--sub);margin:4px 0 0}
+.dtab.sm{max-width:560px}.dtab.sm td+td,.dtab.sm th+th{text-align:left}.dtab.sm th:first-child,.dtab.sm td:first-child{width:6em}.rc .flow .tech{display:block;font-weight:600;color:var(--ivory);margin-bottom:4px}.dtab.cmp th,.dtab.cmp td{text-align:left;vertical-align:top}.dtab.cmp th:first-child,.dtab.cmp td:first-child{width:6.5em}.dtab.cmp td+td,.dtab.cmp th+th{width:auto}.rc .flow.f5{grid-template-columns:repeat(5,minmax(0,1fr))}.rc .flow.f5 b{font-size:16px;word-break:keep-all;text-align:center;padding:0 6px}.rc .flow li.hum b{border-color:#9fb8a3;color:#9fb8a3}.rc .flow li.hum .tech{color:#9fb8a3}@media(max-width:900px){.rc .flow.f5{grid-template-columns:1fr}}.kb ol.q{margin:0;padding-left:1.3em}.kb ol.q li{margin:.35em 0}.dtab.fac th,.dtab.fac td{text-align:left;vertical-align:top}.dtab.fac th:first-child,.dtab.fac td:first-child{width:auto;min-width:5em}.dtab.fac td+td,.dtab.fac th+th{width:auto}.sol .flow{margin-top:14px}.dtab.tl{max-width:640px}.dtab.tl th,.dtab.tl td{text-align:left}.dtab.tl th:first-child,.dtab.tl td:first-child{width:4.5em}.dtab.tl td:nth-child(2),.dtab.tl th:nth-child(2){width:10em}.kb .lim-h{font-weight:600;margin:14px 0 4px}.kb dd>p+ul{margin-top:8px}.kb code{font-family:var(--mono,monospace);font-size:.9em;padding:1px 6px;border:1px solid var(--rule);border-radius:3px}.trend{margin:14px 0 4px;max-width:640px}.trend iframe{display:block;width:100%;border:0;background:transparent;height:260px}
+.v01{margin:20px 0 22px}
+.v01 iframe{display:block;width:100%;border:0;background:transparent;height:420px}
+.five{margin:20px 0 24px;max-width:680px}
+.five iframe{display:block;width:100%;border:0;background:transparent;height:380px}
+.rc .snote{margin-top:16px;font-size:15px;line-height:1.75;color:var(--sub)}
+.rc .snote+.snote{margin-top:4px}
+.asm{margin:28px 0 26px}
+.asm iframe{display:block;width:100%;border:0;background:transparent;height:760px}
+.pc{margin:6px 0 16px;max-width:760px}
+.pc iframe{display:block;width:100%;border:0;background:transparent;height:240px}
+.dtab td[rowspan]{vertical-align:middle}
+.dtab.tools td:first-child,.dtab.tools th:first-child{width:auto}
+.dtab.tools th:first-child,.dtab.tools td[rowspan],.dtab.tools tr:last-child td:first-child{width:6.5em}
+.dtab.tools td,.dtab.tools th{white-space:nowrap}
+.dtab.tools td:last-child{white-space:normal}
+.wf3{margin:10px 0 18px;max-width:820px}
+.wf3 iframe{display:block;width:100%;border:0;background:transparent;height:360px}
+.rc .src{margin-top:10px;font-size:13px;line-height:1.6;color:var(--sub)}
+.rc .kb ol.hr{margin:12px 0 0;padding-left:1.3em}
+.rc .kb ol.hr li{margin:.4em 0}
+.five.mt iframe{height:540px}
+.five.mt{max-width:780px}
+.sol p{margin:12px 0 0}
+.sol p:first-of-type{margin-top:10px}
+.sol table+p{margin-top:14px}
+.smf{margin:20px 0 22px}
+.smf iframe{display:block;width:100%;border:0;background:transparent;height:300px}
+.taxf{margin:20px 0 22px}
+.taxf iframe{display:block;width:100%;border:0;background:transparent;height:640px}
+.dtab.cmp.w1 th:first-child,.dtab.cmp.w1 td:first-child{width:8em;white-space:nowrap}
+.dtab.cmp.w2 th:first-child,.dtab.cmp.w2 td:first-child{width:14em;white-space:nowrap}
+.dtab.cmp.st4 th:first-child,.dtab.cmp.st4 td:first-child{width:9em;white-space:nowrap}
+.dtab.cmp.st4 td:nth-child(2){width:auto}
+.ftp{margin:6px 0 16px}
+.ftp iframe{display:block;width:100%;border:0;background:transparent;height:300px}
+.cdsf{margin:20px 0 24px}
+.cdsf iframe{display:block;width:100%;border:0;background:transparent;height:420px}
+.dtab.fac.nw th:first-child,.dtab.fac.nw td:first-child{white-space:nowrap;width:8em}
+.dockf{margin:20px 0 22px;max-width:980px}
+.dockf iframe{display:block;width:100%;border:0;background:transparent;height:520px}
+.waitf{margin:16px 0 4px;max-width:860px}
+.waitf iframe{display:block;width:100%;border:0;background:transparent;height:200px}
+.dtab.fac.half th,.dtab.fac.half td{width:50%}
+.dtab.fac.nw th:first-child,.dtab.fac.nw td:first-child{width:auto}
+.candf{margin:16px 0 18px}
+.candf iframe{display:block;width:100%;border:0;background:transparent;height:720px}
+.prechf{margin:18px 0 6px}
+.prechf iframe{display:block;width:100%;border:0;background:transparent;height:460px}
+.lhf{margin:18px 0 6px;max-width:1100px}
+.lhf iframe{display:block;width:100%;border:0;background:transparent;height:340px}
+.tsf{margin:18px 0 14px;max-width:980px}
+.tsf iframe{display:block;width:100%;border:0;background:transparent;height:380px}
+.sbf{margin:18px 0 14px;max-width:980px}
+.sbf iframe{display:block;width:100%;border:0;background:transparent;height:300px}
+.ptf{margin:18px 0 14px;max-width:980px}
+.ptf iframe{display:block;width:100%;border:0;background:transparent;height:380px}
+.ntf{margin:18px 0 14px;max-width:980px}
+.ntf iframe{display:block;width:100%;border:0;background:transparent;height:340px}
+.tdf{margin:18px 0 14px;max-width:980px}
+.tdf iframe{display:block;width:100%;border:0;background:transparent;height:560px}
+.tgf{margin:6px 0 14px;max-width:980px}
+.tgf iframe{display:block;width:100%;border:0;background:transparent;height:380px}
+.dtab.cmp.tmp th:first-child,.dtab.cmp.tmp td:first-child{width:6.5em;white-space:nowrap}
+.dtab.cmp.tmp td:nth-child(2),.dtab.cmp.tmp th:nth-child(2){width:46%}
+.rail-body table.mt{border-collapse:collapse;width:100%;margin:8px 0 10px;font-size:13px;line-height:1.5}
+.rail-body table.mt th,.rail-body table.mt td{border-bottom:1px solid var(--rule);padding:4px 6px 4px 0;text-align:left;font-weight:400}
+.rail-body table.mt th{color:var(--sub);font-size:12px}
+.rail-body table.mt td+td,.rail-body table.mt th+th{text-align:right}
+.msf{margin:18px 0 6px;max-width:1100px}
+.msf iframe{display:block;width:100%;border:0;background:transparent;height:520px}
+.crf{margin:18px 0 6px;max-width:1100px}
+.crf iframe{display:block;width:100%;border:0;background:transparent;height:260px}
+.crf2{margin:18px 0 6px;max-width:1100px}
+.crf2 iframe{display:block;width:100%;border:0;background:transparent;height:280px}
+.awf,.alf{margin:18px 0 6px;max-width:1100px}
+.awf iframe{display:block;width:100%;border:0;background:transparent;height:460px}
+.alf iframe{display:block;width:100%;border:0;background:transparent;height:440px}
+.mhf,.lsf{margin:18px 0 6px;max-width:1100px}
+.mhf iframe{display:block;width:100%;border:0;background:transparent;height:480px}
+.lsf iframe{display:block;width:100%;border:0;background:transparent;height:680px}
+.axf{margin:18px 0 6px;max-width:1100px}
+.axf iframe{display:block;width:100%;border:0;background:transparent;height:560px}
+.cxf{margin:18px 0 6px;max-width:1100px}
+.cxf iframe{display:block;width:100%;border:0;background:transparent;height:420px}
+.tx details.qa{margin:6px 0 14px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.tx details.qa>summary{cursor:pointer;list-style:none;padding:10px 0;font-size:15px;color:var(--sub);display:flex;align-items:center;gap:8px}
+.tx details.qa>summary::-webkit-details-marker{display:none}
+.tx details.qa>summary::before{content:"+";font-family:"IBM Plex Mono",monospace;width:1em;color:var(--ivory)}
+.tx details.qa[open]>summary::before{content:"−"}
+.tx details.qa>summary:hover,.tx details.qa>summary:focus-visible{color:var(--ivory)}
+.tx details.qa .qa-b{padding:4px 0 12px}
+.tx .qx{margin:.2em 0 .6em}
+.tx table.bt{border-collapse:collapse;width:100%;max-width:760px;margin:6px 0 14px;font-size:16px;line-height:1.6}
+.tx table.bt th,.tx table.bt td{border-bottom:1px solid var(--rule);padding:8px 14px 8px 0;text-align:left;font-weight:400;vertical-align:top}
+.tx table.bt th{color:var(--sub);font-size:13px}
+.tx table.bt td:first-child{white-space:nowrap;color:var(--ivory)}
+.rail-body table.mt.lt td+td,.rail-body table.mt.lt th+th{text-align:left}
+.c3f{margin:18px 0 6px;max-width:1100px}
+.c3f iframe{display:block;width:100%;border:0;background:transparent;height:440px}
+.tx>figure+.kb{margin-top:2.2em}
+.kb ul.how{font-size:14.5px;line-height:1.7;color:var(--sub)}
+.kb ul.how li{margin:.15em 0}
+.c3c{margin:18px 0 6px;max-width:1100px}
+.exb{max-width:1100px;box-sizing:border-box}
+.c3c iframe{display:block;width:100%;border:0;background:transparent;height:600px}
+.kb dd>p.lbl{font-size:13px;color:var(--sub);margin:1.1em 0 .3em}
+.kb dd>p.fm{font-family:"IBM Plex Mono",monospace;font-size:16px;margin:.6em 0;padding:10px 14px;border-left:2px solid var(--rule)}
+.kb dd>p.fm sub{font-size:.7em}
+.kb dd>p.src{font-size:13px;color:var(--sub)}
+.kb dt .ex{display:inline-block;margin-left:8px;font-size:11.5px;font-weight:400;color:var(--sub);border:1px solid var(--rule);border-radius:4px;padding:1px 6px;vertical-align:2px}
+.kb dd>p.lbl .ex{margin-left:6px;font-size:11px;border:1px solid var(--rule);border-radius:4px;padding:1px 6px}
+.exb{border:1px solid #2a3847;border-left:3px solid #d0a866;border-radius:8px;background:#121c26;padding:12px 18px 6px;margin:12px 0 16px}.exb .exl{display:inline-block;font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.08em;color:#d0a866;border:1px solid #7a6338;border-radius:4px;padding:1px 7px;margin-bottom:6px}.exb figure{margin-left:0;margin-right:0}
+.flw{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:.4em 0 1em}.flw span{font-size:13px;border:1px solid #2a3847;background:#121c26;border-radius:5px;padding:3px 9px}.flw i{font-style:normal;color:#6b7782}.flv{display:flex;flex-direction:column;align-items:flex-start;gap:3px;margin:.4em 0 1em}.flv span{font-size:13px;border:1px solid #2a3847;background:#121c26;border-radius:5px;padding:3px 10px}.flv i{font-style:normal;color:#6b7782;padding-left:14px;line-height:1}.mx{display:inline-flex;align-items:center;gap:6px;font:12.5px ui-monospace,Menlo,monospace;margin:.3em 0 .8em}.mx .b{display:grid;gap:2px 10px;padding:2px 6px;border-left:1.5px solid #97a1a8;border-right:1.5px solid #97a1a8;border-radius:3px}
+.aiq{background:#0b1118;border:1px solid #2a3847;border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-size:14px;line-height:1.75;color:#c9d1d9}
+.aiql{display:block;font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.06em;color:#8b98a5;margin-bottom:4px}
+.aiq .aqt{font-size:13px;line-height:1.6;margin:6px 0 2px;width:100%}.aiq .aqt td,.aiq .aqt th{padding:6px 10px 6px 0;white-space:normal!important;overflow-wrap:anywhere;word-break:keep-all}
+.ex2{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}@media(max-width:900px){.ex2{grid-template-columns:1fr}}
+.rc .bt:not(.aqt) td:first-child{white-space:nowrap}
+</style>
+<header class="hd pg mono">
+<a class="mark" href="#home" style="text-transform:none;letter-spacing:0">교육 기록</a>
+<nav aria-label="기록"><a href="#physical-ai-c04">← 제4교과</a><span style="color:var(--sub)">No. 004 · 제4교과 · 1차시</span></nav>
+<span class="r">2026.12.20 공개</span>
+</header>
+<section class="ses pg">
+<div class="grid">
+<p class="kk mono">제4교과 판단 온톨로지와 서비스 설계 / 1차시 (전체 23차시)</p>
+<h1>데이터·관계도·판단 온톨로지의 차이</h1>
+<dl class="mono">
+<dt>차시</dt><dd>1 / 10</dd>
+<dt>강사</dt><dd>신기영 ((주)디자이노블 대표)</dd>
+</dl>
+</div>
+</section>
+<section class="rc pg st">
+<h2>언어모델이 답을 만드는 방식</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>가짜 판례 여섯 건</dt>
+<dd><ul><li>법률 시장은 변호사가 공들여 쓴 서면과 판사가 고심해 내린 판결만 있던 곳인데, 생성형 AI가 들어오면서 여러 문제가 생기고 있다.</li><li>사람들은 챗GPT를 검색 엔진처럼 여기고 쓰지만, 모델이 한 일은 자료를 찾아온 일이 아니다.</li></ul>
+<div class="exb"><span class="exl">EX · 뉴욕 연방법원에 제출된 가짜 판례</span><table class="bt" style="max-width:none"><tbody><tr><td>사건</td><td>마타 대 아비앙카, 2023년</td></tr><tr><td>문제</td><td>항공사 소송의 서면에 없는 판례 여섯 건이 실렸다</td></tr><tr><td>원인</td><td>모델은 판례를 찾지 않고 판례처럼 보이는 글을 썼다</td></tr><tr><td>결과</td><td>법원은 변호사 두 명과 로펌에 벌금 5,000달러를 물렸다</td></tr></tbody></table>
+<ul><li>한 승객이 아비앙카 항공을 상대로 낸 소송에서, 변호사가 챗GPT로 쓴 서면을 법원에 냈다.</li><li>미국은 기존 판례가 의사결정에 큰 영향을 주는 판례 중심의 나라여서, 서면에는 「전에도 이랬으므로 이번에도 이렇게 해야 한다」며 사건 여섯 건 정도가 인용되어 있었다.</li><li>그런데 상대 변호사가 찾아보니 그런 판례는 존재하지 않았다.</li><li>판례를 확인하려고 모델에게 다시 물었지만, 모델은 실제 판례라며 다시 그럴듯한 답을 이어 썼다.</li><li>변호사들은 사례를 찾아오라고 시켰기 때문에 검색 엔진이라고 생각하고 썼으며, 모델이 그렇게 거짓말을 할 줄은 몰랐다고 해명했다.</li></ul></div>
+<ul><li>AI는 계속 발전하겠지만, 기술이 좋아졌다고 이런 문제가 해결되거나 없어진다고 생각해서는 안 된다.</li><li>오히려 알아차리기 어려운 사례가 계속 더 나올 수 있다.</li><li>그래서 AI에 무엇을 기대하고 어떻게 쓰며, 나온 결과를 어떻게 판단할지 알아야 한다.</li></ul>
+</dd>
+<dt>기술 1 · 다음 토큰 예측</dt>
+<dd><ul><li>챗GPT를 비롯한 대규모 언어모델은 앞의 글을 받아 다음 빈칸에 올 말을 맞히는 예측 모델이다.</li><li>이를 토큰 예측이라고 부르며, 언어모델이 답을 만드는 방식은 토큰 예측을 연속으로 계산하는 일이다.</li></ul>
+<figure class="c3c"><iframe class="nframe" src="postech/c04/s1/token.html" title="앞의 글을 입력하면 모델이 다음 말의 확률을 계산하고, 하나를 골라 다시 입력하는 과정을 반복한다." loading="lazy" scrolling="no"></iframe></figure>
+<ul><li>모델은 다음에 올 말을 조각 단위로 확률을 계산해, 여러 선택지 가운데 하나를 고른다.</li><li>고른 말을 다시 입력으로 삼아 그다음 말을 계산하고, 이를 반복해 문장을 만든다.</li><li>사람은 생각을 먼저 하고 그 생각에 맞춰 글을 쓰지만, 언어모델은 토큰이 먼저 있고 다음 칸에 올 적절한 말을 고르는 일을 이어 갈 뿐이다.</li></ul>
+</dd>
+<dt>환각은 고장이 아니라 성질</dt>
+<dd><ul><li>모델 안에는 외운 문장이 있는 것이 아니라 말의 확률이 있으며, 사실을 대조할 장부가 없다.</li><li>요즘은 사실 여부를 따지는 기능을 따로 붙이기도 하지만, 그 기능이 언어모델 안에 들어 있지는 않다.</li><li>그래서 모르는 것도 그럴듯한 말로 이어 쓰며, 이를 환각이라고 부른다.</li><li>가짜 판례도 판례 이름 뒤에 번호 같은 숫자가 붙고, 그 뒤에 판결문처럼 보이는 문장이 이어졌을 뿐이며, 실제 사건인지는 따지지 않았다.</li><li>환각은 모델이 잘못 동작한 결과가 아니라 언어모델이 원래 동작하는 방식이다.</li><li>트랜스포머 기반 구조가 새로운 구조로 바뀌지 않는 한, 이렇게 동작하는 것이 정상이다.</li><li>그래서 회사에서 쓸 때는 사실과 규칙을 모델 밖에서 붙이며, 모델 앞뒤에 사실과 규칙을 기반으로 움직이게 하는 모듈을 더 붙여 원하는 형태로 쓰게 한다.</li></ul>
+</dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>회사의 AI가 막히는 세 군데</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>모델이 좋아져도 남는 간극</dt>
+<dd><ul><li>모델의 성능은 해마다 좋아지지만, 회사에서 AI를 쓰려고 하면 반복해서 나타나는 간극이 있다.</li></ul>
+<table class="bt" style="max-width:1100px"><thead><tr><th>간극</th><th>내용</th></tr></thead><tbody><tr><td>대상을 못 잇는다</td><td>같은 코일을 시스템마다 다르게 부른다</td></tr><tr><td>기준이 없다</td><td>언제 보류하는지가 사람 머릿속에 있다</td></tr><tr><td>실행이 막힌다</td><td>누가 승인하고 어떻게 되돌리는지가 없다</td></tr></tbody></table>
+<ul><li>첫째 간극은 대상을 알아보지 못하는 문제이다.</li><li>생산 시스템과 창고 시스템이 같은 코일을 서로 다른 번호로 부르면, AI는 둘이 같은 대상인지 알 수 없다.</li><li>둘째 간극은 판단 기준이 없는 문제이다.</li><li>사람은 태어날 때부터 판단을 내리며 살지만, AI에게는 이러면 되고 이러면 안 된다는 기준이 없어서 사람이 데이터로 만들어 가르쳐 줘야 동작한다.</li><li>출하해도 되는지, 상품으로 팔 수 있는지가 사람 머릿속에만 있고 적혀 있지 않으면 AI는 일할 수 없다.</li><li>셋째 간극은 실행이 막히는 문제이다.</li><li>AI가 답을 내도 이런 경우는 이렇게 하고 저런 경우는 저렇게 하라고, 답이 잘못 나오면 어디로 돌아가 다시 하라고 알려 주지 않으면 그다음 일이 진행되지 않는다.</li></ul>
+<div class="exb"><span class="exl">EX · 이름과 별명</span><ul><li>친구의 이름이 지훈이고 별명이 지렁이라면, 우리는 지렁이라고 불러도 지훈이를 떠올린다.</li><li>하지만 AI는 다른 이름으로 부르면 둘이 같다고 알려 주기 전까지 같은 대상으로 인식하지 못한다.</li></ul></div>
+</dd>
+<dt>똑똑해도 회사에 적응하는 시간이 필요하다</dt>
+<dd><ul><li>모델이 좋아지는 것만으로 해결된다면 모든 회사에서 AI가 일을 다 잘해야 하지만, 실제로는 그렇지 않다.</li><li>앞으로 초지능이 나와 이런 문제를 모두 해결할 수 있다고 기대할 수도 있다.</li><li>하지만 아무리 똑똑한 사람도 회사에 가면 그 회사에 적응하고 일을 익히는 시간이 필요하다.</li><li>큰 틀에서 일 잘하는 사람은 어디서나 잘하지만, 회사마다 부서마다 상품마다 일하는 방식이 다르다.</li><li>그래서 같은 대상이라는 사실, 경우별 기준, 답이 나온 뒤 할 일을 알려 주지 않으면 자동으로 되기는 어렵다.</li><li>회사에서는 거꾸로 이런 일을 사람이 잘할 수 있어야 한다.</li><li>이 간극을 메우는 데 필요한 것이 데이터, 관계도, 판단 온톨로지이다.</li></ul>
+</dd>
+<dt>같은 현장을 적는 세 가지 수준</dt>
+<dd><ul><li>현장에서 사람 머릿속에만 있는 지식을 먼저 끄집어내야 한다.</li><li>같은 현장도 데이터, 관계도, 판단 온톨로지의 세 수준으로 적을 수 있다.</li></ul>
+<table class="bt" style="max-width:1100px"><thead><tr><th>수준</th><th>적는 것</th><th>예</th></tr></thead><tbody><tr><td>데이터</td><td>값이 표에 따로 있다</td><td>코일, 검사, 주문의 표</td></tr><tr><td>관계도</td><td>값 사이를 잇는다</td><td>코일이 주문에 배정됨</td></tr><tr><td>판단 온톨로지</td><td>조건과 행동도 적는다</td><td>보류이면 출하 금지</td></tr></tbody></table>
+<ul><li>관계도는 이 코일은 이 주문에 배정됐다, 이 코일은 검사를 거쳤다는 식으로 값을 연결한다.</li><li>판단 온톨로지는 합격이면 출하하고 보류이면 내보내지 않는다처럼 「조건 A이면 B를 한다」는 문장 형태로 조건과 행동을 연결한다.</li><li>사람은 표만 봐도 100점이니 통과, 50점이니 탈락이라고 알지만, AI에게는 값 사이의 관계와 그때 무엇을 할지를 알려 줘야 비로소 일을 할 수 있다.</li></ul>
+<div class="exb"><span class="exl">EX · 영어 문장에 비유하면</span><ul><li>데이터는 단어, 관계도는 문형, 판단 온톨로지는 문장에 해당한다.</li><li>영어를 배울 때 단어부터 외우듯, AI에게도 이해할 수 있는 데이터부터 줘야 한다.</li><li>하지만 단어를 많이 알아도 문형을 모르면 문장이 되지 않으며, 데이터와 판단의 관계도 같다.</li></ul></div>
+</dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>데이터만으로는 판단이 서지 않는다</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>데이터는 화면에 있고 판단은 없다</dt>
+<dd><ul><li>판단에 필요한 데이터가 모두 화면에 있어도, 판단 자체는 화면 어디에도 적혀 있지 않다.</li></ul>
+<div class="exb"><span class="exl">EX · 냉연 공장의 15시 출하</span><ul><li>냉연 2공장의 12월 10일 13시 40분 출하 관리 화면이며, 오늘 15시 차량으로 출하할 대상이 올라와 있다(수업용 가상 사례).</li><li>코일은 돌돌 말린 금속 덩어리이다.</li></ul>
+<div class="ex2"><table class="bt" style="max-width:none"><thead><tr><th>주문</th><th>고객</th><th>배정 코일</th><th>납기</th><th>상태</th></tr></thead><tbody><tr><td>SO-3051</td><td>H사</td><td>C-2417</td><td>12/10</td><td>출하 대기</td></tr><tr><td>SO-3060</td><td>K사</td><td>C-2417</td><td>12/11</td><td>출하 대기</td></tr><tr><td>SO-3047</td><td>D사</td><td>C-2398</td><td>12/10</td><td>상차 완료</td></tr><tr><td>SO-3055</td><td>S사</td><td>C-2418</td><td>12/13</td><td>재고</td></tr></tbody></table>
+<table class="bt" style="max-width:none"><thead><tr><th>C-2417 검사</th><th>일시</th><th>판정</th><th>내용</th></tr></thead><tbody><tr><td>Q-881</td><td>12/08 09:10</td><td>합격</td><td>인장강도 612MPa, 표면 2</td></tr><tr><td>Q-902</td><td>12/09 14:20</td><td>보류</td><td>재검, 표면 등급 3</td></tr></tbody></table></div>
+<ul><li>출하를 마지막에 판단하는 담당자가 전화로 SO-3051을 지금 보내도 되는지 묻는 상황이다.</li><li>주문 두 건이 같은 코일 C-2417에 배정돼 있고, 이 코일은 12월 8일 검사에서 합격했지만 12월 9일 다시 검사했더니 보류가 나왔다.</li><li>그사이 표면에 흠집이 생겨 표면 등급이 3으로 떨어졌을 수도 있다.</li><li>여기까지 보면 사람은 보내면 안 된다고 판단하지만, 표 어디에도 보내도 된다거나 안 된다고 적혀 있지는 않다.</li></ul>
+<div class="aiq"><span class="aiql">물은 말 · 출하 도우미</span>C-2417, 오늘 SO-3051에 출하해도 될까요?</div>
+<div class="aiq"><span class="aiql">AI 답 · 출하 도우미</span>C-2417은 인장강도 612MPa로 주문 규격을 충족하고 검사 판정도 합격입니다. 출하할 수 있습니다.<br>참고한 기록은 검사 Q-881</div>
+<ul><li>AI는 합격 기록 Q-881만 읽고 재검 Q-902는 보지 않았으며, 틀린 줄도 몰랐다.</li><li>검사 두 건 가운데 어느 것이 최근인지 알려 주지 않았기 때문에 연결을 몰랐다.</li><li>새로 나온 모델은 다르게 답할 수도 있지만, 오픈소스 모델 가운데에는 지금도 이렇게 답하는 경우가 있다.</li></ul></div>
+<ul><li>서로 어긋나는 정보가 있을 때 사람은 무엇을 믿을지 판단하지만, AI는 무엇으로 판단할지 사람이 알려 주지 않으면 판단하기 어렵다.</li><li>표는 값만 줄 뿐, 값 사이의 관계와 조건은 표에 적혀 있지 않다.</li><li>그래서 회사에 ERP 데이터가 많으니 AI에 연결하면 일을 잘할 것이라는 기대는 맞지 않다.</li></ul>
+</dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>기술 2 · 트리플</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>사실 하나를 세 칸으로 적는다</dt>
+<dd><ul><li>트리플은 사실 하나를 주어, 관계, 대상의 세 칸으로 나눠 적는 방식이다.</li><li>누가 무엇을 했다고 할 때 행위를 하는 쪽과 행위의 영향을 받는 쪽이 있으며, 영어 문법으로 치면 주어와 목적어이다.</li><li>주어와 목적어 사이에 관계를 적기 때문에 보통 주어, 관계, 대상이라고 부른다.</li></ul>
+<figure class="c3c"><iframe class="nframe" src="postech/c04/s1/triple.html" title="검사 Q-902가 코일 C-2417을 판정했고, 코일 C-2417은 주문 SO-3051에 배정됐다." loading="lazy" scrolling="no"></iframe></figure>
+<table class="bt" style="max-width:1100px"><thead><tr><th>칸</th><th>하는 일</th></tr></thead><tbody><tr><td>주어</td><td>이름이 붙은 대상에서 시작한다</td></tr><tr><td>관계</td><td>선에 이름을 붙이며, 표와 다른 점이다</td></tr><tr><td>대상</td><td>다른 대상이나 값으로 끝난다</td></tr></tbody></table>
+<ul><li>표에서는 한 칸에 한 정보가 들어 있고 한 줄에 나란히 적혀 있을 뿐, 이 코일이 이 주문에 배정됐다는 관계는 적혀 있지 않다.</li><li>사람은 그 관계를 자연스럽게 알지만 AI는 알지 못한다.</li><li>그래서 트리플에서는 「배정됨」이라고 관계를 써 줘야 기계도 이 코일이 저 주문에 배정됐다고 이해한다.</li></ul>
+</dd>
+<dt>표의 칸은 값만, 트리플은 관계의 이름까지</dt>
+<dd><ul><li>대상마다 이름을 붙이고 사실을 한 줄씩 적는다.</li><li>표에서는 칸의 뜻을 사람이 알고, 트리플은 그 뜻을 글자로 적는다.</li></ul>
+<table class="bt" style="max-width:1100px"><thead><tr><th>표기 예시</th><th>읽는 법</th></tr></thead><tbody><tr><td><code>:C-2417 a :냉연코일 .</code></td><td>C-2417은 냉연 코일이다</td></tr><tr><td><code>:C-2417 :배정됨 :SO-3051 .</code></td><td>C-2417은 SO-3051에 배정됐다</td></tr><tr><td><code>:Q-902 :판정함 :C-2417 .</code></td><td>Q-902가 C-2417을 판정했다</td></tr></tbody></table>
+<ul><li>같은 사실을 표에 적으면 주문 표의 코일 칸에 C-2417이라는 값만 있고, 관계의 이름은 없다.</li><li>트리플 한 줄을 쓴다고 크게 달라지지는 않지만, 트리플이 많이 모이면 할 수 있는 일이 크게 늘어난다.</li><li>표기는 하나의 예시이며, 실제로 꼭 이렇게 적는 것은 아니다.</li></ul>
+</dd>
+<dt>표준과 질의 언어</dt>
+<dd><ul><li>RDF는 웹 표준 기구 W3C가 정한 트리플 표기법이다.</li><li>표준으로 적혀 있으면 언어모델도 읽고 무슨 뜻인지 안다.</li><li>트리플은 지식 그래프의 저장 형식이며, 트리플을 모으면 지식 그래프가 된다.</li><li>지식 그래프에 묻는 질의 언어는 SPARQL이다.</li><li>SQL이 표에 묻는 언어라면, SPARQL은 그래프에 묻는 언어이다.</li></ul>
+</dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>기술 3 · 지식 그래프</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>대상과 관계를 그물로 이은 사실의 장부</dt>
+<dd><ul><li>예전에는 컴퓨터가 정보를 엑셀 같은 표로만 정리했지만, 요즘은 지식 그래프 형태로도 저장한다.</li><li>지식 그래프는 트리플을 모아 대상과 관계를 그물처럼 이은 사실의 장부이다.</li></ul>
+<figure class="c3c"><iframe class="nframe" src="postech/c04/s1/graph.html" title="코일 C-2417을 가운데 두고 왼쪽에 검사 Q-881 합격과 Q-902 보류, 오른쪽에 주문 SO-3051과 SO-3060이 이어져 있다." loading="lazy" scrolling="no"></iframe></figure>
+<ul><li>코일 하나를 가운데 놓으면 검사 두 건과 주문 두 건이 한눈에 보인다.</li><li>원래는 사람도 표나 서류를 이것저것 넘기며 오가야 찾을 수 있던 내용이다.</li><li>지식 그래프는 표를 대체하거나 버리는 것이 아니다.</li><li>표에 있던 값은 그대로 두고, 값 사이에 관계의 이름을 붙인 층을 하나 더 얹어 정보를 정확하게 알 수 있게 한다.</li></ul>
+</dd>
+<dt>글자에서 대상으로</dt>
+<dd><ul><li>지식 그래프를 세계에 가장 강력하게 보여 준 회사는 구글이다.</li></ul>
+<div class="exb"><span class="exl">EX · 구글의 지식 그래프</span><table class="bt" style="max-width:none"><tbody><tr><td>공개</td><td>2012년 5월</td></tr><tr><td>규모</td><td>대상 5억 개, 사실 35억 건</td></tr></tbody></table>
+<ul><li>2012년 이전의 검색은 들어온 글자와 똑같은 글자가 있는 문서를 찾는 방식이었다.</li><li>타지마할은 인도의 건축물이면서 가수의 이름이고 식당 이름이기도 해서, 검색하면 여러 결과가 한꺼번에 나와 사람이 원하는 것을 골라야 했다.</li><li>구글은 대상마다 고유한 이름을 주고 대상 사이의 관계를 저장했다.</li><li>그동안 글자를 찾았다면 앞으로는 대상을 찾는다는 것이 구글의 설명이었다.</li><li>그래서 건축물 타지마할을 검색하면 위치와 지은 사람을 검색 결과 옆에 바로 보여 준다.</li></ul></div>
+<ul><li>냉연 공장 사례로 돌아오면, 「2417」이라는 글자를 코일이라는 대상으로 이해하게 만드는 힘이 지식 그래프에서 나온다.</li></ul>
+</dd>
+<dt>확률로 답하는 모델, 논리로 답하는 장부</dt>
+<dd><table class="bt" style="max-width:1100px"><thead><tr><th>구분</th><th>언어모델</th><th>지식 그래프와 온톨로지</th></tr></thead><tbody><tr><td>답의 성격</td><td>그럴듯한 말</td><td>적힌 사실과 조건</td></tr><tr><td>답하는 방식</td><td>다음 말을 확률로 고른다</td><td>적힌 것만 논리로 답한다</td></tr><tr><td>모르는 것을 물으면</td><td>그럴듯하게 이어 쓴다</td><td>없다고 답한다</td></tr><tr><td>잘하는 일</td><td>말을 이해하고 요약한다</td><td>틀린 실행을 막는다</td></tr></tbody></table>
+<ul><li>지식 그래프와 온톨로지는 모르는 것을 물으면 사람처럼 모른다고 답한다.</li><li>말하는 능력은 언어모델보다 떨어질 수 있지만, 잘못된 답을 하는 일은 드물다.</li><li>있지도 않은 판례를 지어내는 일은 이 구조에서는 일어나기 어렵다.</li><li>요즘 RAG 같은 방법론이 주목받는 것도 둘을 붙여 쓰기 위해서이다.</li><li>그래서 둘을 함께 써서 안쪽에서는 모델이 확률로 추론하고, 바깥에서는 지식 그래프 같은 장부가 논리를 확인하게 한다.</li><li>이렇게 둘을 함께 쓰는 구조를 뉴로심볼릭 AI라고 부른다.</li></ul>
+<div class="exb"><span class="exl">EX · 가짜 판례 사건에 장부를 대었다면</span><ul><li>가짜 판례 사건에는 인용하기 전에 판례 장부에 묻는 한 단계가 없었고, 모델이 쓴 글을 확인 없이 법원에 냈다.</li><li>확률로 답하는 모델에게 사실을 확인해 달라고 해 봐야, 모델은 답을 다시 이어 쓸 뿐이었다.</li><li>장부가 모델 밖에 있었다면, 에이전트가 판례를 인용하기 전에 판례 장부에 사건 번호를 물을 수 있었다.</li></ul>
+<table class="bt" style="max-width:none"><thead><tr><th>기록</th><th>내용</th></tr></thead><tbody><tr><td>tool_call</td><td>판례 인용, Varghese 사건</td></tr><tr><td>check</td><td>판례 장부에 사건 번호 질의</td></tr><tr><td>result</td><td>일치하는 판례 0건</td></tr><tr><td>state</td><td>인용 보류, 변호사에게 확인 요청</td></tr></tbody></table>
+<ul><li>일치하는 판례가 없으면 인용을 보류하고, 변호사에게 이 판례는 없는 것 같으니 확인해 보라고 알린다.</li><li>지식 그래프에 질의하면 판례 장부에 있는 사건만 인용하게 막을 수 있다.</li><li>요즘 리걸 AI 회사들은 판례 데이터베이스에 있는 것만 인용하게 하는 방식으로 서비스를 만들고 있다.</li></ul></div>
+<ul><li>말을 잘하는 모델을 만드는 일과, 서비스가 실제 업무에 맞게 들어가게 하는 일은 완전히 다른 일이다.</li><li>회사에서는 이렇게 모델 바깥의 구조를 만들 수 있어야 한다.</li></ul>
+</dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>정의를 합의하는 일</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>핫도그는 샌드위치일까</dt>
+<dd><ul><li>정의를 합의하지 않으면 사람도 AI도 같은 질문에 다르게 답한다.</li></ul>
+<div class="exb"><span class="exl">EX · 핫도그와 샌드위치</span><ul><li>MIT나 하버드에서 온톨로지를 배울 때 퀴즈로 나오는 질문이다.</li><li>샌드위치를 빵 사이에 재료가 든 것이라고 정의하면 핫도그도 샌드위치가 된다.</li><li>샌드위치는 빵이 두 장이어야 한다고 정의하면 핫도그는 샌드위치가 아니다.</li><li>답이 갈리는 이유는 핫도그를 몰라서가 아니라, 샌드위치가 무엇인지에 대해 합의한 적이 없어서이다.</li></ul></div>
+<ul><li>현장에서는 불량, 재고, 납기가 이런 말이다.</li><li>부서마다 뜻이 달라 같은 숫자를 보고도 서로 다른 결론을 낸다.</li><li>한쪽은 이 정도면 괜찮으니 내보내라고 하고, 다른 쪽은 이건 불량이라고 하는 식이다.</li><li>출하만 하면 되는 부서의 납기와 검사까지 마쳐야 하는 부서의 납기도 다르다.</li><li>일한 뒤에 회의하면 싸우게 되고, 일하기 전에 회의하면 정의를 맞춰 가며 일할 수 있다.</li><li>이 일을 AI와 함께 하는 것이 온톨로지를 만드는 일이다.</li><li>AI에게 일을 맡기려면 사전에 정의를 합의하고, AI가 읽을 수 있는 형태로 적어 둬야 한다.</li></ul>
+</dd>
+<dt>용어집에서 가드레일까지 네 계단</dt>
+<dd><ul><li>아는 것을 적는 방식은 네 계단으로 올라간다.</li></ul>
+<figure class="c3c"><iframe class="nframe" src="postech/c04/s1/steps.html" title="같은 말을 묶는 용어집, 종류와 관계를 정하는 온톨로지, 실제 사실을 채우는 지식 그래프, 제약과 규칙을 다루는 가드레일의 네 계단." loading="lazy" scrolling="no"></iframe></figure>
+<ul><li>용어집은 같은 뜻의 말과 줄임말을 하나로 묶는다.</li><li>현장에서 「보류하세요」와 「잠깐 홀딩하세요」가 같은 행동을 뜻한다면, 같은 말이라고 적어서 AI에게 줘야 한다.</li><li>온톨로지는 대상의 종류와 그 사이의 관계를 정한다.</li><li>코일은 제품의 한 종류이고, 검사는 코일을 대상으로 한다는 식으로 정한다.</li><li>지식 그래프는 그 틀에 실제 사실을 채운다.</li><li>온톨로지가 붕어빵 틀이라면, 틀에 팥을 넣어 구워 낸 붕어빵들이 지식 그래프이다.</li><li>C-2417이라는 코일이 있고, Q-902라는 검사가 이 코일을 보류로 판정했다고 적는 것이 지식 그래프이다.</li><li>온톨로지와 지식 그래프를 만들었다고 끝이 아니다.</li><li>가드레일은 지켜야 할 제약을 적고, 실행 전에 이를 검사해 판단하게 한다.</li><li>계단마다 할 수 있는 일이 다르며, 용어집은 검색을 돕고, 온톨로지는 추론을 하고, 가드레일은 실행을 막는다.</li></ul>
+</dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>기술 4 · 온톨로지</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>종류, 관계, 조건을 기계가 읽게 적은 정의</dt>
+<dd><ul><li>관계도는 C-2417이 보류라는 데까지는 알려 주지만, 그래서 실어도 되는지 안 되는지는 알려 주지 않는다.</li><li>온톨로지는 여기에 정의와 조건을 더 적는다.</li><li>온톨로지는 대상의 종류, 관계, 지켜야 할 조건을 기계가 읽을 수 있게 적은 정의이다.</li><li>코일은 종류이고, 배정됨은 관계이다.</li><li>관계도와 달리 연결에 더해 조건을 적으며, 판정은 셋 중 하나, 배정은 하나라는 식이다.</li></ul>
+<table class="bt" style="max-width:1100px"><thead><tr><th>구분</th><th>코일 출하 온톨로지 (표기 예시)</th></tr></thead><tbody><tr><td>종류</td><td><code>:Coil a owl:Class .</code></td></tr><tr><td>관계</td><td><code>:assignedTo a owl:ObjectProperty .</code></td></tr><tr><td>조건</td><td><code>:verdict sh:in ("합격" "보류" "불합격") .</code><br><code>:assignedTo sh:maxCount 1 .</code></td></tr></tbody></table>
+<ul><li>첫 번째 조건은 판정을 합격, 보류, 불합격의 세 가지로만 나눈다는 뜻이다.</li><li>두 번째 조건은 코일 하나가 반드시 주문 하나에만 속해야 한다는 뜻이다.</li><li>출하 관리 화면의 표는 여기서 두 군데가 걸린다.</li><li>표준으로는 RDFS와 OWL로 적고, 조건 검사는 SHACL로 한다.</li><li>꼭 이 표준으로 써야 한다는 것이 중요하지는 않고, 이런 표준이 있고 이렇게 생겼다는 정도로 알면 된다.</li></ul>
+</dd>
+<dt>온톨로지에 적는 조건 세 가지</dt>
+<dd><ul><li>글로 부탁하기 어려운 규칙이 한 줄씩의 조건이 되며, 자주 등장하는 조건은 세 가지이다.</li></ul>
+<table class="bt" style="max-width:1100px"><thead><tr><th>조건</th><th>뜻</th><th>코일 출하의 예</th><th>막는 오류</th></tr></thead><tbody><tr><td>하나만 허용</td><td>관계의 수를 제한</td><td>코일은 주문 하나에 배정</td><td>이중 배정</td></tr><tr><td>서로 다른 종류</td><td>겹칠 수 없는 종류</td><td>요청자와 승인자는 다른 사람</td><td>스스로 승인</td></tr><tr><td>허용값 목록</td><td>정해진 값만 허용</td><td>판정은 합격, 보류, 불합격</td><td>「아마 합격」</td></tr></tbody></table>
+<ul><li>허용값 목록은 판정을 합격, 보류, 불합격으로만 하게 해서 사람처럼 「아마 합격일 거예요」라고 애매하게 일하지 않게 한다.</li><li>OWL에서는 이 세 가지를 유일 속성, 서로소 클래스, 값의 열거라고 부르며, 그대로 검사의 기준이 된다.</li><li>프롬프트에 「하지 마세요」라고 써도 그대로 동작하지 않는 경험이 많다.</li><li>조건을 논리적으로 한 줄씩 적어 두면, 검사가 매번 같은 결과를 내며 움직일 수 있다.</li></ul>
+<div class="exb"><span class="exl">EX · 음식점에 비유하면</span><ul><li>음식점에서 나온 음식 하나를 이 사람도 먹고 저 사람도 먹을 수 있다고 하지 않듯, 하나에만 배정해야 한다.</li><li>요리사, 서빙하는 사람, 계산하는 사람을 서로 다르게 나눠 문제가 없게 하는 것이 서로 다른 종류이다.</li></ul></div>
+</dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>기술 5 · 추론</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>적어 둔 정의에서 적지 않은 사실을 끌어낸다</dt>
+<dd><ul><li>온톨로지를 적어 두면 생기는 효과가 하나 더 있는데, 적지 않은 사실이 논리로 풀린다는 점이다.</li><li>추론은 적어 둔 정의에서 적지 않은 사실을 논리로 끌어내는 일이다.</li></ul>
+<figure class="c3c"><iframe class="nframe" src="postech/c04/s1/reason.html" title="C-2417은 냉연 코일의 하나이고, 냉연 코일은 강판 제품의 종류이며, 강판 제품은 검사 대상의 종류이다." loading="lazy" scrolling="no"></iframe></figure>
+<ul><li>냉연 코일은 강판 제품의 한 종류이고, 강판 제품은 검사 대상이라고 정의해 둔다.</li><li>그러면 C-2417은 냉연 코일이라고만 적어도, 누가 따로 적지 않아도 C-2417은 강판 제품이고 검사 대상이라는 사실이 따라온다.</li><li>정의된 것이 사실이라면 이렇게 된다고 따라가며 생각하는 힘이 추론이다.</li><li>요즘 AI가 예전 언어모델과 차이가 나는 이유도 추론 기술이 크게 좋아졌기 때문이다.</li><li>언어모델은 그럴듯한 말을 하지만, 추론은 정의에서 따라 나오는 기준으로만 답한다.</li><li>새 코일이 수천 개씩 들어와도 코일마다 다시 적을 필요가 없고, 냉연 코일이라고만 적으면 검사까지 해야 한다는 것이 한 번에 해결된다.</li></ul>
+</dd>
+<dt>관계의 양쪽 끝을 정해 두면</dt>
+<dd><ul><li>추론에서 가장 중요한 것은 관계의 양쪽 끝을 정해 두는 일이다.</li><li>관계의 주어와 목적어가 어떤 종류인지 정해 두면, 사실 한 줄이 들어올 때 양쪽의 종류가 채워진다.</li></ul>
+<table class="bt" style="max-width:1100px"><thead><tr><th>구분</th><th>표기 예시</th></tr></thead><tbody><tr><td>규칙 (미리 적어 둔 것)</td><td><code>:검사함 주어는 :검사원</code><br><code>:검사함 목적어는 :코일</code></td></tr><tr><td>사실 (기록에 있는 것)</td><td><code>:김민수 :검사함 :C-2417</code></td></tr><tr><td>추론</td><td>김민수는 검사원이다<br>C-2417은 코일이다</td></tr></tbody></table>
+<ul><li>김민수는 검사원이고 C-2417은 코일이라고 따로 적어 두지 않아도, 검사는 검사원이 하고 검사를 받는 것은 코일이라는 관계에서 두 사실이 따라온다.</li><li>이 성질을 쓰면 종류가 어긋난 입력을 실행 전에 걸러 낼 수 있다.</li><li>요즘 많이 만드는 에이전트가 고객사를 검사 대상으로 넣으려 하면, 고객사는 검사 대상인 코일이 될 수 없으므로 잘못 넣은 정보라고 바로잡을 수 있다.</li></ul>
+</dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>시스템 위에 공통 정의를 놓기</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>흩어진 기록을 대상에 이어 붙인다</dt>
+<dd><ul><li>시스템을 새로 만들거나 하나로 합치지 않고, 기존 시스템 위에 공통 정의를 놓는 것만으로 흩어진 기록을 한꺼번에 묶을 수 있다.</li></ul>
+<div class="exb"><span class="exl">EX · 에어버스, 항공기를 중심으로 묶은 데이터</span><table class="bt" style="max-width:none"><tbody><tr><td>협력</td><td>팔란티어</td></tr><tr><td>출발</td><td>A350 공급망 점검</td></tr><tr><td>결과</td><td>2017년 Skywise 공개</td></tr></tbody></table>
+<ul><li>에어버스는 온톨로지를 잘 쓰는 회사 가운데 하나이며, 항공기는 부품이 많아 만들기 가장 어려운 제조업 가운데 하나이다.</li><li>새 기종 A350의 주문이 몰려 생산을 늘려야 했는데, 주문이 몰려 급히 만들다 보면 품질이 떨어지는 경우가 많다.</li><li>부품 기록, 작업 기록, 결함 기록이 부서마다 다른 시스템에 있었다.</li><li>그래서 어느 부품이 늦어져 어느 기체가 멈춰 있는지 알고 싶어도 여기저기 전화를 돌려야 했다.</li><li>에어버스는 팔란티어와 함께 항공기, 부품, 작업을 종류로 정의하고, 기록을 그 대상에 연결했다.</li><li>흩어진 기록을 대상을 기준으로 모두 정리한 셈이며, 팔란티어가 하는 일이 바로 이 일이다.</li><li>A350 공급망을 점검하려고 만든 플랫폼은 2017년 Skywise라는 솔루션으로 공개되었다.</li><li>공장에서 쓰던 것을 항공사와 부품사도 함께 쓰게 넓혔다.</li></ul></div>
+<ul><li>별것 아닌 것처럼 보이지만, 온톨로지만 잘 만들어도 여러 문제가 한꺼번에 풀리는 모습을 보며 AI를 이렇게 쓰면 된다는 인식이 퍼졌다.</li></ul>
+</dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>판단 온톨로지</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>참이면 무엇을 할지까지</dt>
+<dd><ul><li>온톨로지는 무엇이 있고 무엇이 참인지를 적는다.</li><li>판단 온톨로지는 그것이 참일 때 어떻게 할지, 곧 행동을 정한다.</li><li>온톨로지에 결정, 행동, 권한, 기록을 더하면 판단 온톨로지가 된다.</li></ul>
+</dd>
+<dt>판단 하나를 정의하는 여덟 질문</dt>
+<dd><figure class="c3c"><iframe class="nframe" src="postech/c04/s1/eight.html" title="결정, 대상, 상태, 근거, 규칙, 행동, 권한, 기록의 여덟 질문을 무엇을, 무엇으로, 어떻게의 세 묶음으로 나눈다." loading="lazy" scrolling="no"></iframe></figure>
+<ul><li>판단 하나를 정의하려면 여덟 가지 질문에 답할 수 있어야 한다.</li><li>무엇을 정하는가, 대상은 무엇인가, 지금 어떤 상태인가, 무엇을 근거로 그렇게 보는가, 그때 어떤 규칙을 적용하는가를 먼저 정한다.</li><li>이어서 그래서 무슨 행동을 하는가, 그것은 누가 허락하는가, 그때 어떤 기록을 남기는가를 정한다.</li><li>대상, 상태, 근거, 규칙은 보통 온톨로지에서 해결한다.</li><li>결정, 행동, 권한과 책임, 기록은 회사에서 AI가 자동으로 돌아가게 하려면 더 필요한 칸이다.</li><li>여덟 칸을 한 장에 모으면 판단 캔버스가 된다.</li></ul>
+</dd>
+<dt>정의를 준 AI는 실행 전에 멈춘다</dt>
+<dd><ul><li>모델은 그대로이고, 실행 전에 거치는 검사가 달라졌다.</li></ul>
+<div class="exb"><span class="exl">EX · 판단 온톨로지를 준 출하 에이전트</span><table class="bt" style="max-width:none"><thead><tr><th>시각</th><th>단계</th><th>결과</th></tr></thead><tbody><tr><td>13:41:02</td><td>tool_call</td><td>ship_coil {"coil":"C-2417","order":"SO-3051"}</td></tr><tr><td>13:41:02</td><td>실행 전 형식 검사</td><td>PASS</td></tr><tr><td>13:41:02</td><td>실행 전 허용 값 검사</td><td>PASS</td></tr><tr><td>13:41:03</td><td>실행 전 관계 검사</td><td>FAIL 코일 C-2417이 주문 2건에 배정됨</td></tr><tr><td>13:41:03</td><td>실행 전 정책 검사</td><td>FAIL 최근 판정이 '보류' (Q-902)</td></tr><tr><td>13:41:03</td><td>action</td><td>HOLD 출하 보류, 대체 코일 C-2418 제안</td></tr><tr><td>13:41:04</td><td>notify</td><td>출하 담당자에게 승인 요청</td></tr></tbody></table>
+<ul><li>에이전트가 C-2417을 주문 SO-3051에 출하하라는 도구를 호출하면, 실행 전에 검사가 먼저 돈다.</li><li>정보가 정확한 형식으로 들어왔는지 보는 형식 검사와, 오타나 빠진 값이 없는지 보는 허용 값 검사는 통과했다.</li><li>관계 검사에서는 코일 하나가 주문 하나에 배정돼야 하는데 주문 두 건에 배정된 것이 걸렸다.</li><li>같은 코일을 나눠 보낼 생각이었다면 앞부분과 뒷부분에 A, B라도 붙여 어느 주문 몫인지 구분했어야 했다.</li><li>정책 검사에서는 가장 최근 판정이 보류라서 걸렸다.</li><li>그래서 시스템은 출하를 보류하고 대체 코일을 제안한 뒤, 책임 있는 출하 담당자에게 승인을 요청한다.</li><li>불합격 판정이 아니라 출하 보류이다.</li></ul></div>
+<ul><li>판단 온톨로지만 잘 정의해 줘도 같은 언어모델이 하는 일의 수준이 크게 달라진다.</li><li>모델을 키우고 학습 비용을 늘리지 않아도, 온톨로지를 더하는 것만으로 결과가 달라질 수 있다.</li></ul>
+</dd>
+<dt>온톨로지는 비용의 문제</dt>
+<dd><ul><li>온톨로지는 기술을 만들었다고 끝나는 문제가 아니라 비용의 문제이다.</li><li>여기서 비용은 기술 비용이 아니라, 틀린 실행의 비용과 사람이 확인하는 시간이다.</li><li>회사에서는 모든 것이 돈이며, 한 번 잘못 실행하면 그만큼 비용이 나간다.</li><li>시간은 돈으로 바로 바뀌지는 않지만 돈만큼 중요한 자원이다.</li><li>연결과 조건이 정의되어 있으면 담당자가 일할 때마다 이리저리 뒤져 가며 확인하는 시간이 줄어든다.</li></ul>
+<div class="exb"><span class="exl">EX · 코일 출하에서 드는 두 가지 비용</span><table class="bt" style="max-width:none"><thead><tr><th>구분</th><th>무엇이 드나</th><th>내용</th></tr></thead><tbody><tr><td>오류 비용</td><td>틀린 출하 한 건</td><td>보류 코일이 나가면 반품, 납기 지연, 신뢰 하락이 따른다</td></tr><tr><td>확인 시간</td><td>화면 네 개를 오가는 일</td><td>담당자가 건마다 표를 맞춰 보는 시간이 연결로 줄어든다</td></tr></tbody></table>
+<ul><li>보류 판정을 받은 코일이 고객에게 가면 반품되고, 납기를 못 맞추고, 신뢰와 마진이 함께 떨어진다.</li></ul></div>
+<ul><li>Profit Curve로 보면, 정확도가 같아도 틀린 답이 실행으로 이어지기 전에 막아 틀린 실행의 비용이 줄면 순이익 곡선이 올라간다.</li></ul>
+</dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>실습 · 세 수준으로 다시 쓰기</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>문서에서 데이터, 관계, 조건을 가려낸다</dt>
+<dd><ul><li>코딩이 아니라 생각하는 실습이다.</li><li>표에 있는 값을 고를 수 있는지, 대상 사이의 관계를 트리플로 쓸 수 있는지, 조건을 규칙 문장으로 쓸 수 있는지를 확인한다.</li><li>트리플 쓰는 법을 외우기보다 관계를 써야 한다는 것을 아는 것이 중요하다.</li><li>이런 일을 할 줄 알아야 현장에서 AI를 이렇게 쓰면 된다고 말할 수 있다.</li></ul>
+<div class="exb"><span class="exl">EX · 배터리 공장의 원통형 셀 출하</span><ul><li>배터리 회사들에서 실제로 하는 일을 바탕으로 만든 수업용 가상 데이터이다.</li></ul>
+<div class="ex2"><table class="bt" style="max-width:none"><thead><tr><th>작업표준서</th><th>원통형 셀 출하</th></tr></thead><tbody><tr><td>1</td><td>용량 검사 합격 로트만 출하한다.</td></tr><tr><td>2</td><td>에이징 7일 경과 후 출하한다.</td></tr><tr><td>3</td><td>로트와 주문 번호를 대조한다.</td></tr></tbody></table>
+<table class="bt" style="max-width:none"><thead><tr><th>항목</th><th>기록</th></tr></thead><tbody><tr><td>로트</td><td>L-0712</td></tr><tr><td>용량 검사</td><td>합격</td></tr><tr><td>에이징 시작</td><td>12월 5일</td></tr><tr><td>주문</td><td>PO-88</td></tr></tbody></table></div>
+<ul><li>에이징은 만들자마자 내보내지 않고, 7일 동안 문제가 없는지 본 뒤 내보내는 절차이다.</li><li>로트와 주문 번호를 대조해 제대로 배정됐는지 확인한 뒤 내보낸다.</li></ul>
+<table class="bt" style="max-width:none"><thead><tr><th>수준</th><th>다시 쓴 내용</th><th>어디에 있었나</th></tr></thead><tbody><tr><td>데이터</td><td>용량 검사 합격, 에이징 시작 12월 5일</td><td>생산 시스템의 표</td></tr><tr><td>관계</td><td>L-0712가 PO-88에 배정됨</td><td>주문 표의 한 칸</td></tr><tr><td>조건</td><td>시작일에서 7일이 지나야 출하</td><td>작업표준서의 문장</td></tr><tr><td>추론</td><td>12월 12일부터 출하할 수 있음</td><td>어디에도 적혀 있지 않음</td></tr></tbody></table>
+<ul><li>표에는 시작일만 있고, 7일이라는 기준은 규칙에 있었다.</li><li>12월 12일부터 출하할 수 있다는 결론은 어디에도 적혀 있지 않지만, 만들고 7일 뒤에 내보낼 수 있다는 조건에서 추론으로 따라온다.</li></ul></div>
+<ul><li>값은 표에, 조건은 문서에, 결론은 사람 머릿속에 흩어져 있었다.</li><li>이것들을 한 곳에 모으는 것이 온톨로지이다.</li><li>실제로 만들기는 어렵지만, 온톨로지라는 개념 자체는 해 보면 별것 아니다.</li></ul>
+</dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>다섯 가지 기술과 핵심</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>기술을 회사의 문제에 대어 보기</dt>
+<dd><ul><li>알고리즘이나 수식만 기술이 아니며, 이런 개념들도 모두 기술이라고 부른다.</li></ul>
+<table class="bt" style="max-width:1100px"><thead><tr><th>기술</th><th>회사와 현장</th><th>기억할 한 줄</th></tr></thead><tbody><tr><td>다음 토큰 예측</td><td>뉴욕의 가짜 판례</td><td>모델은 찾지 않고 이어 쓴다</td></tr><tr><td>트리플</td><td>냉연 코일 출하</td><td>선에 이름을 붙인다</td></tr><tr><td>지식 그래프</td><td>구글 검색</td><td>글자를 대상으로 바꾼다</td></tr><tr><td>온톨로지</td><td>에어버스</td><td>시스템 위에 공통 정의를 놓는다</td></tr><tr><td>추론</td><td>배터리 셀 출하</td><td>적지 않은 사실이 따라온다</td></tr></tbody></table>
+</dd>
+<dt>모델을 바꾸기 전에 적은 수준을 본다</dt>
+<dd><ul><li>데이터는 값을, 관계도는 연결을 적는다.</li><li>판단 온톨로지는 조건과 행동, 권한과 책임, 기록까지 적는다.</li><li>현장에서 AI를 잘 쓰려면 사람 머릿속에만 있는 것을 조건으로 끌어내려야 하는 상황을 자주 만난다.</li><li>AI가 틀리면 모델을 바꾸기 전에, 현장의 정보를 어떤 수준까지 적어 두었는지를 먼저 본다.</li><li>적어 둔 양이 많고 적음이 아니라, 적어 둔 수준을 보면 문제가 풀린다.</li></ul>
+</dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<nav class="ses-nav pg" aria-label="차시 이동"><span></span><span></span></nav>
+</template>
+<template id="notes-physical-ai-c04-s1">
 </template>
 
 <template id="sub-physical-ai-c03-s1">
@@ -9255,7 +9725,7 @@ function fitTitle(){
 function route(){
   const slug=location.hash.slice(1);
   if(location.hash==='#physical-ai-c02-s6b')location.replace('#physical-ai-c02-s6');
-  const SUB={'postech-special-s01':'실시간 특강 1회차 현업자가 들려주는 AI 활용과 취업 이야기','physical-ai-c02':'제2교과 AI 모델의 원리와 선택','physical-ai-c03':'제3교과 도메인 조사와 사업 문제정의','physical-ai-c03-s2':'제3교과 2차시 주장·출처·수치·날짜의 대조','physical-ai-c03-s3':'제3교과 3차시 CLUE: 바꿀 결정과 행동 선정','physical-ai-c03-s4':'제3교과 4차시 사업 질문을 검증 가능한 연구 질문으로 전환','physical-ai-c03-s5':'제3교과 5차시 Profit Curve: 기술 성능과 업무 성과의 관계','physical-ai-c03-s6':'제3교과 6차시 기준선·성과지표·확대와 중단 기준','physical-ai-c03-s7':'제3교과 7차시 사용자·구매자·승인자의 요구 확인','physical-ai-c03-s8':'제3교과 8차시 현업 도입 조건과 사용 시나리오 검증','physical-ai-c03-s9':'제3교과 9차시 XYZ로 데이터·기능·업무 필요 연결','physical-ai-c03-s1':'제3교과 1차시 산업 용어와 조사 질문 정리','physical-ai-c02-s1':'제2교과 1차시 토큰과 언어모델의 예측','physical-ai-c02-s2':'제2교과 2차시 Transformer와 Attention','physical-ai-c02-s3':'제2교과 3차시 Context의 구성','physical-ai-c02-s4':'제2교과 4차시 Embedding: 텍스트·이미지를 벡터로 표현하기','physical-ai-c02-s5':'제2교과 5차시 멀티모달 Foundation Model과 VLM','physical-ai-c02-s6':'제2교과 6차시 VLA와 로봇 Foundation Model','physical-ai-c02-s7':'제2교과 7차시 과제 요구사항에 따른 모델 비교·선택','manabe-room-a':'「생성의 조건」 전시실 A','manabe-room-b':'「과거의 지속」 전시실 B','manabe-room-c':'「응답과 응답 사이」 전시실 C','physical-ai-c01':'제1교과 산업·업무와 AI 적용 기회','physical-ai-c01-s1':'제1교과 1차시 제조 가치사슬과 현장의 업무','physical-ai-c01-s2':'제1교과 2차시 피지컬 AI의 적용 범위와 현장 도입 조건','physical-ai-c01-s3':'제1교과 3차시 AI·ML·Foundation Model의 역할','physical-ai-c01-s4':'제1교과 4차시 AI 제품의 다섯 요소','physical-ai-c01-s5':'제1교과 5차시 AI Taxonomy로 업무의 적용 기회 찾기','physical-ai-c01-s6':'제1교과 6차시 적용 후보의 효과·데이터·실행 가능성 비교'};
+  const SUB={'postech-special-s01':'실시간 특강 1회차 현업자가 들려주는 AI 활용과 취업 이야기','physical-ai-c02':'제2교과 AI 모델의 원리와 선택','physical-ai-c04-s1':'제4교과 1차시 데이터·관계도·판단 온톨로지의 차이','physical-ai-c04':'제4교과 판단 온톨로지와 서비스 설계','physical-ai-c03':'제3교과 도메인 조사와 사업 문제정의','physical-ai-c03-s2':'제3교과 2차시 주장·출처·수치·날짜의 대조','physical-ai-c03-s3':'제3교과 3차시 CLUE: 바꿀 결정과 행동 선정','physical-ai-c03-s4':'제3교과 4차시 사업 질문을 검증 가능한 연구 질문으로 전환','physical-ai-c03-s5':'제3교과 5차시 Profit Curve: 기술 성능과 업무 성과의 관계','physical-ai-c03-s6':'제3교과 6차시 기준선·성과지표·확대와 중단 기준','physical-ai-c03-s7':'제3교과 7차시 사용자·구매자·승인자의 요구 확인','physical-ai-c03-s8':'제3교과 8차시 현업 도입 조건과 사용 시나리오 검증','physical-ai-c03-s9':'제3교과 9차시 XYZ로 데이터·기능·업무 필요 연결','physical-ai-c03-s1':'제3교과 1차시 산업 용어와 조사 질문 정리','physical-ai-c02-s1':'제2교과 1차시 토큰과 언어모델의 예측','physical-ai-c02-s2':'제2교과 2차시 Transformer와 Attention','physical-ai-c02-s3':'제2교과 3차시 Context의 구성','physical-ai-c02-s4':'제2교과 4차시 Embedding: 텍스트·이미지를 벡터로 표현하기','physical-ai-c02-s5':'제2교과 5차시 멀티모달 Foundation Model과 VLM','physical-ai-c02-s6':'제2교과 6차시 VLA와 로봇 Foundation Model','physical-ai-c02-s7':'제2교과 7차시 과제 요구사항에 따른 모델 비교·선택','manabe-room-a':'「생성의 조건」 전시실 A','manabe-room-b':'「과거의 지속」 전시실 B','manabe-room-c':'「응답과 응답 사이」 전시실 C','physical-ai-c01':'제1교과 산업·업무와 AI 적용 기회','physical-ai-c01-s1':'제1교과 1차시 제조 가치사슬과 현장의 업무','physical-ai-c01-s2':'제1교과 2차시 피지컬 AI의 적용 범위와 현장 도입 조건','physical-ai-c01-s3':'제1교과 3차시 AI·ML·Foundation Model의 역할','physical-ai-c01-s4':'제1교과 4차시 AI 제품의 다섯 요소','physical-ai-c01-s5':'제1교과 5차시 AI Taxonomy로 업무의 적용 기회 찾기','physical-ai-c01-s6':'제1교과 6차시 적용 후보의 효과·데이터·실행 가능성 비교'};
   if(SUB[slug]){view.replaceChildren(document.getElementById('sub-'+slug).content.cloneNode(true));document.body.className='dark';document.title=SUB[slug];onHome=false;setupNotes(slug);window.scrollTo(0,0);return}
   const rec=RECORDS.find(r=>r.slug===slug);
   if(!rec&&slug==='records'&&onHome){document.getElementById('records').scrollIntoView({behavior:'smooth'});return}
