@@ -1972,7 +1972,7 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <li class="lk"><a href="#physical-ai-c06-s1"><span class="mono">01</span><span class="t">현장 지식을 모델에 연결하기: 데이터 질의와 문서 검색(RAG)</span><span class="st mono">기록 완료</span></a></li>
 <li class="lk"><a href="#physical-ai-c06-s2"><span class="mono">02</span><span class="t">키워드 검색과 Vector Search의 비교</span><span class="st mono">기록 완료</span></a></li>
 <li class="lk"><a href="#physical-ai-c06-s3"><span class="mono">03</span><span class="t">문서·Chunk·검색·답변의 연결과 검색 결과 검증</span><span class="st mono">기록 완료</span></a></li>
-<li><span class="mono">04</span><span class="t">공통 식별자로 데이터와 문서 연결</span><span class="st mono">기록 전</span></li>
+<li class="lk"><a href="#physical-ai-c06-s4"><span class="mono">04</span><span class="t">공통 식별자로 데이터와 문서 연결</span><span class="st mono">기록 완료</span></a></li>
 <li><span class="mono">05</span><span class="t">설비 매뉴얼·작업표준서 RAG 구현</span><span class="st mono">기록 전</span></li>
 <li><span class="mono">06</span><span class="t">—</span><span class="st mono">기록 전</span></li>
 <li><span class="mono">07</span><span class="t">—</span><span class="st mono">기록 전</span></li>
@@ -2908,9 +2908,323 @@ LIMIT  3;</code></div><table class="bt" style="max-width:none"><thead><tr><th>�
 </div>
 <aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
 </section>
-<nav class="ses-nav pg" aria-label="차시 이동"><a class="mono" href="#physical-ai-c06-s2" style="text-decoration:none">← 2차시</a><span></span></nav>
+<nav class="ses-nav pg" aria-label="차시 이동"><a class="mono" href="#physical-ai-c06-s2" style="text-decoration:none">← 2차시</a><a class="mono" href="#physical-ai-c06-s4" style="text-decoration:none">4차시 →</a></nav>
 </template>
 <template id="notes-physical-ai-c06-s3">
+</template>
+<template id="sub-physical-ai-c06-s4">
+<style>
+.ses{padding-block:clamp(28px,5vw,64px) clamp(40px,6vw,80px)}
+.ses .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;border-top:1px solid var(--rule);padding-top:18px}
+.ses .kk{grid-column:1/13;color:var(--sub)}
+.ses h1{grid-column:1/8;font-family:"Hahmlet",serif;font-weight:300;font-size:clamp(28px,3.6vw,46px);line-height:1.25;letter-spacing:-.03em}
+.ses dl{grid-column:9/13;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 18px;margin:0}
+.ses dt{color:var(--sub)}
+.ses dd{margin:0;text-transform:none;letter-spacing:0;font-family:"Pretendard",sans-serif;font-size:14px}
+.ses .note{grid-column:1/13;margin-top:clamp(40px,6vw,80px);padding:28px 0;border-top:1px solid var(--ivory);border-bottom:1px solid var(--rule);color:var(--sub)}
+.rc{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px 16px;padding-block:clamp(32px,3.5vw,48px);border-top:1px solid var(--rule)}
+.rc>h2{grid-column:1/4;font-family:"Hahmlet",serif;font-weight:300;font-size:clamp(22px,2.2vw,28px);letter-spacing:-.02em;line-height:1.3}
+.rc>.body{grid-column:4/13;font-size:18px;line-height:1.9}
+.rc p+ol,.rc ol+p{margin-top:1em}.rc .ul{border-bottom:1px dashed color-mix(in srgb,var(--ivory) 55%,transparent);padding-bottom:3px}.rc.has-memo>.body{grid-column:4/10}.rc>.memo{grid-column:10/13;align-self:start;margin-top:6px;padding-left:20px;border-left:1px solid var(--rule);font-size:16px;line-height:1.8;color:var(--sub)}.rc .memo .mono{display:block;margin-bottom:.6em;font-size:13px;color:var(--ivory)}@media(max-width:900px){.rc.has-memo>.body,.rc>.memo{grid-column:1/13}.rc>.memo{padding:1em 0 0;border-left:0;border-top:1px dashed var(--rule)}}.rc .memo .mono{margin-right:.8em;font-size:12px}.rc .flow{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 22px;word-break:keep-all}.rc .flow li{margin:0;position:relative}.rc .flow .mono{display:block;font-size:13px;color:var(--sub);margin-bottom:8px}.rc .flow b{display:flex;align-items:center;justify-content:center;height:76px;border:1px solid var(--ivory);font-family:"Hahmlet",serif;font-weight:400;font-size:21px}.rc .flow li:not(:last-child) b::after{content:"→";position:absolute;right:-18px;color:var(--sub);font-size:13px;font-weight:400}.rc .flow p{margin-top:14px;font-size:15px;line-height:1.7}.rc .mlist{list-style:none;padding:0;margin:0}.rc .mlist li{margin:0 0 .7em}.rc .mlist b{display:block;font-weight:400;color:var(--ivory)}@media(max-width:900px){.rc .flow{grid-template-columns:1fr;gap:28px}.rc .flow li:not(:last-child) b::after{content:"↓";right:auto;left:50%;top:auto;bottom:-24px}}.stw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,0fr);column-gap:0;align-items:start;transition:grid-template-columns .55s cubic-bezier(.3,.7,.2,1),column-gap .55s cubic-bezier(.3,.7,.2,1)}.st.open .stw{grid-template-columns:minmax(0,2.4fr) minmax(0,1fr);column-gap:clamp(24px,3vw,44px)}.anno{all:unset;cursor:pointer;border-bottom:1px dashed color-mix(in srgb,var(--ivory) 55%,transparent);padding-bottom:1px;transition:background .15s}.anno::after{content:attr(data-k);font-family:"IBM Plex Mono",monospace;font-size:.6em;vertical-align:super;margin-left:2px;color:var(--sub)}.anno:hover,.anno:focus-visible,.anno.on{background:color-mix(in srgb,var(--ivory) 12%,transparent);border-bottom:1px solid var(--ivory)}.anno:focus-visible{outline:1px solid var(--ivory);outline-offset:2px}.rail{overflow:hidden;position:sticky;top:72px;align-self:start;opacity:0;visibility:hidden;transform:translateX(18px);transition:opacity .45s ease,transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s linear .45s}.st.open .rail{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s}.rail-in{width:max(100%,260px);max-height:calc(100svh - 96px);overflow:auto;border-top:1px solid var(--ivory);padding-top:14px;padding-right:6px}.rail-body.swap{animation:swap .35s ease}@keyframes swap{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}.rail-h{display:flex;justify-content:space-between;align-items:center;color:var(--sub);margin-bottom:16px;font-size:12px}.rail-x{display:inline-block;background:none;border:1px solid var(--rule);color:var(--ivory);font:inherit;padding:6px 12px;cursor:pointer;min-height:36px}.rail article{font-size:14.5px;line-height:1.75}.rail article h3{font-family:"Hahmlet",serif;font-weight:300;font-size:18px;line-height:1.35;margin:0 0 10px}.rail article p{margin:0}.anno.nk::after{content:none}.anno.nk{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-bottom:0;padding:0}.anno.nk:hover,.anno.nk.on,.anno.nk:focus-visible{border-bottom:0}.rail .steps-n{list-style:none;margin:0;padding:0;counter-reset:st}.rail .steps-n li{margin:0 0 22px;padding-left:14px;border-left:1px solid var(--rule);color:rgba(233,227,214,.82);counter-increment:st}.rail .steps-n li:last-child{margin-bottom:0}.rail .steps-n b{display:flex;align-items:baseline;gap:10px;margin:0 0 6px;font-weight:600;font-size:1.06em;color:#9fb8a3}.rail .steps-n b::before{content:counter(st,decimal-leading-zero);font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11.5px;font-weight:400;letter-spacing:.04em;color:var(--sub)}@media(max-width:900px){.stw,.st.open .stw{grid-template-columns:minmax(0,1fr);column-gap:0;transition:none}.rail,.st.open .rail{opacity:1;visibility:visible;overflow:visible;position:fixed;left:0;right:0;bottom:0;top:auto;z-index:20;background:var(--char);border-top:1px solid var(--ivory);box-shadow:0 -12px 30px rgba(0,0,0,.45);transform:translateY(105%);transition:transform .25s}.st.open .rail{transform:none}.rail-in{width:auto;max-height:68svh;border-top:0;padding:14px max(4vw,16px) 24px}}.rc ol{margin:0;padding-left:1.3em}.rc li{margin:.4em 0}
+@media(max-width:900px){.rc>h2,.rc>.body{grid-column:1/13}}
+.ses-nav{display:flex;justify-content:space-between;gap:16px;padding-block:28px 40px;border-top:1px solid var(--rule);color:var(--sub)}
+@media(max-width:820px){.ses h1,.ses dl{grid-column:1/13}}
+.kb{margin:0}.kb dt{margin:0 0 6px;font-weight:600;color:#9fb8a3}.kb dd{margin:0 0 26px}.kb dd:last-of-type{margin-bottom:0}.kb ul{margin:0;padding-left:1.1em}.kb li{margin:.3em 0}.kb .flow{margin-top:18px}.rail .nfig{margin:18px 0 0}.rail .nfig iframe{display:block;width:100%;border:0;background:transparent;height:420px}.rail .nfig figcaption{margin-top:8px;font-size:12.5px;color:var(--sub);line-height:1.6}.err{display:grid;grid-template-columns:72px minmax(0,1fr) minmax(0,1fr);gap:10px;margin:8px 0 22px;max-width:860px;word-break:keep-all}.err .ax{font-size:12px;color:var(--sub);text-align:center;align-self:end;padding-bottom:2px}.err .ay{text-align:left;align-self:center;line-height:1.5}.err .c{border:1px solid var(--rule);padding:16px 16px 18px}.err .c b{display:block;font-family:"Hahmlet",serif;font-weight:400;font-size:19px;margin-bottom:10px}.err .c p{margin:0;font-size:14.5px;line-height:1.65}.err .c .sub{color:var(--sub)}.err .c .res{margin-top:10px;padding-top:10px;border-top:1px solid var(--rule)}.err .ok{display:flex;align-items:center;justify-content:center;border-style:dashed;color:var(--sub);font-size:14px;min-height:120px}.err .miss{border:1.5px solid #d9705f;background:rgba(217,112,95,.12)}.err .miss b{color:#ec8a78}.err .over{border-color:#d9b45a;background:rgba(217,180,90,.10)}.err .over b{color:#e3c072}.err .tag{display:none;font-size:11.5px;color:var(--sub);margin-bottom:8px}@media(max-width:600px){.err{grid-template-columns:1fr}.err .ax,.err>span:first-child,.err .ok{display:none}.err .tag{display:block}.err .miss{order:-1}}.rail .sup{margin-top:14px;padding-top:12px;border-top:1px solid var(--rule);color:var(--sub)}.kb .lbl{font-weight:500;margin-right:2px}.lim{max-width:860px;margin:18px 0 10px;word-break:keep-all}.lim .mk{position:relative;display:inline-block;transform:translateX(-50%);font-size:12px;color:var(--ivory);text-align:center;margin-bottom:6px}.lim .mk i{display:block;font-style:normal;font-size:10px;line-height:1.2}.lim .bar{display:grid;grid-template-columns:50% 33.333% 16.667%;min-height:66px;border:1px solid var(--rule)}.lim .z{display:flex;flex-direction:column;justify-content:center;padding:10px 12px;gap:2px}.lim .z b{font-weight:500;font-size:14.5px}.lim .z span{font-size:12.5px;color:var(--sub)}.lim .z2{border-left:1px solid #d9b45a;background:rgba(217,180,90,.14)}.lim .z2 b{color:#e3c072}.lim .z2 span{color:#c9ab6a}.lim .z3{border-left:1.5px solid #d9705f;background:rgba(217,112,95,.18)}.lim .z3 b{color:#ec8a78}.lim .sc{position:relative;height:42px;font-size:11.5px;color:var(--sub);margin-top:6px}.lim .sc span{position:absolute;top:0;line-height:1.5}.lim .sc .c{transform:translateX(-50%);text-align:center}@media(max-width:600px){.lim .z{padding:8px}.lim .z b{font-size:13px}.lim .z span{font-size:11.5px}}.sol{margin:14px 0 0;border-top:1px solid var(--rule)}.sol summary{cursor:pointer;list-style:none;padding:12px 0 4px;font-size:12.5px;color:var(--sub);letter-spacing:.02em}.sol summary::-webkit-details-marker{display:none}.sol summary::before{content:"▸";display:inline-block;width:1.2em;transition:transform .2s}.sol[open] summary::before{transform:rotate(90deg)}.sol summary:hover{color:var(--ivory)}.sol summary:focus-visible{outline:1px solid var(--ivory);outline-offset:3px}.sol>ul{margin-top:8px}.tx .sup{margin-top:14px;padding-top:12px;border-top:1px solid var(--rule);color:var(--sub)}.kb dd>p{margin:0 0 8px}.kb .nfig{margin:20px 0 0;max-width:860px}.kb .nfig iframe{display:block;width:100%;border:0;background:transparent;height:640px}.kb .nfig figcaption{margin-top:8px;font-size:12.5px;color:var(--sub);line-height:1.6}.rc ul{margin:0;padding-left:1.3em}.tx>p{margin:0}.tx>p+*,.tx>*+p{margin-top:1.1em}.tx>p+.flow{margin-top:1.6em}.tx>.kb+p{margin-top:1.8em}.rc .flow.f3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:760px}.tx .ex{font-size:15px;color:var(--sub)}@media(max-width:900px){.rc .flow.f3{grid-template-columns:1fr}}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:20px 0 0;max-width:980px}.pair .nfig{margin:0;max-width:none}.pair iframe{display:block;width:100%;border:0;background:transparent;height:420px}@media(max-width:700px){.pair{grid-template-columns:1fr}}
+.dtab{border-collapse:collapse;margin:18px 0 6px;font-size:15px;line-height:1.6;width:100%;max-width:980px}.dtab th,.dtab td{border-bottom:1px solid var(--rule);padding:8px 18px 8px 0;text-align:left;font-weight:400}.dtab th:first-child,.dtab td:first-child{width:50%}.dtab th{color:var(--sub);font-size:13px}.dtab td+td,.dtab th+th{text-align:right}.dtab b{font-weight:600}.rc .flow .pro,.rc .flow .con{display:block}.rc .flow .con{margin-top:6px;color:var(--sub)}.rc .flow.f3 b{font-size:18px;text-align:center;padding:0 8px;word-break:keep-all}.dtab.ct{font-size:14.5px}.dtab.ct th,.dtab.ct td{text-align:left;vertical-align:top;padding-right:22px}.dtab.ct th:first-child,.dtab.ct td:first-child{width:7.5em;white-space:nowrap}.dtab.ct td+td,.dtab.ct th+th{width:auto}@media(max-width:700px){.dtab.ct{font-size:13px}.dtab.ct th,.dtab.ct td{padding-right:10px}}.dtab+ul{margin-top:16px}.dtab tr.tot td{border-top:1px solid var(--ivory)}.src{font-size:12.5px;color:var(--sub);margin:4px 0 0}
+.dtab.sm{max-width:560px}.dtab.sm td+td,.dtab.sm th+th{text-align:left}.dtab.sm th:first-child,.dtab.sm td:first-child{width:6em}.rc .flow .tech{display:block;font-weight:600;color:var(--ivory);margin-bottom:4px}.dtab.cmp th,.dtab.cmp td{text-align:left;vertical-align:top}.dtab.cmp th:first-child,.dtab.cmp td:first-child{width:6.5em}.dtab.cmp td+td,.dtab.cmp th+th{width:auto}.rc .flow.f5{grid-template-columns:repeat(5,minmax(0,1fr))}.rc .flow.f5 b{font-size:16px;word-break:keep-all;text-align:center;padding:0 6px}.rc .flow li.hum b{border-color:#9fb8a3;color:#9fb8a3}.rc .flow li.hum .tech{color:#9fb8a3}@media(max-width:900px){.rc .flow.f5{grid-template-columns:1fr}}.kb ol.q{margin:0;padding-left:1.3em}.kb ol.q li{margin:.35em 0}.dtab.fac th,.dtab.fac td{text-align:left;vertical-align:top}.dtab.fac th:first-child,.dtab.fac td:first-child{width:auto;min-width:5em}.dtab.fac td+td,.dtab.fac th+th{width:auto}.sol .flow{margin-top:14px}.dtab.tl{max-width:640px}.dtab.tl th,.dtab.tl td{text-align:left}.dtab.tl th:first-child,.dtab.tl td:first-child{width:4.5em}.dtab.tl td:nth-child(2),.dtab.tl th:nth-child(2){width:10em}.kb .lim-h{font-weight:600;margin:14px 0 4px}.kb dd>p+ul{margin-top:8px}.kb code{font-family:var(--mono,monospace);font-size:.9em;padding:1px 6px;border:1px solid var(--rule);border-radius:3px}.trend{margin:14px 0 4px;max-width:640px}.trend iframe{display:block;width:100%;border:0;background:transparent;height:260px}
+.v01{margin:20px 0 22px}
+.v01 iframe{display:block;width:100%;border:0;background:transparent;height:420px}
+.five{margin:20px 0 24px;max-width:680px}
+.five iframe{display:block;width:100%;border:0;background:transparent;height:380px}
+.rc .snote{margin-top:16px;font-size:15px;line-height:1.75;color:var(--sub)}
+.rc .snote+.snote{margin-top:4px}
+.asm{margin:28px 0 26px}
+.asm iframe{display:block;width:100%;border:0;background:transparent;height:760px}
+.pc{margin:6px 0 16px;max-width:760px}
+.pc iframe{display:block;width:100%;border:0;background:transparent;height:240px}
+.dtab td[rowspan]{vertical-align:middle}
+.dtab.tools td:first-child,.dtab.tools th:first-child{width:auto}
+.dtab.tools th:first-child,.dtab.tools td[rowspan],.dtab.tools tr:last-child td:first-child{width:6.5em}
+.dtab.tools td,.dtab.tools th{white-space:nowrap}
+.dtab.tools td:last-child{white-space:normal}
+.wf3{margin:10px 0 18px;max-width:820px}
+.wf3 iframe{display:block;width:100%;border:0;background:transparent;height:360px}
+.rc .src{margin-top:10px;font-size:13px;line-height:1.6;color:var(--sub)}
+.rc .kb ol.hr{margin:12px 0 0;padding-left:1.3em}
+.rc .kb ol.hr li{margin:.4em 0}
+.five.mt iframe{height:540px}
+.five.mt{max-width:780px}
+.sol p{margin:12px 0 0}
+.sol p:first-of-type{margin-top:10px}
+.sol table+p{margin-top:14px}
+.smf{margin:20px 0 22px}
+.smf iframe{display:block;width:100%;border:0;background:transparent;height:300px}
+.taxf{margin:20px 0 22px}
+.taxf iframe{display:block;width:100%;border:0;background:transparent;height:640px}
+.dtab.cmp.w1 th:first-child,.dtab.cmp.w1 td:first-child{width:8em;white-space:nowrap}
+.dtab.cmp.w2 th:first-child,.dtab.cmp.w2 td:first-child{width:14em;white-space:nowrap}
+.dtab.cmp.st4 th:first-child,.dtab.cmp.st4 td:first-child{width:9em;white-space:nowrap}
+.dtab.cmp.st4 td:nth-child(2){width:auto}
+.ftp{margin:6px 0 16px}
+.ftp iframe{display:block;width:100%;border:0;background:transparent;height:300px}
+.cdsf{margin:20px 0 24px}
+.cdsf iframe{display:block;width:100%;border:0;background:transparent;height:420px}
+.dtab.fac.nw th:first-child,.dtab.fac.nw td:first-child{white-space:nowrap;width:8em}
+.dockf{margin:20px 0 22px;max-width:980px}
+.dockf iframe{display:block;width:100%;border:0;background:transparent;height:520px}
+.waitf{margin:16px 0 4px;max-width:860px}
+.waitf iframe{display:block;width:100%;border:0;background:transparent;height:200px}
+.dtab.fac.half th,.dtab.fac.half td{width:50%}
+.dtab.fac.nw th:first-child,.dtab.fac.nw td:first-child{width:auto}
+.candf{margin:16px 0 18px}
+.candf iframe{display:block;width:100%;border:0;background:transparent;height:720px}
+.prechf{margin:18px 0 6px}
+.prechf iframe{display:block;width:100%;border:0;background:transparent;height:460px}
+.lhf{margin:18px 0 6px;max-width:1100px}
+.lhf iframe{display:block;width:100%;border:0;background:transparent;height:340px}
+.tsf{margin:18px 0 14px;max-width:980px}
+.tsf iframe{display:block;width:100%;border:0;background:transparent;height:380px}
+.sbf{margin:18px 0 14px;max-width:980px}
+.sbf iframe{display:block;width:100%;border:0;background:transparent;height:300px}
+.ptf{margin:18px 0 14px;max-width:980px}
+.ptf iframe{display:block;width:100%;border:0;background:transparent;height:380px}
+.ntf{margin:18px 0 14px;max-width:980px}
+.ntf iframe{display:block;width:100%;border:0;background:transparent;height:340px}
+.tdf{margin:18px 0 14px;max-width:980px}
+.tdf iframe{display:block;width:100%;border:0;background:transparent;height:560px}
+.tgf{margin:6px 0 14px;max-width:980px}
+.tgf iframe{display:block;width:100%;border:0;background:transparent;height:380px}
+.dtab.cmp.tmp th:first-child,.dtab.cmp.tmp td:first-child{width:6.5em;white-space:nowrap}
+.dtab.cmp.tmp td:nth-child(2),.dtab.cmp.tmp th:nth-child(2){width:46%}
+.rail-body table.mt{border-collapse:collapse;width:100%;margin:8px 0 10px;font-size:13px;line-height:1.5}
+.rail-body table.mt th,.rail-body table.mt td{border-bottom:1px solid var(--rule);padding:4px 6px 4px 0;text-align:left;font-weight:400}
+.rail-body table.mt th{color:var(--sub);font-size:12px}
+.rail-body table.mt td+td,.rail-body table.mt th+th{text-align:right}
+.msf{margin:18px 0 6px;max-width:1100px}
+.msf iframe{display:block;width:100%;border:0;background:transparent;height:520px}
+.crf{margin:18px 0 6px;max-width:1100px}
+.crf iframe{display:block;width:100%;border:0;background:transparent;height:260px}
+.crf2{margin:18px 0 6px;max-width:1100px}
+.crf2 iframe{display:block;width:100%;border:0;background:transparent;height:280px}
+.awf,.alf{margin:18px 0 6px;max-width:1100px}
+.awf iframe{display:block;width:100%;border:0;background:transparent;height:460px}
+.alf iframe{display:block;width:100%;border:0;background:transparent;height:440px}
+.mhf,.lsf{margin:18px 0 6px;max-width:1100px}
+.mhf iframe{display:block;width:100%;border:0;background:transparent;height:480px}
+.lsf iframe{display:block;width:100%;border:0;background:transparent;height:680px}
+.axf{margin:18px 0 6px;max-width:1100px}
+.axf iframe{display:block;width:100%;border:0;background:transparent;height:560px}
+.cxf{margin:18px 0 6px;max-width:1100px}
+.cxf iframe{display:block;width:100%;border:0;background:transparent;height:420px}
+.tx details.qa{margin:6px 0 14px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.tx details.qa>summary{cursor:pointer;list-style:none;padding:10px 0;font-size:15px;color:var(--sub);display:flex;align-items:center;gap:8px}
+.tx details.qa>summary::-webkit-details-marker{display:none}
+.tx details.qa>summary::before{content:"+";font-family:"IBM Plex Mono",monospace;width:1em;color:var(--ivory)}
+.tx details.qa[open]>summary::before{content:"−"}
+.tx details.qa>summary:hover,.tx details.qa>summary:focus-visible{color:var(--ivory)}
+.tx details.qa .qa-b{padding:4px 0 12px}
+.tx .qx{margin:.2em 0 .6em}
+.tx table.bt{border-collapse:collapse;width:100%;max-width:760px;margin:6px 0 14px;font-size:16px;line-height:1.6}
+.tx table.bt th,.tx table.bt td{border-bottom:1px solid var(--rule);padding:8px 14px 8px 0;text-align:left;font-weight:400;vertical-align:top}
+.tx table.bt th{color:var(--sub);font-size:13px}
+.tx table.bt td:first-child{white-space:nowrap;color:var(--ivory)}
+.rail-body table.mt.lt td+td,.rail-body table.mt.lt th+th{text-align:left}
+.c3f{margin:18px 0 6px;max-width:1100px}
+.c3f iframe{display:block;width:100%;border:0;background:transparent;height:440px}
+.tx>figure+.kb{margin-top:2.2em}
+.kb ul.how{font-size:14.5px;line-height:1.7;color:var(--sub)}
+.kb ul.how li{margin:.15em 0}
+.c3c{margin:18px 0 6px;max-width:1100px}
+.exb{max-width:1100px;box-sizing:border-box}@media(max-width:600px){.rc .bt{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}.rc .bt td,.rc .bt th{min-width:4em}}
+.c3c iframe{display:block;width:100%;border:0;background:transparent;height:600px}
+.kb dd>p.lbl{font-size:13px;color:var(--sub);margin:1.1em 0 .3em}
+.kb dd>p.fm{font-family:"IBM Plex Mono",monospace;font-size:16px;margin:.6em 0;padding:10px 14px;border-left:2px solid var(--rule)}
+.kb dd>p.fm sub{font-size:.7em}
+.kb dd>p.src{font-size:13px;color:var(--sub)}
+.kb dt .ex{display:inline-block;margin-left:8px;font-size:11.5px;font-weight:400;color:var(--sub);border:1px solid var(--rule);border-radius:4px;padding:1px 6px;vertical-align:2px}
+.kb dd>p.lbl .ex{margin-left:6px;font-size:11px;border:1px solid var(--rule);border-radius:4px;padding:1px 6px}
+.exb{border:1px solid #2a3847;border-left:3px solid #d0a866;border-radius:8px;background:#121c26;padding:12px 18px 6px;margin:12px 0 16px}.exb .exl{display:inline-block;font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.08em;color:#d0a866;border:1px solid #7a6338;border-radius:4px;padding:1px 7px;margin-bottom:6px}.exb figure{margin-left:0;margin-right:0}
+.flw{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:.4em 0 1em}.flw span{font-size:13px;border:1px solid #2a3847;background:#121c26;border-radius:5px;padding:3px 9px}.flw i{font-style:normal;color:#6b7782}.flv{display:flex;flex-direction:column;align-items:flex-start;gap:3px;margin:.4em 0 1em}.flv span{font-size:13px;border:1px solid #2a3847;background:#121c26;border-radius:5px;padding:3px 10px}.flv i{font-style:normal;color:#6b7782;padding-left:14px;line-height:1}.mx{display:inline-flex;align-items:center;gap:6px;font:12.5px ui-monospace,Menlo,monospace;margin:.3em 0 .8em}.mx .b{display:grid;gap:2px 10px;padding:2px 6px;border-left:1.5px solid #97a1a8;border-right:1.5px solid #97a1a8;border-radius:3px}
+.aiq{background:#0b1118;border:1px solid #2a3847;border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-size:14px;line-height:1.75;color:#c9d1d9}
+.aiql{display:block;font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.06em;color:#8b98a5;margin-bottom:4px}
+.aiq .aqt{font-size:13px;line-height:1.6;margin:6px 0 2px;width:100%}.aiq .aqt td,.aiq .aqt th{padding:6px 10px 6px 0;white-space:normal!important;overflow-wrap:anywhere;word-break:keep-all}
+.ex2{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}@media(max-width:900px){.ex2{grid-template-columns:1fr}}
+.rc .bt:not(.aqt) td:first-child{white-space:nowrap}
+</style>
+<header class="hd pg mono">
+<a class="mark" href="#home" style="text-transform:none;letter-spacing:0">교육 기록</a>
+<nav aria-label="기록"><a href="#physical-ai-c06">← 제6교과</a><span style="color:var(--sub)">No. 006 · 제6교과 · 4차시</span></nav>
+<span class="r">2026.12.20 공개</span>
+</header>
+<section class="ses pg">
+<div class="grid">
+<p class="kk mono">제6교과 문서 검색과 현장 RAG / 4차시 (전체 42차시)</p>
+<h1>공통 식별자로 데이터와 문서 연결</h1>
+<dl class="mono">
+<dt>차시</dt><dd>4 / 7</dd>
+<dt>강사</dt><dd>정헌영 ((주)디자이노블 책임연구원)</dd>
+</dl>
+</div>
+</section>
+<section class="rc pg st">
+<h2>「A07, 보류 대상인가요? 승인은 누가 하죠?」</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>숫자는 표에, 기준과 승인자는 문서에</dt>
+<dd><ul><li>현장의 질문 하나에 답하려면 표와 문서에 흩어진 근거를 한자리에 모아야 할 때가 많다.</li><li>몇 건인지 같은 숫자는 데이터 표에 있고, 그 숫자를 판단하는 기준과 승인자는 문서에 있다.</li><li>두 자료를 잇는 값이 공통 식별자이다.</li></ul><div class="exb"><span class="exl">EX · 가공 라인의 로트 A07</span><ul><li>어느 공장 가공 라인에서 11월 10일 오전 9시 30분에 시작한 로트 A07이 11시에 가공을 마쳤다.</li><li>로트는 함께 이어서 만든 부품 묶음이며, A07은 부품 200개이다.</li><li>생산 담당은 다 만들었으니 다음 공정으로 넘기고 싶지만, 검사원과 작업자의 말을 듣고 기준대로 확인하고 싶어 한다.</li></ul><table class="bt" style="max-width:none"><thead><tr><th>누가</th><th>한 말</th></tr></thead><tbody><tr><td>생산 담당</td><td>「A07, 표준서 기준으로 보류 대상인가요? 보류하면 승인은 누가 하죠?」</td></tr><tr><td>검사원</td><td>「10개 쟀는데 3개가 관리 한계를 넘었어요.」</td></tr><tr><td>작업자</td><td>「10시 26분에 진동 때문에 설비를 한 번 세웠어요.」</td></tr></tbody></table><ul><li>관리 한계는 공정이 안정적일 때의 치수 범위이며, 넘었다고 곧바로 불량은 아니다.</li><li>확인할 것은 보류를 권고할 근거가 있는지, 있다면 누가 승인하는지이다.</li><li>초과 건수와 정지 시각은 표에 있고, 보류 기준과 승인자는 문서에 있다.</li><li>데이터와 문서는 모두 강의용으로 만든 가상 자료이다.</li></ul></div></dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>AI에게 질문 나누기를 맡기면</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>하위 질문과 연결 키</dt>
+<dd><ul><li>큰 질문은 무엇을 확인해야 하는지 하위 질문으로 나누고, 하위 질문마다 어느 표나 문서가 답하는지 정한다.</li><li>연결 키는 두 자료를 이어 주는 값이며, 로트 번호처럼 양쪽에 함께 있는 값이어야 한다.</li><li>현장에서 처음 계획을 세울 때도 열 이름과 몇 행, 문서 목차 정도만 보고 계획을 세운다.</li></ul><div class="exb"><span class="exl">EX · Gemini에 실제로 보낸 질문</span><ul><li>질문은 맥락, 할 일, 답 형식의 세 부분으로 썼다.</li><li>맥락에는 가공 라인의 생산 담당자라고 적고 업무 질문을 그대로 적은 뒤, 가진 자료를 알려 주었다.</li><li>표 4개는 전체 행 수와 열 이름에 앞 3행을 붙였고, 문서 2개는 장 제목만 붙였다.</li><li>표의 나머지 행과 문서 본문은 넣지 않았다.</li><li>할 일에는 아직 답은 내지 말고 나누기만 하라고 적었다.</li></ul><div class="aiq"><span class="aiql">보낸 질문 · 표와 문서 부분은 화면에서 줄임</span>[맥락]<br>가공 2라인의 생산 담당자다. 다음 업무 질문에 답해야 한다.<br>“LOT-A07은 작업표준서 기준으로 보류 대상인가? 보류하면 승인은 누가 하나?”<br>우리에게 있는 자료는 아래 표 4개와 문서 2개다.<br>표: lots · inspections · sensor_sns03 · equipment_history (행 수 · 열 이름 · 앞 3행)<br>문서: SOP-QA-12 · MAN-CNC-03 (장 제목만)<br><br>[할 일]<br>이 질문에 답하려면 무엇을 확인해야 하는지 하위 질문으로 나눠 줘. 하위 질문마다 어느 표나 문서가 답하는지, 표와 표, 표와 문서를 무엇으로 연결하는지 적어 줘. 아직 답은 내지 말고 나누기만 해 줘.<br><br>[답 형식]<br>표 하나. 열은 ‘하위 질문 | 답하는 출처 | 연결 키 | 확인할 점’.</div></div></dd>
+<dt>AI가 만든 분담표</dt>
+<dd><ul><li>분담표는 하위 질문마다 답하는 출처와 연결 키, 확인할 점을 적은 표이다.</li></ul><div class="exb"><span class="exl">EX · Gemini API · gemini-3.5-flash의 답</span><ul><li>Gemini API로 받은 답을 채팅 화면 모양으로 옮겼다.</li></ul><div class="aiq"><span class="aiql">AI 답 · 표 4개(열 이름과 앞 3행) · 문서 2개(장 제목만)</span>요청하신 대로 질문을 하위 질문으로 나누고, 필요한 데이터 출처 및 연결 키, 확인 사항을 정리한 표입니다.<table class="bt aqt" style="max-width:none"><thead><tr><th>하위 질문</th><th>답하는 출처</th><th>연결 키</th><th>확인할 점</th></tr></thead><tbody><tr><td>1. LOT-A07의 가공 정보와 치수 측정 결과는 어떠한가?</td><td><code>lots.csv</code>, <code>inspections.csv</code></td><td><code>lot_id</code> (LOT-A07)</td><td>LOT-A07의 가공 시간대, 담당 설비(equipment_id) 및 실제 측정된 외경 치수(od_mm) 데이터 확인</td></tr><tr><td>2. 작업표준서상 로트 '보류 대상'을 나누는 기준은 무엇인가?</td><td><code>SOP-QA-12</code> (5. 판정 규칙)</td><td>없음 (문서 단독 참조)</td><td>치수(od_mm)의 허용 상·하한치 및 보류(Hold) 판정을 내리는 세부 기준 확인</td></tr><tr><td>3. LOT-A07의 치수 결과가 작업표준서의 보류 기준에 해당하는가?</td><td><code>inspections.csv</code>, <code>SOP-QA-12</code> (5. 판정 규칙)</td><td><code>inspections.csv</code>의 <code>od_mm</code> ↔ <code>SOP-QA-12</code>의 판정 기준</td><td>LOT-A07의 치수 측정값이 SOP상의 보류 조건(규격 이탈 등)에 해당하는지 대조</td></tr><tr><td>4. (보류 판단 보완) LOT-A07 가공 당시 설비 상태나 이력에 이상이 있었는가?</td><td><code>lots.csv</code>, <code>equipment_history.csv</code>, <code>sensor_sns03.csv</code>, <code>MAN-CNC-03</code> (4. 상태 감시 기준), <code>SOP-QA-12</code> (6. 근거 확인)</td><td><code>equipment_id</code> (EQ-CNC-03), 가공 시간대 (<code>start_at~end_at</code> ↔ <code>ts</code>, <code>ts_utc</code>)</td><td>LOT-A07 가공 중 공구 교체 이력, 센서(진동, 온도) 임계치 초과 여부 등 보류 판정을 뒷받침할 설비 근거 확인</td></tr><tr><td>5. 로트 보류 진행 시 승인은 누가(어떤 권한자가) 담당하는가?</td><td><code>SOP-QA-12</code> (8. 승인 권한)</td><td>없음 (문서 단독 참조)</td><td>로트 보류 처리 절차에서 승인 권한을 가진 직책/부서 확인</td></tr></tbody></table></div><ul><li>하위 질문은 5개이며, 첫째 줄은 검사 기록을 <code>lot_id</code> LOT-A07로 잇는다고 했다.</li><li>넷째 줄은 설비 이력과 센서 기록을 <code>equipment_id</code>와 가공 시간대로 잇는다고 했다.</li><li>넷째 줄의 확인할 점에는 가공 중 공구 교체 이력과 센서의 진동·온도가 기준을 넘었는지를 적고, 보류 판정을 뒷받침할 설비 근거라고 했다.</li><li>얼핏 보면 잘 나눴으며, 표와 문서를 골고루 썼고 장 제목만 보고도 맞는 장을 골랐다.</li><li>temperature 0으로 같은 질문을 두 번 보냈고, 두 번 모두 검사 기록은 <code>lot_id</code>로, 설비 쪽은 <code>equipment_id</code>와 가공 시간대로 잇는다고 했다.</li><li>화면은 첫 번째 답이며, temperature 0이어도 답은 달라질 수 있다.</li></ul></div></dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>AI의 분담표를 자료와 대어 보기</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>AI가 쓴 것과 실제 자료</dt>
+<dd><ul><li>AI가 쓴 연결 키는 실제 표의 열 이름과 값, 문서 본문과 하나씩 대어 본다.</li><li>AI에게 보내지 않은 행과 본문에 있는 사실은 AI가 알 수 없다.</li></ul><div class="exb"><span class="exl">EX · 다섯 곳을 대어 보면</span><table class="bt" style="max-width:none"><thead><tr><th>AI가 쓴 것</th><th>실제 자료에서는</th></tr></thead><tbody><tr><td>검사 기록을 <code>lot_id</code>(LOT-A07)로 연결</td><td>실제 값에 ‘LOT-A7’(0 빠진 오타) → LOT-A07로 찾으면 빠진다</td></tr><tr><td>센서 기록도 <code>equipment_id</code>로 연결</td><td><code>sensor_sns03</code>에는 <code>equipment_id</code> 열이 없다 (<code>sensor_id</code> · <code>ts_utc</code> · 진동 · 온도)</td></tr><tr><td><code>start_at~end_at</code> ↔ <code>ts_utc</code></td><td><code>ts_utc</code>는 UTC(세계 표준시), 로트 표는 한국 시각 → 9시간 차이</td></tr><tr><td>진동은 ‘(보류 판단 보완)’</td><td>SOP 5.2(R-02): 진동 이상 + 초과 1건 이상 → 추가검사 요청. 보류가 아니라 추가검사의 조건</td></tr><tr><td>보류 조건은 ‘(규격 이탈 등)’</td><td>보류 규칙은 관리 한계 초과 건수 (SOP 3.2 · 5.1)</td></tr></tbody></table><ul><li>LOT-A7 행은 AI에게 보낸 앞 3행에 없었으므로 AI로서는 알 수 없었다.</li><li>센서 기록의 열 이름은 AI에게 보낸 앞 3행에도 그대로 나와 있었다.</li><li>로트 표의 시각에는 UTC인지 한국 시각인지 표시가 없고, 한국 시각이라는 것은 보낸 자료 어디에도 없어서 사람이 따로 확인해야 한다.</li><li>AI는 넷째 하위 질문 전체를 보류 판단을 보완하는 것으로 두었지만, 문서는 장 제목만 보냈으니 규칙의 내용을 알 수 없었다.</li><li>규격 한계는 도면이 허용하는 범위로, 관리 한계보다 넓다.</li></ul></div><ul><li>출처를 나누는 것은 대체로 맞았다.</li><li>보낸 자료 안에서 AI가 잘못 쓴 것은 센서의 <code>equipment_id</code> 하나이며, 열 이름에 그대로 보였다.</li><li>오타, 로트 표가 한국 시각이라는 것, 규칙의 내용은 보낸 자료로는 알 수 없었으므로 사람이 실제 값과 문서 본문으로 채워야 한다.</li></ul></dd>
+<dt>그대로 연결하면</dt>
+<dd><ul><li>연결 키가 틀리면 판정이 바뀐다.</li><li>오타와 시각 착오는 오류 메시지도 없이 숫자를 바꾼다.</li><li>그래서 연결은 계산을 시작하기 전에 확인한다.</li></ul><div class="exb"><span class="exl">EX · AI의 분담표대로 이었을 때</span><table class="bt" style="max-width:none"><thead><tr><th>바뀌는 숫자</th><th>까닭</th><th>판정에 미치는 영향</th></tr></thead><tbody><tr><td>A07 초과 3건 → 2건</td><td><code>lot_id</code>를 그대로 맞추면 오타 행 하나가 빠진다</td><td>R-01은 같은 로트 초과 3건 이상이면 보류 권고이므로, 2건이면 걸리지 않는다</td></tr><tr><td>A07 가공 중 센서 기록 90분 → 0분</td><td><code>ts_utc</code>를 한국 시각으로 보면 9시간 어긋난 시간대를 찾는다</td><td>실제로는 90분이 다 있는데도 진동이 이상이었는지 볼 수 없다</td></tr></tbody></table><ul><li>센서의 <code>equipment_id</code>는 아예 없는 열이라, 그 키로는 연결 자체가 되지 않는다.</li></ul></div></dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>질문을 출처별로 나누기</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>표와 문서를 잇는 네 단계</dt>
+<dd><ul><li>표와 문서를 잇는 일은 질문을 출처별로 나누는 데서 시작해, 찾은 사실마다 출처를 붙이는 데서 끝난다.</li></ul><figure class="c3c"><iframe class="nframe" src="postech/c06/s4/steps.html" title="질문을 출처별로 나누고, 공통 식별자를 찾고, 대응표로 표기를 맞추고, 찾은 사실마다 출처를 붙이는 네 단계." loading="lazy" scrolling="no"></iframe></figure></dd>
+<dt>시연에 쓰는 표 4개와 문서 2개</dt>
+<dd><ul><li>표는 모두 시스템에서 막 뽑아 정리하지 않은 원자료로 본다.</li><li>표가 여러 개면 연결에 필요한 식별자를 모두 가진 표가 가운데에서 다른 표를 잇는다.</li></ul><div class="exb"><span class="exl">EX · 표 4개와 문서 2개</span><table class="bt" style="max-width:none"><thead><tr><th>표</th><th>규모와 내용</th><th>열</th></tr></thead><tbody><tr><td>로트 표 lots</td><td>15행 · 로트별 설비, 가공 시작·끝 시각</td><td><code>lot_id · equipment_id · start_at · end_at</code></td></tr><tr><td>검사 기록 inspections</td><td>152행 · 외경 측정값 (A07은 10번)</td><td><code>lot_id · equipment_id · measured_at · od_mm</code></td></tr><tr><td>센서 기록 sensor_sns03</td><td>1,398행 · SNS-03의 1분 진동·온도</td><td><code>sensor_id · ts_utc · vibration_mm_s · temp_c</code></td></tr><tr><td>설비 이력 equipment_history</td><td>22행 · 설비 정지, 재가동, 공구 교체</td><td><code>event_id · equipment_id · ts · event</code></td></tr></tbody></table><ul><li>로트 표는 로트 번호, 설비, 가공 시각을 모두 가져서 가운데에 있으며, 검사 기록은 로트 번호로, 센서 기록과 설비 이력은 설비와 시각으로 로트 표를 거쳐 A07에 이어진다.</li><li>문서는 작업표준서 SOP-QA-12와 설비 매뉴얼 MAN-CNC-03이다.</li><li>판정 규칙과 승인 권한은 작업표준서에, 진동 기준과 센서 설치 정보는 매뉴얼에 있다.</li></ul></div></dd>
+<dt>표가 답하는 것, 문서가 답하는 것</dt>
+<dd><ul><li>표는 몇 건인지, 언제인지, 얼마나인지를 답한다.</li><li>문서는 기준이 무엇인지, 절차는 어떤지, 누가 승인하는지를 답한다.</li><li>둘 중 하나만 보면 반쪽 답이 된다.</li><li>표에서 무엇을 세어야 할지는 문서의 규칙이 정한다.</li><li>어느 표와 문서를 볼지는 장 제목만으로도 정할 수 있지만, 표에서 무엇을 셀지는 규칙 본문을 읽어야 정해진다.</li></ul><div class="exb"><span class="exl">EX · A07의 경우</span><table class="bt" style="max-width:none"><thead><tr><th>표 (검사 · 센서 · 이력)</th><th>문서 (표준서 · 매뉴얼)</th></tr></thead><tbody><tr><td>몇 건 · 언제 · 얼마나<br>예: A07 초과 3건, 진동 이상 10:09~10:24</td><td>기준 · 절차 · 승인자<br>예: 3건 이상이면 보류 권고 · 승인자</td></tr></tbody></table><table class="bt" style="max-width:none"><thead><tr><th>문서의 규칙</th><th>그래서 표에서 셀 것</th></tr></thead><tbody><tr><td>R-01 (SOP 5.1): 같은 로트 초과 3건 이상 → 보류 권고</td><td>A07 초과 건수 ← 검사 기록</td></tr><tr><td>R-02 (SOP 5.2): 가공 중 진동 이상 + 초과 1건 이상 → 추가검사</td><td>A07 가공 시간대 ← 로트 표 · 그 시간의 진동 ← 센서 기록</td></tr></tbody></table></div></dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>공통 식별자와 시스템마다 다른 표기</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>표와 문서를 잇는 다리</dt>
+<dd><ul><li>출처를 나눴으면 다시 이어야 하며, 표와 문서, 표와 표를 잇는 다리가 공통 식별자이다.</li><li>가운데 식별자가 양쪽에서 같은 것을 가리켜야 연결된다.</li></ul><figure class="c3c"><iframe class="nframe" src="postech/c06/s4/bridge.html" title="왼쪽의 표와 오른쪽의 문서를 가운데 공통 식별자인 로트 LOT-A07, 설비 EQ-CNC-03, 시각이 잇는다." loading="lazy" scrolling="no"></iframe></figure><div class="exb"><span class="exl">EX · 세 가지 식별자</span><ul><li>작업표준서의 규칙은 같은 로트 단위로 판정한다.</li><li>규칙 조항에 특정 로트를 적어 두지는 않지만, 같은 로트 안에서 세라는 규칙이라 로트별로 센 숫자를 규칙에 댄다.</li><li>설비 매뉴얼은 설비 EQ-CNC-03의 매뉴얼이라 설비로 이어진다.</li><li>모든 기록에 시각이 있고 문서의 규칙도 시각을 쓰므로 시각도 연결 키이다.</li><li>진동은 로트를 가공한 시간대로 판정하고(SOP 5.2), 승인 요청은 요청한 때부터 4시간 동안 유효하다(SOP 8.3).</li></ul></div></dd>
+<dt>같은 것을 다르게 적는다</dt>
+<dd><ul><li>같은 로트, 같은 설비, 같은 시각을 시스템마다 다르게 적는 경우가 많다.</li><li>사람 눈에는 같은 값이어도 컴퓨터는 다른 값으로 본다.</li><li>다르게 적거나 빠진 식별자는 그대로 연결되지 않으므로 대응표가 필요하다.</li><li>대응표는 원자료의 값을 어떤 값과 연결할지, 그 근거는 무엇인지 적은 표이다.</li></ul><div class="exb"><span class="exl">EX · A07 주변의 표기</span><table class="bt" style="max-width:none"><thead><tr><th>대상</th><th>표기</th><th>어디에</th></tr></thead><tbody><tr><td>로트</td><td>LOT-A07</td><td>로트 표 · 검사 기록</td></tr><tr><td>로트</td><td>INS-A07</td><td>검사 기록 번호. 로트 번호 A07이 들어 있음 (SOP-QA-12 4.2항)</td></tr><tr><td>로트</td><td>LOT-A7 · ‘ lot-a11’</td><td>원자료 입력 오타 (A07, A11)</td></tr><tr><td>설비</td><td>EQ-CNC-03</td><td>로트 표 · 검사 기록 · 설비 이력 · 매뉴얼</td></tr><tr><td>설비</td><td>없음 (센서 SNS-03만)</td><td>센서 기록. 센서는 설비에 달린 장치라 설치 관계로 연결</td></tr><tr><td>시각</td><td><code>ts_utc</code> (UTC)</td><td>센서 원자료만 UTC(세계 표준시). 나머지는 한국 시각</td></tr></tbody></table><ul><li>로트 오타는 0이 빠진 LOT-A7과, 앞에 공백이 있고 소문자인 lot-a11이다.</li><li>센서 기록에는 설비 번호가 없고 센서 번호 SNS-03만 있으며, 표기를 고쳐서 맞출 수 있는 것이 아니라 어느 설비에 달렸는지로 연결해야 한다.</li></ul></div></dd>
+<dt>대응의 근거가 문서에 있을 때</dt>
+<dd><ul><li>표기로 맞출 수 없는 대응은 근거가 데이터가 아니라 문서에 있는 경우가 있다.</li><li>이름이 비슷하다는 짐작은 근거가 아니다.</li><li>그래서 대응표에는 근거 문서와 조항을 함께 적는다.</li></ul><div class="exb"><span class="exl">EX · 센서 SNS-03과 설비 EQ-CNC-03</span><ul><li>센서 기록에는 SNS-03만 있고 설비 ID 열이 없으며, 로트 표와 검사 기록의 설비는 EQ-CNC-03이다.</li><li>설비 매뉴얼 MAN-CNC-03의 맨 앞 정보 표에 ‘관련 센서 SNS-03’이라고 적혀 있다.</li><li>2.2항에는 ‘주축에는 센서 SNS-03이 설치되어’ 진동과 온도를 1분 간격으로 기록한다고 적혀 있다.</li><li>둘 다 03으로 끝나니 같은 설비라고 짐작할 수도 있지만, 센서를 다른 설비로 옮겨 달면 이름은 그대로인데 연결이 바뀐다.</li><li>노트북은 이 대응을 사람이 손으로 적지 않고 매뉴얼 맨 앞 표에서 직접 읽어 오며, 다시 실행하면 그때 매뉴얼에서 대응을 다시 읽는다.</li></ul></div></dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>시각을 맞추고 구간으로 잇기</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>UTC인가 한국 시각인가</dt>
+<dd><ul><li>시각 열을 볼 때는 숫자보다 먼저 UTC인지 한국 시각인지를 본다.</li><li>값 끝의 Z는 그 시각이 UTC, 즉 세계 표준시라는 표시이다.</li><li>한국 시각은 UTC보다 9시간 빠르다.</li><li>열 이름에 utc가 있거나 값 끝에 Z가 붙어 있으면 세계 표준시이므로 9시간을 더해 읽는다.</li><li>끝에 +09:00이 붙은 값은 이미 한국 시각이라 그대로 읽는다.</li><li>센서 값을 모으는 서버는 한 가지 시각으로 남기려고 세계 표준시로 기록하는 경우가 많다.</li><li>UTC를 한국 시각으로 바꾸지 않으면 9시간 다른 기록을 잇게 된다.</li></ul><div class="exb"><span class="exl">EX · 센서 기록과 A07의 가공 시간대</span><table class="bt" style="max-width:none"><thead><tr><th></th><th>UTC</th><th>한국 시각</th></tr></thead><tbody><tr><td>센서 기록 첫 행 (<code>ts_utc</code>)</td><td><code>2026-11-08T23:00:00Z</code></td><td>11월 9일 08:00</td></tr><tr><td>A07 가공 시간대</td><td>11/10 00:30 ~ 02:00</td><td>11/10 09:30 ~ 11:00</td></tr></tbody></table><ul><li>첫 행은 9시간을 더하면 날짜까지 바뀐다.</li><li>센서 기록에서는 A07의 가공 시간대를 UTC 00:30~02:00으로 찾아야 하며, 바꾸지 않고 찾으면 A07의 센서 기록은 0분이 된다.</li></ul></div></dd>
+<dt>시각은 구간으로 잇는다</dt>
+<dd><ul><li>시각은 로트 번호처럼 같은 값을 찾아 잇지 않고, 구간으로 잇는다.</li><li>로트의 시작과 끝 사이에 들어오는 기록이 그 로트의 기록이다.</li><li>먼저 경계를 정해야 하며, 정하지 않으면 경계의 기록이 두 로트에 같이 들어가거나 어느 쪽에도 들어가지 않는다.</li></ul><figure class="c3c"><iframe class="nframe" src="postech/c06/s4/interval.html" title="11월 10일 설비 EQ-CNC-03에서 A06, A07, A08이 이어지고, A07의 09:30~11:00 구간 안에 초과 측정 세 건과 진동 이상 구간, 10:26 설비 정지가 들어 있다." loading="lazy" scrolling="no"></iframe></figure><div class="exb"><span class="exl">EX · A07의 경계</span><ul><li>같은 설비에서 로트가 쉬지 않고 이어지므로, 9시 30분과 11시 정각의 기록은 두 로트 중 어디에 넣을지 정해야 한다.</li><li>시작 시각은 넣고 끝 시각은 빼는 규칙(시작 ≤ 시각 &lt; 끝)을 썼으므로, 9시 30분 정각은 A07, 11시 정각은 A08의 기록이다.</li></ul></div></dd>
+<dt>대응 안 되는 행은 버리지 않는다</dt>
+<dd><ul><li>규칙으로도 맞지 않는 행은 따로 모아 사람이 확인할 목록으로 넘긴다.</li><li>몇 행이 대응되지 않았는지도 함께 보고한다.</li><li>버리면 판정에서 조용히 빠지며, A07의 오타 한 건처럼 빠진 한 건이 판정을 바꿀 수 있다.</li></ul><div class="exb"><span class="exl">EX · 다른 산업의 사례</span><ul><li>시스템마다 같은 상품을 다른 코드로 관리하는 곳에서 품명과 옵션 조합으로 대응표를 만든 일이 있다.</li><li>그중 몇 퍼센트가 맞춰졌는지를 대응률이라는 숫자로 관리했다.</li><li>대응률이 98%여도 남은 2%에 잘 팔리는 상품이 몰려 있으면 결론이 달라지므로, 비율과 함께 무엇이 남았는지를 보았다.</li></ul></div></dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>시연: 질문 나누기와 대응표</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>시연 노트북</dt>
+<dd><ul><li>시연은 파이썬 노트북 demo42_id_linking.ipynb로 돌렸다.</li><li>노트북은 원자료 CSV 4개와 매뉴얼 맨 앞 표를 읽어서 연결한다.</li><li>AI에게서 받은 것은 앞의 분담표뿐이며, 시연 1의 고친 분담표는 사람이 썼고 그 뒤의 숫자는 노트북이 계산했다.</li></ul></dd>
+<dt>시연 1 · 질문 나누기</dt>
+<dd><ul><li>AI의 분담표를 실제 표와 문서에 맞춰 고쳤다.</li></ul><div class="exb"><span class="exl">EX · 고친 분담표</span><table class="bt" style="max-width:none"><thead><tr><th>하위 질문</th><th>출처</th><th>연결 키</th></tr></thead><tbody><tr><td>A07의 관리 한계 초과 건수</td><td>검사 기록 inspections (표)</td><td>로트 (<code>lot_id</code> 정리 후)</td></tr><tr><td>A07 가공 시간대 진동 이상 여부</td><td>센서 기록 sensor_sns03 (표)</td><td>센서가 달린 설비 (매뉴얼 맨 앞 표) · 시각 (UTC → 한국 시각)</td></tr><tr><td>A07 가공 중 설비 정지·공구 교체</td><td>설비 이력 equipment_history (표)</td><td>설비 EQ-CNC-03 · 시각 (한국 시각)</td></tr><tr><td>관리 한계 값</td><td>SOP-QA-12 3.2 (문서)</td><td>—</td></tr><tr><td>보류·추가검사 규칙과 순서</td><td>SOP-QA-12 5.1·5.2·5.3 (문서)</td><td>—</td></tr><tr><td>진동 이상 기준</td><td>MAN-CNC-03 4.1·4.3 (문서)</td><td>설비 EQ-CNC-03</td></tr><tr><td>보류 승인자</td><td>SOP-QA-12 8.1 (문서)</td><td>—</td></tr></tbody></table><ul><li>하위 질문 7개 가운데 3개는 표가, 4개는 문서가 답한다.</li><li>AI 분담표에서 고친 연결 키는 검사 기록의 로트와 센서 기록의 설비·시각이다.</li><li>센서 기록 줄이 AI의 분담표에서 가장 많이 고친 줄이며, AI는 진동을 보완 근거로 두었지만 진동은 R-02의 조건이라 표가 답할 하위 질문으로 따로 세웠다.</li><li>설비 이력은 처음부터 한국 시각이라 바꿀 필요가 없다.</li><li>문서가 답하는 넷은 어느 조항인지 문서 검색으로 확인한다.</li><li>진동 기준은 EQ-CNC-03의 매뉴얼에서 찾으므로 여기서도 설비가 연결 키이다.</li></ul></div></dd>
+<dt>시연 2 · 그대로는 연결되지 않는 것</dt>
+<dd><ul><li>연결을 확인하는 첫 단계는 상대 표에 없는 값을 세는 일이다.</li><li>연결할 키의 실제 값을 상대 표의 값과 맞춰 보면 안 맞는 값이 바로 보인다.</li><li>오타는 열 이름만 봐서는 보이지 않는다.</li></ul><div class="exb"><span class="exl">EX · 검사 기록의 <code>lot_id</code> 가운데 로트 표에 없는 값</span><code style="display:block;white-space:pre-wrap;padding:8px 12px;margin:6px 0;line-height:1.6">not_in_lots = ins[~ins.lot_id.isin(lots.lot_id)]
+print(f&quot;lots.csv에 없는 lot_id: {not_in_lots.lot_id.map(repr).tolist()}&quot;)
+display(not_in_lots[[&quot;ins_id&quot;, &quot;lot_id&quot;, &quot;measured_at&quot;, &quot;od_mm&quot;]])
+print(&quot;센서 열:&quot;, sensor.columns.tolist(), &quot;→ 설비 ID 없음, 시각은 UTC&quot;)</code><code style="display:block;white-space:pre-wrap;padding:8px 12px;margin:6px 0;line-height:1.6">lots.csv에 없는 lot_id: [&quot;&#x27;LOT-A7&#x27;&quot;, &quot;&#x27; lot-a11&#x27;&quot;]</code><table class="bt" style="max-width:1100px"><thead><tr><th></th><th>ins_id</th><th>lot_id</th><th>measured_at</th><th>od_mm</th></tr></thead><tbody><tr><td>67</td><td>INS-A07</td><td>LOT-A7</td><td>2026-11-10T10:19</td><td>25.018</td></tr><tr><td>104</td><td>INS-A11</td><td>lot-a11</td><td>2026-11-11T08:22</td><td>25.006</td></tr></tbody></table><code style="display:block;white-space:pre-wrap;padding:8px 12px;margin:6px 0;line-height:1.6">센서 열: [&#x27;sensor_id&#x27;, &#x27;ts_utc&#x27;, &#x27;vibration_mm_s&#x27;, &#x27;temp_c&#x27;] → 설비 ID 없음, 시각은 UTC</code><ul><li>로트 표에 없는 값은 LOT-A7과 앞에 공백이 있는 소문자 lot-a11의 두 개이며, 각각 한 행씩이다.</li><li>LOT-A7 행은 AI에게 보낸 앞 3행에도 없었다.</li></ul></div></dd>
+<dt>로트 번호 정리 코드</dt>
+<dd><ul><li>오타를 LOT-A7 → LOT-A07처럼 값 하나씩 바꾸면 LOT-A3 같은 새 오타는 고치지 못하므로, 규칙으로 바꾼다.</li><li>규칙의 모양에 맞지 않는 값은 손대지 않고 그대로 두어, 대응 안 된 목록에 남게 한다.</li><li>정리한 번호가 실제 로트 표에 있는지는 대응표에서 한 번 더 확인한다.</li></ul><div class="exb"><span class="exl">EX · clean_lot_id · 로트 번호 정리 함수 (설명 줄은 뺌)</span><code style="display:block;white-space:pre-wrap;padding:8px 12px;margin:6px 0;line-height:1.6">def clean_lot_id(value):
+    m = re.fullmatch(r&quot;LOT-A(\d+)&quot;, value.strip().upper())
+    return f&quot;LOT-A{int(m.group(1)):02d}&quot; if m else value</code><ul><li>값 하나를 받아서 정리한 값을 돌려주며, 둘째 줄이 규칙이다.</li><li><code>strip()</code>은 앞뒤 공백을 지우고, <code>upper()</code>는 대문자로 바꾼다.</li><li><code>fullmatch</code>는 그 결과가 LOT-A 뒤에 숫자만 있는 모양인지 보고, 괄호로 묶은 숫자 부분은 따로 꺼내 둔다.</li><li>꺼낸 숫자는 <code>02d</code>로 두 자리로 맞추며, 적어도 두 자리로 쓰고 한 자리면 앞에 0을 붙이라는 뜻이다.</li></ul><table class="bt" style="max-width:1100px"><thead><tr><th>원자료 값</th><th>정리한 값</th></tr></thead><tbody><tr><td>‘ lot-a11’</td><td>LOT-A11 (공백 지움, 대문자로)</td></tr><tr><td>‘LOT-A7’</td><td>LOT-A07 (7 → 07)</td></tr></tbody></table></div></dd>
+<dt>대응표</dt>
+<dd><ul><li>정리 규칙과 대응의 근거를 대응표 하나로 모은다.</li><li>같은 대응표 안에서도 맞추는 방법이 줄마다 다르다.</li><li>대응 안 된 행 목록은 있는 행만 보므로, 기록이 아예 빠진 시각은 따로 세어야 한다.</li></ul><div class="exb"><span class="exl">EX · 노트북이 저장한 mapping_table.csv를 스프레드시트에서 연 화면</span><table class="bt" style="max-width:none"><thead><tr><th>대상</th><th>원자료 값</th><th>연결할 값</th><th>근거</th></tr></thead><tbody><tr><td>로트</td><td>‘ lot-a11’</td><td>LOT-A11</td><td>정리 규칙(공백·대문자·두 자리)</td></tr><tr><td>로트</td><td>‘LOT-A7’</td><td>LOT-A07</td><td>정리 규칙(공백·대문자·두 자리)</td></tr><tr><td>설비</td><td>센서 SNS-03</td><td>EQ-CNC-03</td><td>설치 관계: MAN-CNC-03 맨 앞 표 ‘관련 센서’, 2.2</td></tr><tr><td>시각</td><td><code>ts_utc</code> (UTC)</td><td>한국 시각 = UTC+9</td><td>센서 원자료만 UTC</td></tr></tbody></table><ul><li>로트는 표기를 정리하고, 설비는 설치 관계로 잇고, 시각은 UTC에 9시간을 더해 한국 시각으로 바꾼다.</li><li>규칙을 적용하기 전에는 로트 표에 없던 행이 2개였고, 규칙을 적용한 뒤 대응 안 된 행은 0개이다.</li><li>검사 기록은 모두 로트를 찾았고, 센서 기록은 모두 설비를 찾았다.</li><li>남는 행이 있으면 지우지 않고 이 목록에 남겨 사람이 확인한다.</li></ul></div></dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>시연: 표와 문서 연결</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>시연 3 · 검사 기록을 로트로 잇기</dt>
+<dd><ul><li>검사 기록은 로트로, 센서 기록과 설비 이력은 설비와 시각으로 A07에 잇는다.</li><li>시각으로 이어 두면 서로 다른 표의 기록을 시각 순으로 나란히 놓고 볼 수 있다.</li></ul><div class="exb"><span class="exl">EX · A07의 관리 한계 초과</span><ul><li>노트북 설명에는 세 기록을 함께 쓴다는 SOP-QA-12 6.1을 근거로 적었다.</li></ul><code style="display:block;white-space:pre-wrap;padding:8px 12px;margin:6px 0;line-height:1.6">LOT-A07 관리 한계 초과 3건 (lot_id를 정리하지 않고 세면 2건)</code><table class="bt" style="max-width:1100px"><thead><tr><th></th><th>ins_id</th><th>lot_id</th><th>measured_at</th><th>od_mm</th></tr></thead><tbody><tr><td>66</td><td>INS-A07</td><td>LOT-A07</td><td>2026-11-10T10:10</td><td>25.016</td></tr><tr><td>67</td><td>INS-A07</td><td>LOT-A7</td><td>2026-11-10T10:19</td><td>25.018</td></tr><tr><td>68</td><td>INS-A07</td><td>LOT-A07</td><td>2026-11-10T10:28</td><td>24.984</td></tr></tbody></table><ul><li>정리한 로트 번호로 A07을 찾아 관리 한계 24.985~25.015(SOP 3.2)를 넘은 측정을 세면 3건이다.</li><li>3건 가운데 10시 19분 행의 <code>lot_id</code> 칸은 LOT-A7이며, 정리 규칙이 살린 한 건이다.</li><li>시각으로 나란히 보면 10시 10분과 10시 19분의 초과는 진동 이상 구간인 10시 9분~24분 안에 있고, 10시 28분은 그 구간이 끝난 뒤이다.</li><li>검사 기록에는 측정 실패로 A05의 측정값이 빈 행과, A02의 똑같은 행이 두 번 들어간 곳이 있다.</li><li>빈 행은 초과인지 알 수 없어서 뺐고, 두 번 들어간 행은 한 번만 셌으며, 둘 다 A07의 판정과는 상관이 없다.</li></ul></div></dd>
+<dt>센서 기록을 설비와 시각으로 잇기</dt>
+<dd><ul><li>센서 기록은 대응표로 설비 열을 새로 만들고, 시각을 한국 시각으로 바꾼 뒤 로트의 가공 구간으로 잇는다.</li><li>진동은 문서의 판정 기준대로 순간값이 아니라 평균값으로 본다.</li></ul><div class="exb"><span class="exl">EX · 센서 기록을 잇는 두 줄 (뒤는 줄임)</span><code style="display:block;white-space:pre-wrap;padding:8px 12px;margin:6px 0;line-height:1.6">sensor[&quot;equipment_id&quot;] = sensor.sensor_id.map(SENSOR_TO_EQUIPMENT)
+sensor[&quot;ts&quot;] = pd.to_datetime(sensor.ts_utc).dt.tz_convert(&quot;Asia/Seoul&quot;)…
+SENSOR_TO_EQUIPMENT = {&#x27;SNS-03&#x27;: &#x27;EQ-CNC-03&#x27;}   ← 매뉴얼 맨 앞 표에서 읽은 값</code><ul><li>첫 줄은 <code>sensor_id</code>를 대응표로 바꿔 <code>equipment_id</code>라는 새 열을 만들며, SNS-03이 EQ-CNC-03이 된다.</li><li>이제 센서 기록도 설비로 찾을 수 있다.</li><li>둘째 줄은 <code>ts_utc</code>를 시각으로 읽고 <code>tz_convert</code>로 한국 시각으로 바꾸며, 코드의 <code>Asia/Seoul</code>이 한국 시각이고 9시간이 더해진다.</li></ul><code style="display:block;white-space:pre-wrap;padding:8px 12px;margin:6px 0;line-height:1.6">LOT-A07 가공 09:30~11:00: 센서 기록 90분 / 90분 (UTC를 한국 시각으로 착각하면 0분)
+5분 평균 4.5 mm/s 초과 구간: 10:09~10:24</code><ul><li>진동은 매뉴얼 4.1과 4.3의 기준대로 연속 5분의 평균으로 보았고, 5분 평균이 4.5 mm/s를 넘은 구간은 10시 9분부터 24분까지이다.</li></ul><code style="display:block;white-space:pre-wrap;padding:8px 12px;margin:6px 0;line-height:1.6">EV-103   10:26   설비정지   진동 이상 구간(MAN-CNC-03 5.1)
+EV-104   10:31   재가동     척 재고정, 공구 마모 육안 점검</code><ul><li>설비 이력도 같은 설비, 같은 시간대로 이었으며, 처음부터 한국 시각이라 바꿀 것이 없다.</li><li>10시 26분에 진동 이상으로 설비를 세웠고 10시 31분에 다시 돌렸으며, 처음 장면에서 작업자가 말한 그 정지이다.</li></ul></div></dd>
+<dt>문서 검색</dt>
+<dd><ul><li>문서가 답할 하위 질문은 검색 질문으로 바꿔, 조항에 장 제목을 붙인 조각에서 상위 3개를 가져온다.</li><li>대응표의 근거도 이렇게 문서에서 찾아 붙인다.</li><li>검색 결과는 기대한 조항과 대어 확인한다.</li></ul><div class="exb"><span class="exl">EX · 검색 질문 6개의 상위 3개</span><table class="bt" style="max-width:none"><thead><tr><th>하위 질문</th><th>검색 질문</th><th>상위 3개 (1위부터)</th></tr></thead><tbody><tr><td>관리 한계 값</td><td>관리 한계 값은 얼마인가</td><td><b>SOP 3.2</b> · SOP 3.3 · SOP 6.2</td></tr><tr><td>보류·추가검사 규칙</td><td>R-01과 R-02에 모두 해당하면 어떻게 하나</td><td><b>SOP 5.1 · SOP 5.2 · SOP 5.3</b></td></tr><tr><td>진동 이상 기준</td><td>진동 이상 기준은 몇 mm/s인가</td><td><b>MAN 4.1</b> · MAN 5.1 · SOP 6.3</td></tr><tr><td>진동 이상 기준</td><td>진동은 순간값과 평균값 중 무엇으로 판정하나</td><td><b>MAN 4.3</b> · MAN 4.1 · SOP 6.3</td></tr><tr><td>보류 승인자</td><td>로트 보류는 누가 승인하나</td><td><b>SOP 8.1</b> · SOP 8.4 · SOP 8.5</td></tr><tr><td>센서·설비 대응 근거</td><td>센서 SNS-03은 어느 설비에 설치되어 있나</td><td><b>MAN 2.2</b> · MAN 7.2 · MAN 4.1</td></tr></tbody></table><ul><li>굵은 글자가 기대한 조항이며, 6개 모두 기대한 조항이 상위 3개 안에 있었다.</li><li>진동 기준은 몇 mm/s인지와, 순간값과 평균값 중 무엇으로 판정하는지의 두 질문으로 나눠 찾았다.</li><li>마지막 질문은 대응의 근거를 찾는 질문이며, 매뉴얼 2.2가 1위였다.</li><li>조항 조각의 임베딩은 gemini-embedding-001로 미리 계산해 둔 것을 다시 썼고, 검색 질문 6개의 임베딩도 같은 모델로 미리 계산해 두었다.</li></ul></div></dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>출처를 붙이고 규칙에 대어 보기</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>시연 4 · 사실마다 출처 붙이기</dt>
+<dd><ul><li>표에서 온 사실에는 표 이름과 열을 붙인다.</li><li>문서에서 온 사실에는 검색으로 찾은 문서 번호와 조항 번호를 붙인다.</li><li>표의 출처에는 정리 후, 한국 시각처럼 어떻게 연결했는지도 적어, 나중에 누가 다시 세어도 같은 숫자가 나오게 한다.</li><li>출처가 있으면 누가 숫자에 의문을 가질 때 어느 표의 어느 열, 어느 조항을 다시 보면 되는지 바로 알 수 있다.</li></ul><div class="exb"><span class="exl">EX · A07에 대해 모은 사실과 출처</span><table class="bt" style="max-width:none"><thead><tr><th>사실</th><th>출처</th></tr></thead><tbody><tr><td>A07 관리 한계 초과 3건 (10:10 · 10:19 · 10:28)</td><td>inspections의 od_mm 열 (lot_id 정리 후)</td></tr><tr><td>진동 이상 10:09~10:24 (5분 평균 4.5 mm/s 초과)</td><td>sensor_sns03의 진동 열 (EQ-CNC-03, 한국 시각)</td></tr><tr><td>10:26 설비정지 · 10:31 재가동</td><td>equipment_history의 event 열 (같은 설비·시간대)</td></tr><tr><td>SNS-03은 EQ-CNC-03 주축에 설치</td><td>MAN-CNC-03 맨 앞 표 · 2.2</td></tr><tr><td>관리 한계: 외경 25.00 ± 0.015 mm</td><td>SOP-QA-12 3.2</td></tr><tr><td>진동 이상: 4.5 mm/s 초과 · 판정은 연속 5분 평균값</td><td>MAN-CNC-03 4.1 · 4.3</td></tr><tr><td>같은 로트 초과 3건 이상 → 보류 권고 (R-01)</td><td>SOP-QA-12 5.1</td></tr><tr><td>진동 이상 + 초과 1건 이상 → 추가검사 (R-02)</td><td>SOP-QA-12 5.2</td></tr><tr><td>둘 다 해당 → 보류 먼저, 보류 상태에서 추가검사</td><td>SOP-QA-12 5.3</td></tr><tr><td>보류 승인: 품질 담당자</td><td>SOP-QA-12 8.1</td></tr></tbody></table></div></dd>
+<dt>모은 사실을 규칙에 하나씩 대어 보기</dt>
+<dd><ul><li>모은 사실을 문서의 규칙에 하나씩 대어 결론을 낸다.</li><li>결론은 승인 절차가 정한 범위 안에서 권고로 전한다.</li></ul><div class="exb"><span class="exl">EX · A07의 판정</span><table class="bt" style="max-width:none"><thead><tr><th>규칙</th><th>조건</th><th>A07의 사실</th><th>결과</th></tr></thead><tbody><tr><td>R-01 (SOP 5.1)</td><td>같은 로트 관리 한계 초과 3건 이상</td><td>초과 3건</td><td>해당 → 보류 권고</td></tr><tr><td>R-02 (SOP 5.2)</td><td>가공 시간대 진동 이상 + 초과 1건 이상</td><td>진동 이상 10:09~10:24 · 초과 3건</td><td>해당 → 추가검사 요청</td></tr><tr><td>SOP 5.3</td><td>둘 다 해당하면</td><td>R-01 · R-02 모두</td><td>보류 먼저 권고, 보류 상태에서 추가검사</td></tr><tr><td>SOP 8.1</td><td>보류 승인</td><td>—</td><td>품질 담당자</td></tr></tbody></table><ul><li>생산 담당의 질문에는 A07은 보류 권고 대상이고 추가검사도 해야 하며, 보류 승인은 품질 담당자에게 받는다고 답할 수 있다.</li><li>작업표준서 8.5에 따라 승인 전까지는 로트 상태를 바꾸지 않고 권고까지만 한다.</li></ul></div></dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>연결할 때 확인할 것과 AI에게 다시 맡길 때</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>연결할 때 확인할 여섯 가지</dt>
+<dd><ul><li>AI가 나눈 분담표든 사람이 만든 분담표든 확인할 것은 같다.</li><li>연결 키는 열 이름만 보고 정하지 않고, 실제 값과 문서로 확인한다.</li><li>AI가 분담표를 만들어 주었다면 이 여섯 가지를 AI의 표에 하나씩 대어 보면 된다.</li></ul><table class="bt" style="max-width:1100px"><thead><tr><th>확인할 것</th><th>보는 방법 · A07의 예</th></tr></thead><tbody><tr><td>연결 키가 양쪽 표에 실제로 있나</td><td>열 이름을 본다 · 센서 기록에는 설비 열이 없었다</td></tr><tr><td>키 값의 표기가 같은가</td><td>상대 표에 없는 값을 센다 · LOT-A7이 그렇게 보였다</td></tr><tr><td>UTC와 한국 시각이 섞이지 않았나</td><td>열 이름의 utc나 값 끝의 Z를 본다</td></tr><tr><td>표기로 못 맞추는 대응은 문서 근거가 있나</td><td>센서와 설비의 설치 관계가 그랬다</td></tr><tr><td>대응 안 된 행을 따로 모았나</td><td>몇 행인지도 적는다</td></tr><tr><td>사실마다 출처를 붙였나</td><td>표는 표 이름과 열, 문서는 문서와 조항 번호</td></tr></tbody></table><ul><li>A07의 AI 분담표는 첫째부터 셋째까지에서 걸렸다.</li></ul></dd>
+<dt>AI에게 다시 맡긴다면 무엇을 보여 줄까</dt>
+<dd><ul><li>AI의 분담표에서 고친 곳은 두 가지로 나뉜다.</li><li>하나는 보낸 자료에 보였는데도 AI가 짐작으로 잘못 쓴 것이며, AI가 쓴 연결 키를 실제 열 이름과 대어 보면 잡힌다.</li><li>다른 하나는 보낸 자료로는 알 수 없던 것이며, 이것은 보내는 자료를 바꿔야 한다.</li><li>행을 더 보내는 것으로는 부족하고, 사람이 확인한 결과를 짧게 정리해 보낸다.</li><li>확인한 결과가 다음 질문의 맥락이 된다.</li><li>원자료를 통째로 보내지 않으니 회사 자료가 덜 나간다.</li><li>그렇게 받은 분담표도 다시 확인한다.</li></ul><div class="exb"><span class="exl">EX · A07의 분담표에서</span><table class="bt" style="max-width:none"><thead><tr><th>처음 보낸 것과 고친 곳</th><th>다시 맡긴다면 더할 것</th></tr></thead><tbody><tr><td>보낸 것: 열 이름 · 앞 3행 · 문서 장 제목<br>보였는데 짐작: 센서에 없는 <code>equipment_id</code>로 잇는다고 씀<br>보낸 자료로는 알 수 없음: 오타 · 로트 표가 한국 시각이라는 것 · 규칙의 내용</td><td>연결 키마다 상대 표에 없는 값 목록<br>시각 열이 UTC인지 한국 시각인지<br>표기로 못 잇는 대응과 근거 조항<br>장 제목 대신 규칙 조항의 본문</td></tr></tbody></table><ul><li>AI는 설비 이력과 센서 기록을 한 줄에 묶어 <code>equipment_id</code>로 잇는다고 했지만, 센서 기록에 설비 열이 없다는 것은 보낸 열 이름에 보였다.</li><li>LOT-A7은 검사 기록 152행 가운데 68번째 행에 있어서, 앞에서 몇 행을 더 보낸다고 해도 보이지 않는다.</li></ul></div></dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>자가연습과 확인 질문</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>자가연습 · LOT-A09는 판정할 수 있나?</dt>
+<dd><ul><li>판정에 필요한 기록이 빠져 있으면, 판정하지 않고 빠진 기록을 누구에게 무엇을 요청할지 정하는 것도 답이 된다.</li><li>먼저 질문을 하위 질문으로 나누고, 하위 질문마다 출처와 연결 키를 적는다.</li><li>다음으로 로트 표에서 가공 시간대를 찾고, 센서 기록을 한국 시각으로 바꿔 그 시간대에 기록이 몇 분 있는지 센다.</li><li>마지막으로 빠진 기록이 판정에 어떤 영향을 주는지 문서에서 찾는다.</li></ul><div class="exb"><span class="exl">EX · 「LOT-A09는 판정할 수 있나? 못 한다면 누구에게 무엇을 요청해야 하나?」</span><table class="bt" style="max-width:none"><thead><tr><th>표에서 확인할 사실</th><th>문서에서 찾을 근거</th></tr></thead><tbody><tr><td>가공 11/10 13:00~14:30 · 관리 한계 초과 1건<br>센서 기록 13:20~13:44, 25분 빠짐</td><td>MAN 4.4: 10분 이상 기록 없음 → ‘확인 불가’<br>SOP 5.5: 판정하지 않고 6.4를 따른다<br>SOP 6.4: 빠진 항목을 담당자에게 조회 요청</td></tr></tbody></table><ul><li>출처 분담표와 대응표를 만들고, 빠진 센서 기록은 담당자에게 조회할 항목으로 따로 적는다.</li></ul></div></dd>
+<dt>확인 질문</dt>
+<dd><table class="bt" style="max-width:1100px"><thead><tr><th></th><th>질문</th><th>답</th></tr></thead><tbody><tr><td>1</td><td>열 이름과 앞 3행만 보내면 AI가 ‘LOT-A7’ 같은 오타를 놓치는 까닭과, 대신 보낼 것은</td><td>오타는 152행 가운데 68번째 행이라 앞 3행에 없다. 행을 더 보내기보다 연결 키마다 상대 표에 없는 값의 목록을 확인해서 보낸다</td></tr><tr><td>2</td><td>센서 기록에 설비 ID가 없을 때 무엇으로 설비와 연결하는가</td><td>설비 매뉴얼에 적힌 설치 관계로 연결한다. 맨 앞 정보 표의 관련 센서와 2.2항이 근거이며, 이름이 비슷하다는 짐작은 근거가 아니다</td></tr><tr><td>3</td><td>대응되지 않는 행을 버리지 않고 따로 모으는 이유는 무엇인가</td><td>버리면 판정에서 조용히 빠지기 때문이다. A07의 오타 1건을 버렸다면 초과는 2건이 되고 보류 권고에 걸리지 않았다</td></tr></tbody></table></dd>
+<dt>정리</dt>
+<dd><ul><li>숫자는 표에, 기준과 절차는 문서에 있다.</li><li>표에서 무엇을 셀지는 문서의 규칙을 읽고 정한다.</li><li>표와 문서는 로트, 설비, 시각 같은 공통 식별자로 잇는다.</li><li>연결 키는 열 이름만 보지 말고 실제 값과 문서로 확인하고, 찾은 사실마다 출처를 붙인다.</li><li>AI는 열 이름과 앞 3행, 장 제목만으로도 그럴듯한 분담표를 만들었지만, 그대로 계산했다면 판정이 바뀌었다.</li><li>AI의 계획은 출발점으로 쓰고, 연결 키는 실행 전에 실제 자료로 확인한다.</li></ul></dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<nav class="ses-nav pg" aria-label="차시 이동"><a class="mono" href="#physical-ai-c06-s3" style="text-decoration:none">← 3차시</a><span></span></nav>
+</template>
+<template id="notes-physical-ai-c06-s4">
 </template>
 <template id="sub-physical-ai-c05-s1">
 <style>
@@ -16152,7 +16466,7 @@ function fitTitle(){
 function route(){
   const slug=location.hash.slice(1);
   if(location.hash==='#physical-ai-c02-s6b')location.replace('#physical-ai-c02-s6');
-  const SUB={'postech-special-s01':'실시간 특강 1회차 현업자가 들려주는 AI 활용과 취업 이야기','physical-ai-c02':'제2교과 AI 모델의 원리와 선택','physical-ai-c04-s1':'제4교과 1차시 데이터·관계도·판단 온톨로지의 차이','physical-ai-c04-s2':'제4교과 2차시 업무 판단 하나에서 시작하는 판단 캔버스','physical-ai-c04-s3':'제4교과 3차시 객체 식별자·기준 시점·업무 용어의 정렬','physical-ai-c04-s4':'제4교과 4차시 근거·규칙·예외와 정보 공백 구분','physical-ai-c04-s5':'제4교과 5차시 업무 상태의 변화와 다음 행동 설계','physical-ai-c04-s6':'제4교과 6차시 권한·사람 승인·중단과 되돌림 기준','physical-ai-c04-s7':'제4교과 7차시 판단 근거와 사람의 수정 이유를 남기는 기록','physical-ai-c04-s8':'제4교과 8차시 실행 결과에 따른 규칙·예외의 갱신','physical-ai-c04-s9':'제4교과 9차시 사용자 화면과 뒤의 업무를 잇는 서비스 설계','physical-ai-c04-s10':'제4교과 10차시 서비스 설계와 기술 아키텍처의 대응','physical-ai-c05-s1':'제5교과 1차시 업무 질문을 데이터 단위·시점·계산 기준으로 바꾸기','physical-ai-c05-s2':'제5교과 2차시 CSV 자연어 분석과 원자료 수치 검증','physical-ai-c05-s3':'제5교과 3차시 실습 데이터 구조와 BigQuery 접속','physical-ai-c05-s4':'제5교과 4차시 SQL 생성과 업무 질의 구현','physical-ai-c05-s5':'제5교과 5차시 질의 결과 검증과 결측·중복·시점 점검','physical-ai-c05-s6':'제5교과 6차시 현실세계 데이터는 어떻게 모이는가, 센서·신호·엣지','physical-ai-c06-s1':'제6교과 1차시 현장 지식을 모델에 연결하기: 데이터 질의와 문서 검색(RAG)','physical-ai-c06-s2':'제6교과 2차시 키워드 검색과 Vector Search의 비교','physical-ai-c06-s3':'제6교과 3차시 문서·Chunk·검색·답변의 연결과 검색 결과 검증','physical-ai-c06':'제6교과 문서 검색과 현장 RAG','physical-ai-c05':'제5교과 현장 데이터의 질의와 검증','physical-ai-c04':'제4교과 판단 온톨로지와 서비스 설계','physical-ai-c03':'제3교과 도메인 조사와 사업 문제정의','physical-ai-c03-s2':'제3교과 2차시 주장·출처·수치·날짜의 대조','physical-ai-c03-s3':'제3교과 3차시 CLUE: 바꿀 결정과 행동 선정','physical-ai-c03-s4':'제3교과 4차시 사업 질문을 검증 가능한 연구 질문으로 전환','physical-ai-c03-s5':'제3교과 5차시 Profit Curve: 기술 성능과 업무 성과의 관계','physical-ai-c03-s6':'제3교과 6차시 기준선·성과지표·확대와 중단 기준','physical-ai-c03-s7':'제3교과 7차시 사용자·구매자·승인자의 요구 확인','physical-ai-c03-s8':'제3교과 8차시 현업 도입 조건과 사용 시나리오 검증','physical-ai-c03-s9':'제3교과 9차시 XYZ로 데이터·기능·업무 필요 연결','physical-ai-c03-s1':'제3교과 1차시 산업 용어와 조사 질문 정리','physical-ai-c02-s1':'제2교과 1차시 토큰과 언어모델의 예측','physical-ai-c02-s2':'제2교과 2차시 Transformer와 Attention','physical-ai-c02-s3':'제2교과 3차시 Context의 구성','physical-ai-c02-s4':'제2교과 4차시 Embedding: 텍스트·이미지를 벡터로 표현하기','physical-ai-c02-s5':'제2교과 5차시 멀티모달 Foundation Model과 VLM','physical-ai-c02-s6':'제2교과 6차시 VLA와 로봇 Foundation Model','physical-ai-c02-s7':'제2교과 7차시 과제 요구사항에 따른 모델 비교·선택','manabe-room-a':'「생성의 조건」 전시실 A','manabe-room-b':'「과거의 지속」 전시실 B','manabe-room-c':'「응답과 응답 사이」 전시실 C','physical-ai-c01':'제1교과 산업·업무와 AI 적용 기회','physical-ai-c01-s1':'제1교과 1차시 제조 가치사슬과 현장의 업무','physical-ai-c01-s2':'제1교과 2차시 피지컬 AI의 적용 범위와 현장 도입 조건','physical-ai-c01-s3':'제1교과 3차시 AI·ML·Foundation Model의 역할','physical-ai-c01-s4':'제1교과 4차시 AI 제품의 다섯 요소','physical-ai-c01-s5':'제1교과 5차시 AI Taxonomy로 업무의 적용 기회 찾기','physical-ai-c01-s6':'제1교과 6차시 적용 후보의 효과·데이터·실행 가능성 비교'};
+  const SUB={'postech-special-s01':'실시간 특강 1회차 현업자가 들려주는 AI 활용과 취업 이야기','physical-ai-c02':'제2교과 AI 모델의 원리와 선택','physical-ai-c04-s1':'제4교과 1차시 데이터·관계도·판단 온톨로지의 차이','physical-ai-c04-s2':'제4교과 2차시 업무 판단 하나에서 시작하는 판단 캔버스','physical-ai-c04-s3':'제4교과 3차시 객체 식별자·기준 시점·업무 용어의 정렬','physical-ai-c04-s4':'제4교과 4차시 근거·규칙·예외와 정보 공백 구분','physical-ai-c04-s5':'제4교과 5차시 업무 상태의 변화와 다음 행동 설계','physical-ai-c04-s6':'제4교과 6차시 권한·사람 승인·중단과 되돌림 기준','physical-ai-c04-s7':'제4교과 7차시 판단 근거와 사람의 수정 이유를 남기는 기록','physical-ai-c04-s8':'제4교과 8차시 실행 결과에 따른 규칙·예외의 갱신','physical-ai-c04-s9':'제4교과 9차시 사용자 화면과 뒤의 업무를 잇는 서비스 설계','physical-ai-c04-s10':'제4교과 10차시 서비스 설계와 기술 아키텍처의 대응','physical-ai-c05-s1':'제5교과 1차시 업무 질문을 데이터 단위·시점·계산 기준으로 바꾸기','physical-ai-c05-s2':'제5교과 2차시 CSV 자연어 분석과 원자료 수치 검증','physical-ai-c05-s3':'제5교과 3차시 실습 데이터 구조와 BigQuery 접속','physical-ai-c05-s4':'제5교과 4차시 SQL 생성과 업무 질의 구현','physical-ai-c05-s5':'제5교과 5차시 질의 결과 검증과 결측·중복·시점 점검','physical-ai-c05-s6':'제5교과 6차시 현실세계 데이터는 어떻게 모이는가, 센서·신호·엣지','physical-ai-c06-s1':'제6교과 1차시 현장 지식을 모델에 연결하기: 데이터 질의와 문서 검색(RAG)','physical-ai-c06-s2':'제6교과 2차시 키워드 검색과 Vector Search의 비교','physical-ai-c06-s3':'제6교과 3차시 문서·Chunk·검색·답변의 연결과 검색 결과 검증','physical-ai-c06-s4':'제6교과 4차시 공통 식별자로 데이터와 문서 연결','physical-ai-c06':'제6교과 문서 검색과 현장 RAG','physical-ai-c05':'제5교과 현장 데이터의 질의와 검증','physical-ai-c04':'제4교과 판단 온톨로지와 서비스 설계','physical-ai-c03':'제3교과 도메인 조사와 사업 문제정의','physical-ai-c03-s2':'제3교과 2차시 주장·출처·수치·날짜의 대조','physical-ai-c03-s3':'제3교과 3차시 CLUE: 바꿀 결정과 행동 선정','physical-ai-c03-s4':'제3교과 4차시 사업 질문을 검증 가능한 연구 질문으로 전환','physical-ai-c03-s5':'제3교과 5차시 Profit Curve: 기술 성능과 업무 성과의 관계','physical-ai-c03-s6':'제3교과 6차시 기준선·성과지표·확대와 중단 기준','physical-ai-c03-s7':'제3교과 7차시 사용자·구매자·승인자의 요구 확인','physical-ai-c03-s8':'제3교과 8차시 현업 도입 조건과 사용 시나리오 검증','physical-ai-c03-s9':'제3교과 9차시 XYZ로 데이터·기능·업무 필요 연결','physical-ai-c03-s1':'제3교과 1차시 산업 용어와 조사 질문 정리','physical-ai-c02-s1':'제2교과 1차시 토큰과 언어모델의 예측','physical-ai-c02-s2':'제2교과 2차시 Transformer와 Attention','physical-ai-c02-s3':'제2교과 3차시 Context의 구성','physical-ai-c02-s4':'제2교과 4차시 Embedding: 텍스트·이미지를 벡터로 표현하기','physical-ai-c02-s5':'제2교과 5차시 멀티모달 Foundation Model과 VLM','physical-ai-c02-s6':'제2교과 6차시 VLA와 로봇 Foundation Model','physical-ai-c02-s7':'제2교과 7차시 과제 요구사항에 따른 모델 비교·선택','manabe-room-a':'「생성의 조건」 전시실 A','manabe-room-b':'「과거의 지속」 전시실 B','manabe-room-c':'「응답과 응답 사이」 전시실 C','physical-ai-c01':'제1교과 산업·업무와 AI 적용 기회','physical-ai-c01-s1':'제1교과 1차시 제조 가치사슬과 현장의 업무','physical-ai-c01-s2':'제1교과 2차시 피지컬 AI의 적용 범위와 현장 도입 조건','physical-ai-c01-s3':'제1교과 3차시 AI·ML·Foundation Model의 역할','physical-ai-c01-s4':'제1교과 4차시 AI 제품의 다섯 요소','physical-ai-c01-s5':'제1교과 5차시 AI Taxonomy로 업무의 적용 기회 찾기','physical-ai-c01-s6':'제1교과 6차시 적용 후보의 효과·데이터·실행 가능성 비교'};
   if(SUB[slug]){view.replaceChildren(document.getElementById('sub-'+slug).content.cloneNode(true));document.body.className='dark';document.title=SUB[slug];onHome=false;setupNotes(slug);window.scrollTo(0,0);return}
   const rec=RECORDS.find(r=>r.slug===slug);
   if(!rec&&slug==='records'&&onHome){document.getElementById('records').scrollIntoView({behavior:'smooth'});return}
