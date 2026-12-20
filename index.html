@@ -1838,7 +1838,7 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <li class="lk"><a href="#physical-ai-c04-s1"><span class="mono">01</span><span class="t">데이터·관계도·판단 온톨로지의 차이</span><span class="st mono">기록 완료</span></a></li>
 <li class="lk"><a href="#physical-ai-c04-s2"><span class="mono">02</span><span class="t">업무 판단 하나에서 시작하는 판단 캔버스</span><span class="st mono">기록 완료</span></a></li>
 <li class="lk"><a href="#physical-ai-c04-s3"><span class="mono">03</span><span class="t">객체 식별자·기준 시점·업무 용어의 정렬</span><span class="st mono">기록 완료</span></a></li>
-<li><span class="mono">04</span><span class="t">근거·규칙·예외와 정보 공백 구분</span><span class="st mono">기록 전</span></li>
+<li class="lk"><a href="#physical-ai-c04-s4"><span class="mono">04</span><span class="t">근거·규칙·예외와 정보 공백 구분</span><span class="st mono">기록 완료</span></a></li>
 <li><span class="mono">05</span><span class="t">업무 상태의 변화와 다음 행동 설계</span><span class="st mono">기록 전</span></li>
 <li><span class="mono">06</span><span class="t">권한·사람 승인·중단과 되돌림 기준</span><span class="st mono">기록 전</span></li>
 <li><span class="mono">07</span><span class="t">판단 근거와 사람의 수정 이유를 남기는 기록</span><span class="st mono">기록 전</span></li>
@@ -2940,9 +2940,329 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 </div>
 <aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
 </section>
-<nav class="ses-nav pg" aria-label="차시 이동"><a class="mono" href="#physical-ai-c04-s2" style="text-decoration:none">← 2차시</a><span></span></nav>
+<nav class="ses-nav pg" aria-label="차시 이동"><a class="mono" href="#physical-ai-c04-s2" style="text-decoration:none">← 2차시</a><a class="mono" href="#physical-ai-c04-s4" style="text-decoration:none">4차시 →</a></nav>
 </template>
 <template id="notes-physical-ai-c04-s3">
+</template>
+<template id="sub-physical-ai-c04-s4">
+<style>
+.ses{padding-block:clamp(28px,5vw,64px) clamp(40px,6vw,80px)}
+.ses .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;border-top:1px solid var(--rule);padding-top:18px}
+.ses .kk{grid-column:1/13;color:var(--sub)}
+.ses h1{grid-column:1/8;font-family:"Hahmlet",serif;font-weight:300;font-size:clamp(28px,3.6vw,46px);line-height:1.25;letter-spacing:-.03em}
+.ses dl{grid-column:9/13;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 18px;margin:0}
+.ses dt{color:var(--sub)}
+.ses dd{margin:0;text-transform:none;letter-spacing:0;font-family:"Pretendard",sans-serif;font-size:14px}
+.ses .note{grid-column:1/13;margin-top:clamp(40px,6vw,80px);padding:28px 0;border-top:1px solid var(--ivory);border-bottom:1px solid var(--rule);color:var(--sub)}
+.rc{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px 16px;padding-block:clamp(32px,3.5vw,48px);border-top:1px solid var(--rule)}
+.rc>h2{grid-column:1/4;font-family:"Hahmlet",serif;font-weight:300;font-size:clamp(22px,2.2vw,28px);letter-spacing:-.02em;line-height:1.3}
+.rc>.body{grid-column:4/13;font-size:18px;line-height:1.9}
+.rc p+ol,.rc ol+p{margin-top:1em}.rc .ul{border-bottom:1px dashed color-mix(in srgb,var(--ivory) 55%,transparent);padding-bottom:3px}.rc.has-memo>.body{grid-column:4/10}.rc>.memo{grid-column:10/13;align-self:start;margin-top:6px;padding-left:20px;border-left:1px solid var(--rule);font-size:16px;line-height:1.8;color:var(--sub)}.rc .memo .mono{display:block;margin-bottom:.6em;font-size:13px;color:var(--ivory)}@media(max-width:900px){.rc.has-memo>.body,.rc>.memo{grid-column:1/13}.rc>.memo{padding:1em 0 0;border-left:0;border-top:1px dashed var(--rule)}}.rc .memo .mono{margin-right:.8em;font-size:12px}.rc .flow{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 22px;word-break:keep-all}.rc .flow li{margin:0;position:relative}.rc .flow .mono{display:block;font-size:13px;color:var(--sub);margin-bottom:8px}.rc .flow b{display:flex;align-items:center;justify-content:center;height:76px;border:1px solid var(--ivory);font-family:"Hahmlet",serif;font-weight:400;font-size:21px}.rc .flow li:not(:last-child) b::after{content:"→";position:absolute;right:-18px;color:var(--sub);font-size:13px;font-weight:400}.rc .flow p{margin-top:14px;font-size:15px;line-height:1.7}.rc .mlist{list-style:none;padding:0;margin:0}.rc .mlist li{margin:0 0 .7em}.rc .mlist b{display:block;font-weight:400;color:var(--ivory)}@media(max-width:900px){.rc .flow{grid-template-columns:1fr;gap:28px}.rc .flow li:not(:last-child) b::after{content:"↓";right:auto;left:50%;top:auto;bottom:-24px}}.stw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,0fr);column-gap:0;align-items:start;transition:grid-template-columns .55s cubic-bezier(.3,.7,.2,1),column-gap .55s cubic-bezier(.3,.7,.2,1)}.st.open .stw{grid-template-columns:minmax(0,2.4fr) minmax(0,1fr);column-gap:clamp(24px,3vw,44px)}.anno{all:unset;cursor:pointer;border-bottom:1px dashed color-mix(in srgb,var(--ivory) 55%,transparent);padding-bottom:1px;transition:background .15s}.anno::after{content:attr(data-k);font-family:"IBM Plex Mono",monospace;font-size:.6em;vertical-align:super;margin-left:2px;color:var(--sub)}.anno:hover,.anno:focus-visible,.anno.on{background:color-mix(in srgb,var(--ivory) 12%,transparent);border-bottom:1px solid var(--ivory)}.anno:focus-visible{outline:1px solid var(--ivory);outline-offset:2px}.rail{overflow:hidden;position:sticky;top:72px;align-self:start;opacity:0;visibility:hidden;transform:translateX(18px);transition:opacity .45s ease,transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s linear .45s}.st.open .rail{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s}.rail-in{width:max(100%,260px);max-height:calc(100svh - 96px);overflow:auto;border-top:1px solid var(--ivory);padding-top:14px;padding-right:6px}.rail-body.swap{animation:swap .35s ease}@keyframes swap{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}.rail-h{display:flex;justify-content:space-between;align-items:center;color:var(--sub);margin-bottom:16px;font-size:12px}.rail-x{display:inline-block;background:none;border:1px solid var(--rule);color:var(--ivory);font:inherit;padding:6px 12px;cursor:pointer;min-height:36px}.rail article{font-size:14.5px;line-height:1.75}.rail article h3{font-family:"Hahmlet",serif;font-weight:300;font-size:18px;line-height:1.35;margin:0 0 10px}.rail article p{margin:0}.anno.nk::after{content:none}.anno.nk{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-bottom:0;padding:0}.anno.nk:hover,.anno.nk.on,.anno.nk:focus-visible{border-bottom:0}.rail .steps-n{list-style:none;margin:0;padding:0;counter-reset:st}.rail .steps-n li{margin:0 0 22px;padding-left:14px;border-left:1px solid var(--rule);color:rgba(233,227,214,.82);counter-increment:st}.rail .steps-n li:last-child{margin-bottom:0}.rail .steps-n b{display:flex;align-items:baseline;gap:10px;margin:0 0 6px;font-weight:600;font-size:1.06em;color:#9fb8a3}.rail .steps-n b::before{content:counter(st,decimal-leading-zero);font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11.5px;font-weight:400;letter-spacing:.04em;color:var(--sub)}@media(max-width:900px){.stw,.st.open .stw{grid-template-columns:minmax(0,1fr);column-gap:0;transition:none}.rail,.st.open .rail{opacity:1;visibility:visible;overflow:visible;position:fixed;left:0;right:0;bottom:0;top:auto;z-index:20;background:var(--char);border-top:1px solid var(--ivory);box-shadow:0 -12px 30px rgba(0,0,0,.45);transform:translateY(105%);transition:transform .25s}.st.open .rail{transform:none}.rail-in{width:auto;max-height:68svh;border-top:0;padding:14px max(4vw,16px) 24px}}.rc ol{margin:0;padding-left:1.3em}.rc li{margin:.4em 0}
+@media(max-width:900px){.rc>h2,.rc>.body{grid-column:1/13}}
+.ses-nav{display:flex;justify-content:space-between;gap:16px;padding-block:28px 40px;border-top:1px solid var(--rule);color:var(--sub)}
+@media(max-width:820px){.ses h1,.ses dl{grid-column:1/13}}
+.kb{margin:0}.kb dt{margin:0 0 6px;font-weight:600;color:#9fb8a3}.kb dd{margin:0 0 26px}.kb dd:last-of-type{margin-bottom:0}.kb ul{margin:0;padding-left:1.1em}.kb li{margin:.3em 0}.kb .flow{margin-top:18px}.rail .nfig{margin:18px 0 0}.rail .nfig iframe{display:block;width:100%;border:0;background:transparent;height:420px}.rail .nfig figcaption{margin-top:8px;font-size:12.5px;color:var(--sub);line-height:1.6}.err{display:grid;grid-template-columns:72px minmax(0,1fr) minmax(0,1fr);gap:10px;margin:8px 0 22px;max-width:860px;word-break:keep-all}.err .ax{font-size:12px;color:var(--sub);text-align:center;align-self:end;padding-bottom:2px}.err .ay{text-align:left;align-self:center;line-height:1.5}.err .c{border:1px solid var(--rule);padding:16px 16px 18px}.err .c b{display:block;font-family:"Hahmlet",serif;font-weight:400;font-size:19px;margin-bottom:10px}.err .c p{margin:0;font-size:14.5px;line-height:1.65}.err .c .sub{color:var(--sub)}.err .c .res{margin-top:10px;padding-top:10px;border-top:1px solid var(--rule)}.err .ok{display:flex;align-items:center;justify-content:center;border-style:dashed;color:var(--sub);font-size:14px;min-height:120px}.err .miss{border:1.5px solid #d9705f;background:rgba(217,112,95,.12)}.err .miss b{color:#ec8a78}.err .over{border-color:#d9b45a;background:rgba(217,180,90,.10)}.err .over b{color:#e3c072}.err .tag{display:none;font-size:11.5px;color:var(--sub);margin-bottom:8px}@media(max-width:600px){.err{grid-template-columns:1fr}.err .ax,.err>span:first-child,.err .ok{display:none}.err .tag{display:block}.err .miss{order:-1}}.rail .sup{margin-top:14px;padding-top:12px;border-top:1px solid var(--rule);color:var(--sub)}.kb .lbl{font-weight:500;margin-right:2px}.lim{max-width:860px;margin:18px 0 10px;word-break:keep-all}.lim .mk{position:relative;display:inline-block;transform:translateX(-50%);font-size:12px;color:var(--ivory);text-align:center;margin-bottom:6px}.lim .mk i{display:block;font-style:normal;font-size:10px;line-height:1.2}.lim .bar{display:grid;grid-template-columns:50% 33.333% 16.667%;min-height:66px;border:1px solid var(--rule)}.lim .z{display:flex;flex-direction:column;justify-content:center;padding:10px 12px;gap:2px}.lim .z b{font-weight:500;font-size:14.5px}.lim .z span{font-size:12.5px;color:var(--sub)}.lim .z2{border-left:1px solid #d9b45a;background:rgba(217,180,90,.14)}.lim .z2 b{color:#e3c072}.lim .z2 span{color:#c9ab6a}.lim .z3{border-left:1.5px solid #d9705f;background:rgba(217,112,95,.18)}.lim .z3 b{color:#ec8a78}.lim .sc{position:relative;height:42px;font-size:11.5px;color:var(--sub);margin-top:6px}.lim .sc span{position:absolute;top:0;line-height:1.5}.lim .sc .c{transform:translateX(-50%);text-align:center}@media(max-width:600px){.lim .z{padding:8px}.lim .z b{font-size:13px}.lim .z span{font-size:11.5px}}.sol{margin:14px 0 0;border-top:1px solid var(--rule)}.sol summary{cursor:pointer;list-style:none;padding:12px 0 4px;font-size:12.5px;color:var(--sub);letter-spacing:.02em}.sol summary::-webkit-details-marker{display:none}.sol summary::before{content:"▸";display:inline-block;width:1.2em;transition:transform .2s}.sol[open] summary::before{transform:rotate(90deg)}.sol summary:hover{color:var(--ivory)}.sol summary:focus-visible{outline:1px solid var(--ivory);outline-offset:3px}.sol>ul{margin-top:8px}.tx .sup{margin-top:14px;padding-top:12px;border-top:1px solid var(--rule);color:var(--sub)}.kb dd>p{margin:0 0 8px}.kb .nfig{margin:20px 0 0;max-width:860px}.kb .nfig iframe{display:block;width:100%;border:0;background:transparent;height:640px}.kb .nfig figcaption{margin-top:8px;font-size:12.5px;color:var(--sub);line-height:1.6}.rc ul{margin:0;padding-left:1.3em}.tx>p{margin:0}.tx>p+*,.tx>*+p{margin-top:1.1em}.tx>p+.flow{margin-top:1.6em}.tx>.kb+p{margin-top:1.8em}.rc .flow.f3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:760px}.tx .ex{font-size:15px;color:var(--sub)}@media(max-width:900px){.rc .flow.f3{grid-template-columns:1fr}}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:20px 0 0;max-width:980px}.pair .nfig{margin:0;max-width:none}.pair iframe{display:block;width:100%;border:0;background:transparent;height:420px}@media(max-width:700px){.pair{grid-template-columns:1fr}}
+.dtab{border-collapse:collapse;margin:18px 0 6px;font-size:15px;line-height:1.6;width:100%;max-width:980px}.dtab th,.dtab td{border-bottom:1px solid var(--rule);padding:8px 18px 8px 0;text-align:left;font-weight:400}.dtab th:first-child,.dtab td:first-child{width:50%}.dtab th{color:var(--sub);font-size:13px}.dtab td+td,.dtab th+th{text-align:right}.dtab b{font-weight:600}.rc .flow .pro,.rc .flow .con{display:block}.rc .flow .con{margin-top:6px;color:var(--sub)}.rc .flow.f3 b{font-size:18px;text-align:center;padding:0 8px;word-break:keep-all}.dtab.ct{font-size:14.5px}.dtab.ct th,.dtab.ct td{text-align:left;vertical-align:top;padding-right:22px}.dtab.ct th:first-child,.dtab.ct td:first-child{width:7.5em;white-space:nowrap}.dtab.ct td+td,.dtab.ct th+th{width:auto}@media(max-width:700px){.dtab.ct{font-size:13px}.dtab.ct th,.dtab.ct td{padding-right:10px}}.dtab+ul{margin-top:16px}.dtab tr.tot td{border-top:1px solid var(--ivory)}.src{font-size:12.5px;color:var(--sub);margin:4px 0 0}
+.dtab.sm{max-width:560px}.dtab.sm td+td,.dtab.sm th+th{text-align:left}.dtab.sm th:first-child,.dtab.sm td:first-child{width:6em}.rc .flow .tech{display:block;font-weight:600;color:var(--ivory);margin-bottom:4px}.dtab.cmp th,.dtab.cmp td{text-align:left;vertical-align:top}.dtab.cmp th:first-child,.dtab.cmp td:first-child{width:6.5em}.dtab.cmp td+td,.dtab.cmp th+th{width:auto}.rc .flow.f5{grid-template-columns:repeat(5,minmax(0,1fr))}.rc .flow.f5 b{font-size:16px;word-break:keep-all;text-align:center;padding:0 6px}.rc .flow li.hum b{border-color:#9fb8a3;color:#9fb8a3}.rc .flow li.hum .tech{color:#9fb8a3}@media(max-width:900px){.rc .flow.f5{grid-template-columns:1fr}}.kb ol.q{margin:0;padding-left:1.3em}.kb ol.q li{margin:.35em 0}.dtab.fac th,.dtab.fac td{text-align:left;vertical-align:top}.dtab.fac th:first-child,.dtab.fac td:first-child{width:auto;min-width:5em}.dtab.fac td+td,.dtab.fac th+th{width:auto}.sol .flow{margin-top:14px}.dtab.tl{max-width:640px}.dtab.tl th,.dtab.tl td{text-align:left}.dtab.tl th:first-child,.dtab.tl td:first-child{width:4.5em}.dtab.tl td:nth-child(2),.dtab.tl th:nth-child(2){width:10em}.kb .lim-h{font-weight:600;margin:14px 0 4px}.kb dd>p+ul{margin-top:8px}.kb code{font-family:var(--mono,monospace);font-size:.9em;padding:1px 6px;border:1px solid var(--rule);border-radius:3px}.trend{margin:14px 0 4px;max-width:640px}.trend iframe{display:block;width:100%;border:0;background:transparent;height:260px}
+.v01{margin:20px 0 22px}
+.v01 iframe{display:block;width:100%;border:0;background:transparent;height:420px}
+.five{margin:20px 0 24px;max-width:680px}
+.five iframe{display:block;width:100%;border:0;background:transparent;height:380px}
+.rc .snote{margin-top:16px;font-size:15px;line-height:1.75;color:var(--sub)}
+.rc .snote+.snote{margin-top:4px}
+.asm{margin:28px 0 26px}
+.asm iframe{display:block;width:100%;border:0;background:transparent;height:760px}
+.pc{margin:6px 0 16px;max-width:760px}
+.pc iframe{display:block;width:100%;border:0;background:transparent;height:240px}
+.dtab td[rowspan]{vertical-align:middle}
+.dtab.tools td:first-child,.dtab.tools th:first-child{width:auto}
+.dtab.tools th:first-child,.dtab.tools td[rowspan],.dtab.tools tr:last-child td:first-child{width:6.5em}
+.dtab.tools td,.dtab.tools th{white-space:nowrap}
+.dtab.tools td:last-child{white-space:normal}
+.wf3{margin:10px 0 18px;max-width:820px}
+.wf3 iframe{display:block;width:100%;border:0;background:transparent;height:360px}
+.rc .src{margin-top:10px;font-size:13px;line-height:1.6;color:var(--sub)}
+.rc .kb ol.hr{margin:12px 0 0;padding-left:1.3em}
+.rc .kb ol.hr li{margin:.4em 0}
+.five.mt iframe{height:540px}
+.five.mt{max-width:780px}
+.sol p{margin:12px 0 0}
+.sol p:first-of-type{margin-top:10px}
+.sol table+p{margin-top:14px}
+.smf{margin:20px 0 22px}
+.smf iframe{display:block;width:100%;border:0;background:transparent;height:300px}
+.taxf{margin:20px 0 22px}
+.taxf iframe{display:block;width:100%;border:0;background:transparent;height:640px}
+.dtab.cmp.w1 th:first-child,.dtab.cmp.w1 td:first-child{width:8em;white-space:nowrap}
+.dtab.cmp.w2 th:first-child,.dtab.cmp.w2 td:first-child{width:14em;white-space:nowrap}
+.dtab.cmp.st4 th:first-child,.dtab.cmp.st4 td:first-child{width:9em;white-space:nowrap}
+.dtab.cmp.st4 td:nth-child(2){width:auto}
+.ftp{margin:6px 0 16px}
+.ftp iframe{display:block;width:100%;border:0;background:transparent;height:300px}
+.cdsf{margin:20px 0 24px}
+.cdsf iframe{display:block;width:100%;border:0;background:transparent;height:420px}
+.dtab.fac.nw th:first-child,.dtab.fac.nw td:first-child{white-space:nowrap;width:8em}
+.dockf{margin:20px 0 22px;max-width:980px}
+.dockf iframe{display:block;width:100%;border:0;background:transparent;height:520px}
+.waitf{margin:16px 0 4px;max-width:860px}
+.waitf iframe{display:block;width:100%;border:0;background:transparent;height:200px}
+.dtab.fac.half th,.dtab.fac.half td{width:50%}
+.dtab.fac.nw th:first-child,.dtab.fac.nw td:first-child{width:auto}
+.candf{margin:16px 0 18px}
+.candf iframe{display:block;width:100%;border:0;background:transparent;height:720px}
+.prechf{margin:18px 0 6px}
+.prechf iframe{display:block;width:100%;border:0;background:transparent;height:460px}
+.lhf{margin:18px 0 6px;max-width:1100px}
+.lhf iframe{display:block;width:100%;border:0;background:transparent;height:340px}
+.tsf{margin:18px 0 14px;max-width:980px}
+.tsf iframe{display:block;width:100%;border:0;background:transparent;height:380px}
+.sbf{margin:18px 0 14px;max-width:980px}
+.sbf iframe{display:block;width:100%;border:0;background:transparent;height:300px}
+.ptf{margin:18px 0 14px;max-width:980px}
+.ptf iframe{display:block;width:100%;border:0;background:transparent;height:380px}
+.ntf{margin:18px 0 14px;max-width:980px}
+.ntf iframe{display:block;width:100%;border:0;background:transparent;height:340px}
+.tdf{margin:18px 0 14px;max-width:980px}
+.tdf iframe{display:block;width:100%;border:0;background:transparent;height:560px}
+.tgf{margin:6px 0 14px;max-width:980px}
+.tgf iframe{display:block;width:100%;border:0;background:transparent;height:380px}
+.dtab.cmp.tmp th:first-child,.dtab.cmp.tmp td:first-child{width:6.5em;white-space:nowrap}
+.dtab.cmp.tmp td:nth-child(2),.dtab.cmp.tmp th:nth-child(2){width:46%}
+.rail-body table.mt{border-collapse:collapse;width:100%;margin:8px 0 10px;font-size:13px;line-height:1.5}
+.rail-body table.mt th,.rail-body table.mt td{border-bottom:1px solid var(--rule);padding:4px 6px 4px 0;text-align:left;font-weight:400}
+.rail-body table.mt th{color:var(--sub);font-size:12px}
+.rail-body table.mt td+td,.rail-body table.mt th+th{text-align:right}
+.msf{margin:18px 0 6px;max-width:1100px}
+.msf iframe{display:block;width:100%;border:0;background:transparent;height:520px}
+.crf{margin:18px 0 6px;max-width:1100px}
+.crf iframe{display:block;width:100%;border:0;background:transparent;height:260px}
+.crf2{margin:18px 0 6px;max-width:1100px}
+.crf2 iframe{display:block;width:100%;border:0;background:transparent;height:280px}
+.awf,.alf{margin:18px 0 6px;max-width:1100px}
+.awf iframe{display:block;width:100%;border:0;background:transparent;height:460px}
+.alf iframe{display:block;width:100%;border:0;background:transparent;height:440px}
+.mhf,.lsf{margin:18px 0 6px;max-width:1100px}
+.mhf iframe{display:block;width:100%;border:0;background:transparent;height:480px}
+.lsf iframe{display:block;width:100%;border:0;background:transparent;height:680px}
+.axf{margin:18px 0 6px;max-width:1100px}
+.axf iframe{display:block;width:100%;border:0;background:transparent;height:560px}
+.cxf{margin:18px 0 6px;max-width:1100px}
+.cxf iframe{display:block;width:100%;border:0;background:transparent;height:420px}
+.tx details.qa{margin:6px 0 14px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.tx details.qa>summary{cursor:pointer;list-style:none;padding:10px 0;font-size:15px;color:var(--sub);display:flex;align-items:center;gap:8px}
+.tx details.qa>summary::-webkit-details-marker{display:none}
+.tx details.qa>summary::before{content:"+";font-family:"IBM Plex Mono",monospace;width:1em;color:var(--ivory)}
+.tx details.qa[open]>summary::before{content:"−"}
+.tx details.qa>summary:hover,.tx details.qa>summary:focus-visible{color:var(--ivory)}
+.tx details.qa .qa-b{padding:4px 0 12px}
+.tx .qx{margin:.2em 0 .6em}
+.tx table.bt{border-collapse:collapse;width:100%;max-width:760px;margin:6px 0 14px;font-size:16px;line-height:1.6}
+.tx table.bt th,.tx table.bt td{border-bottom:1px solid var(--rule);padding:8px 14px 8px 0;text-align:left;font-weight:400;vertical-align:top}
+.tx table.bt th{color:var(--sub);font-size:13px}
+.tx table.bt td:first-child{white-space:nowrap;color:var(--ivory)}
+.rail-body table.mt.lt td+td,.rail-body table.mt.lt th+th{text-align:left}
+.c3f{margin:18px 0 6px;max-width:1100px}
+.c3f iframe{display:block;width:100%;border:0;background:transparent;height:440px}
+.tx>figure+.kb{margin-top:2.2em}
+.kb ul.how{font-size:14.5px;line-height:1.7;color:var(--sub)}
+.kb ul.how li{margin:.15em 0}
+.c3c{margin:18px 0 6px;max-width:1100px}
+.exb{max-width:1100px;box-sizing:border-box}
+.c3c iframe{display:block;width:100%;border:0;background:transparent;height:600px}
+.kb dd>p.lbl{font-size:13px;color:var(--sub);margin:1.1em 0 .3em}
+.kb dd>p.fm{font-family:"IBM Plex Mono",monospace;font-size:16px;margin:.6em 0;padding:10px 14px;border-left:2px solid var(--rule)}
+.kb dd>p.fm sub{font-size:.7em}
+.kb dd>p.src{font-size:13px;color:var(--sub)}
+.kb dt .ex{display:inline-block;margin-left:8px;font-size:11.5px;font-weight:400;color:var(--sub);border:1px solid var(--rule);border-radius:4px;padding:1px 6px;vertical-align:2px}
+.kb dd>p.lbl .ex{margin-left:6px;font-size:11px;border:1px solid var(--rule);border-radius:4px;padding:1px 6px}
+.exb{border:1px solid #2a3847;border-left:3px solid #d0a866;border-radius:8px;background:#121c26;padding:12px 18px 6px;margin:12px 0 16px}.exb .exl{display:inline-block;font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.08em;color:#d0a866;border:1px solid #7a6338;border-radius:4px;padding:1px 7px;margin-bottom:6px}.exb figure{margin-left:0;margin-right:0}
+.flw{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:.4em 0 1em}.flw span{font-size:13px;border:1px solid #2a3847;background:#121c26;border-radius:5px;padding:3px 9px}.flw i{font-style:normal;color:#6b7782}.flv{display:flex;flex-direction:column;align-items:flex-start;gap:3px;margin:.4em 0 1em}.flv span{font-size:13px;border:1px solid #2a3847;background:#121c26;border-radius:5px;padding:3px 10px}.flv i{font-style:normal;color:#6b7782;padding-left:14px;line-height:1}.mx{display:inline-flex;align-items:center;gap:6px;font:12.5px ui-monospace,Menlo,monospace;margin:.3em 0 .8em}.mx .b{display:grid;gap:2px 10px;padding:2px 6px;border-left:1.5px solid #97a1a8;border-right:1.5px solid #97a1a8;border-radius:3px}
+.aiq{background:#0b1118;border:1px solid #2a3847;border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-size:14px;line-height:1.75;color:#c9d1d9}
+.aiql{display:block;font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.06em;color:#8b98a5;margin-bottom:4px}
+.aiq .aqt{font-size:13px;line-height:1.6;margin:6px 0 2px;width:100%}.aiq .aqt td,.aiq .aqt th{padding:6px 10px 6px 0;white-space:normal!important;overflow-wrap:anywhere;word-break:keep-all}
+.ex2{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}@media(max-width:900px){.ex2{grid-template-columns:1fr}}
+.rc .bt:not(.aqt) td:first-child{white-space:nowrap}
+</style>
+<header class="hd pg mono">
+<a class="mark" href="#home" style="text-transform:none;letter-spacing:0">교육 기록</a>
+<nav aria-label="기록"><a href="#physical-ai-c04">← 제4교과</a><span style="color:var(--sub)">No. 004 · 제4교과 · 4차시</span></nav>
+<span class="r">2026.12.20 공개</span>
+</header>
+<section class="ses pg">
+<div class="grid">
+<p class="kk mono">제4교과 판단 온톨로지와 서비스 설계 / 4차시 (전체 26차시)</p>
+<h1>근거·규칙·예외와 정보 공백 구분</h1>
+<dl class="mono">
+<dt>차시</dt><dd>4 / 10</dd>
+<dt>강사</dt><dd>신기영 ((주)디자이노블 대표)</dd>
+</dl>
+</div>
+</section>
+<section class="rc pg st">
+<h2>근거 없이 답한 챗봇</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>불법을 권한 공식 안내</dt>
+<dd><div class="exb"><span class="exl">EX · 뉴욕시 사업자 안내 챗봇</span><table class="bt" style="max-width:none"><tbody><tr><td>문제</td><td>2024년 3월 보도, 팁 가로채기와 세입자 차별 등을 해도 된다고 답했다</td></tr><tr><td>원인</td><td>근거 없는 생성, 법 조문을 찾아 대조하지 않고 그럴듯한 답을 만들었다</td></tr><tr><td>오늘의 기술</td><td>조문을 검색해 답에 붙이고, 없으면 답하지 않는다</td></tr></tbody></table><div class="aiq"><span class="aiql">물은 말 · 보도를 바탕으로 다시 꾸민 화면</span>직원이 받은 팁을 제가 가져가도 되나요?</div><div class="aiq"><span class="aiql">AI 답 · 보도를 바탕으로 다시 꾸민 화면</span>네, 가져가실 수 있습니다.</div><ul><li>2023년 10월 뉴욕시는 가게를 하는 시민이 인허가나 노동 규정 같은 것을 매번 시에 찾아가 사람에게 묻지 않고 채팅으로 물을 수 있게 AI 챗봇을 열었다.</li><li>이듬해 3월 한 언론이 이 챗봇을 시험해 보고 기사를 썼다.</li><li>직원이 받은 팁을 사장이 가져가도 되느냐고 묻자 챗봇은 된다고 답했지만, 이는 법으로 금지된 일이었다.</li><li>주거 지원금을 받는 세입자라고 밝힌 사람을 집주인이 받지 않아도 되느냐는 물음에도 된다고 답했는데, 이것도 불법이다.</li><li>시가 만든 챗봇이 시민에게 불법을 안내하고 있었다.</li></ul></div><ul><li>모델은 토큰을 확률로 골라 그럴싸한 말을 지어낼 뿐이다.</li><li>답의 근거가 되는 조문을 찾아 대조해 보고 말해야 하는데, 이 챗봇에는 그런 기술이 없었다.</li></ul>
+</dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>판단에 쓰는 다섯 가지 재료</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>사실과 추정, 규칙과 예외, 모르는 것을 나눈다</dt>
+<dd><ul><li>핵심은 구분이다.</li><li>확인된 사실과 추정을 나누고, 규칙과 예외를 나누고, 아직 모르는 것은 따로 나눈다.</li><li>판단 캔버스에서는 근거 칸과 규칙 칸을 채우는 일에 해당한다.</li><li>근거가 모자랄 때 답하지 않는 기준까지 정해 두어야 AI가 모를 때 모른다고 말할 수 있다.</li></ul>
+</dd>
+<dt>근거, 추정, 규칙, 예외, 정보 공백</dt>
+<dd><table class="bt" style="max-width:1100px"><thead><tr><th>재료</th><th>뜻</th></tr></thead><tbody><tr><td>근거</td><td>기록으로 확인된 사실</td></tr><tr><td>추정</td><td>확인되지 않은 짐작</td></tr><tr><td>규칙</td><td>언제나 지켜야 할 조건</td></tr><tr><td>예외</td><td>조건과 승인자가 붙은 규칙</td></tr><tr><td>정보 공백</td><td>있어야 하는데 없는 것</td></tr></tbody></table><ul><li>추정은 확인되지 않았지만 짐작해서 말할 수 있는 내용이다.</li><li>예외는 규칙을 벗어나도 되는 경우로, 조건과 승인하는 사람이 붙어 있어 이때는 괜찮다고 말해 준다.</li></ul><div class="exb"><span class="exl">EX · 출하 판단의 다섯 가지 재료</span><table class="bt" style="max-width:none"><thead><tr><th>재료</th><th>출하 판단의 예</th></tr></thead><tbody><tr><td>근거</td><td>Q-902 판정은 보류</td></tr><tr><td>추정</td><td>같은 로트는 합격이었습니다</td></tr><tr><td>규칙</td><td>검사 3종이 합격이어야 출하</td></tr><tr><td>예외</td><td>특채 승인서가 있으면 출하</td></tr><tr><td>정보 공백</td><td>표면 검사 기록이 없습니다</td></tr></tbody></table><ul><li>재검했더니 판정이 보류였다는 기록이 근거이다.</li><li>다른 코일이 같은 로트에서 합격했으니 이것도 합격일 것이라는 생각은 추정이다.</li></ul></div>
+</dd>
+<dt>섞어 쓰면 추정이 사실로 둔갑한다</dt>
+<dd><ul><li>사람은 말하거나 일할 때 다섯 가지 상황을 모두 섞어 쓴다.</li><li>괜찮을 거예요, 지난번에도 그랬으니까요라는 말 안에는 추정과 공백이 함께 들어 있다.</li><li>괜찮을 거라는 말은 추정이고, 이번 것에 대한 정보는 없다.</li><li>이렇게 섞인 채로 AI에게 말하면 추정이 사실로 둔갑하면서 문제가 생긴다.</li></ul>
+</dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>기술 1 · 검색 증강 생성</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>답하기 전에 관련 문서를 찾아 함께 준다</dt>
+<dd><ul><li>검색 증강 생성은 답하기 전에 관련 문서를 찾아 질문과 함께 모델에게 주는 방식이며, 앞머리를 따서 RAG라고 부른다.</li></ul><figure class="c3c"><iframe class="nframe" src="postech/c04/s4/rag.html" title="질문, 검색, 결합, 생성, 출처의 다섯 단계를 거치며, 검색과 출처 단계가 강조되어 있다." loading="lazy" scrolling="no"></iframe></figure><ul><li>사람이 질문하면 AI가 바로 답하지 않고 검색부터 한다.</li><li>회사 규정집, 검사 기록, 매뉴얼 같은 곳에서 질문과 관련된 내용이 어디에 있는지 먼저 찾는다.</li><li>찾은 내용을 붙여 모델에게 주면, 모델은 그 문서를 보고 답한다.</li><li>답할 때는 어느 문서를 보았는지 출처로 달아 주며, 요즘 AI가 답 아래에 출처를 달고 오는 것이 이 방식이다.</li><li>모델에는 회사 문서가 들어 있지 않아, 보통은 회사 일을 모르는 상태에서 답한다.</li><li>시험 볼 때 책을 펴 놓고 책을 보며 답하는 것과 같다.</li><li>한계도 있어서, 문서가 없어서든 있는데 못 찾았든 찾지 못했을 때 모델이 다시 지어내지 않게 따로 막아야 한다.</li><li>RAG는 캔버스의 근거 칸을 채우는 기술이다.</li><li>문서를 찾는 일과 규칙을 지키는 일은 다른 문제여서, 규칙과 권한은 따로 적어야 한다.</li></ul>
+</dd>
+<dt>근거가 붙은 답과 붙지 않은 답</dt>
+<dd><ul><li>출처가 붙으면 사람이 확인할 수 있고, 틀린 곳을 찾을 수 있다.</li></ul><div class="exb"><span class="exl">EX · 출하 답의 두 모습</span><div class="ex2"><table class="bt" style="max-width:none"><thead><tr><th>근거 없이 답할 때</th><th>출하할 수 있습니다</th></tr></thead><tbody><tr><td>근거</td><td>보이지 않음</td></tr><tr><td>확인 방법</td><td>다시 물어보는 것뿐</td></tr><tr><td>틀렸을 때</td><td>틀린 줄 모름</td></tr></tbody></table><table class="bt" style="max-width:none"><thead><tr><th>근거를 붙여 답할 때</th><th>보류입니다</th></tr></thead><tbody><tr><td>근거</td><td>재검 Q-902, 12월 9일</td></tr><tr><td>확인 방법</td><td>기록을 눌러서 봄</td></tr><tr><td>틀렸을 때</td><td>어느 기록이 틀렸는지 앎</td></tr></tbody></table></div><ul><li>표는 수업용 가상 사례이다.</li><li>출하할 수 있다는 답만 있으면 무엇을 보고 그렇게 말했는지 알 수 없다.</li><li>확인하려면 다시 물어보는 수밖에 없고, 다시 물으면 모델은 된다니까요, 출하하세요라고 답하므로 틀려도 틀린 줄 모르고 같은 일이 되풀이된다.</li><li>보류라는 답에 12월 9일 재검 Q-902라는 근거가 붙어 있으면, 담당자가 그 기록을 눌러 볼 수 있다.</li><li>답이 마음에 들지 않거나 틀렸으면 기록이 틀렸는지, 기록을 잘못 읽었는지 사람이 가릴 수 있다.</li></ul></div><ul><li>출처 표시는 AI가 친절하거나 멋있어 보이려고 하는 일이 아니다.</li><li>사람이 AI의 답을 검사할 수 있게 하는 장치이다.</li></ul>
+</dd>
+<dt>문서 10만 건에서 찾아 주는 답</dt>
+<dd><div class="exb"><span class="exl">EX · 모건스탠리의 사내 도우미</span><table class="bt" style="max-width:none"><tbody><tr><td>출시</td><td>2023년 9월</td></tr><tr><td>자료</td><td>사내 문서 약 10만 건</td></tr><tr><td>문제</td><td>자문가가 고객 앞에서 보고서를 뒤질 시간이 없었다</td></tr><tr><td>오늘의 기술</td><td>질문에 맞는 문서를 찾아 답하고, 답 아래에 그 문서를 붙였다</td></tr><tr><td>배울 점</td><td>전문가가 만든 문제로 답을 채점한 뒤에 배포했다</td></tr></tbody></table><ul><li>회사와 협력사가 발표한 내용을 정리했다.</li><li>이 기술을 가장 먼저 제대로 쓴 회사가 투자 회사로 유명한 모건스탠리였다.</li><li>자산관리 부문에는 투자 보고서와 상품 설명서가 10만 건쯤 쌓여 있어, 자문가가 고객과 통화하다가 잠시 기다리게 하고 문서를 찾는 일이 무척 어려웠다.</li><li>2023년 9월 사내 도우미를 만들어, 자문가가 물으면 10만 건 가운데 관련 문서를 먼저 찾고 그 문서에 근거해 답하게 했다.</li><li>답할 때는 근거가 된 문서를 함께 붙였다.</li><li>문서를 찾게 연결하고 끝내지 않고, 전문가들이 만든 질문과 답 세트로 도우미가 낸 답을 채점했다.</li><li>그 채점 점수가 높아지는 쪽으로 검색 방법을 계속 고쳤다.</li><li>그러자 회사의 자문 인력 가운데 98%가 이 AI를 쓰게 되었다.</li><li>뉴욕시 챗봇은 제멋대로 답해 쓰지 않았지만, 여기는 실제로 도움이 되니 쓴 셈이다.</li></ul></div><ul><li>잘하는 사람이 하는 것을 목표로 두고 보상을 준 셈이며, AI를 만들 때 이런 기준을 가장 만들지 않아 문제가 된다.</li><li>배울 점은 근거를 찾아 붙이는 구조를 생각했다는 점과, 품질을 재고 높일 수 있는 기준을 마련해 놓고 시작했다는 점이다.</li></ul>
+</dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>기술 2 · 사실, 추정, 빈칸의 꼬리표</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>기록이 없는 것과 문제가 없는 것은 다르다</dt>
+<dd><div class="exb"><span class="exl">EX · 대체 후보 코일 C-2419의 출하 관리 화면</span><table class="bt" style="max-width:none"><thead><tr><th>검사 항목</th><th>판정</th><th>검사 시각</th><th>상태</th></tr></thead><tbody><tr><td>인장 시험</td><td>합격</td><td>12/09 10:10</td><td>확인</td></tr><tr><td>도금량</td><td>합격</td><td>12/09 10:25</td><td>확인</td></tr><tr><td>표면 검사</td><td></td><td></td><td>기록 없음</td></tr></tbody></table><ul><li>표는 수업용 가상 사례이다.</li><li>출하하려면 인장 시험, 도금량, 표면 검사 셋 다 합격해야 한다.</li><li>표면 검사는 판정 칸이 비어 있고 상태에 기록 없음이라고 적혀 있다.</li><li>불합격이라고 적혀 있지 않으니, AI는 문제없다고 넘어갈 수 있고 사람도 급할 때는 잘못 보고 넘어갈 수 있다.</li></ul></div><ul><li>기록이 없다고 문제가 없는 것은 아니다.</li><li>숫자 0을 입력한 것과 칸이 비어 있는 것은 다르다.</li><li>검사를 아직 안 했거나, 했는데 입력이 안 되었거나, 기록되기까지 시차가 있을 수 있다.</li><li>AI에게는 더 위험한데, 합격 옆에는 합격이 이어질 확률이 높아 그럴듯하게 값을 채워 답할 수 있기 때문이다.</li><li>그래서 빈칸은 비어 있다는 표시가 중요하다.</li></ul>
+</dd>
+<dt>답의 문장마다 꼬리표를 붙인다</dt>
+<dd><ul><li>꼬리표는 답의 문장마다 그것이 확인된 사실인지, 짐작인지, 모르는 것인지 표시하는 방법이다.</li><li>종류는 사실, 추정, 정보 공백, 충돌의 네 가지이다.</li><li>근거마다 출처와 시각을 붙이고, 없으면 공백이라고 적는다.</li><li>그러면 사람이 어디를 다시 볼지 알고, 추정이 사실로 넘어가지 않는다.</li></ul><div class="exb"><span class="exl">EX · 출하 판단 메모 · C-2419</span><table class="bt" style="max-width:none"><tbody><tr><td>근거</td><td>인장, 도금량 합격 (12/09)</td></tr><tr><td>공백</td><td>표면 검사 기록 없음</td></tr><tr><td>추정</td><td>같은 로트 C-2418은 합격</td></tr><tr><td>규칙</td><td>검사 3종 합격 시 출하</td></tr><tr><td>결론</td><td>보류, 표면 검사 요청</td></tr></tbody></table><ul><li>에이전트가 C-2419에 대해 남긴 판단 메모이다.</li><li>첫 줄은 근거로, 인장과 도금량이 합격이라는 내용에 날짜가 붙어 있다.</li><li>둘째 줄은 표면 검사 기록이 없으므로 공백이다.</li><li>셋째 줄은 추정으로, 같은 로트의 C-2418이 합격했다는 사실은 참고가 되지만 이 코일이 그런지는 알 수 없다.</li><li>규칙은 검사 셋이 모두 합격해야 출하한다는 것이므로, 결론은 보류이고 표면 검사를 받아야 한다.</li><li>이 메모를 받은 담당자는 표면 검사를 빨리 다시 하면 된다.</li></ul></div><ul><li>모델이 이렇게 답하게 하려면 구조화된 출력을 쓸 수 있도록 칸을 정해 준다.</li></ul>
+</dd>
+<dt>꼬리표마다 다음 행동이 다르다</dt>
+<dd><table class="bt" style="max-width:1100px"><thead><tr><th>꼬리표</th><th>뜻</th><th>다음 행동</th></tr></thead><tbody><tr><td>사실</td><td>출처와 시각이 있음</td><td>그대로 씀</td></tr><tr><td>추정</td><td>확인 안 된 짐작</td><td>근거로 쓰지 않음</td></tr><tr><td>공백</td><td>있어야 하는데 없음</td><td>확인 요청</td></tr><tr><td>충돌</td><td>기록끼리 어긋남</td><td>사람 확인</td></tr></tbody></table><ul><li>출처와 시각이 있으면 사실이며, 그대로 쓸 수 있다.</li><li>추정은 확인되지 않은 것이어서 참고로 보여 줄 수는 있지만 판단을 내릴 때 쓰면 안 된다.</li><li>공백은 데이터가 들어 있어야 하는데 없는 경우이므로, 채워 달라고 요청해야 한다.</li><li>가장 골치 아픈 것은 충돌로, 기록이 여러 개 있는데 서로 맞지 않는 경우이다.</li></ul><div class="exb"><span class="exl">EX · 합격과 보류가 함께 있는 코일</span><ul><li>C-2417은 전날 기록은 합격이고 다음 날 기록은 보류이다.</li><li>둘 중 하나라도 정보가 있으니, AI는 그것을 읽고 답하면 사실이기도 하고 공백도 아니라며 무엇이 문제냐고 할 수 있다.</li><li>그래서 충돌은 공백보다 오히려 더 위험하다.</li></ul></div><ul><li>충돌인지 아닌지를 찾아볼 수 있게 AI를 설계해 두어야 한다.</li><li>충돌일 때 이렇게 하라는 규칙을 정해 주거나, 사람에게 묻도록 정해 두어야 한다.</li><li>이것은 AI를 한 번 누른다고 저절로 되지 않으므로, 이런 과정을 알고 설계할 수 있어야 한다.</li><li>시중의 많은 강의는 RAG를 하는 방법은 가르쳐도, RAG로 일을 잘하도록 설계하는 방법은 가르치지 않는다.</li><li>꼬리표를 붙이는 까닭은 잘 분류하기 위해서가 아니라, 다음에 할 일을 분명하게 정하기 위해서이다.</li></ul>
+</dd>
+<dt>자료가 없으니까 안전하다던 챌린저호</dt>
+<dd><div class="exb"><span class="exl">EX · 챌린저호 발사</span><table class="bt" style="max-width:none"><tbody><tr><td>발사</td><td>1986년 1월 28일</td></tr><tr><td>기온</td><td>자료 범위 밖의 추위</td></tr><tr><td>문제</td><td>발사 73초 뒤 폭발, 고무 밀봉재가 추위에 굳어 제 역할을 하지 못했다</td></tr><tr><td>원인</td><td>공백을 안전으로 읽음, 기술자는 자료가 없다고 반대했고 경영진은 위험의 증거를 요구했다</td></tr><tr><td>오늘의 기술</td><td>정보 공백의 꼬리표, 모르는 구간을 모른다고 적고 그때의 행동을 미리 정한다</td></tr></tbody></table><ul><li>사고 조사 위원회 보고서의 내용을 정리했다.</li><li>데이터가 비어 있는 것을 잘못 해석한 일로 가장 유명한 사례이다.</li><li>우주왕복선이 발사되고 1분을 조금 넘겨 폭발해 승무원 7명이 모두 숨졌다.</li><li>로켓을 밀봉할 때 끼우는 고무 밀봉재가 문제였는데, 날씨가 너무 추워 고무가 굳는 바람에 말랑한 성질로 빈틈을 메우지 못했다.</li><li>그날은 영상 2도 안팎이었고, 그때까지 가장 추운 날 발사한 기록은 12도였다.</li><li>12도보다 낮은 온도에서 고무가 어떻게 되는지에 대한 자료가 없었다.</li><li>전날 밤 로켓 제작사의 기술자들은 이 기온에서는 해 본 적이 없고 자료가 없으니 발사를 미루자고 했다.</li><li>회의에서는 위험하다는 증거를 가져오라는 말이 나왔다.</li><li>그 기온에서 쏜 적이 없으니 위험의 증거도 있을 수 없었고, 결국 발사해 사고가 났다.</li></ul></div><ul><li>자료가 없으니 증명해 보라고 하고, 증명되지 않았으니 위험하지 않다고 읽으면 큰일이 난다.</li><li>없으면 없다고 쓰고, 없을 때 어떻게 할지를 분명하게 정해 두어야 한다.</li></ul>
+</dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>기술 3 · 닫힌 세계 가정과 열린 세계 가정</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>없으면 없는 것, 없으면 모르는 것</dt>
+<dd><ul><li>기록이 없을 때 없다고 읽을지, 모른다고 읽을지를 정하는 약속이다.</li></ul><div class="ex2"><table class="bt" style="max-width:1100px"><thead><tr><th>닫힌 세계 가정</th><th>없으면 없는 것</th></tr></thead><tbody><tr><td>읽는 법</td><td>기록에 없으면 거짓으로 봅니다</td></tr><tr><td>맞는 항목</td><td>배정, 재고, 주문</td></tr><tr><td>예</td><td>배정 기록이 없으면 미배정</td></tr></tbody></table><table class="bt" style="max-width:1100px"><thead><tr><th>열린 세계 가정</th><th>없으면 모르는 것</th></tr></thead><tbody><tr><td>읽는 법</td><td>기록에 없으면 모름으로 봅니다</td></tr><tr><td>맞는 항목</td><td>검사, 측정, 승인</td></tr><tr><td>예</td><td>검사 기록이 없으면 확인 필요</td></tr></tbody></table></div><ul><li>닫힌 세계 가정은 기록이 없으면 없는 것으로 넘어가며, 데이터베이스가 보통 이렇게 돌아간다.</li><li>배정 기록이 없으면 배정이 안 된 것이고, 이런 항목에서는 이렇게 읽어도 맞게 돌아간다.</li><li>열린 세계 가정은 기록이 없으면 모르는 것으로 보며, 온톨로지가 보통 이렇게 읽는다.</li><li>검사 기록이 없으면 합격도 불합격도 아니고 모르는 상태이다.</li><li>어느 한쪽이 맞고 틀린 것이 아니라 항목에 따라 달라진다.</li><li>주문이 없으면 주문이 없는 것이고, 재고가 없으면 정말 보유량이 0인 것이므로 닫힌 세계로 읽는다.</li><li>측정 기록이 없으면 측정했더니 0이 아니라 측정을 안 한 것이고, 승인 기록이 없으면 승인 기록이 존재하지 않는 것이므로 열린 세계로 읽어야 한다.</li><li>근거 칸에 항목마다 어느 쪽으로 해석할지, 닫힘인지 열림인지 적어 두면 된다.</li><li>챌린저호 회의는 이것을 헷갈렸으며, 그 온도에서는 실험한 적이 없어 모르는 것이었지 자료가 없으니 괜찮은 것이 아니었다.</li></ul>
+</dd>
+<dt>센서 하나만 믿은 보잉 737 MAX</dt>
+<dd><div class="exb"><span class="exl">EX · 보잉 737 MAX의 조종 보조 장치</span><table class="bt" style="max-width:none"><tbody><tr><td>장치</td><td>조종 보조 장치 MCAS</td></tr><tr><td>입력</td><td>받음각 센서 하나</td></tr><tr><td>문제</td><td>고장 난 센서의 값을 믿고 비행기의 머리를 거듭 눌렀다</td></tr><tr><td>원인</td><td>충돌을 다루지 않음, 두 값이 어긋나는 경우를 설계에서 정해 두지 않았다</td></tr><tr><td>대책</td><td>이후 두 센서를 비교하고 차이가 크면 작동하지 않게 했다</td></tr></tbody></table><ul><li>사고 조사 보고서의 내용을 정리했다.</li><li>MCAS는 기수를 너무 들면 자동으로 눌러 주는 장치이다.</li><li>기수가 들린 정도는 받음각 센서로 재며, 이 비행기에는 센서가 좌우에 하나씩 있었다.</li><li>그런데 MCAS는 그 가운데 하나만 읽었으며, 이쪽이나 저쪽이나 똑같을 것이라고 보고 한쪽 센서만 받았다.</li><li>비행기는 작지 않고 하늘도 고르지 않아, 왼쪽과 오른쪽이 받는 바람이 다를 수 있다.</li><li>한쪽 센서가 고장 나 틀린 값을 내고 있었는데, 장치는 그 값만 믿고 기수를 계속 눌렀다.</li><li>두 센서의 값이 다르다는 경고도 대부분의 기체에서 작동하지 않았다.</li><li>나중에야 설계를 바꿔, 두 센서를 비교해 차이가 크면 작동하지 않게 했다.</li></ul></div><ul><li>둘 다 사실이든, 데이터 하나가 빠졌든, 들어온 값이 서로 어긋날 때 어떻게 할지를 처음부터 정해 두지 않으면 큰 사고로 이어진다.</li></ul>
+</dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>지시문은 부탁, 규칙은 검사</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>말로는 막기 어려운 오류 세 가지</dt>
+<dd><ul><li>지시문에 조심하라고 적는 것으로는 막히지 않는 오류가 있다.</li><li>규칙을 따로 적어야 하는 까닭이 여기에 있다.</li></ul><table class="bt" style="max-width:1100px"><thead><tr><th>오류</th><th>예</th><th>막는 규칙</th></tr></thead><tbody><tr><td>같은 일을 두 번 합니다</td><td>한 주문에 환불이 두 번 나감</td><td>주문마다 환불은 하나</td></tr><tr><td>엉뚱한 대상에게 합니다</td><td>구매자 대신 상담원에게 지급</td><td>둘은 겹치지 않는 종류</td></tr><tr><td>없는 값을 씁니다</td><td>상태가 '아마 발송됨'</td><td>상태는 정해진 값 가운데 하나</td></tr></tbody></table><div class="exb"><span class="exl">EX · 고객 상담 에이전트의 환불</span><ul><li>주문한 고객이 환불을 요청해 환불해 주었는데 그 기록이 없다면, 다시 환불해 달라고 할 때 또 환불해 줄 수 있다.</li><li>계좌 이체로 돌려 달라고 했는데 카드를 취소하거나, 엉뚱한 사람의 계좌로 보낼 수 있다.</li><li>값이 없을 때 아마 발송되었나 보다라고 적거나, 잔액이 0이니 돈이 나갔나 보다라고 짐작할 수 있다.</li></ul></div>
+</dd>
+<dt>부탁은 대체로 지켜지고, 검사는 어기면 실행되지 않는다</dt>
+<dd><ul><li>이렇게 되지 않게 해 달라고 프롬프트에 쓰는 것은 부탁일 뿐이다.</li><li>모델은 부탁하면 대체로 들어주지만 꼭 그렇게 된다는 보장은 없다.</li><li>막는 규칙 세 줄은 부탁이 아니라 검사여서, 어긋나면 실행되지 않는다.</li><li>온톨로지를 만들 때 정했던 조건이 여기서는 규칙으로 바뀐다.</li></ul>
+</dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>기술 4 · 규칙과 예외</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>예외는 조건과 승인자와 기한이 붙은 또 하나의 규칙</dt>
+<dd><table class="bt" style="max-width:1100px"><thead><tr><th>구분</th><th>적는 것</th></tr></thead><tbody><tr><td>규칙</td><td>언제나 지켜야 하는 조건</td></tr><tr><td>예외</td><td>조건, 승인자, 기한을 함께 씀</td></tr><tr><td>공백 처리</td><td>기록이 비면 할 일</td></tr></tbody></table><div class="exb"><span class="exl">EX · 출하 규칙 묶음 (표기 예시)</span><table class="bt" style="max-width:none"><tbody><tr><td>규칙 R1</td><td>검사 3종이 모두 합격이고 배정 주문이 하나이면 출하</td></tr><tr><td>예외 E1</td><td>특채 승인서가 유효하면 출하</td></tr><tr><td>정보 공백 처리</td><td>검사 기록이 비면 보류</td></tr></tbody></table><ul><li>코드 화면은 표기 예시이다.</li><li>맨 위가 규칙으로, 검사 세 가지가 모두 합격이고 배정된 주문이 하나면 출하한다.</li><li>그 아래가 예외로, 고객이 보낸 특채 승인서가 유효하면 표면 등급이 한 단계 낮아도 출하한다.</li><li>맨 아래 줄은 정보 공백 처리로, 검사 기록이 비면 보류한다.</li></ul></div><ul><li>규칙과 예외와 빈칸 처리를 이렇게 한 묶음으로 적어 두는 것이 중요하다.</li><li>회사 업무와 현장에는 정말 많은 예외 판단이 필요하므로 예외 처리를 잘할 수 있어야 한다.</li><li>예외를 들어 네가 만든 온톨로지와 AI가 맞지 않는다고 증거처럼 말하는 사람도 많다.</li><li>그렇지 않으며, 예외 또한 조건이 붙은 규칙이다.</li><li>어느 조건에서, 누구의 승인과 책임 아래, 언제까지 유효한 예외인지를 따져야 한다.</li><li>특히 언제까지 유효한지가 없으면 예외가 아니라 또 하나의 규칙이다.</li></ul>
+</dd>
+<dt>규칙은 문서, 사람, 데이터에서 나온다</dt>
+<dd><table class="bt" style="max-width:1100px"><thead><tr><th>출처</th><th>찾는 방법</th></tr></thead><tbody><tr><td>문서</td><td>표준서와 규정에서 조건 문장을 뽑습니다</td></tr><tr><td>사람</td><td>숙련자에게 물어 머릿속 기준을 적습니다</td></tr><tr><td>데이터</td><td>과거의 판단 기록에서 반복된 기준을 찾습니다</td></tr></tbody></table><ul><li>규칙은 갑자기 생기지 않는다.</li><li>회사가 만들어 둔 수많은 작업표준서와 사내 규정에서 문장을 가져와 만들 수 있으며, 이 일은 LLM을 쓰면 금방 할 수 있다.</li><li>암묵지일 때는 경험이 많은 사람에게 물어 그 사람의 머릿속에 있는 판단 기준을 가져온다.</li><li>이럴 때는 어떻게 하세요, 저럴 때는 어떻게 하세요라고 묻는 것이 암묵지를 끄집어내는 요령이다.</li><li>과거 사람들이 어떻게 해 왔는지를 데이터에서 보고 앞으로 이렇게 하면 되겠다는 기준을 LLM으로 만들 수도 있다.</li><li>모델은 후보를 뽑고, 현장이 확정한다.</li><li>모델이 가져온 것은 후보이고 추정이므로, 추정을 규칙으로 적지 않는다.</li><li>현장 책임자가 보고 앞으로 이렇게 하면 된다고 승인해 주면 그다음부터 규칙이 된다.</li><li>AI 모델을 만들 때도 이렇게 해서 이런 성능이 나왔으니 써 보자는 데까지는 추정이다.</li><li>실제로 쓸 사람들이 이렇게 쓰면 되겠다고 도장을 찍어 주어야 규칙이 된다.</li></ul>
+</dd>
+<dt>빈칸을 찾아내는 모양 검사</dt>
+<dd><ul><li>모양 검사는 판단에 꼭 있어야 하는 근거와 값의 범위를 미리 적어 두는 방법이다.</li><li>들어온 판단을 모양에 대어 빠진 것을 찾아낸다.</li><li>빈칸을 합격으로 읽는 실수를 실행 전에 막는다.</li><li>웹 표준에서는 이것을 SHACL이라고 부른다.</li></ul><div class="exb"><span class="exl">EX · 출하 판단에 필요한 모양 (표기 예시)</span><table class="bt" style="max-width:none"><tbody><tr><td>모양 (미리 적어 둔 것)</td><td>출하 판단은 표면 검사 최소 1건, 판정은 합격, 보류, 불합격 중 하나</td></tr><tr><td>들어온 판단</td><td>C-2419 표면 검사 0건</td></tr><tr><td>위반</td><td>근거가 비어 있음</td></tr></tbody></table><ul><li>코드 화면은 표기 예시이다.</li><li>C-2419에는 표면 검사가 0건이므로, 근거가 비어 있다는 위반이 나온다.</li><li>AI가 정보 공백을 찾아 준 셈이며, 합격이 아니라고 알려 준다.</li><li>모양으로 적어 두면 검사를 제대로 다시 해야 한다는 다음 행동이 나올 수 있다.</li></ul></div>
+</dd>
+<dt>예외가 없던 우버의 요금 규칙</dt>
+<dd><div class="exb"><span class="exl">EX · 우버, 인질극 속에서 네 배가 된 요금</span><table class="bt" style="max-width:none"><tbody><tr><td>일시</td><td>2014년 12월 15일</td></tr><tr><td>상황</td><td>시드니 도심 인질극, 대피</td></tr><tr><td>요금</td><td>평소의 최대 4배</td></tr><tr><td>이후</td><td>환불, 재난 시 상한</td></tr><tr><td>문제</td><td>대피하는 사람에게 할증, 도심을 빠져나가려는 호출이 몰리자 요금이 자동으로 올랐다</td></tr><tr><td>원인</td><td>예외가 없는 규칙, 규칙은 수요만 보았고 재난이라는 조건은 없었다</td></tr><tr><td>오늘의 기술</td><td>예외를 규칙으로 적음, 재난 상황에는 인상에 상한을 둔다는 조건을 더했다</td></tr></tbody></table><ul><li>회사 발표와 보도 내용을 정리했다.</li><li>우버에는 한곳에서 동시에 차를 많이 부르면 요금을 올리는 규칙이 있었다.</li><li>요금이 오르면 같은 시간을 운전해도 돈을 더 받으니 운전자들이 그곳으로 모이고, 대기 시간이 줄어 다시 고르게 된다는 효과를 노린 장치였다.</li><li>평소에는 잘 작동했지만, 2014년 12월 15일 시드니 도심의 카페에서 인질극이 벌어졌다.</li><li>경찰이 근처로 몰려왔고, 사람들은 그곳을 빠져나가려고 차를 불러 호출이 몰렸다.</li><li>규칙대로 요금이 크게 올랐고, 대피하려는 사람에게 몇 배를 받느냐는 비난이 쏟아졌다.</li><li>우버는 사과하고 요금을 돌려주었으며, 재난 상황에서는 요금을 몇 배씩 올리지 않고 일정 수준까지만 올린다는 예외 규칙이 추가되었다.</li></ul></div><ul><li>예외를 처리할 때 조건을 제대로 적어 두지 않으면 이런 사고가 생긴다.</li></ul>
+</dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>기술 5 · 모를 때의 행동</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>근거가 모자라면 답하지 않는 것도 정해진 답</dt>
+<dd><ul><li>근거가 없거나 모자랄 때 어떻게 움직일지를 미리 정해 두어야 한다.</li></ul><table class="bt" style="max-width:1100px"><thead><tr><th>행동</th><th>언제 쓰나</th></tr></thead><tbody><tr><td>멈추고 확인 요청</td><td>틀리면 크고, 확인할 수 있을 때</td></tr><tr><td>보수적으로 처리</td><td>확인할 수 없고 틀리면 클 때</td></tr><tr><td>조건을 달아 진행</td><td>틀려도 작고 되돌릴 수 있을 때</td></tr><tr><td>사람에게 넘김</td><td>규칙이 정하지 않은 경우</td></tr></tbody></table><div class="exb"><span class="exl">EX · 출하 판단에서 고르는 행동</span><table class="bt" style="max-width:none"><thead><tr><th>행동</th><th>출하 판단의 예</th></tr></thead><tbody><tr><td>멈추고 확인 요청</td><td>표면 검사를 요청하고 보류</td></tr><tr><td>보수적으로 처리</td><td>불합격으로 보고 대체 코일</td></tr><tr><td>조건을 달아 진행</td><td>준비만 하고 상차는 대기</td></tr><tr><td>사람에게 넘김</td><td>출하 담당이 결정</td></tr></tbody></table><ul><li>표는 수업용 가상 사례이다.</li><li>틀리면 피해가 크고 확인할 방법이 분명해 하기만 하면 될 때는, 표면 검사를 요청하고 그사이에는 보류한다.</li><li>확인할 방법이 없는데 틀리면 큰일이 날 때는, 일단 불합격으로 보고 대체 코일을 찾는다.</li><li>틀려도 피해가 적고 되돌릴 수 있을 때는 일단 내보내고 문제가 있으면 반품을 받는 식으로 조건부로 진행하며, 출하 준비는 하고 상차는 검사 결과를 기다리는 방식도 있다.</li><li>규칙이 정하지 않은 경우에는 출하 담당이 결정한다.</li></ul></div><ul><li>규칙으로 미리 정해 두지 않으면 모델이 답을 하며, AI는 항상 답을 한다.</li><li>기준은 임계값으로, 확신이나 근거의 수가 기준에 못 미치면 답 대신 이 가운데 하나를 한다.</li><li>그대로 믿고 판단할 수 없을 때는 사람이 정한다고 정해도 된다.</li><li>없을 때 어떻게 할지를 정해야 하며, 없어도 어떻게든 해결하라는 식으로 프롬프트를 넣으면 엉뚱한 말과 행동과 결과가 나온다.</li></ul>
+</dd>
+<dt>근거가 모자라자 멈춘 에이전트</dt>
+<dd><div class="exb"><span class="exl">EX · 출하 에이전트의 기록 (shipping-agent.log)</span><table class="bt" style="max-width:none"><thead><tr><th>시각</th><th>단계</th><th>내용</th></tr></thead><tbody><tr><td>13:52:01</td><td>goal</td><td>대체 후보 C-2419의 출하 가능 여부</td></tr><tr><td>13:52:02</td><td>tool_call</td><td><code>get_inspections {"coil":"C-2419"}</code></td></tr><tr><td>13:52:03</td><td>observe</td><td>인장 합격, 도금량 합격, 표면 검사 기록 없음</td></tr><tr><td>13:52:03</td><td>check</td><td>규칙 R1 판정 불가 (근거 부족)</td></tr><tr><td>13:52:03</td><td>check</td><td>예외 E1 해당 없음 (특채 승인서 없음)</td></tr><tr><td>13:52:04</td><td>action</td><td>답변 보류, 표면 검사 요청, 담당자 알림</td></tr></tbody></table><ul><li>기록은 수업용 가상 사례이다.</li><li>목표는 대체 후보 C-2419를 출하할 수 있는지 판단하는 일이다.</li><li>검사 기록을 조회한 관찰 줄을 보면 인장과 도금량은 합격인데, 합격이어야 할 표면 검사는 기록이 없다.</li><li>규칙 R1을 적용하려 했지만, 검사 세 가지가 모두 합격이어야 하는데 하나가 비어 있어 판정할 수 없다.</li><li>예외에 해당하는지 특채 승인서를 찾았지만 없었다.</li><li>마지막 줄이 행동에 대한 결정으로, 답변을 보류하고 표면 검사를 요청하고 담당자에게 알린다.</li><li>출하가 될지 안 될지 모르므로 된다고도 안 된다고도 답하지 않고, 모른다고 답했다.</li></ul></div><ul><li>모르는 것을 모른다고 답하는 힘은 예외 처리를 잘해 줄 때 생긴다.</li><li>꼬리표, 닫힌 세계와 열린 세계 가운데 어느 쪽으로 읽을지, 없는 데이터를 어떻게 처리할지가 모두 이 기록 여섯 줄에 이어져 있다.</li></ul>
+</dd>
+<dt>잘못 내보내는 비용과 잘못 붙잡는 비용</dt>
+<dd><ul><li>모르면 멈추라는 것도 좋은 말이지만, 매번 멈추면 일이 자동으로 돌아가지 않아 도움이 되지 않는다.</li><li>멈출지를 가르는 기준은 비용이다.</li><li>판단이 틀리는 경우는 잘못 내보내는 것과 잘못 붙잡는 것, 두 가지이다.</li><li>두 비용의 차이가 빈칸을 처리하는 기준을 정한다.</li></ul><div class="exb"><span class="exl">EX · 냉연 코일 출하의 두 가지 비용</span><div class="ex2"><table class="bt" style="max-width:none"><thead><tr><th>잘못 내보냄</th><th>불량 코일의 출하</th></tr></thead><tbody><tr><td>따르는 것</td><td>반품, 라인 정지 보상, 신뢰 하락</td></tr></tbody></table><table class="bt" style="max-width:none"><thead><tr><th>잘못 붙잡음</th><th>정상 코일의 보류</th></tr></thead><tbody><tr><td>따르는 것</td><td>재검 비용과 납기 지연</td></tr><tr><td>되돌리기</td><td>되돌릴 수 있음</td></tr></tbody></table></div><ul><li>잘못 내보내면 불량이 고객에게 가서, 반품을 받고 라인 정지를 보상해야 하며 신뢰가 떨어진다.</li><li>그냥 나가도 되었을 코일을 더 보수적으로 검토하자며 붙잡으면, 재검 비용이 들고 납기가 늦어지지만 되돌릴 수 있다.</li><li>철강처럼 잘못 내보냈을 때 비용이 큰 경우에는 붙잡는 쪽을 고른다.</li></ul></div><ul><li>Profit Curve로 보면, 실패 비용이 검수 비용보다 훨씬 클 때 모를 때는 붙잡는 쪽이 맞다.</li><li>실패 비용과 검수 비용을 따져 보는 것은 이런 판단의 근거를 분명하게 찾고 이해하기 위해서이다.</li></ul>
+</dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>실습 · 인수인계 메모에서 사실과 빈칸 가려내기</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>화성 공정의 셀 로트 L-0712를 넘길까</dt>
+<dd><div class="exb"><span class="exl">EX · 배터리 공장의 야간 교대 인수인계</span><div class="ex2"><table class="bt" style="max-width:none"><thead><tr><th>교대 인수인계 메모</th><th></th></tr></thead><tbody><tr><td>1</td><td>전압 편차는 기준 안.</td></tr><tr><td>2</td><td>온도 기록 02시~04시 없음.</td></tr><tr><td>3</td><td>지난번에도 괜찮았음.</td></tr></tbody></table><table class="bt" style="max-width:none"><thead><tr><th>항목</th><th>기록</th></tr></thead><tbody><tr><td>전압 편차</td><td>기준 이내</td></tr><tr><td>온도</td><td>02~04시 누락</td></tr><tr><td>규칙</td><td>45도 이하 유지</td></tr><tr><td>주문</td><td>납기 임박</td></tr></tbody></table></div><ul><li>자료는 수업용 가상 데이터이다.</li><li>야간 교대를 넘기면서 메모 세 줄을 남겼고, 오른쪽은 관련된 기록이다.</li><li>규칙에는 화성 공정의 온도를 45도 이하로 유지한다고 적혀 있고, 주문은 납기가 다가오고 있다.</li><li>할 일은 세 가지로, 메모 세 줄을 근거와 추정으로 나누고, 정보 공백을 찾고, 그 공백을 앞의 네 가지 행동 가운데 어느 것으로 처리할지 고른다.</li></ul></div>
+</dd>
+<dt>'지난번에도 괜찮았음'은 근거일까</dt>
+<dd><div class="exb"><span class="exl">EX · 메모 세 줄을 가른 결과</span><table class="bt" style="max-width:none"><thead><tr><th>메모</th><th>구분</th><th>이유</th></tr></thead><tbody><tr><td>전압 편차는 기준 안</td><td>근거</td><td>측정 기록이 있음</td></tr><tr><td>온도 기록 02시~04시 없음</td><td>정보 공백</td><td>규칙을 판정할 수 없음</td></tr><tr><td>지난번에도 괜찮았음</td><td>추정</td><td>이번 로트의 기록이 아님</td></tr><tr><td>처리</td><td>멈추고 확인 요청</td><td>틀리면 화재 위험, 확인 가능</td></tr></tbody></table><ul><li>전압 편차가 기준 안이라는 줄은 측정 기록이 있으므로 근거이다.</li><li>온도 기록이 두 시간 없다는 줄은 정보 공백이어서, 온도 규칙을 지켰는지 알 수 없다.</li><li>지난번에도 괜찮았다는 줄은 추정일 뿐이며, 이번 로트의 기록이 아니므로 이번에도 괜찮다고 보증하지 않는다.</li><li>챌린저호 회의에서 나왔던 말과 같은 문제로 보면 된다.</li><li>배터리는 틀리면 화재 위험으로 이어지고, 설비의 원본 기록을 다시 확인할 수 있으므로 멈추고 확인을 요청하는 방식으로 처리한다.</li></ul></div><ul><li>이런 구분은 매주 직접 해 보아야 하는 일이다.</li></ul>
+</dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>다섯 가지 기술과 핵심</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>기술을 회사의 문제에 대어 보기</dt>
+<dd><table class="bt" style="max-width:1100px"><thead><tr><th>기술</th><th>회사와 현장</th><th>기억할 한 줄</th></tr></thead><tbody><tr><td>검색 증강 생성</td><td>뉴욕시, 모건스탠리</td><td>근거를 찾아 답에 붙입니다</td></tr><tr><td>꼬리표</td><td>챌린저호</td><td>모르는 것을 모른다고 적습니다</td></tr><tr><td>세계 가정</td><td>보잉 737 MAX</td><td>없음과 모름, 어긋남을 가립니다</td></tr><tr><td>규칙과 예외</td><td>우버</td><td>예외도 조건을 붙여 규칙으로</td></tr><tr><td>답하지 않기</td><td>냉연 코일 출하</td><td>모를 때의 행동을 미리 정합니다</td></tr></tbody></table><ul><li>검색 증강 생성은 뉴욕시 챗봇과 모건스탠리에서 본 것처럼 근거를 찾아 답에 붙이고, 답을 내기 전에 품질을 검사한다.</li><li>꼬리표는 챌린저호에서 본 것처럼 모르는 것을 모른다고 적는 일이다.</li><li>닫힌 세계와 열린 세계에서 본 것처럼, 없는 것이 정보인 경우와 모르면 채워야 하는 경우는 전혀 다르다.</li><li>충돌과 보잉 737 MAX에서 본 것처럼, 없는 것과 모르는 것과 어긋나는 것은 분명하게 구분해야 한다.</li><li>예외는 우버에서 본 것처럼 조건과 승인과 기간이 반드시 있어야 예외이다.</li><li>답하지 않기는 출하 판단에서 본 것처럼 모를 때 할 행동을 미리 정해 두는 일이다.</li></ul>
+</dd>
+<dt>근거는 검색으로, 규칙은 검사로, 공백 처리는 멈춤으로</dt>
+<dd><table class="bt" style="max-width:1100px"><thead><tr><th>구분</th><th>만드는 방법</th></tr></thead><tbody><tr><td>근거</td><td>질의와 검색으로 찾아 붙입니다</td></tr><tr><td>규칙과 예외</td><td>실행 전 검사로 적용합니다</td></tr><tr><td>공백 처리</td><td>멈추고 사람에게 묻게 만듭니다</td></tr></tbody></table><ul><li>근거를 제대로 찾았는지, 모르면 모른다고 말하며 멈추는지가 모건스탠리가 잘한 일이다.</li></ul>
+</dd>
+<dt>모를 때의 행동을 미리 정해 둔다</dt>
+<dd><ul><li>사실과 추정과 빈칸을 나누어 적는다.</li><li>예외는 조건과 승인자를 붙여 규칙으로 적으며, 특정 조건에서 누구의 권한과 승인 아래 언제까지인지가 함께 가야 한다.</li><li>모를 때 어떻게 할지를 잘 정해 두는 것이 무척 중요하다.</li><li>업무에서 이 정도면 괜찮겠지 하고 넘기는 것이 무엇인지 찾아 하나씩 적어 보면 나중에 큰 도움이 된다.</li></ul>
+</dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<nav class="ses-nav pg" aria-label="차시 이동"><a class="mono" href="#physical-ai-c04-s3" style="text-decoration:none">← 3차시</a><span></span></nav>
+</template>
+<template id="notes-physical-ai-c04-s4">
 </template>
 
 <template id="sub-physical-ai-c03-s1">
@@ -10418,7 +10738,7 @@ function fitTitle(){
 function route(){
   const slug=location.hash.slice(1);
   if(location.hash==='#physical-ai-c02-s6b')location.replace('#physical-ai-c02-s6');
-  const SUB={'postech-special-s01':'실시간 특강 1회차 현업자가 들려주는 AI 활용과 취업 이야기','physical-ai-c02':'제2교과 AI 모델의 원리와 선택','physical-ai-c04-s1':'제4교과 1차시 데이터·관계도·판단 온톨로지의 차이','physical-ai-c04-s2':'제4교과 2차시 업무 판단 하나에서 시작하는 판단 캔버스','physical-ai-c04-s3':'제4교과 3차시 객체 식별자·기준 시점·업무 용어의 정렬','physical-ai-c04':'제4교과 판단 온톨로지와 서비스 설계','physical-ai-c03':'제3교과 도메인 조사와 사업 문제정의','physical-ai-c03-s2':'제3교과 2차시 주장·출처·수치·날짜의 대조','physical-ai-c03-s3':'제3교과 3차시 CLUE: 바꿀 결정과 행동 선정','physical-ai-c03-s4':'제3교과 4차시 사업 질문을 검증 가능한 연구 질문으로 전환','physical-ai-c03-s5':'제3교과 5차시 Profit Curve: 기술 성능과 업무 성과의 관계','physical-ai-c03-s6':'제3교과 6차시 기준선·성과지표·확대와 중단 기준','physical-ai-c03-s7':'제3교과 7차시 사용자·구매자·승인자의 요구 확인','physical-ai-c03-s8':'제3교과 8차시 현업 도입 조건과 사용 시나리오 검증','physical-ai-c03-s9':'제3교과 9차시 XYZ로 데이터·기능·업무 필요 연결','physical-ai-c03-s1':'제3교과 1차시 산업 용어와 조사 질문 정리','physical-ai-c02-s1':'제2교과 1차시 토큰과 언어모델의 예측','physical-ai-c02-s2':'제2교과 2차시 Transformer와 Attention','physical-ai-c02-s3':'제2교과 3차시 Context의 구성','physical-ai-c02-s4':'제2교과 4차시 Embedding: 텍스트·이미지를 벡터로 표현하기','physical-ai-c02-s5':'제2교과 5차시 멀티모달 Foundation Model과 VLM','physical-ai-c02-s6':'제2교과 6차시 VLA와 로봇 Foundation Model','physical-ai-c02-s7':'제2교과 7차시 과제 요구사항에 따른 모델 비교·선택','manabe-room-a':'「생성의 조건」 전시실 A','manabe-room-b':'「과거의 지속」 전시실 B','manabe-room-c':'「응답과 응답 사이」 전시실 C','physical-ai-c01':'제1교과 산업·업무와 AI 적용 기회','physical-ai-c01-s1':'제1교과 1차시 제조 가치사슬과 현장의 업무','physical-ai-c01-s2':'제1교과 2차시 피지컬 AI의 적용 범위와 현장 도입 조건','physical-ai-c01-s3':'제1교과 3차시 AI·ML·Foundation Model의 역할','physical-ai-c01-s4':'제1교과 4차시 AI 제품의 다섯 요소','physical-ai-c01-s5':'제1교과 5차시 AI Taxonomy로 업무의 적용 기회 찾기','physical-ai-c01-s6':'제1교과 6차시 적용 후보의 효과·데이터·실행 가능성 비교'};
+  const SUB={'postech-special-s01':'실시간 특강 1회차 현업자가 들려주는 AI 활용과 취업 이야기','physical-ai-c02':'제2교과 AI 모델의 원리와 선택','physical-ai-c04-s1':'제4교과 1차시 데이터·관계도·판단 온톨로지의 차이','physical-ai-c04-s2':'제4교과 2차시 업무 판단 하나에서 시작하는 판단 캔버스','physical-ai-c04-s3':'제4교과 3차시 객체 식별자·기준 시점·업무 용어의 정렬','physical-ai-c04-s4':'제4교과 4차시 근거·규칙·예외와 정보 공백 구분','physical-ai-c04':'제4교과 판단 온톨로지와 서비스 설계','physical-ai-c03':'제3교과 도메인 조사와 사업 문제정의','physical-ai-c03-s2':'제3교과 2차시 주장·출처·수치·날짜의 대조','physical-ai-c03-s3':'제3교과 3차시 CLUE: 바꿀 결정과 행동 선정','physical-ai-c03-s4':'제3교과 4차시 사업 질문을 검증 가능한 연구 질문으로 전환','physical-ai-c03-s5':'제3교과 5차시 Profit Curve: 기술 성능과 업무 성과의 관계','physical-ai-c03-s6':'제3교과 6차시 기준선·성과지표·확대와 중단 기준','physical-ai-c03-s7':'제3교과 7차시 사용자·구매자·승인자의 요구 확인','physical-ai-c03-s8':'제3교과 8차시 현업 도입 조건과 사용 시나리오 검증','physical-ai-c03-s9':'제3교과 9차시 XYZ로 데이터·기능·업무 필요 연결','physical-ai-c03-s1':'제3교과 1차시 산업 용어와 조사 질문 정리','physical-ai-c02-s1':'제2교과 1차시 토큰과 언어모델의 예측','physical-ai-c02-s2':'제2교과 2차시 Transformer와 Attention','physical-ai-c02-s3':'제2교과 3차시 Context의 구성','physical-ai-c02-s4':'제2교과 4차시 Embedding: 텍스트·이미지를 벡터로 표현하기','physical-ai-c02-s5':'제2교과 5차시 멀티모달 Foundation Model과 VLM','physical-ai-c02-s6':'제2교과 6차시 VLA와 로봇 Foundation Model','physical-ai-c02-s7':'제2교과 7차시 과제 요구사항에 따른 모델 비교·선택','manabe-room-a':'「생성의 조건」 전시실 A','manabe-room-b':'「과거의 지속」 전시실 B','manabe-room-c':'「응답과 응답 사이」 전시실 C','physical-ai-c01':'제1교과 산업·업무와 AI 적용 기회','physical-ai-c01-s1':'제1교과 1차시 제조 가치사슬과 현장의 업무','physical-ai-c01-s2':'제1교과 2차시 피지컬 AI의 적용 범위와 현장 도입 조건','physical-ai-c01-s3':'제1교과 3차시 AI·ML·Foundation Model의 역할','physical-ai-c01-s4':'제1교과 4차시 AI 제품의 다섯 요소','physical-ai-c01-s5':'제1교과 5차시 AI Taxonomy로 업무의 적용 기회 찾기','physical-ai-c01-s6':'제1교과 6차시 적용 후보의 효과·데이터·실행 가능성 비교'};
   if(SUB[slug]){view.replaceChildren(document.getElementById('sub-'+slug).content.cloneNode(true));document.body.className='dark';document.title=SUB[slug];onHome=false;setupNotes(slug);window.scrollTo(0,0);return}
   const rec=RECORDS.find(r=>r.slug===slug);
   if(!rec&&slug==='records'&&onHome){document.getElementById('records').scrollIntoView({behavior:'smooth'});return}
