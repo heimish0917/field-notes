@@ -1837,7 +1837,7 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <ol class="cl">
 <li class="lk"><a href="#physical-ai-c04-s1"><span class="mono">01</span><span class="t">데이터·관계도·판단 온톨로지의 차이</span><span class="st mono">기록 완료</span></a></li>
 <li class="lk"><a href="#physical-ai-c04-s2"><span class="mono">02</span><span class="t">업무 판단 하나에서 시작하는 판단 캔버스</span><span class="st mono">기록 완료</span></a></li>
-<li><span class="mono">03</span><span class="t">객체 식별자·기준 시점·업무 용어의 정렬</span><span class="st mono">기록 전</span></li>
+<li class="lk"><a href="#physical-ai-c04-s3"><span class="mono">03</span><span class="t">객체 식별자·기준 시점·업무 용어의 정렬</span><span class="st mono">기록 완료</span></a></li>
 <li><span class="mono">04</span><span class="t">근거·규칙·예외와 정보 공백 구분</span><span class="st mono">기록 전</span></li>
 <li><span class="mono">05</span><span class="t">업무 상태의 변화와 다음 행동 설계</span><span class="st mono">기록 전</span></li>
 <li><span class="mono">06</span><span class="t">권한·사람 승인·중단과 되돌림 기준</span><span class="st mono">기록 전</span></li>
@@ -2629,9 +2629,320 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 </div>
 <aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
 </section>
-<nav class="ses-nav pg" aria-label="차시 이동"><a class="mono" href="#physical-ai-c04-s1" style="text-decoration:none">← 1차시</a><span></span></nav>
+<nav class="ses-nav pg" aria-label="차시 이동"><a class="mono" href="#physical-ai-c04-s1" style="text-decoration:none">← 1차시</a><a class="mono" href="#physical-ai-c04-s3" style="text-decoration:none">3차시 →</a></nav>
 </template>
 <template id="notes-physical-ai-c04-s2">
+</template>
+<template id="sub-physical-ai-c04-s3">
+<style>
+.ses{padding-block:clamp(28px,5vw,64px) clamp(40px,6vw,80px)}
+.ses .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;border-top:1px solid var(--rule);padding-top:18px}
+.ses .kk{grid-column:1/13;color:var(--sub)}
+.ses h1{grid-column:1/8;font-family:"Hahmlet",serif;font-weight:300;font-size:clamp(28px,3.6vw,46px);line-height:1.25;letter-spacing:-.03em}
+.ses dl{grid-column:9/13;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 18px;margin:0}
+.ses dt{color:var(--sub)}
+.ses dd{margin:0;text-transform:none;letter-spacing:0;font-family:"Pretendard",sans-serif;font-size:14px}
+.ses .note{grid-column:1/13;margin-top:clamp(40px,6vw,80px);padding:28px 0;border-top:1px solid var(--ivory);border-bottom:1px solid var(--rule);color:var(--sub)}
+.rc{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px 16px;padding-block:clamp(32px,3.5vw,48px);border-top:1px solid var(--rule)}
+.rc>h2{grid-column:1/4;font-family:"Hahmlet",serif;font-weight:300;font-size:clamp(22px,2.2vw,28px);letter-spacing:-.02em;line-height:1.3}
+.rc>.body{grid-column:4/13;font-size:18px;line-height:1.9}
+.rc p+ol,.rc ol+p{margin-top:1em}.rc .ul{border-bottom:1px dashed color-mix(in srgb,var(--ivory) 55%,transparent);padding-bottom:3px}.rc.has-memo>.body{grid-column:4/10}.rc>.memo{grid-column:10/13;align-self:start;margin-top:6px;padding-left:20px;border-left:1px solid var(--rule);font-size:16px;line-height:1.8;color:var(--sub)}.rc .memo .mono{display:block;margin-bottom:.6em;font-size:13px;color:var(--ivory)}@media(max-width:900px){.rc.has-memo>.body,.rc>.memo{grid-column:1/13}.rc>.memo{padding:1em 0 0;border-left:0;border-top:1px dashed var(--rule)}}.rc .memo .mono{margin-right:.8em;font-size:12px}.rc .flow{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 22px;word-break:keep-all}.rc .flow li{margin:0;position:relative}.rc .flow .mono{display:block;font-size:13px;color:var(--sub);margin-bottom:8px}.rc .flow b{display:flex;align-items:center;justify-content:center;height:76px;border:1px solid var(--ivory);font-family:"Hahmlet",serif;font-weight:400;font-size:21px}.rc .flow li:not(:last-child) b::after{content:"→";position:absolute;right:-18px;color:var(--sub);font-size:13px;font-weight:400}.rc .flow p{margin-top:14px;font-size:15px;line-height:1.7}.rc .mlist{list-style:none;padding:0;margin:0}.rc .mlist li{margin:0 0 .7em}.rc .mlist b{display:block;font-weight:400;color:var(--ivory)}@media(max-width:900px){.rc .flow{grid-template-columns:1fr;gap:28px}.rc .flow li:not(:last-child) b::after{content:"↓";right:auto;left:50%;top:auto;bottom:-24px}}.stw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,0fr);column-gap:0;align-items:start;transition:grid-template-columns .55s cubic-bezier(.3,.7,.2,1),column-gap .55s cubic-bezier(.3,.7,.2,1)}.st.open .stw{grid-template-columns:minmax(0,2.4fr) minmax(0,1fr);column-gap:clamp(24px,3vw,44px)}.anno{all:unset;cursor:pointer;border-bottom:1px dashed color-mix(in srgb,var(--ivory) 55%,transparent);padding-bottom:1px;transition:background .15s}.anno::after{content:attr(data-k);font-family:"IBM Plex Mono",monospace;font-size:.6em;vertical-align:super;margin-left:2px;color:var(--sub)}.anno:hover,.anno:focus-visible,.anno.on{background:color-mix(in srgb,var(--ivory) 12%,transparent);border-bottom:1px solid var(--ivory)}.anno:focus-visible{outline:1px solid var(--ivory);outline-offset:2px}.rail{overflow:hidden;position:sticky;top:72px;align-self:start;opacity:0;visibility:hidden;transform:translateX(18px);transition:opacity .45s ease,transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s linear .45s}.st.open .rail{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s}.rail-in{width:max(100%,260px);max-height:calc(100svh - 96px);overflow:auto;border-top:1px solid var(--ivory);padding-top:14px;padding-right:6px}.rail-body.swap{animation:swap .35s ease}@keyframes swap{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}.rail-h{display:flex;justify-content:space-between;align-items:center;color:var(--sub);margin-bottom:16px;font-size:12px}.rail-x{display:inline-block;background:none;border:1px solid var(--rule);color:var(--ivory);font:inherit;padding:6px 12px;cursor:pointer;min-height:36px}.rail article{font-size:14.5px;line-height:1.75}.rail article h3{font-family:"Hahmlet",serif;font-weight:300;font-size:18px;line-height:1.35;margin:0 0 10px}.rail article p{margin:0}.anno.nk::after{content:none}.anno.nk{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-bottom:0;padding:0}.anno.nk:hover,.anno.nk.on,.anno.nk:focus-visible{border-bottom:0}.rail .steps-n{list-style:none;margin:0;padding:0;counter-reset:st}.rail .steps-n li{margin:0 0 22px;padding-left:14px;border-left:1px solid var(--rule);color:rgba(233,227,214,.82);counter-increment:st}.rail .steps-n li:last-child{margin-bottom:0}.rail .steps-n b{display:flex;align-items:baseline;gap:10px;margin:0 0 6px;font-weight:600;font-size:1.06em;color:#9fb8a3}.rail .steps-n b::before{content:counter(st,decimal-leading-zero);font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11.5px;font-weight:400;letter-spacing:.04em;color:var(--sub)}@media(max-width:900px){.stw,.st.open .stw{grid-template-columns:minmax(0,1fr);column-gap:0;transition:none}.rail,.st.open .rail{opacity:1;visibility:visible;overflow:visible;position:fixed;left:0;right:0;bottom:0;top:auto;z-index:20;background:var(--char);border-top:1px solid var(--ivory);box-shadow:0 -12px 30px rgba(0,0,0,.45);transform:translateY(105%);transition:transform .25s}.st.open .rail{transform:none}.rail-in{width:auto;max-height:68svh;border-top:0;padding:14px max(4vw,16px) 24px}}.rc ol{margin:0;padding-left:1.3em}.rc li{margin:.4em 0}
+@media(max-width:900px){.rc>h2,.rc>.body{grid-column:1/13}}
+.ses-nav{display:flex;justify-content:space-between;gap:16px;padding-block:28px 40px;border-top:1px solid var(--rule);color:var(--sub)}
+@media(max-width:820px){.ses h1,.ses dl{grid-column:1/13}}
+.kb{margin:0}.kb dt{margin:0 0 6px;font-weight:600;color:#9fb8a3}.kb dd{margin:0 0 26px}.kb dd:last-of-type{margin-bottom:0}.kb ul{margin:0;padding-left:1.1em}.kb li{margin:.3em 0}.kb .flow{margin-top:18px}.rail .nfig{margin:18px 0 0}.rail .nfig iframe{display:block;width:100%;border:0;background:transparent;height:420px}.rail .nfig figcaption{margin-top:8px;font-size:12.5px;color:var(--sub);line-height:1.6}.err{display:grid;grid-template-columns:72px minmax(0,1fr) minmax(0,1fr);gap:10px;margin:8px 0 22px;max-width:860px;word-break:keep-all}.err .ax{font-size:12px;color:var(--sub);text-align:center;align-self:end;padding-bottom:2px}.err .ay{text-align:left;align-self:center;line-height:1.5}.err .c{border:1px solid var(--rule);padding:16px 16px 18px}.err .c b{display:block;font-family:"Hahmlet",serif;font-weight:400;font-size:19px;margin-bottom:10px}.err .c p{margin:0;font-size:14.5px;line-height:1.65}.err .c .sub{color:var(--sub)}.err .c .res{margin-top:10px;padding-top:10px;border-top:1px solid var(--rule)}.err .ok{display:flex;align-items:center;justify-content:center;border-style:dashed;color:var(--sub);font-size:14px;min-height:120px}.err .miss{border:1.5px solid #d9705f;background:rgba(217,112,95,.12)}.err .miss b{color:#ec8a78}.err .over{border-color:#d9b45a;background:rgba(217,180,90,.10)}.err .over b{color:#e3c072}.err .tag{display:none;font-size:11.5px;color:var(--sub);margin-bottom:8px}@media(max-width:600px){.err{grid-template-columns:1fr}.err .ax,.err>span:first-child,.err .ok{display:none}.err .tag{display:block}.err .miss{order:-1}}.rail .sup{margin-top:14px;padding-top:12px;border-top:1px solid var(--rule);color:var(--sub)}.kb .lbl{font-weight:500;margin-right:2px}.lim{max-width:860px;margin:18px 0 10px;word-break:keep-all}.lim .mk{position:relative;display:inline-block;transform:translateX(-50%);font-size:12px;color:var(--ivory);text-align:center;margin-bottom:6px}.lim .mk i{display:block;font-style:normal;font-size:10px;line-height:1.2}.lim .bar{display:grid;grid-template-columns:50% 33.333% 16.667%;min-height:66px;border:1px solid var(--rule)}.lim .z{display:flex;flex-direction:column;justify-content:center;padding:10px 12px;gap:2px}.lim .z b{font-weight:500;font-size:14.5px}.lim .z span{font-size:12.5px;color:var(--sub)}.lim .z2{border-left:1px solid #d9b45a;background:rgba(217,180,90,.14)}.lim .z2 b{color:#e3c072}.lim .z2 span{color:#c9ab6a}.lim .z3{border-left:1.5px solid #d9705f;background:rgba(217,112,95,.18)}.lim .z3 b{color:#ec8a78}.lim .sc{position:relative;height:42px;font-size:11.5px;color:var(--sub);margin-top:6px}.lim .sc span{position:absolute;top:0;line-height:1.5}.lim .sc .c{transform:translateX(-50%);text-align:center}@media(max-width:600px){.lim .z{padding:8px}.lim .z b{font-size:13px}.lim .z span{font-size:11.5px}}.sol{margin:14px 0 0;border-top:1px solid var(--rule)}.sol summary{cursor:pointer;list-style:none;padding:12px 0 4px;font-size:12.5px;color:var(--sub);letter-spacing:.02em}.sol summary::-webkit-details-marker{display:none}.sol summary::before{content:"▸";display:inline-block;width:1.2em;transition:transform .2s}.sol[open] summary::before{transform:rotate(90deg)}.sol summary:hover{color:var(--ivory)}.sol summary:focus-visible{outline:1px solid var(--ivory);outline-offset:3px}.sol>ul{margin-top:8px}.tx .sup{margin-top:14px;padding-top:12px;border-top:1px solid var(--rule);color:var(--sub)}.kb dd>p{margin:0 0 8px}.kb .nfig{margin:20px 0 0;max-width:860px}.kb .nfig iframe{display:block;width:100%;border:0;background:transparent;height:640px}.kb .nfig figcaption{margin-top:8px;font-size:12.5px;color:var(--sub);line-height:1.6}.rc ul{margin:0;padding-left:1.3em}.tx>p{margin:0}.tx>p+*,.tx>*+p{margin-top:1.1em}.tx>p+.flow{margin-top:1.6em}.tx>.kb+p{margin-top:1.8em}.rc .flow.f3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:760px}.tx .ex{font-size:15px;color:var(--sub)}@media(max-width:900px){.rc .flow.f3{grid-template-columns:1fr}}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:20px 0 0;max-width:980px}.pair .nfig{margin:0;max-width:none}.pair iframe{display:block;width:100%;border:0;background:transparent;height:420px}@media(max-width:700px){.pair{grid-template-columns:1fr}}
+.dtab{border-collapse:collapse;margin:18px 0 6px;font-size:15px;line-height:1.6;width:100%;max-width:980px}.dtab th,.dtab td{border-bottom:1px solid var(--rule);padding:8px 18px 8px 0;text-align:left;font-weight:400}.dtab th:first-child,.dtab td:first-child{width:50%}.dtab th{color:var(--sub);font-size:13px}.dtab td+td,.dtab th+th{text-align:right}.dtab b{font-weight:600}.rc .flow .pro,.rc .flow .con{display:block}.rc .flow .con{margin-top:6px;color:var(--sub)}.rc .flow.f3 b{font-size:18px;text-align:center;padding:0 8px;word-break:keep-all}.dtab.ct{font-size:14.5px}.dtab.ct th,.dtab.ct td{text-align:left;vertical-align:top;padding-right:22px}.dtab.ct th:first-child,.dtab.ct td:first-child{width:7.5em;white-space:nowrap}.dtab.ct td+td,.dtab.ct th+th{width:auto}@media(max-width:700px){.dtab.ct{font-size:13px}.dtab.ct th,.dtab.ct td{padding-right:10px}}.dtab+ul{margin-top:16px}.dtab tr.tot td{border-top:1px solid var(--ivory)}.src{font-size:12.5px;color:var(--sub);margin:4px 0 0}
+.dtab.sm{max-width:560px}.dtab.sm td+td,.dtab.sm th+th{text-align:left}.dtab.sm th:first-child,.dtab.sm td:first-child{width:6em}.rc .flow .tech{display:block;font-weight:600;color:var(--ivory);margin-bottom:4px}.dtab.cmp th,.dtab.cmp td{text-align:left;vertical-align:top}.dtab.cmp th:first-child,.dtab.cmp td:first-child{width:6.5em}.dtab.cmp td+td,.dtab.cmp th+th{width:auto}.rc .flow.f5{grid-template-columns:repeat(5,minmax(0,1fr))}.rc .flow.f5 b{font-size:16px;word-break:keep-all;text-align:center;padding:0 6px}.rc .flow li.hum b{border-color:#9fb8a3;color:#9fb8a3}.rc .flow li.hum .tech{color:#9fb8a3}@media(max-width:900px){.rc .flow.f5{grid-template-columns:1fr}}.kb ol.q{margin:0;padding-left:1.3em}.kb ol.q li{margin:.35em 0}.dtab.fac th,.dtab.fac td{text-align:left;vertical-align:top}.dtab.fac th:first-child,.dtab.fac td:first-child{width:auto;min-width:5em}.dtab.fac td+td,.dtab.fac th+th{width:auto}.sol .flow{margin-top:14px}.dtab.tl{max-width:640px}.dtab.tl th,.dtab.tl td{text-align:left}.dtab.tl th:first-child,.dtab.tl td:first-child{width:4.5em}.dtab.tl td:nth-child(2),.dtab.tl th:nth-child(2){width:10em}.kb .lim-h{font-weight:600;margin:14px 0 4px}.kb dd>p+ul{margin-top:8px}.kb code{font-family:var(--mono,monospace);font-size:.9em;padding:1px 6px;border:1px solid var(--rule);border-radius:3px}.trend{margin:14px 0 4px;max-width:640px}.trend iframe{display:block;width:100%;border:0;background:transparent;height:260px}
+.v01{margin:20px 0 22px}
+.v01 iframe{display:block;width:100%;border:0;background:transparent;height:420px}
+.five{margin:20px 0 24px;max-width:680px}
+.five iframe{display:block;width:100%;border:0;background:transparent;height:380px}
+.rc .snote{margin-top:16px;font-size:15px;line-height:1.75;color:var(--sub)}
+.rc .snote+.snote{margin-top:4px}
+.asm{margin:28px 0 26px}
+.asm iframe{display:block;width:100%;border:0;background:transparent;height:760px}
+.pc{margin:6px 0 16px;max-width:760px}
+.pc iframe{display:block;width:100%;border:0;background:transparent;height:240px}
+.dtab td[rowspan]{vertical-align:middle}
+.dtab.tools td:first-child,.dtab.tools th:first-child{width:auto}
+.dtab.tools th:first-child,.dtab.tools td[rowspan],.dtab.tools tr:last-child td:first-child{width:6.5em}
+.dtab.tools td,.dtab.tools th{white-space:nowrap}
+.dtab.tools td:last-child{white-space:normal}
+.wf3{margin:10px 0 18px;max-width:820px}
+.wf3 iframe{display:block;width:100%;border:0;background:transparent;height:360px}
+.rc .src{margin-top:10px;font-size:13px;line-height:1.6;color:var(--sub)}
+.rc .kb ol.hr{margin:12px 0 0;padding-left:1.3em}
+.rc .kb ol.hr li{margin:.4em 0}
+.five.mt iframe{height:540px}
+.five.mt{max-width:780px}
+.sol p{margin:12px 0 0}
+.sol p:first-of-type{margin-top:10px}
+.sol table+p{margin-top:14px}
+.smf{margin:20px 0 22px}
+.smf iframe{display:block;width:100%;border:0;background:transparent;height:300px}
+.taxf{margin:20px 0 22px}
+.taxf iframe{display:block;width:100%;border:0;background:transparent;height:640px}
+.dtab.cmp.w1 th:first-child,.dtab.cmp.w1 td:first-child{width:8em;white-space:nowrap}
+.dtab.cmp.w2 th:first-child,.dtab.cmp.w2 td:first-child{width:14em;white-space:nowrap}
+.dtab.cmp.st4 th:first-child,.dtab.cmp.st4 td:first-child{width:9em;white-space:nowrap}
+.dtab.cmp.st4 td:nth-child(2){width:auto}
+.ftp{margin:6px 0 16px}
+.ftp iframe{display:block;width:100%;border:0;background:transparent;height:300px}
+.cdsf{margin:20px 0 24px}
+.cdsf iframe{display:block;width:100%;border:0;background:transparent;height:420px}
+.dtab.fac.nw th:first-child,.dtab.fac.nw td:first-child{white-space:nowrap;width:8em}
+.dockf{margin:20px 0 22px;max-width:980px}
+.dockf iframe{display:block;width:100%;border:0;background:transparent;height:520px}
+.waitf{margin:16px 0 4px;max-width:860px}
+.waitf iframe{display:block;width:100%;border:0;background:transparent;height:200px}
+.dtab.fac.half th,.dtab.fac.half td{width:50%}
+.dtab.fac.nw th:first-child,.dtab.fac.nw td:first-child{width:auto}
+.candf{margin:16px 0 18px}
+.candf iframe{display:block;width:100%;border:0;background:transparent;height:720px}
+.prechf{margin:18px 0 6px}
+.prechf iframe{display:block;width:100%;border:0;background:transparent;height:460px}
+.lhf{margin:18px 0 6px;max-width:1100px}
+.lhf iframe{display:block;width:100%;border:0;background:transparent;height:340px}
+.tsf{margin:18px 0 14px;max-width:980px}
+.tsf iframe{display:block;width:100%;border:0;background:transparent;height:380px}
+.sbf{margin:18px 0 14px;max-width:980px}
+.sbf iframe{display:block;width:100%;border:0;background:transparent;height:300px}
+.ptf{margin:18px 0 14px;max-width:980px}
+.ptf iframe{display:block;width:100%;border:0;background:transparent;height:380px}
+.ntf{margin:18px 0 14px;max-width:980px}
+.ntf iframe{display:block;width:100%;border:0;background:transparent;height:340px}
+.tdf{margin:18px 0 14px;max-width:980px}
+.tdf iframe{display:block;width:100%;border:0;background:transparent;height:560px}
+.tgf{margin:6px 0 14px;max-width:980px}
+.tgf iframe{display:block;width:100%;border:0;background:transparent;height:380px}
+.dtab.cmp.tmp th:first-child,.dtab.cmp.tmp td:first-child{width:6.5em;white-space:nowrap}
+.dtab.cmp.tmp td:nth-child(2),.dtab.cmp.tmp th:nth-child(2){width:46%}
+.rail-body table.mt{border-collapse:collapse;width:100%;margin:8px 0 10px;font-size:13px;line-height:1.5}
+.rail-body table.mt th,.rail-body table.mt td{border-bottom:1px solid var(--rule);padding:4px 6px 4px 0;text-align:left;font-weight:400}
+.rail-body table.mt th{color:var(--sub);font-size:12px}
+.rail-body table.mt td+td,.rail-body table.mt th+th{text-align:right}
+.msf{margin:18px 0 6px;max-width:1100px}
+.msf iframe{display:block;width:100%;border:0;background:transparent;height:520px}
+.crf{margin:18px 0 6px;max-width:1100px}
+.crf iframe{display:block;width:100%;border:0;background:transparent;height:260px}
+.crf2{margin:18px 0 6px;max-width:1100px}
+.crf2 iframe{display:block;width:100%;border:0;background:transparent;height:280px}
+.awf,.alf{margin:18px 0 6px;max-width:1100px}
+.awf iframe{display:block;width:100%;border:0;background:transparent;height:460px}
+.alf iframe{display:block;width:100%;border:0;background:transparent;height:440px}
+.mhf,.lsf{margin:18px 0 6px;max-width:1100px}
+.mhf iframe{display:block;width:100%;border:0;background:transparent;height:480px}
+.lsf iframe{display:block;width:100%;border:0;background:transparent;height:680px}
+.axf{margin:18px 0 6px;max-width:1100px}
+.axf iframe{display:block;width:100%;border:0;background:transparent;height:560px}
+.cxf{margin:18px 0 6px;max-width:1100px}
+.cxf iframe{display:block;width:100%;border:0;background:transparent;height:420px}
+.tx details.qa{margin:6px 0 14px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.tx details.qa>summary{cursor:pointer;list-style:none;padding:10px 0;font-size:15px;color:var(--sub);display:flex;align-items:center;gap:8px}
+.tx details.qa>summary::-webkit-details-marker{display:none}
+.tx details.qa>summary::before{content:"+";font-family:"IBM Plex Mono",monospace;width:1em;color:var(--ivory)}
+.tx details.qa[open]>summary::before{content:"−"}
+.tx details.qa>summary:hover,.tx details.qa>summary:focus-visible{color:var(--ivory)}
+.tx details.qa .qa-b{padding:4px 0 12px}
+.tx .qx{margin:.2em 0 .6em}
+.tx table.bt{border-collapse:collapse;width:100%;max-width:760px;margin:6px 0 14px;font-size:16px;line-height:1.6}
+.tx table.bt th,.tx table.bt td{border-bottom:1px solid var(--rule);padding:8px 14px 8px 0;text-align:left;font-weight:400;vertical-align:top}
+.tx table.bt th{color:var(--sub);font-size:13px}
+.tx table.bt td:first-child{white-space:nowrap;color:var(--ivory)}
+.rail-body table.mt.lt td+td,.rail-body table.mt.lt th+th{text-align:left}
+.c3f{margin:18px 0 6px;max-width:1100px}
+.c3f iframe{display:block;width:100%;border:0;background:transparent;height:440px}
+.tx>figure+.kb{margin-top:2.2em}
+.kb ul.how{font-size:14.5px;line-height:1.7;color:var(--sub)}
+.kb ul.how li{margin:.15em 0}
+.c3c{margin:18px 0 6px;max-width:1100px}
+.exb{max-width:1100px;box-sizing:border-box}
+.c3c iframe{display:block;width:100%;border:0;background:transparent;height:600px}
+.kb dd>p.lbl{font-size:13px;color:var(--sub);margin:1.1em 0 .3em}
+.kb dd>p.fm{font-family:"IBM Plex Mono",monospace;font-size:16px;margin:.6em 0;padding:10px 14px;border-left:2px solid var(--rule)}
+.kb dd>p.fm sub{font-size:.7em}
+.kb dd>p.src{font-size:13px;color:var(--sub)}
+.kb dt .ex{display:inline-block;margin-left:8px;font-size:11.5px;font-weight:400;color:var(--sub);border:1px solid var(--rule);border-radius:4px;padding:1px 6px;vertical-align:2px}
+.kb dd>p.lbl .ex{margin-left:6px;font-size:11px;border:1px solid var(--rule);border-radius:4px;padding:1px 6px}
+.exb{border:1px solid #2a3847;border-left:3px solid #d0a866;border-radius:8px;background:#121c26;padding:12px 18px 6px;margin:12px 0 16px}.exb .exl{display:inline-block;font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.08em;color:#d0a866;border:1px solid #7a6338;border-radius:4px;padding:1px 7px;margin-bottom:6px}.exb figure{margin-left:0;margin-right:0}
+.flw{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:.4em 0 1em}.flw span{font-size:13px;border:1px solid #2a3847;background:#121c26;border-radius:5px;padding:3px 9px}.flw i{font-style:normal;color:#6b7782}.flv{display:flex;flex-direction:column;align-items:flex-start;gap:3px;margin:.4em 0 1em}.flv span{font-size:13px;border:1px solid #2a3847;background:#121c26;border-radius:5px;padding:3px 10px}.flv i{font-style:normal;color:#6b7782;padding-left:14px;line-height:1}.mx{display:inline-flex;align-items:center;gap:6px;font:12.5px ui-monospace,Menlo,monospace;margin:.3em 0 .8em}.mx .b{display:grid;gap:2px 10px;padding:2px 6px;border-left:1.5px solid #97a1a8;border-right:1.5px solid #97a1a8;border-radius:3px}
+.aiq{background:#0b1118;border:1px solid #2a3847;border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-size:14px;line-height:1.75;color:#c9d1d9}
+.aiql{display:block;font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.06em;color:#8b98a5;margin-bottom:4px}
+.aiq .aqt{font-size:13px;line-height:1.6;margin:6px 0 2px;width:100%}.aiq .aqt td,.aiq .aqt th{padding:6px 10px 6px 0;white-space:normal!important;overflow-wrap:anywhere;word-break:keep-all}
+.ex2{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}@media(max-width:900px){.ex2{grid-template-columns:1fr}}
+.rc .bt:not(.aqt) td:first-child{white-space:nowrap}
+</style>
+<header class="hd pg mono">
+<a class="mark" href="#home" style="text-transform:none;letter-spacing:0">교육 기록</a>
+<nav aria-label="기록"><a href="#physical-ai-c04">← 제4교과</a><span style="color:var(--sub)">No. 004 · 제4교과 · 3차시</span></nav>
+<span class="r">2026.12.20 공개</span>
+</header>
+<section class="ses pg">
+<div class="grid">
+<p class="kk mono">제4교과 판단 온톨로지와 서비스 설계 / 3차시 (전체 25차시)</p>
+<h1>객체 식별자·기준 시점·업무 용어의 정렬</h1>
+<dl class="mono">
+<dt>차시</dt><dd>3 / 10</dd>
+<dt>강사</dt><dd>신기영 ((주)디자이노블 대표)</dd>
+</dl>
+</div>
+</section>
+<section class="rc pg st">
+<h2>맞춰야 할 세 가지</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>숫자는 같은데 단위가 달랐던 탐사선</dt>
+<dd><div class="exb"><span class="exl">EX · NASA의 화성 기후 궤도선</span><table class="bt" style="max-width:none"><tbody><tr><td>일시</td><td>1999년 9월, 화성</td></tr><tr><td>문제</td><td>궤도에 들어가던 탐사선이 대기에서 사라졌다</td></tr><tr><td>원인</td><td>록히드 마틴은 파운드힘, NASA는 뉴턴으로 읽었다</td></tr><tr><td>오늘의 기술</td><td>값마다 단위를 붙여 적고 받을 때 검사한다</td></tr></tbody></table><ul><li>1999년 9월, NASA가 1억 2,500만 달러를 들인 화성 기후 궤도선이 화성에 도착했다.</li><li>궤도에 들어갈 때는 교신이 끊기는 일이 있어 그러려니 했는데, 탐사선은 계획보다 훨씬 낮은 고도로 들어가더니 대기에서 사라졌다.</li><li>원인은 단위였다.</li><li>탐사선을 만든 록히드 마틴의 프로그램은 추력을 파운드힘 단위로 내보냈고, 그 데이터를 받은 NASA의 프로그램은 뉴턴 단위로 읽었다.</li><li>같은 1이라도 4.45배 정도 차이가 나는 값이었다.</li><li>데이터가 틀린 적은 한 번도 없었고, 같은 숫자를 서로 다르게 해석했을 뿐이다.</li></ul></div><ul><li>세계에서 손꼽히는 사람들이 모인 곳에서도 주고받는 데이터가 무엇인지 맞추는 정렬을 하지 않았다.</li><li>정렬은 누구의 일도 아니어서, 서로 준 것을 받았을 뿐이라고 여기기 쉽다.</li><li>NASA에서 일어날 정도의 문제라면, AI를 쓰는 회사 곳곳에서도 똑같이 일어나고 있다고 보아야 한다.</li></ul>
+</dd>
+<dt>대상, 시점, 뜻</dt>
+<dd><ul><li>같은 대상을 시스템마다 다르게 부르거나, 같은 값을 다른 때에 보거나, 같은 말을 다른 뜻으로 쓰는 일이 현장에서 늘 부딪히는 문제이다.</li><li>이 세 가지를 맞추는 일을 정렬이라고 부른다.</li></ul><table class="bt" style="max-width:1100px"><thead><tr><th>정렬</th><th>묻는 것</th><th>어긋난 모습</th></tr></thead><tbody><tr><td>대상</td><td>같은 대상인가요?</td><td>시스템마다 다른 번호로 같은 것을 부른다</td></tr><tr><td>시점</td><td>같은 시점인가요?</td><td>같은 값을 서로 다른 때에 보고 있다</td></tr><tr><td>뜻</td><td>같은 뜻인가요?</td><td>같은 말을 서로 다른 뜻으로 쓴다</td></tr></tbody></table><ul><li>대상이 어긋나면, 만드는 쪽과 창고 쪽이 같은 물건을 다른 번호로 등록해 두어 서로 이어지지 않는다.</li><li>시점이 어긋나면, 같은 판정이라도 어제 기준으로 보느냐 오늘 기준으로 보느냐에 따라 결과가 달라진다.</li><li>뜻이 어긋나면, 합격이라고 말할 때 그 합격이 무엇인지가 사람마다 다르다.</li><li>사람은 몇 번 겪고 나면 경험으로 이를 맞춘다.</li><li>이 번호가 저 번호와 같은 물건이고, 이 화면은 늦게 바뀐다는 것도 안다.</li><li>AI는 이것을 알 수 없으며, 데이터만 보고 일하는 점에서 NASA와 록히드 마틴과 다르지 않다.</li><li>이 세 가지는 판단 캔버스의 대상, 상태, 근거 칸에 해당하는 문제이다.</li><li>이 칸이 어긋나면 뒤의 규칙과 행동을 옳게 적어도 틀린 결과가 나온다.</li></ul>
+</dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>기술 1 · 임베딩 유사도</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>비슷한 뜻은 찾지만 같은 대상은 가리지 못한다</dt>
+<dd><ul><li>임베딩은 글을 숫자 벡터로 바꾸고, 벡터 사이의 거리로 뜻이 얼마나 가까운지를 재는 방법이다.</li><li>왕에서 남자를 빼고 여자를 더하면 여왕이 된다는 예가 유명하다.</li><li>표면에 난 흠을 검사자에 따라 흠이라고 쓰든 스크래치라고 쓰든, 임베딩하면 둘이 가깝게 나온다.</li><li>문서 검색과 추천에 쓰는 기술이 모두 이 임베딩 거리에 바탕을 둔다.</li></ul><div class="ex2"><table class="bt" style="max-width:1100px"><thead><tr><th>잘하는 일</th><th>비슷한 뜻 찾기</th></tr></thead><tbody><tr><td>예</td><td>표면 흠과 스크래치는 가깝다</td></tr><tr><td>쓰는 곳</td><td>문서 검색, 추천</td></tr><tr><td>방식</td><td>벡터 사이의 거리를 잰다</td></tr></tbody></table><table class="bt" style="max-width:1100px"><thead><tr><th>못하는 일</th><th>같은 대상 가리키기</th></tr></thead><tbody><tr><td>예</td><td>C-2417과 C-2418도 가깝다</td></tr><tr><td>위험</td><td>다른 코일을 같은 것으로 본다</td></tr><tr><td>필요한 것</td><td>번호를 잇는 대응표</td></tr></tbody></table></div><ul><li>임베딩도 못하는 일이 있는데, 두 대상이 같은지 다른지를 가리는 일이다.</li><li>번호가 한 글자만 달라도 다른 대상일 수 있고, 글자가 완전히 달라도 같은 대상일 수 있다.</li></ul><div class="exb"><span class="exl">EX · 냉연 코일의 번호</span><ul><li>C-2417과 C-2418은 한 글자 차이여서 아주 가까워 보이지만 완전히 다른 코일일 수 있다.</li><li>같은 기준으로 평가했을 때 하나는 합격이고 다른 하나는 보류나 불합격일 수도 있다.</li><li>거꾸로 C-2417과 창고 번호 WH-B3-0091은 글자가 완전히 다르지만 같은 코일일 수 있으며, 이것은 누군가 알려 줘야 한다.</li></ul></div><ul><li>비슷한 것과 같은 것은 다른 뜻이다.</li><li>같은지 아닌지를 알려 주는 것은 모델이 아니라 데이터, 곧 대응표이다.</li></ul>
+</dd>
+<dt>어텐션, 문맥이 뜻을 정한다</dt>
+<dd><ul><li>어텐션은 트랜스포머의 핵심이자 지금 언어모델의 근간이 되는 알고리즘이다.</li><li>같은 글자도 문장마다 뜻이 다르며, 모델은 주변 단어의 확률분포를 보고 그 뜻을 가린다.</li></ul><table class="bt" style="max-width:1100px"><thead><tr><th>문장</th><th>'배'의 뜻</th><th>뜻을 정한 주변 단어</th></tr></thead><tbody><tr><td>배를 타고 포항에 갔다</td><td>타는 배</td><td>타고, 포항</td></tr><tr><td>배가 달고 시원하다</td><td>먹는 배</td><td>달고, 시원하다</td></tr><tr><td>배가 불러 더 못 먹겠다</td><td>몸의 배</td><td>불러, 먹겠다</td></tr><tr><td>합격 처리했습니다</td><td>어느 합격인가요?</td><td>주변에 단서가 없습니다</td></tr></tbody></table><ul><li>주의를 기울여 주변 단어를 보고 뜻을 알아보게 돕는 것을 어텐션이라고 부른다.</li><li>합격 처리했다는 문장만으로는 품질팀의 합격인지 영업팀의 합격인지 알 수 없다.</li><li>문맥이 없으면 모델도 뜻을 정하지 못하고, 통상 많이 나오는 확률로 짐작해 답한다.</li><li>그래서 그럴듯한 거짓말이 나온다.</li><li>회사 안에서만 통하는 뜻은 문장 안에 없으므로 용어집으로 알려 주어야 한다.</li></ul>
+</dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>기술 2 · 엔터티 해소와 대응표</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>코일 하나에 이름이 네 개</dt>
+<dd><ul><li>시스템은 저마다 자기 번호로 대상을 부르고, 서로의 번호를 모른다.</li></ul><div class="exb"><span class="exl">EX · 냉연 공장의 통합 조회</span><table class="bt" style="max-width:none"><thead><tr><th>시스템</th><th>부르는 이름</th><th>마지막 갱신</th><th>상태</th></tr></thead><tbody><tr><td>생산 MES</td><td>C-2417</td><td>12/09 14:20</td><td>재검 보류</td></tr><tr><td>창고 WMS</td><td>WH-B3-0091</td><td>12/09 09:05</td><td>적치</td></tr><tr><td>영업 ERP</td><td>4000123-0007</td><td>12/09 06:00</td><td>출하 가능</td></tr><tr><td>고객 H사</td><td>HK-88231</td><td>12/08 17:30</td><td>입고 예정</td></tr></tbody></table><ul><li>표는 수업용 가상 사례이다.</li><li>생산 시스템에는 C-2417로 나오지만, 창고 시스템은 빨리 찾아야 하니 적재 위치를 기준으로 번호를 붙인다.</li><li>영업 시스템은 빠르게 입력하려고 숫자 번호를 쓰고, 고객사로 넘어가면 그 회사 시스템의 번호로 부른다.</li><li>같은 코일 하나에 이름이 네 개이고, 마지막으로 갱신된 시간도 시스템마다 다르다.</li><li>이 상태에서 C-2417이 지금 어디 있느냐고 물으면 생산 시스템의 C-2417만 찾아온다.</li><li>창고에 있는 것, 고객사에 납품된 것이 같은 코일인지 알 방법이 없기 때문이다.</li></ul></div><ul><li>시스템마다 만든 때와 만든 회사가 다르다 보니 이런 일은 어느 공장, 어느 회사에서나 흔하다.</li></ul>
+</dd>
+<dt>여러 이름을 기준 번호 하나에 묶는다</dt>
+<dd><ul><li>엔터티 해소는 여러 이름이 같은 대상을 가리킬 때 이를 가려내 기준 번호 하나에 묶는 일이다.</li><li>그 결과를 정리한 표를 대응표라고 부른다.</li></ul><div class="exb"><span class="exl">EX · 코일 고유 번호 기준의 대응표</span><table class="bt" style="max-width:none"><thead><tr><th>고유 번호</th><th>MES</th><th>WMS</th><th>ERP</th><th>이력</th></tr></thead><tbody><tr><td>K-000918</td><td>C-2417</td><td>WH-B3-0091</td><td>4000123-0007</td><td>위치 변경 2건</td></tr><tr><td>K-000919</td><td>C-2418</td><td>WH-B3-0092</td><td>4000123-0008</td><td>변경 없음</td></tr><tr><td>K-000377</td><td>C-2417</td><td>없음</td><td>없음</td><td>2023년 폐기</td></tr></tbody></table><ul><li>표는 수업용 가상 사례이다.</li><li>기준 번호 한 줄에 생산, 창고, 영업 시스템의 번호가 함께 있어, 어느 시스템으로 물어도 같은 코일임을 알 수 있다.</li><li>오른쪽 끝에는 이력이 남아, 코일을 가공해 자르거나 위치를 옮겨 번호가 바뀌면 그 내용이 기록된다.</li><li>맨 아래 줄처럼 폐기되어 짝을 찾을 수 없는 번호도 그대로 기록에 남겨야 한다.</li></ul></div><ul><li>대응표는 한 번 만들고 끝나지 않으며, 번호가 바뀔 때마다 계속 쌓여 간다.</li><li>현장의 데이터는 보통 앞의 통합 조회처럼 생겼고, 대응표는 AI를 위해 직접 만들어야 할 표이다.</li></ul>
+</dd>
+<dt>후보는 모델이 찾고, 확정은 사람이 한다</dt>
+<dd><figure class="c3c"><iframe class="nframe" src="postech/c04/s3/resolve.html" title="후보 찾기, 근거 대조, 사람 확정, 대응표 기록의 네 단계를 거치며, 사람 확정은 애매한 것만 한다." loading="lazy" scrolling="no"></iframe></figure><ul><li>후보를 찾을 때는 이름과 속성이 비슷한 것부터 유사도로 추린다.</li><li>근거를 대조할 때는 규격, 중량, 재료가 들어온 입고 날짜 같은 값을 맞춰 본다.</li><li>모델 세 개를 돌려 셋 다 맞다고 한 짝은 보통 맞으므로 넘기고, 사람은 점수가 기준을 넘지 못한 애매한 짝만 보고 확정한다.</li><li>마지막으로 확정한 짝을 대응표에 적고, 누가 언제 확정했는지도 함께 남긴다.</li><li>권한과 책임은 항상 같이 가야 하기 때문이다.</li><li>한 번 확정한 짝은 대응표에 남아, 그다음부터는 다시 확인하지 않고 자동으로 돌아간다.</li></ul>
+</dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>기술 2 · sameAs 추론</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>하나뿐인 값이 같으면 두 이름을 한 대상으로 묶는다</dt>
+<dd><ul><li>같은 대상을 찾는 일을 논리로 하는 방법이 sameAs 추론이다.</li><li>임베딩은 비슷해 보이는 후보를 찾는 확률의 방법이고, sameAs 추론은 규칙으로 정하는 방법이다.</li></ul><table class="bt" style="max-width:1100px"><thead><tr><th>구분</th><th>내용</th></tr></thead><tbody><tr><td>정의</td><td>대상마다 하나뿐인 값을 속성으로 정해 둔다</td></tr><tr><td>동작</td><td>그 값이 같은 두 기록을 같은 대상으로 추론한다</td></tr><tr><td>주의</td><td>값이 비거나 틀리면 잘못 합쳐질 수 있다</td></tr></tbody></table><div class="exb"><span class="exl">EX · 제강 번호로 같은 코일 찾기</span><table class="bt" style="max-width:none"><thead><tr><th>하나뿐인 값으로 같은 대상 찾기 (표기 예시)</th><th>내용</th></tr></thead><tbody><tr><td>규칙</td><td><code>:제강번호</code> 는 대상마다 하나</td></tr><tr><td>사실</td><td>생산 <code>C-2417 :제강번호 H88231</code><br>창고 <code>WH-B3-0091 :제강번호 H88231</code></td></tr><tr><td>추론</td><td>두 이름은 같은 코일이다<br><code>C-2417 sameAs WH-B3-0091</code></td></tr></tbody></table><ul><li>제강 번호는 코일마다 하나라는 규칙을 한 줄로 정한다.</li><li>생산 시스템 C-2417의 제강 번호가 H88231이고, 창고 시스템 WH-B3-0091의 제강 번호도 H88231이다.</li><li>그러면 두 이름은 H88231로 묶여 있으므로 같은 코일이라고 추론할 수 있다.</li></ul></div><ul><li>온톨로지는 이렇게 이것이 저것과 같다는 관계를 만드는 형태로 넓어진다.</li><li>임베딩이 찾은 후보를 이런 규칙으로 넓혀 가는 것이 실무에서 할 일의 순서이다.</li><li>값이 비어 있거나 잘못 들어가 있으면 서로 다른 대상이 하나로 합쳐지는 문제가 생긴다.</li><li>그래서 대상마다 하나뿐인 키 값, 흔히 primary key라고 부르는 값을 잘 고르는 것이 이 설계의 핵심이다.</li></ul>
+</dd>
+<dt>망고의 산지를 찾는 데 2.2초</dt>
+<dd><div class="exb"><span class="exl">EX · 월마트의 식품 추적</span><table class="bt" style="max-width:none"><tbody><tr><td>문제</td><td>농장에서 매장까지 단계마다 기록 방식과 번호가 달랐다</td></tr><tr><td>오늘의 기술</td><td>상자에 표준 번호를 붙이고 단계의 기록을 그 번호에 이었다</td></tr><tr><td>전</td><td>6일 18시간 26분</td></tr><tr><td>후</td><td>2.2초</td></tr><tr><td>결과</td><td>문제가 생기면 그 농장의 상자만 골라 거둘 수 있다</td></tr></tbody></table><ul><li>월마트의 식품 안전 책임자가 직원들에게 매장에서 파는 망고 한 팩이 어느 농장에서 왔는지 찾아오라는 과제를 냈다.</li><li>찾는 데 6일 18시간 26분이 걸렸다.</li><li>농장, 포장 공장, 수입업자, 물류센터, 매장이 저마다 자기 이름으로 기록해 두었기 때문이다.</li><li>기록도 있고 서류도 있었지만 번호 체계가 모두 달랐다.</li><li>IBM과 함께 상자에 표준 번호를 붙이고 각 단계의 기록을 그 번호 하나로 한 장부에서 볼 수 있게 하자, 일주일 가까이 걸리던 일이 2.2초로 줄었다.</li><li>식중독 사고가 나면 원인을 바로 찾아야 하는데, 일주일쯤 걸린다면 팔고 있는 것을 일단 모두 거둬들여야 한다.</li><li>2초 만에 찾을 수 있으면 이 상자부터 저 상자까지처럼 범위를 훨씬 좁혀 손실을 줄일 수 있다.</li></ul></div><ul><li>대상을 정렬하면 무엇이 바뀌는지를 보여 준 사례이다.</li></ul>
+</dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>기술 3 · 사건 시각과 기록 시각</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>일이 일어난 때와 적힌 때를 따로 적는다</dt>
+<dd><ul><li>일이 실제로 일어난 때와 그것을 적은 때는 다르다.</li><li>일기는 하루의 마지막에 쓰지만, 그날의 일은 그보다 훨씬 전에 일어난다.</li><li>그래서 시간을 기록할 때는 언제 일어난 일인지와 언제 적은 일인지, 두 가지 이상을 반드시 적어야 한다.</li><li>앞의 것을 사건 시각, 뒤의 것을 기록 시각이라고 부른다.</li></ul><figure class="c3c"><iframe class="nframe" src="postech/c04/s3/time.html" title="09시 10분에 재검에서 보류 판정이 났지만 11시 40분에야 입력되어, 그 사이인 10시 30분의 화면에는 아직 합격으로 보인다." loading="lazy" scrolling="no"></iframe></figure><table class="bt" style="max-width:1100px"><thead><tr><th>구분</th><th>뜻</th></tr></thead><tbody><tr><td>사건 시각</td><td>판정이 실제로 내려진 때로, 판단의 기준이 된다</td></tr><tr><td>기록 시각</td><td>시스템에 적힌 때로, 늦을 수 있다</td></tr><tr><td>물어야 할 것</td><td>언제 기준의 값인가요? 언제 들어왔나요?</td></tr></tbody></table><div class="exb"><span class="exl">EX · 재검 판정과 출하 화면</span><ul><li>그림은 수업용 가상 사례이다.</li><li>9시 10분에 재검에서 보류 판정이 났는데, 검사원은 11시 40분에 시스템에 입력했다.</li><li>그 사이 10시 30분에 출하 담당자가 화면을 보면 어제 내린 판정이 살아 있어 합격으로 보인다.</li><li>이 사람이 잘못한 것은 없다.</li></ul></div><ul><li>데이터가 언제 측정되었는지, 언제 들어왔는지, 앞으로 고쳐질 예정이 있는지까지 적어 주면 무엇을 알고 무엇을 모르는지가 보인다.</li></ul>
+</dd>
+<dt>에이전트가 시각을 보고 다시 조회했다</dt>
+<dd><div class="exb"><span class="exl">EX · 출하 에이전트의 기록</span><table class="bt" style="max-width:none"><thead><tr><th>시각</th><th>단계</th><th>내용</th></tr></thead><tbody><tr><td>12/09 14:30</td><td>tool_call</td><td><code>get_ship_view {"coil":"C-2417"}</code></td></tr><tr><td>12/09 14:30</td><td>observe</td><td>판정 합격 (화면 갱신 14:20 이전)</td></tr><tr><td>12/09 14:30</td><td>thought</td><td>화면 값이 오래됨, 원본 재조회</td></tr><tr><td>12/09 14:30</td><td>tool_call</td><td><code>get_inspections {"coil":"C-2417","as_of":"now"}</code></td></tr><tr><td>12/09 14:31</td><td>observe</td><td>Q-902 보류, 발생 14:20, 기록 14:20</td></tr><tr><td>12/09 14:31</td><td>action</td><td>출하 화면보다 원본을 따름, 출하 보류</td></tr></tbody></table><ul><li>기록은 수업용 가상 사례이다.</li><li>에이전트가 출하 화면에서 읽은 판정은 합격이었지만, 관찰한 줄에 화면이 14시 20분 이전에 갱신되었다는 시각이 함께 적혀 있었다.</li><li>에이전트는 화면 값이 오래되었다고 보고, 검사 결과가 지금도 유효한지 원본을 다시 조회했다.</li><li>다시 조회하니 재검 Q-902의 보류가 나왔고, 에이전트는 출하 화면보다 원본을 따라 출하를 보류했다.</li></ul></div><ul><li>언제 기준의 값인지 확인하지 않으면 지난 판정으로 판단하게 된다.</li><li>이것은 모델이 똑똑해서 된 일이 아니다.</li><li>모델이 호출한 도구가 값을 돌려줄 때 기준 시각과 기록 시각을 함께 돌려주고, 근거 칸에 최종 판정을 본다고 적어 두었기 때문에 문제없이 돌아갔다.</li><li>값만 보고 움직이는 에이전트였다면 합격이라는 값을 그대로 믿고 출하해 버렸을 수 있다.</li></ul>
+</dd>
+<dt>0.34초 어긋난 시계</dt>
+<dd><div class="exb"><span class="exl">EX · 패트리어트 미사일의 요격 실패</span><table class="bt" style="max-width:none"><tbody><tr><td>일시</td><td>1991년 2월 25일, 사우디아라비아 다란 기지</td></tr><tr><td>가동</td><td>100시간 연속</td></tr><tr><td>오차</td><td>0.34초</td></tr><tr><td>피해</td><td>병사 28명 사망</td></tr><tr><td>원인</td><td>시각을 바꾸는 계산이 프로그램의 부분마다 정밀도가 달랐다</td></tr></tbody></table><ul><li>1991년 2월 25일, 사우디아라비아의 미군 기지에 미사일이 떨어졌고 패트리어트는 이를 요격하지 못했다.</li><li>미국 회계감사원 보고서에 따르면, 당시 컴퓨터는 켜진 뒤부터 잰 시간으로 미사일 위치를 계산했다.</li><li>켜져 있던 시간이 길수록 오차가 쌓여, 오래 켜 둔 컴퓨터와 방금 켠 컴퓨터 사이에 시차가 점점 벌어졌다.</li><li>다란 기지의 패트리어트는 100시간을 연속으로 가동해 오차가 0.34초가 되어 있었다.</li><li>스커드 미사일은 아주 빨리 움직여서 1초도 안 되는 차이에도 위치가 크게 바뀐다.</li><li>그래서 레이더가 본 위치와 계산한 위치가 수백 미터 어긋났고, 미사일을 놓쳤다.</li></ul></div><ul><li>같은 시각을 두 곳에서 다르게 계산하면, 심한 경우 돌이킬 수 없는 피해로 이어진다.</li><li>시각의 기준과 정밀도를 한 곳에서 정하고 모두 그것을 써야 한다.</li></ul>
+</dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>기술 4 · 용어집과 표준 어휘</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>업무 용어의 뜻과 같은 말, 다른 말을 한 곳에 정해 둔 목록</dt>
+<dd><ul><li>업계마다 그 안에서만 쓰는 은어 같은 용어가 있으며, 이것을 한곳에 모아 두어야 한다.</li><li>용어마다 정의를 적고, 같은 뜻으로 쓰는 말과 헷갈리기 쉬운 다른 말을 함께 적는다.</li><li>그 말이 아니라 이 말이라는 것까지 같이 적는다.</li></ul><table class="bt" style="max-width:1100px"><thead><tr><th>구분</th><th>내용</th></tr></thead><tbody><tr><td>구성</td><td>용어, 정의, 같은 말, 쓰는 곳. 합격의 정의는 최근 판정 기준</td></tr><tr><td>표준</td><td>SKOS라는 표준으로 적고, 이미 있는 어휘를 가져다 쓴다</td></tr><tr><td>주의</td><td>처음부터 다 만들지 않고, 판단에 쓰는 용어부터 정한다</td></tr></tbody></table><table class="bt" style="max-width:1100px"><thead><tr><th>정렬 결과를 적는 방법 (표기 예시)</th><th>내용</th></tr></thead><tbody><tr><td>같은 대상</td><td><code>mes:C-2417 owl:sameAs wms:WH-B3-0091</code></td></tr><tr><td>단위</td><td><code>:무게 qudt:unit unit:TON</code></td></tr><tr><td>정의</td><td><code>:합격 skos:definition "최근 검사 판정이 합격"</code></td></tr></tbody></table><ul><li>정렬한 결과를 기계가 읽기 쉽게 적으면 이렇게 된다.</li><li>첫 줄은 생산 시스템의 C-2417과 창고 번호가 같은 대상이라는 뜻이고, 가운데 줄은 무게의 단위가 톤이라는 뜻이다.</li><li>맨 아래 줄은 용어의 정의로, 합격은 가장 최근에 검사한 판정이 합격인 것이라고 정해 준다.</li><li>주소, 조직, 제품 같은 개념은 모든 사람이 보는 공개 어휘인 schema.org에 이미 정의되어 있다.</li><li>다만 우리 회사에서만 쓰는 용어가 분명히 있으므로, 그것을 함께 정의해 판단 캔버스에 쓸 수 있어야 한다.</li></ul>
+</dd>
+<dt>같은 말을 부서마다 다르게 쓴다</dt>
+<dd><ul><li>현장에서 뜻이 갈리는 용어를 모두 모은다.</li></ul><div class="exb"><span class="exl">EX · 품질팀과 영업팀의 용어</span><table class="bt" style="max-width:none"><thead><tr><th>용어</th><th>품질팀의 뜻</th><th>영업팀의 뜻</th><th>정한 뜻</th></tr></thead><tbody><tr><td>합격</td><td>최근 검사 판정이 합격</td><td>한 번이라도 합격</td><td>최근 판정 기준</td></tr><tr><td>불량률</td><td>검사 수 대비 불합격</td><td>출하 수 대비 반품</td><td>분모를 함께 적음</td></tr><tr><td>재고</td><td>창고에 있는 수량</td><td>배정 안 된 수량</td><td>가용 재고로 구분</td></tr><tr><td>납기</td><td>공장 출발일</td><td>고객 도착일</td><td>도착일 기준</td></tr></tbody></table><ul><li>표는 수업용 가상 사례이다.</li><li>품질팀은 최근 검사 판정이 합격이어야 합격이라고 부르고, 영업팀은 한 번이라도 합격한 적이 있으면 합격이라고 부른다.</li><li>그러면 C-2417은 영업팀에게는 합격이지만 품질팀에게는 보류이다.</li><li>불량률도 품질팀은 검사한 것 가운데 불합격한 비율을, 영업팀은 지금까지 보낸 것 가운데 반품된 비율을 말한다.</li><li>그래서 불량률 2%와 5%가 모두 맞는 숫자일 수 있다.</li></ul></div><ul><li>회의에서 몇 퍼센트라는 말이 무슨 뜻이냐며 다투는 일은 세 가지 방법으로 풀 수 있다.</li><li>뜻을 하나로 정하거나, 비율이면 무엇을 무엇으로 나눴는지 분모를 함께 적는다.</li><li>그래도 뜻이 다르면 영업팀 합격, 품질팀 합격처럼 말을 쪼개 헷갈리지 않게 한다.</li></ul>
+</dd>
+<dt>유전자 이름을 날짜로 읽은 엑셀</dt>
+<dd><div class="exb"><span class="exl">EX · 유전자 이름을 바꾼 과학자들</span><table class="bt" style="max-width:none"><tbody><tr><td>입력</td><td>MARCH1 → 엑셀에서 3월 1일</td></tr><tr><td>입력</td><td>SEPT1 → 엑셀에서 9월 1일</td></tr><tr><td>원인</td><td>도구가 글자를 날짜로 알아서 바꾸는 설정이었다</td></tr><tr><td>오늘의 기술</td><td>2020년 명명 위원회가 이름을 MARCHF1, SEPTIN1로 바꿨다</td></tr></tbody></table><ul><li>MARCH1, SEPT1이라는 유전자가 있다.</li><li>유전자 목록을 엑셀로 정리하면 MARCH1은 3월 1일로, SEPT1은 9월 1일로 자동으로 바뀌었다.</li><li>데이터를 빠르게 입력하다 보면 들어간 값을 하나하나 확인할 시간이 없어, 이런 일이 아주 흔하다.</li><li>이런 오류가 20% 정도 있다는 연구 보고도 있다.</li><li>과학 연구를 하는 사람들이 주의해도 줄지 않자, 2020년 사람 유전자 이름을 정하는 위원회가 이름을 MARCHF1과 SEPTIN1로 바꿨다.</li><li>과학자들은 도구를 고치지 못해 유전자의 이름을 바꾼 셈이다.</li></ul></div><ul><li>데이터는 사람만 보는 것이 아니라 AI도 읽으므로, AI가 식별하기 좋게 식별자를 만들어 주어야 한다.</li><li>개발자에게 무엇을 고민하느냐고 물으면 이름을 짓고 있다고 답한다는 농담이 있는데, 이런 장면을 두고 하는 말이다.</li></ul>
+</dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>기술 5 · 단위와 형식</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>숫자만 주고받지 않고 단위, 기준, 형식을 붙인다</dt>
+<dd><ul><li>정렬이 깨지는 곳은 대체로 정해져 있다.</li><li>흔히 숫자만 주고받는데, 일상의 이 습관이 회사로 옮겨 가면 문제가 생긴다.</li></ul><table class="bt" style="max-width:1100px"><thead><tr><th>어긋나는 곳</th><th>예</th><th>적는 법</th></tr></thead><tbody><tr><td>단위</td><td>톤과 킬로그램, 뉴턴과 파운드힘</td><td>값 옆에 단위를 붙인다</td></tr><tr><td>시간대</td><td>한국 시각과 세계 표준시</td><td>시간대를 함께 적는다</td></tr><tr><td>분모</td><td>검사 수 기준, 출하 수 기준</td><td>비율에는 분모를 적는다</td></tr><tr><td>빈 값</td><td>0과 측정 안 함</td><td>빈칸과 0을 구분한다</td></tr><tr><td>형식</td><td>글자로 된 번호, 날짜 형식</td><td>번호는 글자로 고정한다</td></tr></tbody></table><ul><li>시간대는 한국 시간인지, 세계 표준시인지, 고객사 시간인지를 함께 적는다.</li><li>값이 0으로 나온 것과 아직 측정하지 않은 것은 구분할 수 있어야 하므로, 빈칸을 무조건 0으로 채우지 않는다.</li><li>번호는 숫자처럼 보여도 글자로 고정해야 앞자리의 0이 사라지거나 MARCH1처럼 날짜로 바뀌는 일을 막을 수 있다.</li><li>단위를 기계가 읽게 적는 표준 어휘로 QUDT가 있다.</li><li>받는 쪽에서 단위가 다르면 실행 전 검사에 걸려 돌아가지 않게 하는 안전장치라는 정도만 알아 두면 된다.</li></ul>
+</dd>
+<dt>1,000원 대신 1,000주</dt>
+<dd><div class="exb"><span class="exl">EX · 삼성증권의 우리사주 배당 입력</span><table class="bt" style="max-width:none"><tbody><tr><td>일시</td><td>2018년 4월 6일</td></tr><tr><td>계획</td><td>1주에 1,000원 배당</td></tr><tr><td>입력</td><td>1주에 1,000주 배당</td></tr><tr><td>결과</td><td>없는 주식 28억 주 입고</td></tr><tr><td>원인</td><td>원과 주를 같은 화면에서 처리했고 한도 검사가 없었다</td></tr></tbody></table><ul><li>우리사주는 회사에 다니는 사람이 살 수 있는 주식이다.</li><li>회사는 우리사주를 가진 직원에게 1주에 1,000원씩 배당금을 주려 했는데, 담당자가 원 자리에 주를 잘못 입력했다.</li><li>1주에 1,000원이 1주에 1,000주로 바뀌어, 회사가 발행한 주식 전체보다 많은, 존재하지 않는 주식 28억 주가 직원 계좌에 들어갔다.</li><li>일부 직원이 그 틈에 주식을 실제로 팔았고, 회사 주가는 장중에 크게 떨어졌다.</li></ul></div><ul><li>단위가 다른 두 값을 같은 화면에서 다뤘고, 들어온 값이 가능한 범위인지 보는 검사가 없었다.</li><li>값에 단위를 붙이고 발행 주식 수를 넘는 입력은 받지 않는다는 조건이 있었다면 이 일은 막을 수 있었다.</li><li>단위를 잘못 쓰는 일은 우주선에서만 일어나지 않는다.</li></ul>
+</dd>
+<dt>조용히 잘려 나간 확진 기록</dt>
+<dd><div class="exb"><span class="exl">EX · 영국 보건당국의 확진 집계 누락</span><table class="bt" style="max-width:none"><tbody><tr><td>기간</td><td>2020년 9월 말의 8일</td></tr><tr><td>누락</td><td>확진 15,841건</td></tr><tr><td>원인</td><td>옛 엑셀 형식은 약 6만 5천 행까지만 담고, 넘으면 알리지 않고 버렸다</td></tr><tr><td>영향</td><td>접촉자 추적이 늦어짐</td></tr></tbody></table><ul><li>영국에서 코로나 확진자 수가 갑자기 크게 뛰었는데, 실제로 늘어난 것이 아니었다.</li><li>일주일 넘게 집계에서 빠져 있던 확진 15,841건이 한꺼번에 더해졌기 때문이다.</li><li>검사 기관들은 결과를 파일로 보냈고, 보건당국은 이를 엑셀로 합쳤다.</li><li>그 엑셀은 옛 형식이어서 약 6만 5천 행까지만 담을 수 있었고, 넘는 부분은 그냥 잘렸는데 작업한 사람은 몰랐다.</li><li>빠진 확진자의 접촉자에게는 연락이 늦게 갔다.</li><li>보낸 건수와 받은 건수를 대조했다면 바로 알 수 있었다.</li></ul></div><ul><li>AI도 자기가 처리할 수 있는 한도를 말하지 않고, 스스로 작동해 답을 내고 넘어가는 경우가 많다.</li></ul>
+</dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>정렬 전과 정렬 후</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>시스템 수만큼 나오던 답이 하나로</dt>
+<dd><div class="exb"><span class="exl">EX · 코일 하나의 위치와 상태</span><div class="ex2"><table class="bt" style="max-width:none"><thead><tr><th>정렬 전</th><th>답이 여러 가지</th></tr></thead><tbody><tr><td>질문</td><td>C-2417은 지금 어디에 있나</td></tr><tr><td>생산 시스템</td><td>재검 보류</td></tr><tr><td>창고 시스템</td><td>적치 중, 번호가 다름</td></tr></tbody></table><table class="bt" style="max-width:none"><thead><tr><th>정렬 후</th><th>답이 하나</th></tr></thead><tbody><tr><td>기준 번호</td><td>K-000918</td></tr><tr><td>기준 시각</td><td>12월 9일 14시 20분의 판정</td></tr><tr><td>답</td><td>재검 보류, B3 구역에 적치</td></tr></tbody></table></div><ul><li>표는 수업용 가상 사례이다.</li><li>정렬하기 전에는 생산 시스템은 재검 보류라고 하고 창고 시스템은 적치 중이라고 하는데, 번호가 달라 같은 코일의 답인지조차 알 수 없다.</li><li>정렬하고 나면 기준 번호 K-000918로 묶이고, 기준 시각이 정해지고, 용어의 뜻도 하나로 맞춰진다.</li><li>그래서 재검 보류 상태로 B3 구역에 있다는 답 하나가 나온다.</li></ul></div><ul><li>AI에게 근거로 데이터를 줄 때는 이런 상태로 만들어 두어야 한다.</li><li>정렬하지 않고 ERP 데이터를 내려받아 데이터가 많다며 그대로 주면, AI는 무엇이 맞는지 모른 채 먼저 본 것으로 답한다.</li></ul>
+</dd>
+<dt>정렬은 추적 비용을 줄인다</dt>
+<dd><ul><li>활용을 위해 데이터를 정렬하는 일은 단순한 데이터 전처리와 다른 일이다.</li><li>이 일은 아주 어렵고, 회사 안에서 왜 이것을 해야 하느냐는 반발도 많다.</li><li>그럴 때는 하지 않으면 비용이 나간다고 설명할 수 있어야 한다.</li><li>같은 대상을 잇지 못하면 문제가 생겼을 때 그 범위가 전체가 된다.</li></ul><table class="bt" style="max-width:1100px"><thead><tr><th>구분</th><th>잇지 못할 때 · 전량 회수, 전수 확인</th><th>이어 둘 때 · 해당 로트만</th></tr></thead><tbody><tr><td>조치</td><td>어느 로트가 어느 고객에게 갔는지 몰라 모두 거둔다</td><td>문제 로트가 간 곳만 골라 빠르게 조치한다</td></tr></tbody></table><div class="exb"><span class="exl">EX · 결함 원료가 발견되었을 때</span><ul><li>쓰면 안 되는 페인트를 이미 뜯어 썼다면, 그 페인트를 어디에 썼는지 곧바로 찾을 수 있어야 한다.</li><li>원료의 로트 번호를 알아야 완제품과 고객까지 이어 찾을 수 있다.</li><li>어느 제품에 들어갔는지 모르면 전량 리콜하고 전수 확인해야 한다.</li><li>잘 이어져 있으면 이 로트의 페인트를 쓴 제품은 이것과 이것이고, 사 간 사람은 이 사람과 이 사람이라고 바로 알 수 있어 그곳만 빠르게 조치한다.</li></ul></div><ul><li>월마트 같은 회사가 이런 일을 잘했다.</li><li>추적 시간이 줄면 회수 범위가 줄고, 줄어든 회수 비용이 정렬에 들인 비용을 갚는다.</li></ul>
+</dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>실습 · 배터리 로트의 이름과 시각 맞추기</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>같은 셀 로트를 네 곳에서 다르게 부른다</dt>
+<dd><div class="exb"><span class="exl">EX · 배터리 공장의 셀 로트</span><div class="ex2"><table class="bt" style="max-width:none"><thead><tr><th>검사 기록</th><th>화성 공정</th></tr></thead><tbody><tr><td>1</td><td>측정 09:10, 입력 11:40</td></tr><tr><td>2</td><td>전압 편차 0.8</td></tr><tr><td>3</td><td>판정 양호</td></tr></tbody></table><table class="bt" style="max-width:none"><thead><tr><th>부르는 곳</th><th>이름</th></tr></thead><tbody><tr><td>생산</td><td>L-0712</td></tr><tr><td>창고</td><td>PAL-3391</td></tr><tr><td>고객</td><td>24A-0712</td></tr><tr><td>검사 장비</td><td>0712-A</td></tr></tbody></table></div><ul><li>자료는 수업용 가상 데이터이다.</li><li>셀 로트 하나를 생산 시스템은 L-0712로, 창고는 팔레트 번호로, 고객은 자기 회사 번호로, 검사 장비는 장비 표준에 맞춘 번호로 부른다.</li><li>화성 공정의 검사 기록에는 측정 시각과 입력 시각, 전압 편차, 판정이 적혀 있다.</li><li>할 일은 세 가지로, 대응표 한 줄을 만들고, 기준 시각을 정하고, 뜻이 갈리는 말을 찾는다.</li></ul></div>
+</dd>
+<dt>대응표와 기준 시각을 정하면 남는 것</dt>
+<dd><div class="exb"><span class="exl">EX · 정렬한 결과</span><table class="bt" style="max-width:none"><thead><tr><th>질문</th><th>답</th><th>이유</th></tr></thead><tbody><tr><td>같은 대상인가요?</td><td>네 이름을 로트 고유 번호에 묶음</td><td>형식이 달라 자동 연결 불가</td></tr><tr><td>언제 기준인가요?</td><td>측정 시각 09:10</td><td>입력 시각은 2시간 30분 늦음</td></tr><tr><td>같은 뜻인가요?</td><td>'양호'의 기준이 없음</td><td>합격과 같은 말인지 확인 필요</td></tr><tr><td>단위</td><td>0.8의 단위가 없음</td><td>밀리볼트인지 퍼센트인지 모름</td></tr></tbody></table><ul><li>네 이름은 형식이 달라 자동으로 이어지지 않으므로, 고유 번호 하나를 정하고 강제로 묶어야 한다.</li><li>입력 시각은 항상 뒤따라오므로 업데이트를 확인하는 용도로 쓰고, 기준 시각은 측정 시각으로 잡는 것이 정확하다.</li><li>양호라는 말이 합격인지 조건부 합격인지는 알 수 없다.</li><li>전압 편차 0.8에는 단위가 없어, NASA와 같은 경우이다.</li></ul></div><ul><li>대응표와 기준 시각을 정해도 '양호'와 '0.8'의 뜻은 정해져 있지 않다.</li><li>현장 기록을 받으면 이것이 무엇을 가리키는지, 무엇을 기준으로 판단하는지, 내가 아는 것과 같은 뜻인지, 단위가 무엇인지를 늘 따져 보는 훈련이 필요하다.</li><li>기술을 하는 사람이기 때문에 현장의 데이터를 이렇게 연결할 수 있어야 하며, 기술을 모르는 사람은 이런 생각을 하기 어렵다.</li></ul>
+</dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>다섯 가지 기술과 핵심</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>기술을 회사의 문제에 대어 보기</dt>
+<dd><table class="bt" style="max-width:1100px"><thead><tr><th>기술</th><th>회사와 현장</th><th>기억할 한 줄</th></tr></thead><tbody><tr><td>임베딩 유사도</td><td>냉연 코일</td><td>비슷한 것과 같은 것은 다르다</td></tr><tr><td>엔터티 해소와 대응표</td><td>월마트</td><td>기준 번호 하나에 묶는다</td></tr><tr><td>사건 시각과 기록 시각</td><td>패트리어트</td><td>기준 시각을 하나로 정한다</td></tr><tr><td>용어집</td><td>유전자 명명 위원회</td><td>뜻과 이름을 한 곳에 정한다</td></tr><tr><td>단위와 형식</td><td>NASA, 삼성증권</td><td>값에 단위와 건수를 붙인다</td></tr></tbody></table>
+</dd>
+<dt>같은 대상, 같은 시점, 같은 뜻</dt>
+<dd><ul><li>같은 대상은 기준 번호 하나에 묶는다.</li><li>값에는 기준 시각과 단위를 붙여 적는다.</li><li>판단에 쓰는 용어부터 뜻을 정한다.</li><li>이 문제들은 NASA조차 헤맨 일이며, 회사에 가면 똑같이 일어날 수 있다.</li></ul>
+</dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<nav class="ses-nav pg" aria-label="차시 이동"><a class="mono" href="#physical-ai-c04-s2" style="text-decoration:none">← 2차시</a><span></span></nav>
+</template>
+<template id="notes-physical-ai-c04-s3">
 </template>
 
 <template id="sub-physical-ai-c03-s1">
@@ -10107,7 +10418,7 @@ function fitTitle(){
 function route(){
   const slug=location.hash.slice(1);
   if(location.hash==='#physical-ai-c02-s6b')location.replace('#physical-ai-c02-s6');
-  const SUB={'postech-special-s01':'실시간 특강 1회차 현업자가 들려주는 AI 활용과 취업 이야기','physical-ai-c02':'제2교과 AI 모델의 원리와 선택','physical-ai-c04-s1':'제4교과 1차시 데이터·관계도·판단 온톨로지의 차이','physical-ai-c04-s2':'제4교과 2차시 업무 판단 하나에서 시작하는 판단 캔버스','physical-ai-c04':'제4교과 판단 온톨로지와 서비스 설계','physical-ai-c03':'제3교과 도메인 조사와 사업 문제정의','physical-ai-c03-s2':'제3교과 2차시 주장·출처·수치·날짜의 대조','physical-ai-c03-s3':'제3교과 3차시 CLUE: 바꿀 결정과 행동 선정','physical-ai-c03-s4':'제3교과 4차시 사업 질문을 검증 가능한 연구 질문으로 전환','physical-ai-c03-s5':'제3교과 5차시 Profit Curve: 기술 성능과 업무 성과의 관계','physical-ai-c03-s6':'제3교과 6차시 기준선·성과지표·확대와 중단 기준','physical-ai-c03-s7':'제3교과 7차시 사용자·구매자·승인자의 요구 확인','physical-ai-c03-s8':'제3교과 8차시 현업 도입 조건과 사용 시나리오 검증','physical-ai-c03-s9':'제3교과 9차시 XYZ로 데이터·기능·업무 필요 연결','physical-ai-c03-s1':'제3교과 1차시 산업 용어와 조사 질문 정리','physical-ai-c02-s1':'제2교과 1차시 토큰과 언어모델의 예측','physical-ai-c02-s2':'제2교과 2차시 Transformer와 Attention','physical-ai-c02-s3':'제2교과 3차시 Context의 구성','physical-ai-c02-s4':'제2교과 4차시 Embedding: 텍스트·이미지를 벡터로 표현하기','physical-ai-c02-s5':'제2교과 5차시 멀티모달 Foundation Model과 VLM','physical-ai-c02-s6':'제2교과 6차시 VLA와 로봇 Foundation Model','physical-ai-c02-s7':'제2교과 7차시 과제 요구사항에 따른 모델 비교·선택','manabe-room-a':'「생성의 조건」 전시실 A','manabe-room-b':'「과거의 지속」 전시실 B','manabe-room-c':'「응답과 응답 사이」 전시실 C','physical-ai-c01':'제1교과 산업·업무와 AI 적용 기회','physical-ai-c01-s1':'제1교과 1차시 제조 가치사슬과 현장의 업무','physical-ai-c01-s2':'제1교과 2차시 피지컬 AI의 적용 범위와 현장 도입 조건','physical-ai-c01-s3':'제1교과 3차시 AI·ML·Foundation Model의 역할','physical-ai-c01-s4':'제1교과 4차시 AI 제품의 다섯 요소','physical-ai-c01-s5':'제1교과 5차시 AI Taxonomy로 업무의 적용 기회 찾기','physical-ai-c01-s6':'제1교과 6차시 적용 후보의 효과·데이터·실행 가능성 비교'};
+  const SUB={'postech-special-s01':'실시간 특강 1회차 현업자가 들려주는 AI 활용과 취업 이야기','physical-ai-c02':'제2교과 AI 모델의 원리와 선택','physical-ai-c04-s1':'제4교과 1차시 데이터·관계도·판단 온톨로지의 차이','physical-ai-c04-s2':'제4교과 2차시 업무 판단 하나에서 시작하는 판단 캔버스','physical-ai-c04-s3':'제4교과 3차시 객체 식별자·기준 시점·업무 용어의 정렬','physical-ai-c04':'제4교과 판단 온톨로지와 서비스 설계','physical-ai-c03':'제3교과 도메인 조사와 사업 문제정의','physical-ai-c03-s2':'제3교과 2차시 주장·출처·수치·날짜의 대조','physical-ai-c03-s3':'제3교과 3차시 CLUE: 바꿀 결정과 행동 선정','physical-ai-c03-s4':'제3교과 4차시 사업 질문을 검증 가능한 연구 질문으로 전환','physical-ai-c03-s5':'제3교과 5차시 Profit Curve: 기술 성능과 업무 성과의 관계','physical-ai-c03-s6':'제3교과 6차시 기준선·성과지표·확대와 중단 기준','physical-ai-c03-s7':'제3교과 7차시 사용자·구매자·승인자의 요구 확인','physical-ai-c03-s8':'제3교과 8차시 현업 도입 조건과 사용 시나리오 검증','physical-ai-c03-s9':'제3교과 9차시 XYZ로 데이터·기능·업무 필요 연결','physical-ai-c03-s1':'제3교과 1차시 산업 용어와 조사 질문 정리','physical-ai-c02-s1':'제2교과 1차시 토큰과 언어모델의 예측','physical-ai-c02-s2':'제2교과 2차시 Transformer와 Attention','physical-ai-c02-s3':'제2교과 3차시 Context의 구성','physical-ai-c02-s4':'제2교과 4차시 Embedding: 텍스트·이미지를 벡터로 표현하기','physical-ai-c02-s5':'제2교과 5차시 멀티모달 Foundation Model과 VLM','physical-ai-c02-s6':'제2교과 6차시 VLA와 로봇 Foundation Model','physical-ai-c02-s7':'제2교과 7차시 과제 요구사항에 따른 모델 비교·선택','manabe-room-a':'「생성의 조건」 전시실 A','manabe-room-b':'「과거의 지속」 전시실 B','manabe-room-c':'「응답과 응답 사이」 전시실 C','physical-ai-c01':'제1교과 산업·업무와 AI 적용 기회','physical-ai-c01-s1':'제1교과 1차시 제조 가치사슬과 현장의 업무','physical-ai-c01-s2':'제1교과 2차시 피지컬 AI의 적용 범위와 현장 도입 조건','physical-ai-c01-s3':'제1교과 3차시 AI·ML·Foundation Model의 역할','physical-ai-c01-s4':'제1교과 4차시 AI 제품의 다섯 요소','physical-ai-c01-s5':'제1교과 5차시 AI Taxonomy로 업무의 적용 기회 찾기','physical-ai-c01-s6':'제1교과 6차시 적용 후보의 효과·데이터·실행 가능성 비교'};
   if(SUB[slug]){view.replaceChildren(document.getElementById('sub-'+slug).content.cloneNode(true));document.body.className='dark';document.title=SUB[slug];onHome=false;setupNotes(slug);window.scrollTo(0,0);return}
   const rec=RECORDS.find(r=>r.slug===slug);
   if(!rec&&slug==='records'&&onHome){document.getElementById('records').scrollIntoView({behavior:'smooth'});return}
