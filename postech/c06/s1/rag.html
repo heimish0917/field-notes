@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>문서 검색 경로: 조각을 찾아 Context에 올린다</title>
+<style>
+html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box}
+.wrap{padding:4px 0;display:flex;flex-direction:column;gap:12px}
+.pn{border:1px solid #2a3847;border-radius:10px;padding:14px 16px 16px}
+.hd{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.no{font:600 11px/1 ui-monospace,Menlo,monospace;color:#97a1a8;letter-spacing:.06em}
+.tt{font-size:14px;font-weight:700}
+.src2{margin:0;font-size:11px;color:#6b7782}
+.pp{border:1px solid #2a3847;border-radius:8px;background:#121c26;padding:12px}
+svg.f{width:100%;height:auto;display:block}
+svg.f text{font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;fill:#e8e4da}
+svg.f .s{fill:#97a1a8} svg.f .m{font-family:ui-monospace,Menlo,monospace} svg.f .a{fill:#f0d8a8} svg.f .b{font-weight:700}
+svg.f .ln{fill:none;stroke:#6b7782;stroke-width:1.2} svg.f .al{fill:none;stroke:#d0a866;stroke-width:1.6}
+svg.f .bx{fill:#0e1822;stroke:#2a3847} svg.f .ab{fill:#2a2214;stroke:#7a6338}
+[data-s]{transition:opacity .45s}.dim{opacity:.18}
+.steps{display:grid;grid-template-columns:repeat(0,minmax(0,1fr));gap:8px;margin-top:12px}
+.steps button{all:unset;cursor:pointer;font-size:11.5px;color:#6b7782;border-top:2px solid #2a3847;padding-top:6px;line-height:1.45}
+.steps button.on{color:#e8e4da;border-color:#d0a866}.steps button.done{color:#97a1a8;border-color:#5a4c30}
+.tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.tabs button{all:unset;cursor:pointer;font-size:12px;padding:3px 11px;border-radius:12px;border:1px solid #2a3847;color:#97a1a8}
+.tabs button.on{border-color:#d0a866;color:#e8e4da;background:#2a2214}
+.bx{background:#1a222b;border:1px solid #3a4652;border-radius:6px;padding:0 12px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;white-space:nowrap;font-size:14px;font-weight:700;color:#e8e4da;height:44px}
+.bx.em{border-color:#e8e4da}
+.k{font-size:12.5px;color:#97a1a8;white-space:nowrap}
+.ar{color:#6b7782;font-size:18px;align-self:center;justify-self:center}
+.num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;border:1px solid #97a1a8;font:600 12px ui-monospace,Menlo,monospace;color:#e8e4da;flex:none}
+.rag{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1.3fr) 40px minmax(0,1fr);align-items:center;gap:0}
+.col{display:flex;flex-direction:column;gap:8px}
+.col .bx{width:100%}
+.col .bx.sub{font-weight:400;color:#c9d1d9}
+.hd2{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;margin-bottom:2px;white-space:nowrap}
+.ctx{border:1px solid #3a4652;border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.row{display:grid;grid-template-columns:8.2em minmax(0,1fr);align-items:center;gap:8px;height:40px;padding:0 10px;border:1px solid #2a3847;border-radius:6px;background:#121c26;font-size:13.5px;white-space:nowrap}
+.row b{font-weight:700}.row span{color:#97a1a8;overflow:hidden;text-overflow:ellipsis}
+.row.file{height:auto;padding:8px 10px;border-color:#e8e4da;align-items:start}
+.row.file .l{display:flex;flex-direction:column;gap:4px;color:#e8e4da;overflow:visible}.row.file .l span{overflow:visible;color:#e8e4da}
+.row.q{background:#0b1118}
+.arw{display:flex;flex-direction:column;align-items:center;gap:6px;color:#6b7782;font-size:18px}
+.ans{display:flex;flex-direction:column;gap:8px}
+.ans .bx{width:100%;height:auto;padding:10px 12px;flex-direction:column;gap:4px;font-weight:400;font-size:13.5px}
+.ans .bx b{font-weight:700}
+@media(max-width:760px){.rag{grid-template-columns:1fr;gap:10px}.arw{flex-direction:row;justify-content:center}.arw i{transform:rotate(90deg);font-style:normal}}
+</style></head><body><div class="wrap" id="wrap"><section class="pn">
+<div class="hd"><span class="no">01</span><span class="tt">문서 검색 경로: 조각을 찾아 Context에 올린다</span></div>
+<div class="rag"><div class="col"><div class="hd2">비정형 데이터</div><div class="bx em">작업표준서 WS-CNC-014</div><div class="bx sub">설비 매뉴얼 MN-CNC-03</div><div class="bx sub">과거 조치 보고서</div><div class="k" style="text-align:center">모두 1,200쪽이 넘음</div></div><div class="arw"><span class="num">1</span><i style="font-style:normal">→</i></div><div class="ctx"><div class="hd2">Context · 모델이 받는 입력 한 장</div><div class="row"><b>System Prompt</b><span>역할과 규칙</span></div><div class="row"><b>History</b><span>지금까지의 대화</span></div><div class="row file"><b style="display:flex;align-items:center;gap:6px">File <span class="num">2</span></b><span class="l"><span>찾아온 조각 2개</span><span>WS-CNC-014 3.2항</span><span>WS-CNC-014 4.1항</span></span></div><div class="row q"><b>질문</b><span style="color:#e8e4da">진동 경고가 뜨면?</span></div></div><div class="arw"><span class="num">3</span><i style="font-style:normal">→</i></div><div class="ans"><div class="hd2">로트 판단 도우미</div><div class="bx"><span>로트 보류, 직전 20개 전수 검사</span></div><div class="bx sub" style="height:44px;flex-direction:row"><span>근거: WS-CNC-014 3.2항</span></div></div></div>
+</section>
+</div><script>
+
+const post=()=>parent.postMessage({nframe:Math.ceil(document.getElementById("wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.getElementById("wrap"));post();
+</script></body></html>
