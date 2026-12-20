@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>성공률과 월 순기여 (교육용 가정)</title>
+<style>
+html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box}
+.wrap{padding:4px 0;display:flex;flex-direction:column;gap:12px}
+.pn{border:1px solid #2a3847;border-radius:10px;padding:14px 16px 16px}
+.hd{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.no{font:600 11px/1 ui-monospace,Menlo,monospace;color:#97a1a8;letter-spacing:.06em}
+.tt{font-size:14px;font-weight:700}
+.src2{margin:0;font-size:11px;color:#6b7782}
+.pp{border:1px solid #2a3847;border-radius:8px;background:#121c26;padding:12px}
+svg.f{width:100%;height:auto;display:block}
+svg.f text{font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;fill:#e8e4da}
+svg.f .s{fill:#97a1a8} svg.f .m{font-family:ui-monospace,Menlo,monospace} svg.f .a{fill:#f0d8a8} svg.f .b{font-weight:700}
+svg.f .ln{fill:none;stroke:#6b7782;stroke-width:1.2} svg.f .al{fill:none;stroke:#d0a866;stroke-width:1.6}
+svg.f .bx{fill:#0e1822;stroke:#2a3847} svg.f .ab{fill:#2a2214;stroke:#7a6338}
+[data-s]{transition:opacity .45s}.dim{opacity:.18}
+.steps{display:grid;grid-template-columns:repeat(0,minmax(0,1fr));gap:8px;margin-top:12px}
+.steps button{all:unset;cursor:pointer;font-size:11.5px;color:#6b7782;border-top:2px solid #2a3847;padding-top:6px;line-height:1.45}
+.steps button.on{color:#e8e4da;border-color:#d0a866}.steps button.done{color:#97a1a8;border-color:#5a4c30}
+.tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.tabs button{all:unset;cursor:pointer;font-size:12px;padding:3px 11px;border-radius:12px;border:1px solid #2a3847;color:#97a1a8}
+.tabs button.on{border-color:#d0a866;color:#e8e4da;background:#2a2214}
+svg.f .ax{stroke:#97a1a8;stroke-width:1.2;fill:none}
+svg.f .cv{stroke:#e8e4da;stroke-width:2.4;fill:none;stroke-linejoin:round}
+svg.f .th{stroke:#97a1a8;stroke-width:1.2;stroke-dasharray:6 4;fill:none}
+svg.f .gd{stroke:#2a3847;stroke-width:1;fill:none}
+svg.f .vl{stroke:#6b7782;stroke-width:1;fill:none;stroke-dasharray:3 3}
+svg.f .pt{fill:#e8e4da}
+</style></head><body><div class="wrap" id="wrap"><section class="pn">
+<div class="hd"><span class="no">05</span><span class="tt">성공률과 월 순기여 (교육용 가정)</span></div>
+<svg class="f" viewBox="0 0 640 330" role="img"><text x="80" y="20" font-size="13" text-anchor="start" class="b">월 순기여 (만 원)</text><path class="gd" d="M80 30.0H600"/><text x="72" y="34.0" font-size="11" text-anchor="end" class="s m">500</text><path class="gd" d="M80 102.0H600"/><text x="72" y="106.0" font-size="11" text-anchor="end" class="s m">200</text><path class="gd" d="M80 150.0H600"/><text x="72" y="154.0" font-size="11" text-anchor="end" class="s m">0</text><path class="gd" d="M80 210.0H600"/><text x="72" y="214.0" font-size="11" text-anchor="end" class="s m">-250</text><path class="gd" d="M80 270.0H600"/><text x="72" y="274.0" font-size="11" text-anchor="end" class="s m">-500</text><path class="ax" d="M80 30V270H600"/><text x="80.0" y="288" font-size="11" text-anchor="middle" class="s m">80</text><text x="210.0" y="288" font-size="11" text-anchor="middle" class="s m">85</text><text x="340.0" y="288" font-size="11" text-anchor="middle" class="s m">90</text><text x="444.0" y="288" font-size="11" text-anchor="middle" class="s m">94</text><text x="470.0" y="288" font-size="11" text-anchor="middle" class="s m">95</text><text x="574.0" y="288" font-size="11" text-anchor="middle" class="s m">99</text><text x="600.0" y="288" font-size="11" text-anchor="middle" class="s m">100</text><text x="600" y="318" font-size="13" text-anchor="end" class="b">업무 성공률 (%)</text><path class="th" d="M80 150.0H600"/><path class="th" d="M80 102.0H600"/><path class="cv" d="M80.0 270.0L600.0 30.0"/><path class="vl" d="M340.0 150.0V270"/><circle class="pt" cx="340.0" cy="150.0" r="5"/><text x="330.0" y="140.0" font-size="12" text-anchor="end" class="b">손익분기 90%</text><path class="vl" d="M444.0 102.0V270"/><circle class="pt" cx="444.0" cy="102.0" r="5"/><text x="434.0" y="92.0" font-size="12" text-anchor="end" class="b">목표 94%</text></svg>
+</section>
+</div><script>
+
+const post=()=>parent.postMessage({nframe:Math.ceil(document.getElementById("wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.getElementById("wrap"));post();
+</script></body></html>
