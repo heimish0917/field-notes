@@ -1907,7 +1907,7 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <li class="lk"><a href="#physical-ai-c05-s1"><span class="mono">01</span><span class="t">업무 질문을 데이터 단위·시점·계산 기준으로 바꾸기</span><span class="st mono">기록 완료</span></a></li>
 <li class="lk"><a href="#physical-ai-c05-s2"><span class="mono">02</span><span class="t">CSV 자연어 분석과 원자료 수치 검증</span><span class="st mono">기록 완료</span></a></li>
 <li class="lk"><a href="#physical-ai-c05-s3"><span class="mono">03</span><span class="t">실습 데이터 구조와 BigQuery 접속</span><span class="st mono">기록 완료</span></a></li>
-<li><span class="mono">04</span><span class="t">SQL 생성과 업무 질의 구현</span><span class="st mono">기록 전</span></li>
+<li class="lk"><a href="#physical-ai-c05-s4"><span class="mono">04</span><span class="t">SQL 생성과 업무 질의 구현</span><span class="st mono">기록 완료</span></a></li>
 <li><span class="mono">05</span><span class="t">질의 결과 검증과 결측·중복·시점 점검</span><span class="st mono">기록 전</span></li>
 <li><span class="mono">06</span><span class="t">현실세계 데이터는 어떻게 모이는가, 센서·신호·엣지</span><span class="st mono">기록 전</span></li>
 </ol>
@@ -3056,9 +3056,480 @@ WHERE lot_id IN (&#x27;LOT-0007&#x27;,&#x27;LOT-0008&#x27;)
 </div>
 <aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
 </section>
-<nav class="ses-nav pg" aria-label="차시 이동"><a class="mono" href="#physical-ai-c05-s2" style="text-decoration:none">← 2차시</a><span></span></nav>
+<nav class="ses-nav pg" aria-label="차시 이동"><a class="mono" href="#physical-ai-c05-s2" style="text-decoration:none">← 2차시</a><a class="mono" href="#physical-ai-c05-s4" style="text-decoration:none">4차시 →</a></nav>
 </template>
 <template id="notes-physical-ai-c05-s3">
+</template>
+<template id="sub-physical-ai-c05-s4">
+<style>
+.ses{padding-block:clamp(28px,5vw,64px) clamp(40px,6vw,80px)}
+.ses .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;border-top:1px solid var(--rule);padding-top:18px}
+.ses .kk{grid-column:1/13;color:var(--sub)}
+.ses h1{grid-column:1/8;font-family:"Hahmlet",serif;font-weight:300;font-size:clamp(28px,3.6vw,46px);line-height:1.25;letter-spacing:-.03em}
+.ses dl{grid-column:9/13;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 18px;margin:0}
+.ses dt{color:var(--sub)}
+.ses dd{margin:0;text-transform:none;letter-spacing:0;font-family:"Pretendard",sans-serif;font-size:14px}
+.ses .note{grid-column:1/13;margin-top:clamp(40px,6vw,80px);padding:28px 0;border-top:1px solid var(--ivory);border-bottom:1px solid var(--rule);color:var(--sub)}
+.rc{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px 16px;padding-block:clamp(32px,3.5vw,48px);border-top:1px solid var(--rule)}
+.rc>h2{grid-column:1/4;font-family:"Hahmlet",serif;font-weight:300;font-size:clamp(22px,2.2vw,28px);letter-spacing:-.02em;line-height:1.3}
+.rc>.body{grid-column:4/13;font-size:18px;line-height:1.9}
+.rc p+ol,.rc ol+p{margin-top:1em}.rc .ul{border-bottom:1px dashed color-mix(in srgb,var(--ivory) 55%,transparent);padding-bottom:3px}.rc.has-memo>.body{grid-column:4/10}.rc>.memo{grid-column:10/13;align-self:start;margin-top:6px;padding-left:20px;border-left:1px solid var(--rule);font-size:16px;line-height:1.8;color:var(--sub)}.rc .memo .mono{display:block;margin-bottom:.6em;font-size:13px;color:var(--ivory)}@media(max-width:900px){.rc.has-memo>.body,.rc>.memo{grid-column:1/13}.rc>.memo{padding:1em 0 0;border-left:0;border-top:1px dashed var(--rule)}}.rc .memo .mono{margin-right:.8em;font-size:12px}.rc .flow{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 22px;word-break:keep-all}.rc .flow li{margin:0;position:relative}.rc .flow .mono{display:block;font-size:13px;color:var(--sub);margin-bottom:8px}.rc .flow b{display:flex;align-items:center;justify-content:center;height:76px;border:1px solid var(--ivory);font-family:"Hahmlet",serif;font-weight:400;font-size:21px}.rc .flow li:not(:last-child) b::after{content:"→";position:absolute;right:-18px;color:var(--sub);font-size:13px;font-weight:400}.rc .flow p{margin-top:14px;font-size:15px;line-height:1.7}.rc .mlist{list-style:none;padding:0;margin:0}.rc .mlist li{margin:0 0 .7em}.rc .mlist b{display:block;font-weight:400;color:var(--ivory)}@media(max-width:900px){.rc .flow{grid-template-columns:1fr;gap:28px}.rc .flow li:not(:last-child) b::after{content:"↓";right:auto;left:50%;top:auto;bottom:-24px}}.stw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,0fr);column-gap:0;align-items:start;transition:grid-template-columns .55s cubic-bezier(.3,.7,.2,1),column-gap .55s cubic-bezier(.3,.7,.2,1)}.st.open .stw{grid-template-columns:minmax(0,2.4fr) minmax(0,1fr);column-gap:clamp(24px,3vw,44px)}.anno{all:unset;cursor:pointer;border-bottom:1px dashed color-mix(in srgb,var(--ivory) 55%,transparent);padding-bottom:1px;transition:background .15s}.anno::after{content:attr(data-k);font-family:"IBM Plex Mono",monospace;font-size:.6em;vertical-align:super;margin-left:2px;color:var(--sub)}.anno:hover,.anno:focus-visible,.anno.on{background:color-mix(in srgb,var(--ivory) 12%,transparent);border-bottom:1px solid var(--ivory)}.anno:focus-visible{outline:1px solid var(--ivory);outline-offset:2px}.rail{overflow:hidden;position:sticky;top:72px;align-self:start;opacity:0;visibility:hidden;transform:translateX(18px);transition:opacity .45s ease,transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s linear .45s}.st.open .rail{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s}.rail-in{width:max(100%,260px);max-height:calc(100svh - 96px);overflow:auto;border-top:1px solid var(--ivory);padding-top:14px;padding-right:6px}.rail-body.swap{animation:swap .35s ease}@keyframes swap{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}.rail-h{display:flex;justify-content:space-between;align-items:center;color:var(--sub);margin-bottom:16px;font-size:12px}.rail-x{display:inline-block;background:none;border:1px solid var(--rule);color:var(--ivory);font:inherit;padding:6px 12px;cursor:pointer;min-height:36px}.rail article{font-size:14.5px;line-height:1.75}.rail article h3{font-family:"Hahmlet",serif;font-weight:300;font-size:18px;line-height:1.35;margin:0 0 10px}.rail article p{margin:0}.anno.nk::after{content:none}.anno.nk{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-bottom:0;padding:0}.anno.nk:hover,.anno.nk.on,.anno.nk:focus-visible{border-bottom:0}.rail .steps-n{list-style:none;margin:0;padding:0;counter-reset:st}.rail .steps-n li{margin:0 0 22px;padding-left:14px;border-left:1px solid var(--rule);color:rgba(233,227,214,.82);counter-increment:st}.rail .steps-n li:last-child{margin-bottom:0}.rail .steps-n b{display:flex;align-items:baseline;gap:10px;margin:0 0 6px;font-weight:600;font-size:1.06em;color:#9fb8a3}.rail .steps-n b::before{content:counter(st,decimal-leading-zero);font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11.5px;font-weight:400;letter-spacing:.04em;color:var(--sub)}@media(max-width:900px){.stw,.st.open .stw{grid-template-columns:minmax(0,1fr);column-gap:0;transition:none}.rail,.st.open .rail{opacity:1;visibility:visible;overflow:visible;position:fixed;left:0;right:0;bottom:0;top:auto;z-index:20;background:var(--char);border-top:1px solid var(--ivory);box-shadow:0 -12px 30px rgba(0,0,0,.45);transform:translateY(105%);transition:transform .25s}.st.open .rail{transform:none}.rail-in{width:auto;max-height:68svh;border-top:0;padding:14px max(4vw,16px) 24px}}.rc ol{margin:0;padding-left:1.3em}.rc li{margin:.4em 0}
+@media(max-width:900px){.rc>h2,.rc>.body{grid-column:1/13}}
+.ses-nav{display:flex;justify-content:space-between;gap:16px;padding-block:28px 40px;border-top:1px solid var(--rule);color:var(--sub)}
+@media(max-width:820px){.ses h1,.ses dl{grid-column:1/13}}
+.kb{margin:0}.kb dt{margin:0 0 6px;font-weight:600;color:#9fb8a3}.kb dd{margin:0 0 26px}.kb dd:last-of-type{margin-bottom:0}.kb ul{margin:0;padding-left:1.1em}.kb li{margin:.3em 0}.kb .flow{margin-top:18px}.rail .nfig{margin:18px 0 0}.rail .nfig iframe{display:block;width:100%;border:0;background:transparent;height:420px}.rail .nfig figcaption{margin-top:8px;font-size:12.5px;color:var(--sub);line-height:1.6}.err{display:grid;grid-template-columns:72px minmax(0,1fr) minmax(0,1fr);gap:10px;margin:8px 0 22px;max-width:860px;word-break:keep-all}.err .ax{font-size:12px;color:var(--sub);text-align:center;align-self:end;padding-bottom:2px}.err .ay{text-align:left;align-self:center;line-height:1.5}.err .c{border:1px solid var(--rule);padding:16px 16px 18px}.err .c b{display:block;font-family:"Hahmlet",serif;font-weight:400;font-size:19px;margin-bottom:10px}.err .c p{margin:0;font-size:14.5px;line-height:1.65}.err .c .sub{color:var(--sub)}.err .c .res{margin-top:10px;padding-top:10px;border-top:1px solid var(--rule)}.err .ok{display:flex;align-items:center;justify-content:center;border-style:dashed;color:var(--sub);font-size:14px;min-height:120px}.err .miss{border:1.5px solid #d9705f;background:rgba(217,112,95,.12)}.err .miss b{color:#ec8a78}.err .over{border-color:#d9b45a;background:rgba(217,180,90,.10)}.err .over b{color:#e3c072}.err .tag{display:none;font-size:11.5px;color:var(--sub);margin-bottom:8px}@media(max-width:600px){.err{grid-template-columns:1fr}.err .ax,.err>span:first-child,.err .ok{display:none}.err .tag{display:block}.err .miss{order:-1}}.rail .sup{margin-top:14px;padding-top:12px;border-top:1px solid var(--rule);color:var(--sub)}.kb .lbl{font-weight:500;margin-right:2px}.lim{max-width:860px;margin:18px 0 10px;word-break:keep-all}.lim .mk{position:relative;display:inline-block;transform:translateX(-50%);font-size:12px;color:var(--ivory);text-align:center;margin-bottom:6px}.lim .mk i{display:block;font-style:normal;font-size:10px;line-height:1.2}.lim .bar{display:grid;grid-template-columns:50% 33.333% 16.667%;min-height:66px;border:1px solid var(--rule)}.lim .z{display:flex;flex-direction:column;justify-content:center;padding:10px 12px;gap:2px}.lim .z b{font-weight:500;font-size:14.5px}.lim .z span{font-size:12.5px;color:var(--sub)}.lim .z2{border-left:1px solid #d9b45a;background:rgba(217,180,90,.14)}.lim .z2 b{color:#e3c072}.lim .z2 span{color:#c9ab6a}.lim .z3{border-left:1.5px solid #d9705f;background:rgba(217,112,95,.18)}.lim .z3 b{color:#ec8a78}.lim .sc{position:relative;height:42px;font-size:11.5px;color:var(--sub);margin-top:6px}.lim .sc span{position:absolute;top:0;line-height:1.5}.lim .sc .c{transform:translateX(-50%);text-align:center}@media(max-width:600px){.lim .z{padding:8px}.lim .z b{font-size:13px}.lim .z span{font-size:11.5px}}.sol{margin:14px 0 0;border-top:1px solid var(--rule)}.sol summary{cursor:pointer;list-style:none;padding:12px 0 4px;font-size:12.5px;color:var(--sub);letter-spacing:.02em}.sol summary::-webkit-details-marker{display:none}.sol summary::before{content:"▸";display:inline-block;width:1.2em;transition:transform .2s}.sol[open] summary::before{transform:rotate(90deg)}.sol summary:hover{color:var(--ivory)}.sol summary:focus-visible{outline:1px solid var(--ivory);outline-offset:3px}.sol>ul{margin-top:8px}.tx .sup{margin-top:14px;padding-top:12px;border-top:1px solid var(--rule);color:var(--sub)}.kb dd>p{margin:0 0 8px}.kb .nfig{margin:20px 0 0;max-width:860px}.kb .nfig iframe{display:block;width:100%;border:0;background:transparent;height:640px}.kb .nfig figcaption{margin-top:8px;font-size:12.5px;color:var(--sub);line-height:1.6}.rc ul{margin:0;padding-left:1.3em}.tx>p{margin:0}.tx>p+*,.tx>*+p{margin-top:1.1em}.tx>p+.flow{margin-top:1.6em}.tx>.kb+p{margin-top:1.8em}.rc .flow.f3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:760px}.tx .ex{font-size:15px;color:var(--sub)}@media(max-width:900px){.rc .flow.f3{grid-template-columns:1fr}}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:20px 0 0;max-width:980px}.pair .nfig{margin:0;max-width:none}.pair iframe{display:block;width:100%;border:0;background:transparent;height:420px}@media(max-width:700px){.pair{grid-template-columns:1fr}}
+.dtab{border-collapse:collapse;margin:18px 0 6px;font-size:15px;line-height:1.6;width:100%;max-width:980px}.dtab th,.dtab td{border-bottom:1px solid var(--rule);padding:8px 18px 8px 0;text-align:left;font-weight:400}.dtab th:first-child,.dtab td:first-child{width:50%}.dtab th{color:var(--sub);font-size:13px}.dtab td+td,.dtab th+th{text-align:right}.dtab b{font-weight:600}.rc .flow .pro,.rc .flow .con{display:block}.rc .flow .con{margin-top:6px;color:var(--sub)}.rc .flow.f3 b{font-size:18px;text-align:center;padding:0 8px;word-break:keep-all}.dtab.ct{font-size:14.5px}.dtab.ct th,.dtab.ct td{text-align:left;vertical-align:top;padding-right:22px}.dtab.ct th:first-child,.dtab.ct td:first-child{width:7.5em;white-space:nowrap}.dtab.ct td+td,.dtab.ct th+th{width:auto}@media(max-width:700px){.dtab.ct{font-size:13px}.dtab.ct th,.dtab.ct td{padding-right:10px}}.dtab+ul{margin-top:16px}.dtab tr.tot td{border-top:1px solid var(--ivory)}.src{font-size:12.5px;color:var(--sub);margin:4px 0 0}
+.dtab.sm{max-width:560px}.dtab.sm td+td,.dtab.sm th+th{text-align:left}.dtab.sm th:first-child,.dtab.sm td:first-child{width:6em}.rc .flow .tech{display:block;font-weight:600;color:var(--ivory);margin-bottom:4px}.dtab.cmp th,.dtab.cmp td{text-align:left;vertical-align:top}.dtab.cmp th:first-child,.dtab.cmp td:first-child{width:6.5em}.dtab.cmp td+td,.dtab.cmp th+th{width:auto}.rc .flow.f5{grid-template-columns:repeat(5,minmax(0,1fr))}.rc .flow.f5 b{font-size:16px;word-break:keep-all;text-align:center;padding:0 6px}.rc .flow li.hum b{border-color:#9fb8a3;color:#9fb8a3}.rc .flow li.hum .tech{color:#9fb8a3}@media(max-width:900px){.rc .flow.f5{grid-template-columns:1fr}}.kb ol.q{margin:0;padding-left:1.3em}.kb ol.q li{margin:.35em 0}.dtab.fac th,.dtab.fac td{text-align:left;vertical-align:top}.dtab.fac th:first-child,.dtab.fac td:first-child{width:auto;min-width:5em}.dtab.fac td+td,.dtab.fac th+th{width:auto}.sol .flow{margin-top:14px}.dtab.tl{max-width:640px}.dtab.tl th,.dtab.tl td{text-align:left}.dtab.tl th:first-child,.dtab.tl td:first-child{width:4.5em}.dtab.tl td:nth-child(2),.dtab.tl th:nth-child(2){width:10em}.kb .lim-h{font-weight:600;margin:14px 0 4px}.kb dd>p+ul{margin-top:8px}.kb code{font-family:var(--mono,monospace);font-size:.9em;padding:1px 6px;border:1px solid var(--rule);border-radius:3px}.trend{margin:14px 0 4px;max-width:640px}.trend iframe{display:block;width:100%;border:0;background:transparent;height:260px}
+.v01{margin:20px 0 22px}
+.v01 iframe{display:block;width:100%;border:0;background:transparent;height:420px}
+.five{margin:20px 0 24px;max-width:680px}
+.five iframe{display:block;width:100%;border:0;background:transparent;height:380px}
+.rc .snote{margin-top:16px;font-size:15px;line-height:1.75;color:var(--sub)}
+.rc .snote+.snote{margin-top:4px}
+.asm{margin:28px 0 26px}
+.asm iframe{display:block;width:100%;border:0;background:transparent;height:760px}
+.pc{margin:6px 0 16px;max-width:760px}
+.pc iframe{display:block;width:100%;border:0;background:transparent;height:240px}
+.dtab td[rowspan]{vertical-align:middle}
+.dtab.tools td:first-child,.dtab.tools th:first-child{width:auto}
+.dtab.tools th:first-child,.dtab.tools td[rowspan],.dtab.tools tr:last-child td:first-child{width:6.5em}
+.dtab.tools td,.dtab.tools th{white-space:nowrap}
+.dtab.tools td:last-child{white-space:normal}
+.wf3{margin:10px 0 18px;max-width:820px}
+.wf3 iframe{display:block;width:100%;border:0;background:transparent;height:360px}
+.rc .src{margin-top:10px;font-size:13px;line-height:1.6;color:var(--sub)}
+.rc .kb ol.hr{margin:12px 0 0;padding-left:1.3em}
+.rc .kb ol.hr li{margin:.4em 0}
+.five.mt iframe{height:540px}
+.five.mt{max-width:780px}
+.sol p{margin:12px 0 0}
+.sol p:first-of-type{margin-top:10px}
+.sol table+p{margin-top:14px}
+.smf{margin:20px 0 22px}
+.smf iframe{display:block;width:100%;border:0;background:transparent;height:300px}
+.taxf{margin:20px 0 22px}
+.taxf iframe{display:block;width:100%;border:0;background:transparent;height:640px}
+.dtab.cmp.w1 th:first-child,.dtab.cmp.w1 td:first-child{width:8em;white-space:nowrap}
+.dtab.cmp.w2 th:first-child,.dtab.cmp.w2 td:first-child{width:14em;white-space:nowrap}
+.dtab.cmp.st4 th:first-child,.dtab.cmp.st4 td:first-child{width:9em;white-space:nowrap}
+.dtab.cmp.st4 td:nth-child(2){width:auto}
+.ftp{margin:6px 0 16px}
+.ftp iframe{display:block;width:100%;border:0;background:transparent;height:300px}
+.cdsf{margin:20px 0 24px}
+.cdsf iframe{display:block;width:100%;border:0;background:transparent;height:420px}
+.dtab.fac.nw th:first-child,.dtab.fac.nw td:first-child{white-space:nowrap;width:8em}
+.dockf{margin:20px 0 22px;max-width:980px}
+.dockf iframe{display:block;width:100%;border:0;background:transparent;height:520px}
+.waitf{margin:16px 0 4px;max-width:860px}
+.waitf iframe{display:block;width:100%;border:0;background:transparent;height:200px}
+.dtab.fac.half th,.dtab.fac.half td{width:50%}
+.dtab.fac.nw th:first-child,.dtab.fac.nw td:first-child{width:auto}
+.candf{margin:16px 0 18px}
+.candf iframe{display:block;width:100%;border:0;background:transparent;height:720px}
+.prechf{margin:18px 0 6px}
+.prechf iframe{display:block;width:100%;border:0;background:transparent;height:460px}
+.lhf{margin:18px 0 6px;max-width:1100px}
+.lhf iframe{display:block;width:100%;border:0;background:transparent;height:340px}
+.tsf{margin:18px 0 14px;max-width:980px}
+.tsf iframe{display:block;width:100%;border:0;background:transparent;height:380px}
+.sbf{margin:18px 0 14px;max-width:980px}
+.sbf iframe{display:block;width:100%;border:0;background:transparent;height:300px}
+.ptf{margin:18px 0 14px;max-width:980px}
+.ptf iframe{display:block;width:100%;border:0;background:transparent;height:380px}
+.ntf{margin:18px 0 14px;max-width:980px}
+.ntf iframe{display:block;width:100%;border:0;background:transparent;height:340px}
+.tdf{margin:18px 0 14px;max-width:980px}
+.tdf iframe{display:block;width:100%;border:0;background:transparent;height:560px}
+.tgf{margin:6px 0 14px;max-width:980px}
+.tgf iframe{display:block;width:100%;border:0;background:transparent;height:380px}
+.dtab.cmp.tmp th:first-child,.dtab.cmp.tmp td:first-child{width:6.5em;white-space:nowrap}
+.dtab.cmp.tmp td:nth-child(2),.dtab.cmp.tmp th:nth-child(2){width:46%}
+.rail-body table.mt{border-collapse:collapse;width:100%;margin:8px 0 10px;font-size:13px;line-height:1.5}
+.rail-body table.mt th,.rail-body table.mt td{border-bottom:1px solid var(--rule);padding:4px 6px 4px 0;text-align:left;font-weight:400}
+.rail-body table.mt th{color:var(--sub);font-size:12px}
+.rail-body table.mt td+td,.rail-body table.mt th+th{text-align:right}
+.msf{margin:18px 0 6px;max-width:1100px}
+.msf iframe{display:block;width:100%;border:0;background:transparent;height:520px}
+.crf{margin:18px 0 6px;max-width:1100px}
+.crf iframe{display:block;width:100%;border:0;background:transparent;height:260px}
+.crf2{margin:18px 0 6px;max-width:1100px}
+.crf2 iframe{display:block;width:100%;border:0;background:transparent;height:280px}
+.awf,.alf{margin:18px 0 6px;max-width:1100px}
+.awf iframe{display:block;width:100%;border:0;background:transparent;height:460px}
+.alf iframe{display:block;width:100%;border:0;background:transparent;height:440px}
+.mhf,.lsf{margin:18px 0 6px;max-width:1100px}
+.mhf iframe{display:block;width:100%;border:0;background:transparent;height:480px}
+.lsf iframe{display:block;width:100%;border:0;background:transparent;height:680px}
+.axf{margin:18px 0 6px;max-width:1100px}
+.axf iframe{display:block;width:100%;border:0;background:transparent;height:560px}
+.cxf{margin:18px 0 6px;max-width:1100px}
+.cxf iframe{display:block;width:100%;border:0;background:transparent;height:420px}
+.tx details.qa{margin:6px 0 14px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.tx details.qa>summary{cursor:pointer;list-style:none;padding:10px 0;font-size:15px;color:var(--sub);display:flex;align-items:center;gap:8px}
+.tx details.qa>summary::-webkit-details-marker{display:none}
+.tx details.qa>summary::before{content:"+";font-family:"IBM Plex Mono",monospace;width:1em;color:var(--ivory)}
+.tx details.qa[open]>summary::before{content:"−"}
+.tx details.qa>summary:hover,.tx details.qa>summary:focus-visible{color:var(--ivory)}
+.tx details.qa .qa-b{padding:4px 0 12px}
+.tx .qx{margin:.2em 0 .6em}
+.tx table.bt{border-collapse:collapse;width:100%;max-width:760px;margin:6px 0 14px;font-size:16px;line-height:1.6}
+.tx table.bt th,.tx table.bt td{border-bottom:1px solid var(--rule);padding:8px 14px 8px 0;text-align:left;font-weight:400;vertical-align:top}
+.tx table.bt th{color:var(--sub);font-size:13px}
+.tx table.bt td:first-child{white-space:nowrap;color:var(--ivory)}
+.rail-body table.mt.lt td+td,.rail-body table.mt.lt th+th{text-align:left}
+.c3f{margin:18px 0 6px;max-width:1100px}
+.c3f iframe{display:block;width:100%;border:0;background:transparent;height:440px}
+.tx>figure+.kb{margin-top:2.2em}
+.kb ul.how{font-size:14.5px;line-height:1.7;color:var(--sub)}
+.kb ul.how li{margin:.15em 0}
+.c3c{margin:18px 0 6px;max-width:1100px}
+.exb{max-width:1100px;box-sizing:border-box}@media(max-width:600px){.rc .bt{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}.rc .bt td,.rc .bt th{min-width:4em}}
+.c3c iframe{display:block;width:100%;border:0;background:transparent;height:600px}
+.kb dd>p.lbl{font-size:13px;color:var(--sub);margin:1.1em 0 .3em}
+.kb dd>p.fm{font-family:"IBM Plex Mono",monospace;font-size:16px;margin:.6em 0;padding:10px 14px;border-left:2px solid var(--rule)}
+.kb dd>p.fm sub{font-size:.7em}
+.kb dd>p.src{font-size:13px;color:var(--sub)}
+.kb dt .ex{display:inline-block;margin-left:8px;font-size:11.5px;font-weight:400;color:var(--sub);border:1px solid var(--rule);border-radius:4px;padding:1px 6px;vertical-align:2px}
+.kb dd>p.lbl .ex{margin-left:6px;font-size:11px;border:1px solid var(--rule);border-radius:4px;padding:1px 6px}
+.exb{border:1px solid #2a3847;border-left:3px solid #d0a866;border-radius:8px;background:#121c26;padding:12px 18px 6px;margin:12px 0 16px}.exb .exl{display:inline-block;font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.08em;color:#d0a866;border:1px solid #7a6338;border-radius:4px;padding:1px 7px;margin-bottom:6px}.exb figure{margin-left:0;margin-right:0}
+.flw{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:.4em 0 1em}.flw span{font-size:13px;border:1px solid #2a3847;background:#121c26;border-radius:5px;padding:3px 9px}.flw i{font-style:normal;color:#6b7782}.flv{display:flex;flex-direction:column;align-items:flex-start;gap:3px;margin:.4em 0 1em}.flv span{font-size:13px;border:1px solid #2a3847;background:#121c26;border-radius:5px;padding:3px 10px}.flv i{font-style:normal;color:#6b7782;padding-left:14px;line-height:1}.mx{display:inline-flex;align-items:center;gap:6px;font:12.5px ui-monospace,Menlo,monospace;margin:.3em 0 .8em}.mx .b{display:grid;gap:2px 10px;padding:2px 6px;border-left:1.5px solid #97a1a8;border-right:1.5px solid #97a1a8;border-radius:3px}
+.aiq{background:#0b1118;border:1px solid #2a3847;border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-size:14px;line-height:1.75;color:#c9d1d9}
+.aiql{display:block;font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.06em;color:#8b98a5;margin-bottom:4px}
+.aiq .aqt{font-size:13px;line-height:1.6;margin:6px 0 2px;width:100%}.aiq .aqt td,.aiq .aqt th{padding:6px 10px 6px 0;white-space:normal!important;overflow-wrap:anywhere;word-break:keep-all}
+.ex2{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}@media(max-width:900px){.ex2{grid-template-columns:1fr}}
+.rc .bt:not(.aqt) td:first-child{white-space:nowrap}
+</style>
+<header class="hd pg mono">
+<a class="mark" href="#home" style="text-transform:none;letter-spacing:0">교육 기록</a>
+<nav aria-label="기록"><a href="#physical-ai-c05">← 제5교과</a><span style="color:var(--sub)">No. 005 · 제5교과 · 4차시</span></nav>
+<span class="r">2026.12.20 공개</span>
+</header>
+<section class="ses pg">
+<div class="grid">
+<p class="kk mono">제5교과 현장 데이터의 질의와 검증 / 4차시 (전체 36차시)</p>
+<h1>SQL 생성과 업무 질의 구현</h1>
+<dl class="mono">
+<dt>차시</dt><dd>4 / 6</dd>
+<dt>강사</dt><dd>이영섭 ((주)디자이노블 선임연구원)</dd>
+</dl>
+</div>
+</section>
+<section class="rc pg st">
+<h2>업무 질문과 두 표</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>업무 문장의 뜻을 먼저 읽는다</dt>
+<dd><ul><li>업무에서 자주 나오는 질문을 SQL로 바꿀 때는 SQL 문장보다 업무 문장의 뜻을 먼저 읽는다.</li><li>어떤 대상인지, 언제까지인지, 무엇을 세는지는 서로 다른 조건이며, 하나라도 빠뜨리면 다른 답이 나온다.</li><li>표를 열고, 필요한 행만 골라, 실제로 세어 본다.</li></ul><div class="exb"><span class="exl">EX · A07의 관리 한계 초과</span><ul><li>확인할 질문은 「A07에서 10시까지 측정한 기록 중 기준을 넘은 것은 몇 줄인가요?」이다.</li><li>업무 문장으로는 「A07은 10시 판정까지 관리 한계를 몇 번 넘었나요?」이며, 여기서 대상 로트, 판정 기준 시각, 세는 단위를 읽어 낸다.</li><li>초과 표시가 있는 줄만 찾고 로트나 시각을 빠뜨리면 다른 답이 나온다.</li></ul></div></dd>
+<dt>손으로 셀 수 있는 작은 자료</dt>
+<dd><ul><li>일부러 손으로 셀 수 있는 크기의 데이터를 쓴다.</li><li>쿼리가 숫자를 돌려줬을 때 그 숫자에 실제로 어떤 기록이 들어갔는지 바로 원본으로 돌아가 확인할 수 있기 때문이다.</li><li>실습은 작은 SQLite 파일을 노트북에서 읽어 SQL을 실행한다.</li><li>파일을 여는 방법보다, 질문이 달라지면 SQL에서 어느 조건을 바꿔야 하는지가 실습의 중심이다.</li><li>결과에 번호를 남겨 두면 행이 크게 줄거나 늘었을 때 추측하지 않고 빠진 기록을 바로 찾을 수 있다.</li></ul><div class="exb"><span class="exl">EX · 실습 자료</span><ul><li>로트 3개와 검사 기록 7줄이다.</li></ul></div></dd>
+<dt>묶음 표: 묶음마다 기준 시각</dt>
+<dd><ul><li>표마다 한 행이 무엇을 뜻하는지 먼저 확인한다.</li><li>한 묶음만 볼 때는 쿼리에 기준 시각 하나를 적어도 되지만, 전체 묶음 현황을 구할 때는 묶음마다 자기 기준 시각을 써야 한다.</li><li>그래서 기준 시각은 기록마다 입력하지 않고 묶음 표에 둔다.</li></ul><div class="exb"><span class="exl">EX · lots: 한 행은 로트 하나</span><ul><li>로트는 함께 관리하는 부품 묶음이며, 시각은 UTC이다.</li></ul><table class="bt" style="max-width:none"><thead><tr><th>lot_id</th><th>decision_at · UTC</th></tr></thead><tbody><tr><td>LOT-A07</td><td>10:00</td></tr><tr><td>LOT-B01</td><td>09:30</td></tr><tr><td>LOT-C01</td><td>11:00</td></tr></tbody></table></div></dd>
+<dt>기록 표: 기록 번호와 검사 번호</dt>
+<dd><ul><li>기록 번호는 그 줄을 찾는 번호이고, 검사 번호는 어떤 검사인지를 나타낸다.</li><li>검사 번호가 같아도 기록 번호는 다를 수 있다.</li><li>집계는 일단 기록 기준으로 하고, 검사 횟수로 읽어도 되는지는 원본 번호를 따로 대조한다.</li></ul><div class="exb"><span class="exl">EX · inspections: 한 행은 기록 한 줄</span><table class="bt" style="max-width:none"><thead><tr><th>기록 번호</th><th>검사 번호</th><th>시각</th><th>초과</th></tr></thead><tbody><tr><td>R03</td><td>INS-A03</td><td>09:10</td><td>1</td></tr><tr><td>R04</td><td>INS-A03</td><td>09:10</td><td>1</td></tr><tr><td>R05</td><td>INS-A04</td><td>10:20</td><td>1</td></tr><tr><td>R06</td><td>INS-A05</td><td>09:15</td><td>NULL</td></tr></tbody></table><ul><li>R03·R04는 기록 번호가 다르지만 검사 번호는 같다.</li><li>SQL에서는 기록 번호를 <code>record_id</code>, 검사 번호를 <code>inspection_id</code>, 측정 시각을 <code>measured_at</code>, 초과 표시를 <code>out_of_limit</code> 열로 쓴다.</li></ul></div></dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>원본 목록과 DISTINCT</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>조건을 걸기 전의 원본</dt>
+<dd><ul><li>조건을 더한 뒤 어떤 줄이 빠졌는지 비교하려면 출발점이 되는 원본 목록이 필요하다.</li><li>그래서 처음에는 묶음 조건만 걸고 초과 여부나 시각은 조건에 넣지 않는다.</li><li>결과에는 기록 번호와 측정 시각을 남기고, 순서는 기록 번호로 정한다.</li><li>기록 번호 순으로 정렬한 결과의 마지막 줄을 가장 늦게 측정한 기록으로 읽으면 안 된다.</li><li>정렬한 기준과 알고 싶은 기준이 같은지 먼저 확인한다.</li></ul><div class="exb"><span class="exl">EX · A07 원본 여섯 줄</span><code style="display:block;white-space:pre-wrap;padding:8px 12px;margin:6px 0;line-height:1.6">sql = &quot;&quot;&quot;
+SELECT record_id, measured_at
+FROM inspections
+WHERE lot_id = &#x27;LOT-A07&#x27;
+ORDER BY record_id;
+&quot;&quot;&quot;
+for row in db.execute(sql):
+    print(row)</code><code style="display:block;white-space:pre-wrap;padding:8px 12px;margin:6px 0;line-height:1.6">(&#x27;R01&#x27;, &#x27;2026-11-13 09:00:00&#x27;)
+(&#x27;R02&#x27;, &#x27;2026-11-13 09:05:00&#x27;)
+(&#x27;R03&#x27;, &#x27;2026-11-13 09:10:00&#x27;)
+(&#x27;R04&#x27;, &#x27;2026-11-13 09:10:00&#x27;)
+(&#x27;R05&#x27;, &#x27;2026-11-13 10:20:00&#x27;)
+(&#x27;R06&#x27;, &#x27;2026-11-13 09:15:00&#x27;)</code><ul><li>R05가 R06보다 먼저 나오지만, 측정 시각은 R05가 더 늦다.</li></ul></div></dd>
+<dt>같은 값이 반복될 때</dt>
+<dd><ul><li>여러 기록에서 묶음 번호만 꺼내면 같은 값이 반복된다.</li><li>이것만 보고 같은 기록을 중복 저장했다고 판단하면 안 되며, 서로 다른 기록이라도 묶음 번호는 같을 수 있다.</li><li>반대로 필요한 결과가 기록 목록이 아니라 묶음 이름 목록이면 같은 값을 한 번만 남기는 편이 질문에 맞다.</li><li>이때는 <code>SELECT</code> 뒤에 <code>DISTINCT</code>를 붙인다.</li></ul><div class="exb"><span class="exl">EX · 로트 번호만 뽑으면 몇 줄일까</span><table class="bt" style="max-width:none"><thead><tr><th>결과에서 볼 값</th><th>로트 번호만</th><th>중복 없이</th></tr></thead><tbody><tr><td>LOT-A07</td><td>6줄</td><td>1줄</td></tr><tr><td>LOT-B01</td><td>1줄</td><td>1줄</td></tr><tr><td>전체</td><td>7줄</td><td>2줄</td></tr></tbody></table><code style="display:block;white-space:pre-wrap;padding:8px 12px;margin:6px 0;line-height:1.6">SELECT DISTINCT lot_id FROM inspections ORDER BY lot_id;</code><ul><li>검사 기록 표에 들어 있는 로트는 A07과 B01이었다.</li></ul></div></dd>
+<dt>결과에 없는 묶음</dt>
+<dd><ul><li>기록 표에서 읽은 목록에는 기록이 없는 묶음이 애초에 등장할 수 없다.</li><li>결과에 없다고 해서 명단에서 지워졌다는 뜻은 아니며, 전체 묶음 현황을 만들 때 이 차이가 중요하다.</li></ul><div class="exb"><span class="exl">EX · C01</span><ul><li>로트 명단에는 C01이 있지만, 검사 기록 표에는 C01의 기록이 없어 결과에 나오지 않았다.</li></ul></div></dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>WHERE로 행 고르기</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>WHERE: 조건에 맞는 행만 남긴다</dt>
+<dd><ul><li><code>WHERE</code>를 쓰면 열이 아니라 행이 바뀐다.</li><li>SQL은 방금 어떤 묶음을 보고 있었는지 기억해서 조건을 대신 붙여 주지 않는다.</li><li>쿼리 하나를 따로 읽었을 때 대상이 분명해야 한다.</li></ul><div class="exb"><span class="exl">EX · 초과 표시만 조건으로</span><code style="display:block;white-space:pre-wrap;padding:8px 12px;margin:6px 0;line-height:1.6">SELECT record_id
+FROM inspections
+WHERE out_of_limit = 1;</code><ul><li>결과는 R01 · R03 · R04 · R05 · R07이며, 이 단계에는 로트나 시간 제한이 없다.</li><li>A07 외에 B01의 R07도 나왔다.</li></ul></div></dd>
+<dt>조건을 하나 더 붙이기</dt>
+<dd><ul><li>앞의 조건을 그대로 두고 <code>AND</code>로 조건을 하나 더 붙인다.</li><li>값을 세기 전에 기록 번호와 시각을 먼저 보는 이유는 조건을 더 넣었을 때 실제로 어떤 줄이 남았는지 확인하기 위해서이다.</li></ul><div class="exb"><span class="exl">EX · 초과 표시가 있는 네 줄</span><code style="display:block;white-space:pre-wrap;padding:8px 12px;margin:6px 0;line-height:1.6">sql = &quot;&quot;&quot;
+SELECT record_id, measured_at
+FROM inspections
+WHERE lot_id = &#x27;LOT-A07&#x27;
+  AND out_of_limit = 1
+ORDER BY record_id;
+&quot;&quot;&quot;
+for row in db.execute(sql):
+    print(row)</code><code style="display:block;white-space:pre-wrap;padding:8px 12px;margin:6px 0;line-height:1.6">(&#x27;R01&#x27;, &#x27;2026-11-13 09:00:00&#x27;)
+(&#x27;R03&#x27;, &#x27;2026-11-13 09:10:00&#x27;)
+(&#x27;R04&#x27;, &#x27;2026-11-13 09:10:00&#x27;)
+(&#x27;R05&#x27;, &#x27;2026-11-13 10:20:00&#x27;)</code><ul><li>A07의 여섯 줄 가운데 네 줄이 남았다.</li><li>그중 R05는 10시 20분에 측정한 기록이다.</li><li>초과라는 판정은 맞지만 기준 시각이 10시라면 집계에 넣을 수 없다.</li><li>그래서 이 네 줄을 그대로 답으로 쓰지 않고, 어떤 시점의 기록인지 조건을 한 번 더 건다.</li></ul></div></dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>0과 빈칸은 서로 다른 조회</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>결과에서 빠진 줄</dt>
+<dd><ul><li>초과 목록에서 빠졌다는 사실만으로 정상 판정이라고 단정할 수 없다.</li><li>표시가 0인 기록은 초과가 아니라고 적은 기록이고, 빈칸인 기록은 판정이 아예 입력되지 않은 기록이다.</li><li>둘을 구분하려면 결과에서 빠졌는지가 아니라 원본에서 각각 어떤 조건에 맞는지 확인한다.</li></ul><div class="exb"><span class="exl">EX · R02와 R06</span><table class="bt" style="max-width:none"><thead><tr><th>비교 항목</th><th>표시 = 0</th><th>표시 IS NULL</th></tr></thead><tbody><tr><td>기록 번호</td><td>R02</td><td>R06</td></tr><tr><td>초과 표시</td><td>0</td><td>NULL</td></tr><tr><td>찾는 대상</td><td>0을 적은 기록</td><td>표시가 없는 기록</td></tr></tbody></table></div></dd>
+<dt>= 0과 IS NULL</dt>
+<dd><ul><li>표시가 정확히 0인 줄을 찾는 조건과, 표시 칸에 값이 아예 없는 줄을 찾는 <code>IS NULL</code> 조건은 따로 쓴다.</li><li>숫자 0은 검사 결과로 입력된 값이다.</li><li>0을 찾은 결과는 초과가 아니라고 기록된 줄만 보여 주며, 초과 목록에 없던 다른 줄까지 모두 초과가 아니라고 결론 내리지 않는다.</li><li>빈칸을 찾을 때도 기록 번호를 함께 꺼내야 빈칸이 실제로 어느 원본에 있었는지 나중에 확인할 수 있다.</li><li>파이썬에서는 SQL의 NULL이 None으로 보인다.</li><li>None은 기록이 없다는 뜻이 아니라, 기록은 있는데 그 안의 값이 비어 있다는 뜻이다.</li></ul><div class="exb"><span class="exl">EX · 0으로 판정된 기록</span><code style="display:block;white-space:pre-wrap;padding:8px 12px;margin:6px 0;line-height:1.6">sql = &quot;&quot;&quot;
+SELECT record_id, out_of_limit FROM inspections
+WHERE out_of_limit = 0 ORDER BY record_id;
+&quot;&quot;&quot;
+for row in db.execute(sql):
+    print(row)</code><code style="display:block;white-space:pre-wrap;padding:8px 12px;margin:6px 0;line-height:1.6">(&#x27;R02&#x27;, 0)</code><ul><li>R02 한 줄이 나왔고 표시값은 0이다.</li></ul></div><div class="exb"><span class="exl">EX · 판정이 비어 있는 기록</span><code style="display:block;white-space:pre-wrap;padding:8px 12px;margin:6px 0;line-height:1.6">sql = &quot;&quot;&quot;
+SELECT record_id, out_of_limit FROM inspections
+WHERE out_of_limit IS NULL ORDER BY record_id;
+&quot;&quot;&quot;
+for row in db.execute(sql):
+    print(row)</code><code style="display:block;white-space:pre-wrap;padding:8px 12px;margin:6px 0;line-height:1.6">(&#x27;R06&#x27;, None)</code><ul><li>R06 옆에 None이 표시되었다.</li><li>R02와 R06을 한데 묶어 정상으로 처리하면 확인하지 않은 판정을 정상 수에 보태게 된다.</li></ul></div></dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>AND와 OR</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>AND: 같은 행에서 함께 검사</dt>
+<dd><ul><li>업무 문장에서 「그중」을 만나면 덧붙일 조건을 찾는다.</li><li><code>AND</code>는 같은 행에서 두 조건을 함께 검사한다.</li><li>서로 다른 두 줄이 각각 한 조건씩 맞는 것으로는 충분하지 않고, 남길 한 줄에서 두 값이 모두 맞아야 한다.</li><li>이 기준을 이해하면 조건을 3개, 4개로 늘려도 읽는 방법은 같다.</li><li>양쪽 조건을 한 줄에 대입해 보면 어느 한쪽이라도 맞지 않는 줄은 제외된다는 것을 확인할 수 있다.</li></ul><div class="exb"><span class="exl">EX · B01이면서 초과인 기록</span><code style="display:block;white-space:pre-wrap;padding:8px 12px;margin:6px 0;line-height:1.6">sql = &quot;&quot;&quot;
+SELECT record_id FROM inspections WHERE out_of_limit = 1 AND lot_id = &#x27;LOT-B01&#x27;;
+&quot;&quot;&quot;
+for row in db.execute(sql):
+    print(row)</code><ul><li>결과는 R07 한 줄이다.</li><li>A07에도 초과 기록이 있지만 로트 조건을 통과하지 못한다.</li><li>이 결과는 전체 표에서 초과 기록이 하나라는 뜻이 아니라, B01에 속하면서 초과 표시도 있는 기록이 하나라는 뜻이다.</li></ul></div></dd>
+<dt>OR: 하나만 맞아도 남긴다</dt>
+<dd><ul><li>같은 조건을 <code>OR</code>로 연결하면 둘 중 하나만 맞아도 되므로 결과 범위가 넓어진다.</li><li>무엇 때문에 포함되었는지 눈으로 확인할 수 있게 기록 번호 옆에 조건에 쓴 열도 함께 출력한다.</li><li>특정 묶음 안의 초과만 찾으려는 질문에 <code>OR</code>를 쓰면 다른 묶음의 측정값까지 들어온다.</li><li>두 표현을 비교할 때는 둘 다 통과하는 줄보다 한쪽만 통과하는 줄을 보는 편이 차이를 찾기 쉽다.</li></ul><div class="exb"><span class="exl">EX · R01로 구별하기</span><code style="display:block;white-space:pre-wrap;padding:8px 12px;margin:6px 0;line-height:1.6">sql = &quot;&quot;&quot;
+SELECT record_id, lot_id, out_of_limit FROM inspections
+WHERE lot_id = &#x27;LOT-B01&#x27; OR out_of_limit = 1 ORDER BY record_id;
+&quot;&quot;&quot;
+for row in db.execute(sql):
+    print(row)</code><code style="display:block;white-space:pre-wrap;padding:8px 12px;margin:6px 0;line-height:1.6">(&#x27;R01&#x27;, &#x27;LOT-A07&#x27;, 1)
+(&#x27;R03&#x27;, &#x27;LOT-A07&#x27;, 1)
+(&#x27;R04&#x27;, &#x27;LOT-A07&#x27;, 1)
+(&#x27;R05&#x27;, &#x27;LOT-A07&#x27;, 1)
+(&#x27;R07&#x27;, &#x27;LOT-B01&#x27;, 1)</code><ul><li>B01의 R07뿐 아니라 A07의 R01, R03, R04, R05도 남았다.</li><li>A07 기록은 로트 조건에는 맞지 않지만 초과 조건에 맞기 때문이다.</li></ul><table class="bt" style="max-width:none"><thead><tr><th>B01 조건과 초과 조건</th><th>둘 다 만족</th><th>하나 이상 만족</th></tr></thead><tbody><tr><td>R01 (A07, 1)</td><td>제외</td><td>포함</td></tr><tr><td>R07 (B01, 1)</td><td>포함</td><td>포함</td></tr><tr><td>결과 행 수</td><td>1</td><td>5</td></tr></tbody></table></div></dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>COUNT가 세는 것</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>목록을 본 뒤 개수를 센다</dt>
+<dd><ul><li>먼저 목록으로 확인하고, 같은 조건에서 개수를 센다.</li><li><code>COUNT(*)</code>는 조건을 통과해 남은 행을 센다.</li><li>COUNT 결과로 숫자 하나만 받는 것과, 실제로 원본 줄을 하나하나 읽었다는 것은 다른 말이다.</li></ul><div class="exb"><span class="exl">EX · 초과 표시가 1인 기록 수</span><code style="display:block;white-space:pre-wrap;padding:8px 12px;margin:6px 0;line-height:1.6">SELECT COUNT(*)
+FROM inspections
+WHERE out_of_limit = 1;</code><ul><li>같은 WHERE 조건으로 남은 기록은 5행이다.</li></ul></div></dd>
+<dt>같은 표에서 나온 세 집계</dt>
+<dd><ul><li>원본 조건은 그대로 두고 집계식만 바꾸면 각각 다른 대상을 센다.</li><li><code>COUNT(*)</code>는 행 전체를, <code>COUNT(열)</code>은 그 열에 값이 들어 있는 행을 센다.</li><li>값이 0 아니면 1인 표시 열은 <code>SUM</code>으로 더하면 1인 줄의 수가 된다.</li><li>세 결과가 다르다고 계산이 틀린 것은 아니며, 어떤 기록을 셌는지 먼저 정하면 서로 모순되는 값으로 보이지 않는다.</li></ul><div class="exb"><span class="exl">EX · 같은 여섯 줄에서 나온 6, 5, 4</span><code style="display:block;white-space:pre-wrap;padding:8px 12px;margin:6px 0;line-height:1.6">sql = &quot;&quot;&quot;
+SELECT COUNT(*), COUNT(out_of_limit), SUM(out_of_limit)
+FROM inspections WHERE lot_id = &#x27;LOT-A07&#x27;;
+&quot;&quot;&quot;
+for row in db.execute(sql):
+    print(row)</code><code style="display:block;white-space:pre-wrap;padding:8px 12px;margin:6px 0;line-height:1.6">(6, 5, 4)</code><table class="bt" style="max-width:none"><thead><tr><th>A07에서 센 대상</th><th>포함 기준</th><th>결과</th></tr></thead><tbody><tr><td>행 전체</td><td>기록 한 줄마다</td><td>6</td></tr><tr><td>초과 표시 열</td><td>표시가 0 또는 1</td><td>5</td></tr><tr><td>초과인 행</td><td>표시가 1</td><td>4</td></tr></tbody></table><ul><li>R06은 기록 한 줄로는 세지만, 판정값이 없어 둘째 식에서는 빠진다.</li><li>R02의 0은 값이 있으니 둘째 식에는 들어가지만, 마지막 합계에는 아무것도 더하지 않는다.</li><li>이 중 어느 것도 10시까지의 초과 수는 아니다.</li><li>R05가 10시 20분이라는 사실은 세는 식만 바꿔서는 반영되지 않으므로 시간 조건을 더해야 한다.</li></ul></div></dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>기준 시각과 경계</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>대상·초과·시각을 한 쿼리에</dt>
+<dd><ul><li>원래 질문으로 돌아가 대상, 초과 표시, 측정 시각 조건을 한 쿼리에 넣는다.</li><li>측정 시각과 마감 시각이 같은 기록도 포함해야 하므로 비교 연산자에 등호를 붙인다.</li><li>숫자를 기록할 때는 무엇을 센 몇 줄인지 단위를 붙인다.</li></ul><div class="exb"><span class="exl">EX · 10시까지의 초과 기록 수</span><code style="display:block;white-space:pre-wrap;padding:8px 12px;margin:6px 0;line-height:1.6">sql = &quot;&quot;&quot;
+SELECT COUNT(*)
+FROM inspections
+WHERE lot_id = &#x27;LOT-A07&#x27;
+  AND out_of_limit = 1
+  AND measured_at &lt;= &#x27;2026-11-13 10:00:00&#x27;;
+&quot;&quot;&quot;
+for row in db.execute(sql):
+    print(row)</code><code style="display:block;white-space:pre-wrap;padding:8px 12px;margin:6px 0;line-height:1.6">(3,)</code><ul><li>결과는 3이며, 초과 목록 네 줄에서 10시 20분인 R05만 빠졌다.</li><li>「A07에서 10시까지 측정한 초과 기록 3줄」이라고 단위를 붙여 적는다.</li><li>서로 다른 검사 번호가 3개라는 뜻은 아직 아니다.</li></ul></div></dd>
+<dt>조건 순서를 바꿔 확인</dt>
+<dd><ul><li>어느 조건부터 걸어 보느냐에 따라 중간 목록은 달라지지만, 어느 쪽이 틀린 것은 아니다.</li><li>두 조건을 모두 적용한 마지막 기록 번호가 같은지 확인하면 된다.</li><li>이 비교는 실행 엔진이 실제로 어느 조건부터 처리하는지와는 별개이다.</li></ul><div class="exb"><span class="exl">EX · 시간을 먼저 걸어도 같은 기록일까</span><table class="bt" style="max-width:none"><thead><tr><th>A07 조회 단계</th><th>초과부터</th><th>10시까지부터</th></tr></thead><tbody><tr><td>로트만 선택</td><td>6줄</td><td>6줄</td></tr><tr><td>조건 하나 추가</td><td>4줄 · R05 포함</td><td>5줄 · R05 제외</td></tr><tr><td>두 조건 모두</td><td>R01, R03, R04</td><td>R01, R03, R04</td></tr></tbody></table></div></dd>
+<dt>정각을 넣느냐 빼느냐</dt>
+<dd><ul><li>시간 조건을 시험할 때는 실제로 기록이 있는 시각을 기준으로 고르는 편이 좋다.</li><li>기준과 정확히 같은 시각의 기록이 있으면, 비교 연산자에 등호가 있을 때와 없을 때 결과가 달라진다.</li><li>다른 조건은 그대로 두어 차이가 시각 비교에서만 나오게 한다.</li></ul><div class="exb"><span class="exl">EX · 09:10 기준</span><table class="bt" style="max-width:none"><thead><tr><th>A07 초과 기록</th><th>09:10 전</th><th>09:10까지</th></tr></thead><tbody><tr><td>09:00의 R01</td><td>포함</td><td>포함</td></tr><tr><td>09:10의 R03, R04</td><td>제외</td><td>포함</td></tr><tr><td>결과 행 수</td><td>1</td><td>3</td></tr></tbody></table><ul><li>09:10에 측정한 A07의 초과 기록은 두 줄이다.</li></ul></div><div class="exb"><span class="exl">EX · 정각을 제외한 결과</span><code style="display:block;white-space:pre-wrap;padding:8px 12px;margin:6px 0;line-height:1.6">sql = &quot;&quot;&quot;
+SELECT record_id, time(measured_at) FROM inspections
+WHERE lot_id = &#x27;LOT-A07&#x27; AND out_of_limit = 1
+  AND time(measured_at) &lt; &#x27;09:10:00&#x27; ORDER BY record_id;
+&quot;&quot;&quot;
+for row in db.execute(sql):
+    print(row)</code><ul><li>로트와 초과 조건은 그대로 두고, 등호 없이 09:10보다 이른 기록만 꺼냈다.</li><li>결과는 09:00에 측정한 R01 한 줄이며, 09:10에 측정한 기록은 기준과 정확히 같아서 들어오지 않는다.</li></ul></div><div class="exb"><span class="exl">EX · 정각을 포함한 결과</span><code style="display:block;white-space:pre-wrap;padding:8px 12px;margin:6px 0;line-height:1.6">sql = &quot;&quot;&quot;
+SELECT record_id, inspection_id, time(measured_at)
+FROM inspections WHERE lot_id = &#x27;LOT-A07&#x27; AND out_of_limit = 1
+  AND time(measured_at) &lt;= &#x27;09:10:00&#x27; ORDER BY record_id;
+&quot;&quot;&quot;
+for row in db.execute(sql):
+    print(row)</code><code style="display:block;white-space:pre-wrap;padding:8px 12px;margin:6px 0;line-height:1.6">(&#x27;R01&#x27;, &#x27;INS-A01&#x27;, &#x27;09:00:00&#x27;)
+(&#x27;R03&#x27;, &#x27;INS-A03&#x27;, &#x27;09:10:00&#x27;)
+(&#x27;R04&#x27;, &#x27;INS-A03&#x27;, &#x27;09:10:00&#x27;)</code><ul><li>바뀐 것은 시간 조건의 등호뿐이며, 경계에 있는 두 줄이 왜 함께 들어오는지 보려고 검사 번호까지 꺼냈다.</li><li>R01 외에 R03, R04가 추가되었고, 두 줄 모두 09:10이며 검사 번호는 둘 다 INS-A03이다.</li></ul></div></dd>
+<dt>기록 수와 검사 번호 수</dt>
+<dd><ul><li>경계 조건 하나만 바꿔도 늘어난 행 수와 늘어난 서로 다른 검사 번호 수는 다를 수 있다.</li><li>그래서 경계 포함 여부와 집계 단위를 따로 구분해야 한다.</li><li>검사 번호가 겹친다고 기록 하나를 지우면 안 되며, 기록 수를 묻는 답과 검사 번호 수를 묻는 답을 따로 적는다.</li><li>같은 검사 번호가 반복된 이유까지 기록 표에서 확인됐다고 말할 수는 없다.</li></ul><div class="exb"><span class="exl">EX · 기록 세 줄에 검사 번호는 두 개</span><table class="bt" style="max-width:none"><thead><tr><th>A07 판정까지 초과</th><th>기록 번호</th><th>검사 번호</th></tr></thead><tbody><tr><td>09:00</td><td>R01</td><td>INS-A01</td></tr><tr><td>09:10</td><td>R03, R04</td><td>둘 다 INS-A03</td></tr><tr><td>서로 다른 번호 수</td><td>3</td><td>2</td></tr></tbody></table><ul><li>등호를 붙이자 행은 R03, R04 두 줄이 늘었지만, 서로 다른 검사 번호로 보면 INS-A03 하나가 늘었다.</li><li>기록 수를 묻는 답은 3줄, 검사 번호 수를 묻는 답은 2개로 따로 적는다.</li></ul></div></dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>JOIN으로 두 표 연결하기</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>연결 기준</dt>
+<dd><ul><li>묶음별 결과를 구하려면 기록마다 그 묶음의 기준 시각을 찾아야 한다.</li><li>두 표는 왼쪽 표의 묶음 번호와 오른쪽 표의 묶음 번호가 같은지로 연결한다.</li><li>두 표에서 읽은 값이 어느 쪽 값인지 구분하려고 표마다 짧은 이름을 붙인다.</li><li>한 묶음에 기록 여러 개가 대응하는 구조에서는 연결 결과에 같은 묶음이 여러 번 나오는 것이 자연스럽다.</li><li>1대 1로 붙는다고 가정하면 이 줄들을 중복으로 오해하기 쉽다.</li></ul><div class="exb"><span class="exl">EX · 로트 번호로 두 표 연결</span><table class="bt" style="max-width:none"><thead><tr><th>로트 표의 번호</th><th>같은 번호로 연결되는 기록</th></tr></thead><tbody><tr><td>LOT-A07</td><td>R01–R06</td></tr><tr><td>LOT-B01</td><td>R07</td></tr><tr><td>LOT-C01</td><td>짝이 없음</td></tr></tbody></table><ul><li>연결 기준은 <code>l.lot_id = i.lot_id</code>이며, 로트 표에는 l, 검사 표에는 i라는 짧은 이름을 붙였다.</li><li>로트 표에서 A07은 한 번뿐이지만 검사 표에는 여섯 번 나오므로, 연결 결과에서 A07은 여섯 줄이다.</li></ul></div></dd>
+<dt>INNER JOIN: 짝이 있는 행만</dt>
+<dd><ul><li>내부 연결은 양쪽에 같은 번호가 있을 때만 한 줄을 만든다.</li><li>결과에 묶음 번호와 기록 번호를 같이 두면 어느 묶음에 어떤 기록이 붙었는지 확인할 수 있다.</li><li>실제로 기록이 있었던 경우만 나열할 때는 이 형태가 맞지만, 기록이 없는 묶음까지 보고하려면 여기서 끝낼 수 없다.</li></ul><div class="exb"><span class="exl">EX · 짝이 있는 기록만 연결</span><code style="display:block;white-space:pre-wrap;padding:8px 12px;margin:6px 0;line-height:1.6">SELECT l.lot_id, i.record_id
+FROM lots AS l
+INNER JOIN inspections AS i
+  ON l.lot_id = i.lot_id
+ORDER BY l.lot_id, i.record_id;</code><ul><li>A07 → R01~R06 · B01 → R07 · C01 → 결과에 없음 · 총 7행이다.</li><li>C01은 원본 로트 표에는 있지만 검사 표에 짝이 없어서 조회 결과에는 없다.</li></ul></div></dd>
+<dt>LEFT JOIN: 왼쪽 명단을 남긴다</dt>
+<dd><ul><li>연결 조건은 같고, 기준이 되는 전체 명단을 왼쪽에 놓고 <code>LEFT JOIN</code>을 쓴다.</li><li>짝을 찾지 못해도 왼쪽 명단의 행은 결과에 남고, 오른쪽 값은 비어 있다.</li><li>이 빈자리는 기록이 하나 있었다는 뜻이 아니라, 오른쪽 기록이 없는데 왼쪽 행을 남겨서 생긴 자리이다.</li><li>기록 수를 셀 때는 이 자리를 한 건으로 잘못 세지 않도록 처리해야 한다.</li></ul><div class="exb"><span class="exl">EX · 기록 없는 로트를 남기는 연결</span><code style="display:block;white-space:pre-wrap;padding:8px 12px;margin:6px 0;line-height:1.6">sql = &quot;&quot;&quot;
+SELECT l.lot_id, i.record_id
+FROM lots AS l
+LEFT JOIN inspections AS i
+  ON l.lot_id = i.lot_id
+ORDER BY l.lot_id, i.record_id;
+&quot;&quot;&quot;
+for row in db.execute(sql):
+    print(row)</code><code style="display:block;white-space:pre-wrap;padding:8px 12px;margin:6px 0;line-height:1.6">(&#x27;LOT-A07&#x27;, &#x27;R01&#x27;)
+(&#x27;LOT-A07&#x27;, &#x27;R02&#x27;)
+(&#x27;LOT-A07&#x27;, &#x27;R03&#x27;)
+(&#x27;LOT-A07&#x27;, &#x27;R04&#x27;)
+(&#x27;LOT-A07&#x27;, &#x27;R05&#x27;)
+(&#x27;LOT-A07&#x27;, &#x27;R06&#x27;)
+(&#x27;LOT-B01&#x27;, &#x27;R07&#x27;)
+(&#x27;LOT-C01&#x27;, None)</code><ul><li>C01이 결과에 남았고, 오른쪽 기록 번호는 None이다.</li></ul></div></dd>
+<dt>원래 빈 값과 연결로 생긴 빈 값</dt>
+<dd><ul><li>오른쪽에 빈칸이 보일 때는 기록 번호도 함께 본다.</li><li>원래 기록은 있는데 값만 빈 경우와, 붙일 기록이 없어서 기록 번호부터 빈 경우는 다시 확인할 자료가 다르다.</li><li>표시 값만 출력했다면 둘 다 빈칸처럼 보이므로, 이 실습에서는 오른쪽 기록 번호를 결과에 남겼다.</li></ul><div class="exb"><span class="exl">EX · A07의 R06과 C01의 결과 행</span><table class="bt" style="max-width:none"><thead><tr><th>왼쪽 연결 뒤의 값</th><th>A07의 R06</th><th>C01의 결과 행</th></tr></thead><tbody><tr><td>오른쪽 기록 번호</td><td>R06</td><td>NULL</td></tr><tr><td>오른쪽 초과 표시</td><td>NULL</td><td>NULL</td></tr><tr><td>기록 표에 있는 행</td><td>있음</td><td>없음</td></tr></tbody></table></div></dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>CROSS JOIN으로 불어난 행</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>모든 조합을 만드는 연결</dt>
+<dd><ul><li>같은 묶음인지 확인하지 않으면 왼쪽 한 줄마다 오른쪽 전체가 붙는다.</li><li>모든 조합을 만드는 것이 목적이라면 쓸 수 있지만, 같은 묶음끼리 연결하는 업무 집계에는 쓰지 않는다.</li><li>작은 표를 쓰면 잘못된 조합 수도 손으로 예상할 수 있다.</li></ul><div class="exb"><span class="exl">EX · 연결 조건이 없는 조합 수</span><code style="display:block;white-space:pre-wrap;padding:8px 12px;margin:6px 0;line-height:1.6">sql = &quot;&quot;&quot;
+SELECT COUNT(*)
+FROM lots AS l
+CROSS JOIN inspections AS i;
+&quot;&quot;&quot;
+for row in db.execute(sql):
+    print(row)</code><code style="display:block;white-space:pre-wrap;padding:8px 12px;margin:6px 0;line-height:1.6">(21,)</code><ul><li>결과 목록은 길어지므로 조합 수만 하나로 받았다.</li><li>로트 3개 × 기록 7개 = 21행이며, A07에도 다른 로트의 기록이 붙는다.</li></ul></div></dd>
+<dt>행이 늘었을 때 확인할 것</dt>
+<dd><ul><li>연결 뒤 행이 예상보다 크게 늘면, 원본에 데이터가 더 생겼다고 생각하기 전에 같은 묶음끼리 붙이는 조건을 빠뜨리지 않았는지 확인한다.</li><li>결과가 불어났을 때 중복을 지우면 된다고 보기보다, 무엇을 짝이라고 정했는지부터 확인하는 편이 정확하다.</li><li>관계가 잘못된 결과를 중복 제거로 가리면 근거가 남지 않는다.</li></ul><div class="exb"><span class="exl">EX · 스물한 조합에서 진짜 짝 찾기</span><table class="bt" style="max-width:none"><thead><tr><th>왼쪽 로트</th><th>전체 조합</th><th>번호가 맞는 조합</th></tr></thead><tbody><tr><td>A07</td><td>7</td><td>6</td></tr><tr><td>B01</td><td>7</td><td>1</td></tr><tr><td>C01</td><td>7</td><td>0</td></tr></tbody></table><ul><li>21개 조합 가운데 로트 번호가 맞는 것은 7개이다.</li></ul></div></dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>로트별 집계: ON 조건과 COUNT 대상</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>ON에 세 조건을 함께 적는다</dt>
+<dd><ul><li>마지막 집계에는 같은 묶음, 그 묶음의 기준 시각까지 측정, 초과 표시라는 세 조건이 함께 들어간다.</li><li>조건에 맞는 기록이 한 줄도 없는 묶음도 명단에는 남겨야 한다.</li><li>그래서 묶음 표를 왼쪽에 놓고, 오른쪽 기록을 붙일 조건을 <code>ON</code>에 적는다.</li><li>묶음마다 자기 기준 시각을 쓰도록 묶음 표의 기준 시각과 기록 표의 측정 시각을 비교한다.</li></ul><figure class="c3c"><iframe class="nframe" src="postech/c05/s4/join.html" title="같은 로트의 기록 가운데 판정 시각 이내이고 초과 표시가 1인 것만 붙인 뒤 로트별로 집계한다." loading="lazy" scrolling="no"></iframe></figure><div class="exb"><span class="exl">EX · 복합 JOIN: 판정까지의 초과 기록만 연결</span><code style="display:block;white-space:pre-wrap;padding:8px 12px;margin:6px 0;line-height:1.6">SELECT l.lot_id,
+       COUNT(i.record_id) AS exceed_rows
+FROM lots AS l
+LEFT JOIN inspections AS i
+  -- 같은 로트의 기록만 연결합니다.
+  ON l.lot_id = i.lot_id
+ -- 로트마다 자기 판정 시각을 씁니다.
+ AND i.measured_at &lt;= l.decision_at
+ AND i.out_of_limit = 1
+GROUP BY l.lot_id
+ORDER BY l.lot_id;</code></div></dd>
+<dt>묶기 직전의 결과</dt>
+<dd><ul><li>그룹으로 묶기 전에 중간 결과를 직접 본다.</li><li>왼쪽 명단을 남겼으므로 짝이 없는 묶음도 빈자리 한 줄을 차지한다.</li><li>묶음별로 묶으면 그 묶음의 그룹도 하나 생기지만, 그룹이 있는 것과 그 안에 실제 기록이 있는 것은 다르다.</li><li>집계식이 그룹의 전체 줄을 셀지, 그 안에 든 오른쪽 값을 셀지 구분해야 한다.</li></ul><div class="exb"><span class="exl">EX · 집계 직전의 다섯 줄</span><code style="display:block;white-space:pre-wrap;padding:8px 12px;margin:6px 0;line-height:1.6">sql = &quot;&quot;&quot;
+SELECT l.lot_id, i.record_id FROM lots AS l
+LEFT JOIN inspections AS i ON l.lot_id = i.lot_id
+ AND i.measured_at &lt;= l.decision_at AND i.out_of_limit = 1
+ORDER BY l.lot_id, i.record_id;
+&quot;&quot;&quot;
+for row in db.execute(sql):
+    print(row)</code><code style="display:block;white-space:pre-wrap;padding:8px 12px;margin:6px 0;line-height:1.6">(&#x27;LOT-A07&#x27;, &#x27;R01&#x27;)
+(&#x27;LOT-A07&#x27;, &#x27;R03&#x27;)
+(&#x27;LOT-A07&#x27;, &#x27;R04&#x27;)
+(&#x27;LOT-B01&#x27;, &#x27;R07&#x27;)
+(&#x27;LOT-C01&#x27;, None)</code><table class="bt" style="max-width:none"><thead><tr><th>로트별 묶음</th><th>연결한 기록 번호</th><th>번호가 있는 행 수</th></tr></thead><tbody><tr><td>A07</td><td>R01, R03, R04</td><td>3</td></tr><tr><td>B01</td><td>R07</td><td>1</td></tr><tr><td>C01</td><td>NULL</td><td>0</td></tr></tbody></table><ul><li>C01을 남겨서 연결 결과는 5행이지만, 기록 번호는 4개이다.</li></ul></div></dd>
+<dt>COUNT(*)와 COUNT(기록 번호)</dt>
+<dd><ul><li><code>COUNT(*)</code>는 오른쪽 기록 번호가 비었는지 검사하지 않고, 그룹 안에 결과 행이 몇 줄 들어 있는지만 센다.</li><li>그래서 짝이 있던 묶음과 없던 묶음을 구분해서 읽어야 한다.</li><li>짝이 있는 묶음만 보면 이 문제를 알아차리기 어려우므로, 일부러 짝이 없는 묶음까지 포함한 작은 표로 확인한다.</li><li>같은 연결과 같은 그룹에서 별표 대신 오른쪽 기록 번호를 세면, 실제로 기록 번호가 붙어 있는 줄만 센다.</li><li>이렇게 하면 짝이 없는 묶음도 결과에 남고 값은 0으로 나오며, 전체 묶음별 현황에 필요한 것은 이 형태이다.</li></ul><div class="exb"><span class="exl">EX · 빈자리까지 센 결과</span><code style="display:block;white-space:pre-wrap;padding:8px 12px;margin:6px 0;line-height:1.6">sql = &quot;&quot;&quot;
+SELECT l.lot_id,
+        COUNT(*) AS exceed_rows
+FROM lots AS l
+LEFT JOIN inspections AS i
+  ON l.lot_id = i.lot_id
+ AND i.measured_at &lt;= l.decision_at
+ AND i.out_of_limit = 1
+GROUP BY l.lot_id
+ORDER BY l.lot_id;
+&quot;&quot;&quot;
+for row in db.execute(sql):
+    print(row)</code><code style="display:block;white-space:pre-wrap;padding:8px 12px;margin:6px 0;line-height:1.6">(&#x27;LOT-A07&#x27;, 3)
+(&#x27;LOT-B01&#x27;, 1)
+(&#x27;LOT-C01&#x27;, 1)</code><ul><li>C01의 1은 C01에 검사가 생긴 것이 아니라 빈자리 한 줄을 센 값이다.</li></ul></div><div class="exb"><span class="exl">EX · 기록 번호만 센 결과</span><code style="display:block;white-space:pre-wrap;padding:8px 12px;margin:6px 0;line-height:1.6">sql = &quot;&quot;&quot;
+SELECT l.lot_id,
+        COUNT(i.record_id) AS exceed_rows
+FROM lots AS l
+LEFT JOIN inspections AS i
+  ON l.lot_id = i.lot_id
+ AND i.measured_at &lt;= l.decision_at
+ AND i.out_of_limit = 1
+GROUP BY l.lot_id
+ORDER BY l.lot_id;
+&quot;&quot;&quot;
+for row in db.execute(sql):
+    print(row)</code><ul><li>연결과 그룹은 그대로 두고 <code>COUNT(*)</code>만 <code>COUNT(i.record_id)</code>로 바꿨다.</li><li>C01 줄은 여전히 결과에 있고, 값은 0이 되었다.</li></ul></div></dd>
+<dt>초과 조건을 ON에서 WHERE로 옮기면</dt>
+<dd><ul><li><code>ON</code>은 오른쪽 짝을 고르는 조건이라, 조건에 맞는 짝이 없어도 왼쪽 행이 남는다.</li><li><code>WHERE</code>는 연결이 끝난 뒤 만들어진 결과 행을 검사한다.</li><li>이 차이는 짝이 있는 묶음보다 빈자리가 있는 묶음에서 잘 보인다.</li><li>빈자리 행은 오른쪽 값이 비어 있어 <code>WHERE</code> 조건을 통과하지 못하므로, 그 행 자체가 결과에서 사라진다.</li><li>비슷해 보이는 두 SQL 표현이 전체 명단을 보존하는지는 실제로 실행해 확인한다.</li><li>숫자 0을 보고하는 자리와 결과가 아예 없는 자리는 다르다.</li><li>두 결과가 같은지 보려면 집계 값만 보지 말고 결과 목록에서 묶음 이름도 찾아야 한다.</li><li>전체 명단을 유지해야 하는 집계에서는 오른쪽 표 조건을 <code>ON</code>에 둔다.</li></ul><div class="exb"><span class="exl">EX · WHERE로 옮긴 뒤 사라진 로트</span><code style="display:block;white-space:pre-wrap;padding:8px 12px;margin:6px 0;line-height:1.6">sql = &quot;&quot;&quot;
+SELECT l.lot_id,
+        COUNT(i.record_id) AS exceed_rows
+FROM lots AS l
+LEFT JOIN inspections AS i
+  ON l.lot_id = i.lot_id
+ AND i.measured_at &lt;= l.decision_at
+WHERE i.out_of_limit = 1
+GROUP BY l.lot_id
+ORDER BY l.lot_id;
+&quot;&quot;&quot;
+for row in db.execute(sql):
+    print(row)</code><code style="display:block;white-space:pre-wrap;padding:8px 12px;margin:6px 0;line-height:1.6">(&#x27;LOT-A07&#x27;, 3)
+(&#x27;LOT-B01&#x27;, 1)</code><ul><li>이번에는 A07과 B01만 나왔다.</li></ul><table class="bt" style="max-width:none"><thead><tr><th>로트</th><th>ON에서 초과 확인</th><th>WHERE에서 초과 확인</th></tr></thead><tbody><tr><td>A07</td><td>3</td><td>3</td></tr><tr><td>B01</td><td>1</td><td>1</td></tr><tr><td>C01</td><td>0</td><td>결과 행 없음</td></tr></tbody></table></div></dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>질문을 SQL로, 결과를 업무 답변으로</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>결과를 남길 때</dt>
+<dd><ul><li>업무를 SQL로 옮길 때는 대상, 기준 시각, 세는 단위를 먼저 정한다.</li><li>JOIN 종류와 COUNT 대상에 따라 세는 행이 달라진다.</li><li>결과가 예상과 다를 때는 집계부터 고치기보다 원본 번호를 출력해서 어떤 줄이 들어왔는지 확인한다.</li><li>숫자가 비슷해 보여도 어떤 기준으로 센 숫자인지 적어 두어야 다른 사람이 같은 기준으로 다시 조회할 수 있다.</li></ul><div class="exb"><span class="exl">EX · A07과 전체 로트 현황</span><ul><li>업무 답변은 「A07은 10:00 UTC 판정까지 관리 한계 초과 기록이 3줄입니다.」이다.</li><li>전체 로트 현황에서는 A07이 3, B01이 1, C01이 0이다.</li><li>둘 다 같은 원본에서 얻었지만, 전체 보고에서는 로트마다 자기 판정 시각을 썼고 기록이 없는 로트도 표시했다.</li><li>기록 3줄과 검사 번호 2개의 차이, 0인 로트와 사라진 로트의 차이까지 확인했다.</li></ul></div></dd>
+<dt>남은 확인 질문</dt>
+<dd><ul><li>중복으로 기록된 검사인가?</li><li>빈칸을 어떻게 확인할까?</li><li>기준 시각이 맞는가?</li></ul></dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<nav class="ses-nav pg" aria-label="차시 이동"><a class="mono" href="#physical-ai-c05-s3" style="text-decoration:none">← 3차시</a><span></span></nav>
+</template>
+<template id="notes-physical-ai-c05-s4">
 </template>
 <template id="sub-physical-ai-c04-s1">
 <style>
@@ -13932,7 +14403,7 @@ function fitTitle(){
 function route(){
   const slug=location.hash.slice(1);
   if(location.hash==='#physical-ai-c02-s6b')location.replace('#physical-ai-c02-s6');
-  const SUB={'postech-special-s01':'실시간 특강 1회차 현업자가 들려주는 AI 활용과 취업 이야기','physical-ai-c02':'제2교과 AI 모델의 원리와 선택','physical-ai-c04-s1':'제4교과 1차시 데이터·관계도·판단 온톨로지의 차이','physical-ai-c04-s2':'제4교과 2차시 업무 판단 하나에서 시작하는 판단 캔버스','physical-ai-c04-s3':'제4교과 3차시 객체 식별자·기준 시점·업무 용어의 정렬','physical-ai-c04-s4':'제4교과 4차시 근거·규칙·예외와 정보 공백 구분','physical-ai-c04-s5':'제4교과 5차시 업무 상태의 변화와 다음 행동 설계','physical-ai-c04-s6':'제4교과 6차시 권한·사람 승인·중단과 되돌림 기준','physical-ai-c04-s7':'제4교과 7차시 판단 근거와 사람의 수정 이유를 남기는 기록','physical-ai-c04-s8':'제4교과 8차시 실행 결과에 따른 규칙·예외의 갱신','physical-ai-c04-s9':'제4교과 9차시 사용자 화면과 뒤의 업무를 잇는 서비스 설계','physical-ai-c04-s10':'제4교과 10차시 서비스 설계와 기술 아키텍처의 대응','physical-ai-c05-s1':'제5교과 1차시 업무 질문을 데이터 단위·시점·계산 기준으로 바꾸기','physical-ai-c05-s2':'제5교과 2차시 CSV 자연어 분석과 원자료 수치 검증','physical-ai-c05-s3':'제5교과 3차시 실습 데이터 구조와 BigQuery 접속','physical-ai-c05':'제5교과 현장 데이터의 질의와 검증','physical-ai-c04':'제4교과 판단 온톨로지와 서비스 설계','physical-ai-c03':'제3교과 도메인 조사와 사업 문제정의','physical-ai-c03-s2':'제3교과 2차시 주장·출처·수치·날짜의 대조','physical-ai-c03-s3':'제3교과 3차시 CLUE: 바꿀 결정과 행동 선정','physical-ai-c03-s4':'제3교과 4차시 사업 질문을 검증 가능한 연구 질문으로 전환','physical-ai-c03-s5':'제3교과 5차시 Profit Curve: 기술 성능과 업무 성과의 관계','physical-ai-c03-s6':'제3교과 6차시 기준선·성과지표·확대와 중단 기준','physical-ai-c03-s7':'제3교과 7차시 사용자·구매자·승인자의 요구 확인','physical-ai-c03-s8':'제3교과 8차시 현업 도입 조건과 사용 시나리오 검증','physical-ai-c03-s9':'제3교과 9차시 XYZ로 데이터·기능·업무 필요 연결','physical-ai-c03-s1':'제3교과 1차시 산업 용어와 조사 질문 정리','physical-ai-c02-s1':'제2교과 1차시 토큰과 언어모델의 예측','physical-ai-c02-s2':'제2교과 2차시 Transformer와 Attention','physical-ai-c02-s3':'제2교과 3차시 Context의 구성','physical-ai-c02-s4':'제2교과 4차시 Embedding: 텍스트·이미지를 벡터로 표현하기','physical-ai-c02-s5':'제2교과 5차시 멀티모달 Foundation Model과 VLM','physical-ai-c02-s6':'제2교과 6차시 VLA와 로봇 Foundation Model','physical-ai-c02-s7':'제2교과 7차시 과제 요구사항에 따른 모델 비교·선택','manabe-room-a':'「생성의 조건」 전시실 A','manabe-room-b':'「과거의 지속」 전시실 B','manabe-room-c':'「응답과 응답 사이」 전시실 C','physical-ai-c01':'제1교과 산업·업무와 AI 적용 기회','physical-ai-c01-s1':'제1교과 1차시 제조 가치사슬과 현장의 업무','physical-ai-c01-s2':'제1교과 2차시 피지컬 AI의 적용 범위와 현장 도입 조건','physical-ai-c01-s3':'제1교과 3차시 AI·ML·Foundation Model의 역할','physical-ai-c01-s4':'제1교과 4차시 AI 제품의 다섯 요소','physical-ai-c01-s5':'제1교과 5차시 AI Taxonomy로 업무의 적용 기회 찾기','physical-ai-c01-s6':'제1교과 6차시 적용 후보의 효과·데이터·실행 가능성 비교'};
+  const SUB={'postech-special-s01':'실시간 특강 1회차 현업자가 들려주는 AI 활용과 취업 이야기','physical-ai-c02':'제2교과 AI 모델의 원리와 선택','physical-ai-c04-s1':'제4교과 1차시 데이터·관계도·판단 온톨로지의 차이','physical-ai-c04-s2':'제4교과 2차시 업무 판단 하나에서 시작하는 판단 캔버스','physical-ai-c04-s3':'제4교과 3차시 객체 식별자·기준 시점·업무 용어의 정렬','physical-ai-c04-s4':'제4교과 4차시 근거·규칙·예외와 정보 공백 구분','physical-ai-c04-s5':'제4교과 5차시 업무 상태의 변화와 다음 행동 설계','physical-ai-c04-s6':'제4교과 6차시 권한·사람 승인·중단과 되돌림 기준','physical-ai-c04-s7':'제4교과 7차시 판단 근거와 사람의 수정 이유를 남기는 기록','physical-ai-c04-s8':'제4교과 8차시 실행 결과에 따른 규칙·예외의 갱신','physical-ai-c04-s9':'제4교과 9차시 사용자 화면과 뒤의 업무를 잇는 서비스 설계','physical-ai-c04-s10':'제4교과 10차시 서비스 설계와 기술 아키텍처의 대응','physical-ai-c05-s1':'제5교과 1차시 업무 질문을 데이터 단위·시점·계산 기준으로 바꾸기','physical-ai-c05-s2':'제5교과 2차시 CSV 자연어 분석과 원자료 수치 검증','physical-ai-c05-s3':'제5교과 3차시 실습 데이터 구조와 BigQuery 접속','physical-ai-c05-s4':'제5교과 4차시 SQL 생성과 업무 질의 구현','physical-ai-c05':'제5교과 현장 데이터의 질의와 검증','physical-ai-c04':'제4교과 판단 온톨로지와 서비스 설계','physical-ai-c03':'제3교과 도메인 조사와 사업 문제정의','physical-ai-c03-s2':'제3교과 2차시 주장·출처·수치·날짜의 대조','physical-ai-c03-s3':'제3교과 3차시 CLUE: 바꿀 결정과 행동 선정','physical-ai-c03-s4':'제3교과 4차시 사업 질문을 검증 가능한 연구 질문으로 전환','physical-ai-c03-s5':'제3교과 5차시 Profit Curve: 기술 성능과 업무 성과의 관계','physical-ai-c03-s6':'제3교과 6차시 기준선·성과지표·확대와 중단 기준','physical-ai-c03-s7':'제3교과 7차시 사용자·구매자·승인자의 요구 확인','physical-ai-c03-s8':'제3교과 8차시 현업 도입 조건과 사용 시나리오 검증','physical-ai-c03-s9':'제3교과 9차시 XYZ로 데이터·기능·업무 필요 연결','physical-ai-c03-s1':'제3교과 1차시 산업 용어와 조사 질문 정리','physical-ai-c02-s1':'제2교과 1차시 토큰과 언어모델의 예측','physical-ai-c02-s2':'제2교과 2차시 Transformer와 Attention','physical-ai-c02-s3':'제2교과 3차시 Context의 구성','physical-ai-c02-s4':'제2교과 4차시 Embedding: 텍스트·이미지를 벡터로 표현하기','physical-ai-c02-s5':'제2교과 5차시 멀티모달 Foundation Model과 VLM','physical-ai-c02-s6':'제2교과 6차시 VLA와 로봇 Foundation Model','physical-ai-c02-s7':'제2교과 7차시 과제 요구사항에 따른 모델 비교·선택','manabe-room-a':'「생성의 조건」 전시실 A','manabe-room-b':'「과거의 지속」 전시실 B','manabe-room-c':'「응답과 응답 사이」 전시실 C','physical-ai-c01':'제1교과 산업·업무와 AI 적용 기회','physical-ai-c01-s1':'제1교과 1차시 제조 가치사슬과 현장의 업무','physical-ai-c01-s2':'제1교과 2차시 피지컬 AI의 적용 범위와 현장 도입 조건','physical-ai-c01-s3':'제1교과 3차시 AI·ML·Foundation Model의 역할','physical-ai-c01-s4':'제1교과 4차시 AI 제품의 다섯 요소','physical-ai-c01-s5':'제1교과 5차시 AI Taxonomy로 업무의 적용 기회 찾기','physical-ai-c01-s6':'제1교과 6차시 적용 후보의 효과·데이터·실행 가능성 비교'};
   if(SUB[slug]){view.replaceChildren(document.getElementById('sub-'+slug).content.cloneNode(true));document.body.className='dark';document.title=SUB[slug];onHome=false;setupNotes(slug);window.scrollTo(0,0);return}
   const rec=RECORDS.find(r=>r.slug===slug);
   if(!rec&&slug==='records'&&onHome){document.getElementById('records').scrollIntoView({behavior:'smooth'});return}
