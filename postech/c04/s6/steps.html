@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>권한의 다섯 단</title>
+<style>
+html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box}
+.wrap{padding:4px 0;display:flex;flex-direction:column;gap:12px}
+.pn{border:1px solid #2a3847;border-radius:10px;padding:14px 16px 16px}
+.hd{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.no{font:600 11px/1 ui-monospace,Menlo,monospace;color:#97a1a8;letter-spacing:.06em}
+.tt{font-size:14px;font-weight:700}
+.src2{margin:0;font-size:11px;color:#6b7782}
+.pp{border:1px solid #2a3847;border-radius:8px;background:#121c26;padding:12px}
+svg.f{width:100%;height:auto;display:block}
+svg.f text{font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;fill:#e8e4da}
+svg.f .s{fill:#97a1a8} svg.f .m{font-family:ui-monospace,Menlo,monospace} svg.f .a{fill:#f0d8a8} svg.f .b{font-weight:700}
+svg.f .ln{fill:none;stroke:#6b7782;stroke-width:1.2} svg.f .al{fill:none;stroke:#d0a866;stroke-width:1.6}
+svg.f .bx{fill:#0e1822;stroke:#2a3847} svg.f .ab{fill:#2a2214;stroke:#7a6338}
+[data-s]{transition:opacity .45s}.dim{opacity:.18}
+.steps{display:grid;grid-template-columns:repeat(0,minmax(0,1fr));gap:8px;margin-top:12px}
+.steps button{all:unset;cursor:pointer;font-size:11.5px;color:#6b7782;border-top:2px solid #2a3847;padding-top:6px;line-height:1.45}
+.steps button.on{color:#e8e4da;border-color:#d0a866}.steps button.done{color:#97a1a8;border-color:#5a4c30}
+.tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.tabs button{all:unset;cursor:pointer;font-size:12px;padding:3px 11px;border-radius:12px;border:1px solid #2a3847;color:#97a1a8}
+.tabs button.on{border-color:#d0a866;color:#e8e4da;background:#2a2214}
+
+</style></head><body><div class="wrap" id="wrap"><section class="pn">
+<div class="hd"><span class="no">01</span><span class="tt">권한의 다섯 단</span></div>
+<svg class="f" viewBox="0 0 760 250" role="img"><rect x="20" y="150" width="136" height="82" rx="6" class="bx"/><text x="32" y="176" font-size="15" text-anchor="start" class="b">1 조회</text><text x="32" y="200" font-size="12.5" text-anchor="start" class="s">기록을 읽는다</text><rect x="168" y="120" width="136" height="112" rx="6" class="bx"/><text x="180" y="146" font-size="15" text-anchor="start" class="b">2 추천</text><text x="180" y="170" font-size="12.5" text-anchor="start" class="s">설정값을 제안한다</text><rect x="316" y="90" width="136" height="142" rx="6" class="bx"/><text x="328" y="116" font-size="15" text-anchor="start" class="b">3 모의 실행</text><text x="328" y="140" font-size="12.5" text-anchor="start" class="s">바꾼 결과를 계산한다</text><rect x="464" y="60" width="136" height="172" rx="6" style="fill:#0e1822;stroke:#e8e4da;stroke-width:2"/><text x="476" y="86" font-size="15" text-anchor="start" class="b">4 사람 승인</text><text x="476" y="110" font-size="12.5" text-anchor="start" class="s">사람이 보고 허락한다</text><rect x="612" y="30" width="136" height="202" rx="6" class="bx"/><text x="624" y="56" font-size="15" text-anchor="start" class="b">5 실제 변경</text><text x="624" y="80" font-size="12.5" text-anchor="start" class="s">설비의 값을 바꾼다</text><text x="532.0" y="248" font-size="12" text-anchor="middle" class="s">Human Gate</text></svg>
+</section>
+</div><script>
+
+const post=()=>parent.postMessage({nframe:Math.ceil(document.getElementById("wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.getElementById("wrap"));post();
+</script></body></html>
