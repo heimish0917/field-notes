@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>행동 묶음 예측과 시간별 결합</title>
+<style>
+html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box}
+.wrap{padding:4px 0;display:flex;flex-direction:column;gap:12px}
+.pn{border:1px solid #2a3847;border-radius:10px;padding:14px 16px 16px}
+.hd{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.no{font:600 11px/1 ui-monospace,Menlo,monospace;color:#97a1a8;letter-spacing:.06em}
+.tt{font-size:14px;font-weight:700}
+.src2{margin:0;font-size:11px;color:#6b7782}
+.pp{border:1px solid #2a3847;border-radius:8px;background:#121c26;padding:12px}
+svg.f{width:100%;height:auto;display:block}
+svg.f text{font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;fill:#e8e4da}
+svg.f .s{fill:#97a1a8} svg.f .m{font-family:ui-monospace,Menlo,monospace} svg.f .a{fill:#f0d8a8} svg.f .b{font-weight:700}
+svg.f .ln{fill:none;stroke:#6b7782;stroke-width:1.2} svg.f .al{fill:none;stroke:#d0a866;stroke-width:1.6}
+svg.f .bx{fill:#0e1822;stroke:#2a3847} svg.f .ab{fill:#2a2214;stroke:#7a6338}
+[data-s]{transition:opacity .45s}.dim{opacity:.18}
+.steps{display:grid;grid-template-columns:repeat(0,minmax(0,1fr));gap:8px;margin-top:12px}
+.steps button{all:unset;cursor:pointer;font-size:11.5px;color:#6b7782;border-top:2px solid #2a3847;padding-top:6px;line-height:1.45}
+.steps button.on{color:#e8e4da;border-color:#d0a866}.steps button.done{color:#97a1a8;border-color:#5a4c30}
+.tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.tabs button{all:unset;cursor:pointer;font-size:12px;padding:3px 11px;border-radius:12px;border:1px solid #2a3847;color:#97a1a8}
+.tabs button.on{border-color:#d0a866;color:#e8e4da;background:#2a2214}
+svg.f .k0{fill:#1a222b;stroke:#3a4652;stroke-width:1}
+svg.f .fr{fill:none;stroke:#2a3847;stroke-width:1.2}
+svg.f .t{font-size:14px;font-weight:600}
+svg.f .u{font-size:13px;font-weight:600}
+svg.f .h{font-size:13px;font-weight:700;fill:#97a1a8;letter-spacing:.04em}
+svg.f .e{font-size:13px;fill:#97a1a8}
+svg.f .q0{fill:#6b7782;stroke:#97a1a8;stroke-width:1}
+svg.f .q1{fill:#4a5561;stroke:#97a1a8;stroke-width:1}
+svg.f .q2{fill:#2f3943;stroke:#97a1a8;stroke-width:1}
+svg.f .q3{fill:#161d24;stroke:#97a1a8;stroke-width:1}
+svg.f .qr{fill:#e8e4da;stroke:#e8e4da;stroke-width:1}
+svg.f .cg{fill:none;stroke:#6b7782;stroke-width:1.2}
+svg.f .cb{fill:none;stroke:#e8e4da;stroke-width:2.2}
+.tw{max-width:600px;margin:0 auto}
+</style></head><body><div class="wrap" id="wrap"><section class="pn">
+<div class="hd"><span class="no">01</span><span class="tt">행동 묶음 예측과 시간별 결합</span></div>
+<div class="tw"><svg class="f" viewBox="0 0 600 470" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6b7782"/></marker><marker id="aa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d0a866"/></marker></defs><text x="20" y="26" text-anchor="start" class="t">Action Chunking</text><text x="128.0" y="58" text-anchor="middle" class="e">0</text><text x="186.0" y="58" text-anchor="middle" class="e">1</text><text x="244.0" y="58" text-anchor="middle" class="e">2</text><text x="302.0" y="58" text-anchor="middle" class="e">3</text><text x="360.0" y="58" text-anchor="middle" class="e">4</text><text x="418.0" y="58" text-anchor="middle" class="e">5</text><text x="476.0" y="58" text-anchor="middle" class="e">6</text><text x="534.0" y="58" text-anchor="middle" class="e">7</text><text x="30" y="90" text-anchor="start" class="e">t=0</text><rect x="110" y="68" width="36" height="36" rx="6" class="q0"/><rect x="168" y="68" width="36" height="36" rx="6" class="q1"/><rect x="226" y="68" width="36" height="36" rx="6" class="q2"/><rect x="284" y="68" width="36" height="36" rx="6" class="q3"/><text x="42" y="118" text-anchor="middle" class="e">⋮</text><text x="30" y="146" text-anchor="start" class="e">t=4</text><rect x="342" y="124" width="36" height="36" rx="6" class="q0"/><rect x="400" y="124" width="36" height="36" rx="6" class="q1"/><rect x="458" y="124" width="36" height="36" rx="6" class="q2"/><rect x="516" y="124" width="36" height="36" rx="6" class="q3"/><text x="20" y="200" text-anchor="start" class="t">Action Chunking + Temporal Ensemble</text><text x="30" y="246" text-anchor="start" class="e">t=0</text><rect x="110" y="222" width="36" height="36" rx="6" class="q0"/><rect x="168" y="222" width="36" height="36" rx="6" class="q1"/><rect x="226" y="222" width="36" height="36" rx="6" class="q2"/><rect x="284" y="222" width="36" height="36" rx="6" class="q3"/><text x="30" y="308" text-anchor="start" class="e">t=1</text><rect x="168" y="284" width="36" height="36" rx="6" class="q0"/><rect x="226" y="284" width="36" height="36" rx="6" class="q1"/><rect x="284" y="284" width="36" height="36" rx="6" class="q2"/><rect x="342" y="284" width="36" height="36" rx="6" class="q3"/><text x="30" y="370" text-anchor="start" class="e">t=2</text><rect x="226" y="346" width="36" height="36" rx="6" class="q0"/><rect x="284" y="346" width="36" height="36" rx="6" class="q1"/><rect x="342" y="346" width="36" height="36" rx="6" class="q2"/><rect x="400" y="346" width="36" height="36" rx="6" class="q3"/><text x="30" y="432" text-anchor="start" class="e">t=3</text><rect x="284" y="408" width="36" height="36" rx="6" class="q0"/><rect x="342" y="408" width="36" height="36" rx="6" class="q1"/><rect x="400" y="408" width="36" height="36" rx="6" class="q2"/><rect x="458" y="408" width="36" height="36" rx="6" class="q3"/><rect x="104" y="216" width="48" height="48" rx="7" class="cg"/><rect x="162" y="216" width="48" height="110" rx="7" class="cg"/><rect x="220" y="216" width="48" height="172" rx="7" class="cg"/><rect x="278" y="216" width="48" height="234" rx="7" class="cb"/><rect x="336" y="278" width="48" height="172" rx="7" class="cg"/><rect x="394" y="340" width="48" height="110" rx="7" class="cg"/><rect x="452" y="402" width="48" height="48" rx="7" class="cg"/><text x="334" y="246" text-anchor="start" class="e">× [0.5, 0.3, 0.2, 0.1] =</text><rect x="472" y="222" width="36" height="36" rx="6" class="qr"/></svg></div>
+</section>
+</div><script>
+
+const post=()=>parent.postMessage({nframe:Math.ceil(document.getElementById("wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.getElementById("wrap"));post();
+</script></body></html>
