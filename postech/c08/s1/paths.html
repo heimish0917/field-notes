@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>영상 복원 경로와 특징 전송 경로</title>
+<style>
+html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box}
+.wrap{padding:4px 0;display:flex;flex-direction:column;gap:12px}
+.pn{border:1px solid #2a3847;border-radius:10px;padding:14px 16px 16px}
+.hd{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.no{font:600 11px/1 ui-monospace,Menlo,monospace;color:#97a1a8;letter-spacing:.06em}
+.tt{font-size:14px;font-weight:700}
+.src2{margin:0;font-size:11px;color:#6b7782}
+.pp{border:1px solid #2a3847;border-radius:8px;background:#121c26;padding:12px}
+svg.f{width:100%;height:auto;display:block}
+svg.f text{font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;fill:#e8e4da}
+svg.f .s{fill:#97a1a8} svg.f .m{font-family:ui-monospace,Menlo,monospace} svg.f .a{fill:#f0d8a8} svg.f .b{font-weight:700}
+svg.f .ln{fill:none;stroke:#6b7782;stroke-width:1.2} svg.f .al{fill:none;stroke:#d0a866;stroke-width:1.6}
+svg.f .bx{fill:#0e1822;stroke:#2a3847} svg.f .ab{fill:#2a2214;stroke:#7a6338}
+[data-s]{transition:opacity .45s}.dim{opacity:.18}
+.steps{display:grid;grid-template-columns:repeat(0,minmax(0,1fr));gap:8px;margin-top:12px}
+.steps button{all:unset;cursor:pointer;font-size:11.5px;color:#6b7782;border-top:2px solid #2a3847;padding-top:6px;line-height:1.45}
+.steps button.on{color:#e8e4da;border-color:#d0a866}.steps button.done{color:#97a1a8;border-color:#5a4c30}
+.tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.tabs button{all:unset;cursor:pointer;font-size:12px;padding:3px 11px;border-radius:12px;border:1px solid #2a3847;color:#97a1a8}
+.tabs button.on{border-color:#d0a866;color:#e8e4da;background:#2a2214}
+svg.f .k0{fill:#1a222b;stroke:#3a4652;stroke-width:1}
+svg.f .kd{fill:none;stroke:#6b7782;stroke-width:1.2;stroke-dasharray:5 4}
+svg.f .t{font-size:14px;font-weight:600}
+svg.f .e{font-size:13px;fill:#97a1a8}
+svg.f .g{stroke:#2a3847;stroke-width:1}
+svg.f .pl{fill:none;stroke:#e8e4da;stroke-width:2}
+svg.f .dl{fill:none;stroke:#6b7782;stroke-width:1;stroke-dasharray:3 3}
+.tw{max-width:880px;margin:0 auto}
+</style></head><body><div class="wrap" id="wrap"><section class="pn">
+<div class="hd"><span class="no">04</span><span class="tt">영상 복원 경로와 특징 전송 경로</span></div>
+<div class="tw"><svg class="f" viewBox="100 0 880 150" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6b7782"/></marker><marker id="aa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d0a866"/></marker></defs><circle cx="110" cy="75" r="5" fill="#e8e4da"/><path d="M115 75 L134 75" class="ln"/><path d="M134 34.0 L134 116.0" class="ln"/><path d="M134 34.0 L157 34.0" class="ln" marker-end="url(#ar)"/><rect x="160" y="14" width="160" height="40" rx="6" class="k0"/><text x="240.0" y="39.0" text-anchor="middle" class="t">ROI SELECTION</text><rect x="350" y="14" width="160" height="40" rx="6" class="k0"/><text x="430.0" y="39.0" text-anchor="middle" class="t">STANDARD CODEC</text><rect x="620" y="14" width="160" height="40" rx="6" class="k0"/><text x="700.0" y="39.0" text-anchor="middle" class="t">RECONSTRUCTION</text><rect x="810" y="14" width="160" height="40" rx="6" class="k0"/><text x="890.0" y="39.0" text-anchor="middle" class="t">TASK MODEL</text><path d="M320 34.0 L347 34.0" class="ln" marker-end="url(#ar)"/><path d="M510 34.0 L617 34.0" class="kd" marker-end="url(#ar)"/><path d="M780 34.0 L807 34.0" class="ln" marker-end="url(#ar)"/><path d="M134 116.0 L157 116.0" class="ln" marker-end="url(#ar)"/><rect x="160" y="96" width="160" height="40" rx="6" class="k0"/><text x="240.0" y="121.0" text-anchor="middle" class="t">FEATURE ENCODER</text><rect x="350" y="96" width="160" height="40" rx="6" class="k0"/><text x="430.0" y="121.0" text-anchor="middle" class="t">QUANTIZE / CODE</text><rect x="620" y="96" width="160" height="40" rx="6" class="k0"/><text x="700.0" y="121.0" text-anchor="middle" class="t">FEATURE DECODER</text><rect x="810" y="96" width="160" height="40" rx="6" class="k0"/><text x="890.0" y="121.0" text-anchor="middle" class="t">TASK HEAD</text><path d="M320 116.0 L347 116.0" class="ln" marker-end="url(#ar)"/><path d="M510 116.0 L617 116.0" class="kd" marker-end="url(#ar)"/><path d="M780 116.0 L807 116.0" class="ln" marker-end="url(#ar)"/></svg></div>
+</section>
+</div><script>
+
+const post=()=>parent.postMessage({nframe:Math.ceil(document.getElementById("wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.getElementById("wrap"));post();
+</script></body></html>
