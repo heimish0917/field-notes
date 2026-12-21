@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>전이 학습과 미세 조정</title>
+<style>
+html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box}
+.wrap{padding:4px 0;display:flex;flex-direction:column;gap:12px}
+.pn{border:1px solid #2a3847;border-radius:10px;padding:14px 16px 16px}
+.hd{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.no{font:600 11px/1 ui-monospace,Menlo,monospace;color:#97a1a8;letter-spacing:.06em}
+.tt{font-size:14px;font-weight:700}
+.src2{margin:0;font-size:11px;color:#6b7782}
+.pp{border:1px solid #2a3847;border-radius:8px;background:#121c26;padding:12px}
+svg.f{width:100%;height:auto;display:block}
+svg.f text{font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;fill:#e8e4da}
+svg.f .s{fill:#97a1a8} svg.f .m{font-family:ui-monospace,Menlo,monospace} svg.f .a{fill:#f0d8a8} svg.f .b{font-weight:700}
+svg.f .ln{fill:none;stroke:#6b7782;stroke-width:1.2} svg.f .al{fill:none;stroke:#d0a866;stroke-width:1.6}
+svg.f .bx{fill:#0e1822;stroke:#2a3847} svg.f .ab{fill:#2a2214;stroke:#7a6338}
+[data-s]{transition:opacity .45s}.dim{opacity:.18}
+.steps{display:grid;grid-template-columns:repeat(0,minmax(0,1fr));gap:8px;margin-top:12px}
+.steps button{all:unset;cursor:pointer;font-size:11.5px;color:#6b7782;border-top:2px solid #2a3847;padding-top:6px;line-height:1.45}
+.steps button.on{color:#e8e4da;border-color:#d0a866}.steps button.done{color:#97a1a8;border-color:#5a4c30}
+.tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.tabs button{all:unset;cursor:pointer;font-size:12px;padding:3px 11px;border-radius:12px;border:1px solid #2a3847;color:#97a1a8}
+.tabs button.on{border-color:#d0a866;color:#e8e4da;background:#2a2214}
+svg.f .k0{fill:#1a222b;stroke:#3a4652;stroke-width:1}
+svg.f .kf{fill:#3a4652;stroke:#6b7782;stroke-width:1}
+svg.f .kt{fill:#0e1822;stroke:#e8e4da;stroke-width:1.4}
+svg.f .fr{fill:none;stroke:#2a3847;stroke-width:1.2}
+svg.f .kd{fill:none;stroke:#6b7782;stroke-width:1.2;stroke-dasharray:5 4}
+svg.f .t{font-size:14px;font-weight:600}
+svg.f .h{font-size:13px;font-weight:700;fill:#97a1a8;letter-spacing:.04em}
+svg.f .e{font-size:12px;fill:#97a1a8}
+.tw{max-width:880px;margin:0 auto}
+</style></head><body><div class="wrap" id="wrap"><section class="pn">
+<div class="hd"><span class="no">01</span><span class="tt">전이 학습과 미세 조정</span></div>
+<div class="tw"><svg class="f" viewBox="0 0 890 300" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6b7782"/></marker><marker id="aa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d0a866"/></marker></defs><rect x="10" y="115" width="180" height="50" rx="6" class="k0"/><text x="100.0" y="145.0" text-anchor="middle" class="t">NEW-DOMAIN DATASET</text><path d="M190 140 L205 140 L205 78" class="ln"/><path d="M205 140 L205 222" class="ln"/><path d="M205 78 L217 78" class="ln" marker-end="url(#ar)"/><path d="M205 222 L217 222" class="ln" marker-end="url(#ar)"/><rect x="220" y="20" width="500" height="116" rx="8" class="fr"/><text x="236" y="40" text-anchor="start" class="h">FEATURE EXTRACTION</text><text x="385" y="64" text-anchor="middle" class="e">PRETRAINED ENCODER</text><text x="635" y="64" text-anchor="middle" class="e">TASK HEAD</text><rect x="240" y="72" width="290" height="56" rx="6" class="kd"/><rect x="255" y="80" width="70" height="40" rx="6" class="kf"/><path d="M325 100 L347 100" class="ln" marker-end="url(#ar)"/><rect x="350" y="80" width="70" height="40" rx="6" class="kf"/><path d="M420 100 L442 100" class="ln" marker-end="url(#ar)"/><rect x="445" y="80" width="70" height="40" rx="6" class="kf"/><path d="M530 100 L577 100" class="ln" marker-end="url(#ar)"/><rect x="580" y="80" width="110" height="40" rx="6" class="kt"/><rect x="220" y="164" width="500" height="116" rx="8" class="fr"/><text x="236" y="184" text-anchor="start" class="h">FINE-TUNING</text><text x="385" y="208" text-anchor="middle" class="e">PRETRAINED ENCODER</text><text x="635" y="208" text-anchor="middle" class="e">TASK HEAD</text><rect x="240" y="216" width="290" height="56" rx="6" class="kd"/><rect x="255" y="224" width="70" height="40" rx="6" class="kf"/><path d="M325 244 L347 244" class="ln" marker-end="url(#ar)"/><rect x="350" y="224" width="70" height="40" rx="6" class="kt"/><path d="M420 244 L442 244" class="ln" marker-end="url(#ar)"/><rect x="445" y="224" width="70" height="40" rx="6" class="kt"/><path d="M530 244 L577 244" class="ln" marker-end="url(#ar)"/><rect x="580" y="224" width="110" height="40" rx="6" class="kt"/><rect x="740" y="110" width="140" height="70" rx="8" class="fr"/><rect x="754" y="124" width="22" height="16" rx="6" class="kf"/><text x="786" y="137" text-anchor="start" class="e">FROZEN</text><rect x="754" y="152" width="22" height="16" rx="6" class="kt"/><text x="786" y="165" text-anchor="start" class="e">TRAINABLE</text></svg></div>
+</section>
+</div><script>
+
+const post=()=>parent.postMessage({nframe:Math.ceil(document.getElementById("wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.getElementById("wrap"));post();
+</script></body></html>
