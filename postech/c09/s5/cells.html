@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>한 줄 보고를 세 칸으로 나누기</title>
+<style>
+html,body{margin:0;word-break:keep-all;background:transparent;color:#e8e4da;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box}
+.wrap{padding:4px 0;display:flex;flex-direction:column;gap:12px}
+.pn{border:1px solid #2a3847;border-radius:10px;padding:14px 16px 16px}
+.hd{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.no{font:600 11px/1 ui-monospace,Menlo,monospace;color:#97a1a8;letter-spacing:.06em}
+.tt{font-size:14px;font-weight:700}
+.src2{margin:0;font-size:11px;color:#6b7782}
+.pp{border:1px solid #2a3847;border-radius:8px;background:#121c26;padding:12px}
+svg.f{width:100%;height:auto;display:block}
+svg.f text{font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;fill:#e8e4da}
+svg.f .s{fill:#97a1a8} svg.f .m{font-family:ui-monospace,Menlo,monospace} svg.f .a{fill:#f0d8a8} svg.f .b{font-weight:700}
+svg.f .ln{fill:none;stroke:#6b7782;stroke-width:1.2} svg.f .al{fill:none;stroke:#d0a866;stroke-width:1.6}
+svg.f .bx{fill:#0e1822;stroke:#2a3847} svg.f .ab{fill:#2a2214;stroke:#7a6338}
+[data-s]{transition:opacity .45s}.dim{opacity:.18}
+.steps{display:grid;grid-template-columns:repeat(0,minmax(0,1fr));gap:8px;margin-top:12px}
+.steps button{all:unset;cursor:pointer;font-size:11.5px;color:#6b7782;border-top:2px solid #2a3847;padding-top:6px;line-height:1.45}
+.steps button.on{color:#e8e4da;border-color:#d0a866}.steps button.done{color:#97a1a8;border-color:#5a4c30}
+.tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.tabs button{all:unset;cursor:pointer;font-size:12px;padding:3px 11px;border-radius:12px;border:1px solid #2a3847;color:#97a1a8}
+.tabs button.on{border-color:#d0a866;color:#e8e4da;background:#2a2214}
+svg.f .k0{fill:#1a222b;stroke:#3a4652;stroke-width:1}
+svg.f .k1{fill:none;stroke:#97a1a8;stroke-width:1.2}
+svg.f .t{font-size:15px;font-weight:700}
+svg.f .q{font-size:14px}
+svg.f .h{font-size:13px;fill:#97a1a8}
+.tw{max-width:600px;margin:0 auto}
+</style></head><body><div class="wrap" id="wrap"><section class="pn">
+<div class="hd"><span class="no">01</span><span class="tt">한 줄 보고를 세 칸으로 나누기</span></div>
+<div class="tw"><svg class="f" viewBox="0 0 600 300" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6b7782"/></marker><marker id="aa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d0a866"/></marker></defs><rect x="40" y="10" width="520" height="64" rx="6" class="k1"/><text x="60" y="34" text-anchor="start" class="h">한 줄 보고</text><text x="60" y="58" text-anchor="start" class="q">“20번 해 봤는데 다 잡았어요. 거의 100%예요.”</text><path d="M300.0 80V106" class="ln" marker-end="url(#ar)"/><rect x="40" y="114" width="520" height="48" rx="6" class="k0"/><text x="64" y="144" text-anchor="start" class="t">점수</text><text x="250" y="144" text-anchor="start" class="h">팀장의 질문</text><text x="340" y="144" text-anchor="start" class="q">얼마나 되나?</text><rect x="40" y="174" width="520" height="48" rx="6" class="k0"/><text x="64" y="204" text-anchor="start" class="t">틀린 곳</text><text x="250" y="204" text-anchor="start" class="h">팀장의 질문</text><text x="340" y="204" text-anchor="start" class="q">어떨 때 틀리나?</text><rect x="40" y="234" width="520" height="48" rx="6" class="k0"/><text x="64" y="264" text-anchor="start" class="t">모르는 것</text><text x="250" y="264" text-anchor="start" class="h">팀장의 질문</text><text x="340" y="264" text-anchor="start" class="q">매장에서도 되나?</text></svg></div>
+</section>
+</div><script>
+
+const post=()=>parent.postMessage({nframe:Math.ceil(document.getElementById("wrap").getBoundingClientRect().height)},"*");
+new ResizeObserver(post).observe(document.getElementById("wrap"));post();
+</script></body></html>
