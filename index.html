@@ -1338,7 +1338,7 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <li class="lk"><a href="#physical-ai-c07"><span class="mono">07</span><span class="t">Agent와 Harness 구현</span><span class="h mono">6차시</span><span class="st mono">기록 완료 ↗</span></a></li>
 <li class="lk"><a href="#physical-ai-c08"><span class="mono">08</span><span class="t">피지컬 AI 현장 적용</span><span class="h mono">5차시</span><span class="st mono">기록 완료 ↗</span></a></li>
 <li class="lk"><a href="#physical-ai-c09"><span class="mono">09</span><span class="t">시스템 통합과 검증</span><span class="h mono">5차시</span><span class="st mono">기록 완료 ↗</span></a></li>
-<li class="lk"><a href="#physical-ai-c10"><span class="mono">10</span><span class="t">도입 판단과 대면 프로젝트 준비</span><span class="h mono">4차시</span><span class="st mono">기록 중 ↗</span></a></li>
+<li class="lk"><a href="#physical-ai-c10"><span class="mono">10</span><span class="t">도입 판단과 대면 프로젝트 준비</span><span class="h mono">4차시</span><span class="st mono">기록 완료 ↗</span></a></li>
 </ol>
 </div>
 </section>
@@ -2038,7 +2038,7 @@ radial-gradient(120% 100% at 55% 45%,#0c1c24 0,#0a1620 55%,#060c13 100%)}
 <li class="lk"><a href="#physical-ai-c10-s1"><span class="mono">01</span><span class="t">오류·검수·운영 비용을 반영한 도입 판단</span><span class="st mono">기록 완료</span></a></li>
 <li class="lk"><a href="#physical-ai-c10-s2"><span class="mono">02</span><span class="t">온라인 작업지를 대면 팀 과제의 출발점으로 정리</span><span class="st mono">기록 완료</span></a></li>
 <li class="lk"><a href="#physical-ai-c10-s3"><span class="mono">03</span><span class="t">문제·시연·효과·한계를 설명하는 Business Story</span><span class="st mono">기록 완료</span></a></li>
-<li><span class="mono">04</span><span class="t">포트폴리오 준비</span><span class="st mono">기록 전</span></li>
+<li class="lk"><a href="#physical-ai-c10-s4"><span class="mono">04</span><span class="t">포트폴리오 준비</span><span class="st mono">기록 완료</span></a></li>
 <li class="lk"><a href="#physical-ai-c10-s5"><span class="mono">05</span><span class="t">종강 특강: 제조 AI, 기업은 어떤 사람을 찾을까?</span><span class="st mono">기록 완료</span></a></li>
 </ol>
 </div>
@@ -2903,9 +2903,286 @@ python eval.py 로 평가셋 실행
 </div>
 <aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
 </section>
-<nav class="ses-nav pg" aria-label="차시 이동"><a class="mono" href="#physical-ai-c10-s2" style="text-decoration:none">← 2차시</a><a class="mono" href="#physical-ai-c10-s5" style="text-decoration:none">5차시 →</a></nav>
+<nav class="ses-nav pg" aria-label="차시 이동"><a class="mono" href="#physical-ai-c10-s2" style="text-decoration:none">← 2차시</a><a class="mono" href="#physical-ai-c10-s4" style="text-decoration:none">4차시 →</a></nav>
 </template>
 <template id="notes-physical-ai-c10-s3">
+</template>
+<template id="sub-physical-ai-c10-s4">
+<style>
+.ses{padding-block:clamp(28px,5vw,64px) clamp(40px,6vw,80px)}
+.ses .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;border-top:1px solid var(--rule);padding-top:18px}
+.ses .kk{grid-column:1/13;color:var(--sub)}
+.ses h1{grid-column:1/8;font-family:"Hahmlet",serif;font-weight:300;font-size:clamp(28px,3.6vw,46px);line-height:1.25;letter-spacing:-.03em}
+.ses dl{grid-column:9/13;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 18px;margin:0}
+.ses dt{color:var(--sub)}
+.ses dd{margin:0;text-transform:none;letter-spacing:0;font-family:"Pretendard",sans-serif;font-size:14px}
+.ses .note{grid-column:1/13;margin-top:clamp(40px,6vw,80px);padding:28px 0;border-top:1px solid var(--ivory);border-bottom:1px solid var(--rule);color:var(--sub)}
+.rc{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px 16px;padding-block:clamp(32px,3.5vw,48px);border-top:1px solid var(--rule)}
+.rc>h2{grid-column:1/4;font-family:"Hahmlet",serif;font-weight:300;font-size:clamp(22px,2.2vw,28px);letter-spacing:-.02em;line-height:1.3}
+.rc>.body{grid-column:4/13;font-size:18px;line-height:1.9}
+.rc p+ol,.rc ol+p{margin-top:1em}.rc .ul{border-bottom:1px dashed color-mix(in srgb,var(--ivory) 55%,transparent);padding-bottom:3px}.rc.has-memo>.body{grid-column:4/10}.rc>.memo{grid-column:10/13;align-self:start;margin-top:6px;padding-left:20px;border-left:1px solid var(--rule);font-size:16px;line-height:1.8;color:var(--sub)}.rc .memo .mono{display:block;margin-bottom:.6em;font-size:13px;color:var(--ivory)}@media(max-width:900px){.rc.has-memo>.body,.rc>.memo{grid-column:1/13}.rc>.memo{padding:1em 0 0;border-left:0;border-top:1px dashed var(--rule)}}.rc .memo .mono{margin-right:.8em;font-size:12px}.rc .flow{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 22px;word-break:keep-all}.rc .flow li{margin:0;position:relative}.rc .flow .mono{display:block;font-size:13px;color:var(--sub);margin-bottom:8px}.rc .flow b{display:flex;align-items:center;justify-content:center;height:76px;border:1px solid var(--ivory);font-family:"Hahmlet",serif;font-weight:400;font-size:21px}.rc .flow li:not(:last-child) b::after{content:"→";position:absolute;right:-18px;color:var(--sub);font-size:13px;font-weight:400}.rc .flow p{margin-top:14px;font-size:15px;line-height:1.7}.rc .mlist{list-style:none;padding:0;margin:0}.rc .mlist li{margin:0 0 .7em}.rc .mlist b{display:block;font-weight:400;color:var(--ivory)}@media(max-width:900px){.rc .flow{grid-template-columns:1fr;gap:28px}.rc .flow li:not(:last-child) b::after{content:"↓";right:auto;left:50%;top:auto;bottom:-24px}}.stw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,0fr);column-gap:0;align-items:start;transition:grid-template-columns .55s cubic-bezier(.3,.7,.2,1),column-gap .55s cubic-bezier(.3,.7,.2,1)}.st.open .stw{grid-template-columns:minmax(0,2.4fr) minmax(0,1fr);column-gap:clamp(24px,3vw,44px)}.anno{all:unset;cursor:pointer;border-bottom:1px dashed color-mix(in srgb,var(--ivory) 55%,transparent);padding-bottom:1px;transition:background .15s}.anno::after{content:attr(data-k);font-family:"IBM Plex Mono",monospace;font-size:.6em;vertical-align:super;margin-left:2px;color:var(--sub)}.anno:hover,.anno:focus-visible,.anno.on{background:color-mix(in srgb,var(--ivory) 12%,transparent);border-bottom:1px solid var(--ivory)}.anno:focus-visible{outline:1px solid var(--ivory);outline-offset:2px}.rail{overflow:hidden;position:sticky;top:72px;align-self:start;opacity:0;visibility:hidden;transform:translateX(18px);transition:opacity .45s ease,transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s linear .45s}.st.open .rail{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s}.rail-in{width:max(100%,260px);max-height:calc(100svh - 96px);overflow:auto;border-top:1px solid var(--ivory);padding-top:14px;padding-right:6px}.rail-body.swap{animation:swap .35s ease}@keyframes swap{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}.rail-h{display:flex;justify-content:space-between;align-items:center;color:var(--sub);margin-bottom:16px;font-size:12px}.rail-x{display:inline-block;background:none;border:1px solid var(--rule);color:var(--ivory);font:inherit;padding:6px 12px;cursor:pointer;min-height:36px}.rail article{font-size:14.5px;line-height:1.75}.rail article h3{font-family:"Hahmlet",serif;font-weight:300;font-size:18px;line-height:1.35;margin:0 0 10px}.rail article p{margin:0}.anno.nk::after{content:none}.anno.nk{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-bottom:0;padding:0}.anno.nk:hover,.anno.nk.on,.anno.nk:focus-visible{border-bottom:0}.rail .steps-n{list-style:none;margin:0;padding:0;counter-reset:st}.rail .steps-n li{margin:0 0 22px;padding-left:14px;border-left:1px solid var(--rule);color:rgba(233,227,214,.82);counter-increment:st}.rail .steps-n li:last-child{margin-bottom:0}.rail .steps-n b{display:flex;align-items:baseline;gap:10px;margin:0 0 6px;font-weight:600;font-size:1.06em;color:#9fb8a3}.rail .steps-n b::before{content:counter(st,decimal-leading-zero);font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11.5px;font-weight:400;letter-spacing:.04em;color:var(--sub)}@media(max-width:900px){.stw,.st.open .stw{grid-template-columns:minmax(0,1fr);column-gap:0;transition:none}.rail,.st.open .rail{opacity:1;visibility:visible;overflow:visible;position:fixed;left:0;right:0;bottom:0;top:auto;z-index:20;background:var(--char);border-top:1px solid var(--ivory);box-shadow:0 -12px 30px rgba(0,0,0,.45);transform:translateY(105%);transition:transform .25s}.st.open .rail{transform:none}.rail-in{width:auto;max-height:68svh;border-top:0;padding:14px max(4vw,16px) 24px}}.rc ol{margin:0;padding-left:1.3em}.rc li{margin:.4em 0}
+@media(max-width:900px){.rc>h2,.rc>.body{grid-column:1/13}}
+.ses-nav{display:flex;justify-content:space-between;gap:16px;padding-block:28px 40px;border-top:1px solid var(--rule);color:var(--sub)}
+@media(max-width:820px){.ses h1,.ses dl{grid-column:1/13}}
+.kb{margin:0}.kb dt{margin:0 0 6px;font-weight:600;color:#9fb8a3}.kb dd{margin:0 0 26px}.kb dd:last-of-type{margin-bottom:0}.kb ul{margin:0;padding-left:1.1em}.kb li{margin:.3em 0}.kb .flow{margin-top:18px}.rail .nfig{margin:18px 0 0}.rail .nfig iframe{display:block;width:100%;border:0;background:transparent;height:420px}.rail .nfig figcaption{margin-top:8px;font-size:12.5px;color:var(--sub);line-height:1.6}.err{display:grid;grid-template-columns:72px minmax(0,1fr) minmax(0,1fr);gap:10px;margin:8px 0 22px;max-width:860px;word-break:keep-all}.err .ax{font-size:12px;color:var(--sub);text-align:center;align-self:end;padding-bottom:2px}.err .ay{text-align:left;align-self:center;line-height:1.5}.err .c{border:1px solid var(--rule);padding:16px 16px 18px}.err .c b{display:block;font-family:"Hahmlet",serif;font-weight:400;font-size:19px;margin-bottom:10px}.err .c p{margin:0;font-size:14.5px;line-height:1.65}.err .c .sub{color:var(--sub)}.err .c .res{margin-top:10px;padding-top:10px;border-top:1px solid var(--rule)}.err .ok{display:flex;align-items:center;justify-content:center;border-style:dashed;color:var(--sub);font-size:14px;min-height:120px}.err .miss{border:1.5px solid #d9705f;background:rgba(217,112,95,.12)}.err .miss b{color:#ec8a78}.err .over{border-color:#d9b45a;background:rgba(217,180,90,.10)}.err .over b{color:#e3c072}.err .tag{display:none;font-size:11.5px;color:var(--sub);margin-bottom:8px}@media(max-width:600px){.err{grid-template-columns:1fr}.err .ax,.err>span:first-child,.err .ok{display:none}.err .tag{display:block}.err .miss{order:-1}}.rail .sup{margin-top:14px;padding-top:12px;border-top:1px solid var(--rule);color:var(--sub)}.kb .lbl{font-weight:500;margin-right:2px}.lim{max-width:860px;margin:18px 0 10px;word-break:keep-all}.lim .mk{position:relative;display:inline-block;transform:translateX(-50%);font-size:12px;color:var(--ivory);text-align:center;margin-bottom:6px}.lim .mk i{display:block;font-style:normal;font-size:10px;line-height:1.2}.lim .bar{display:grid;grid-template-columns:50% 33.333% 16.667%;min-height:66px;border:1px solid var(--rule)}.lim .z{display:flex;flex-direction:column;justify-content:center;padding:10px 12px;gap:2px}.lim .z b{font-weight:500;font-size:14.5px}.lim .z span{font-size:12.5px;color:var(--sub)}.lim .z2{border-left:1px solid #d9b45a;background:rgba(217,180,90,.14)}.lim .z2 b{color:#e3c072}.lim .z2 span{color:#c9ab6a}.lim .z3{border-left:1.5px solid #d9705f;background:rgba(217,112,95,.18)}.lim .z3 b{color:#ec8a78}.lim .sc{position:relative;height:42px;font-size:11.5px;color:var(--sub);margin-top:6px}.lim .sc span{position:absolute;top:0;line-height:1.5}.lim .sc .c{transform:translateX(-50%);text-align:center}@media(max-width:600px){.lim .z{padding:8px}.lim .z b{font-size:13px}.lim .z span{font-size:11.5px}}.sol{margin:14px 0 0;border-top:1px solid var(--rule)}.sol summary{cursor:pointer;list-style:none;padding:12px 0 4px;font-size:12.5px;color:var(--sub);letter-spacing:.02em}.sol summary::-webkit-details-marker{display:none}.sol summary::before{content:"▸";display:inline-block;width:1.2em;transition:transform .2s}.sol[open] summary::before{transform:rotate(90deg)}.sol summary:hover{color:var(--ivory)}.sol summary:focus-visible{outline:1px solid var(--ivory);outline-offset:3px}.sol>ul{margin-top:8px}.tx .sup{margin-top:14px;padding-top:12px;border-top:1px solid var(--rule);color:var(--sub)}.kb dd>p{margin:0 0 8px}.kb .nfig{margin:20px 0 0;max-width:860px}.kb .nfig iframe{display:block;width:100%;border:0;background:transparent;height:640px}.kb .nfig figcaption{margin-top:8px;font-size:12.5px;color:var(--sub);line-height:1.6}.rc ul{margin:0;padding-left:1.3em}.tx>p{margin:0}.tx>p+*,.tx>*+p{margin-top:1.1em}.tx>p+.flow{margin-top:1.6em}.tx>.kb+p{margin-top:1.8em}.rc .flow.f3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:760px}.tx .ex{font-size:15px;color:var(--sub)}@media(max-width:900px){.rc .flow.f3{grid-template-columns:1fr}}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:20px 0 0;max-width:980px}.pair .nfig{margin:0;max-width:none}.pair iframe{display:block;width:100%;border:0;background:transparent;height:420px}@media(max-width:700px){.pair{grid-template-columns:1fr}}
+.dtab{border-collapse:collapse;margin:18px 0 6px;font-size:15px;line-height:1.6;width:100%;max-width:980px}.dtab th,.dtab td{border-bottom:1px solid var(--rule);padding:8px 18px 8px 0;text-align:left;font-weight:400}.dtab th:first-child,.dtab td:first-child{width:50%}.dtab th{color:var(--sub);font-size:13px}.dtab td+td,.dtab th+th{text-align:right}.dtab b{font-weight:600}.rc .flow .pro,.rc .flow .con{display:block}.rc .flow .con{margin-top:6px;color:var(--sub)}.rc .flow.f3 b{font-size:18px;text-align:center;padding:0 8px;word-break:keep-all}.dtab.ct{font-size:14.5px}.dtab.ct th,.dtab.ct td{text-align:left;vertical-align:top;padding-right:22px}.dtab.ct th:first-child,.dtab.ct td:first-child{width:7.5em;white-space:nowrap}.dtab.ct td+td,.dtab.ct th+th{width:auto}@media(max-width:700px){.dtab.ct{font-size:13px}.dtab.ct th,.dtab.ct td{padding-right:10px}}.dtab+ul{margin-top:16px}.dtab tr.tot td{border-top:1px solid var(--ivory)}.src{font-size:12.5px;color:var(--sub);margin:4px 0 0}
+.dtab.sm{max-width:560px}.dtab.sm td+td,.dtab.sm th+th{text-align:left}.dtab.sm th:first-child,.dtab.sm td:first-child{width:6em}.rc .flow .tech{display:block;font-weight:600;color:var(--ivory);margin-bottom:4px}.dtab.cmp th,.dtab.cmp td{text-align:left;vertical-align:top}.dtab.cmp th:first-child,.dtab.cmp td:first-child{width:6.5em}.dtab.cmp td+td,.dtab.cmp th+th{width:auto}.rc .flow.f5{grid-template-columns:repeat(5,minmax(0,1fr))}.rc .flow.f5 b{font-size:16px;word-break:keep-all;text-align:center;padding:0 6px}.rc .flow li.hum b{border-color:#9fb8a3;color:#9fb8a3}.rc .flow li.hum .tech{color:#9fb8a3}@media(max-width:900px){.rc .flow.f5{grid-template-columns:1fr}}.kb ol.q{margin:0;padding-left:1.3em}.kb ol.q li{margin:.35em 0}.dtab.fac th,.dtab.fac td{text-align:left;vertical-align:top}.dtab.fac th:first-child,.dtab.fac td:first-child{width:auto;min-width:5em}.dtab.fac td+td,.dtab.fac th+th{width:auto}.sol .flow{margin-top:14px}.dtab.tl{max-width:640px}.dtab.tl th,.dtab.tl td{text-align:left}.dtab.tl th:first-child,.dtab.tl td:first-child{width:4.5em}.dtab.tl td:nth-child(2),.dtab.tl th:nth-child(2){width:10em}.kb .lim-h{font-weight:600;margin:14px 0 4px}.kb dd>p+ul{margin-top:8px}.kb code{font-family:var(--mono,monospace);font-size:.9em;padding:1px 6px;border:1px solid var(--rule);border-radius:3px}.trend{margin:14px 0 4px;max-width:640px}.trend iframe{display:block;width:100%;border:0;background:transparent;height:260px}
+.v01{margin:20px 0 22px}
+.v01 iframe{display:block;width:100%;border:0;background:transparent;height:420px}
+.five{margin:20px 0 24px;max-width:680px}
+.five iframe{display:block;width:100%;border:0;background:transparent;height:380px}
+.rc .snote{margin-top:16px;font-size:15px;line-height:1.75;color:var(--sub)}
+.rc .snote+.snote{margin-top:4px}
+.asm{margin:28px 0 26px}
+.asm iframe{display:block;width:100%;border:0;background:transparent;height:760px}
+.pc{margin:6px 0 16px;max-width:760px}
+.pc iframe{display:block;width:100%;border:0;background:transparent;height:240px}
+.dtab td[rowspan]{vertical-align:middle}
+.dtab.tools td:first-child,.dtab.tools th:first-child{width:auto}
+.dtab.tools th:first-child,.dtab.tools td[rowspan],.dtab.tools tr:last-child td:first-child{width:6.5em}
+.dtab.tools td,.dtab.tools th{white-space:nowrap}
+.dtab.tools td:last-child{white-space:normal}
+.wf3{margin:10px 0 18px;max-width:820px}
+.wf3 iframe{display:block;width:100%;border:0;background:transparent;height:360px}
+.rc .src{margin-top:10px;font-size:13px;line-height:1.6;color:var(--sub)}
+.rc .kb ol.hr{margin:12px 0 0;padding-left:1.3em}
+.rc .kb ol.hr li{margin:.4em 0}
+.five.mt iframe{height:540px}
+.five.mt{max-width:780px}
+.sol p{margin:12px 0 0}
+.sol p:first-of-type{margin-top:10px}
+.sol table+p{margin-top:14px}
+.smf{margin:20px 0 22px}
+.smf iframe{display:block;width:100%;border:0;background:transparent;height:300px}
+.taxf{margin:20px 0 22px}
+.taxf iframe{display:block;width:100%;border:0;background:transparent;height:640px}
+.dtab.cmp.w1 th:first-child,.dtab.cmp.w1 td:first-child{width:8em;white-space:nowrap}
+.dtab.cmp.w2 th:first-child,.dtab.cmp.w2 td:first-child{width:14em;white-space:nowrap}
+.dtab.cmp.st4 th:first-child,.dtab.cmp.st4 td:first-child{width:9em;white-space:nowrap}
+.dtab.cmp.st4 td:nth-child(2){width:auto}
+.ftp{margin:6px 0 16px}
+.ftp iframe{display:block;width:100%;border:0;background:transparent;height:300px}
+.cdsf{margin:20px 0 24px}
+.cdsf iframe{display:block;width:100%;border:0;background:transparent;height:420px}
+.dtab.fac.nw th:first-child,.dtab.fac.nw td:first-child{white-space:nowrap;width:8em}
+.dockf{margin:20px 0 22px;max-width:980px}
+.dockf iframe{display:block;width:100%;border:0;background:transparent;height:520px}
+.waitf{margin:16px 0 4px;max-width:860px}
+.waitf iframe{display:block;width:100%;border:0;background:transparent;height:200px}
+.dtab.fac.half th,.dtab.fac.half td{width:50%}
+.dtab.fac.nw th:first-child,.dtab.fac.nw td:first-child{width:auto}
+.candf{margin:16px 0 18px}
+.candf iframe{display:block;width:100%;border:0;background:transparent;height:720px}
+.prechf{margin:18px 0 6px}
+.prechf iframe{display:block;width:100%;border:0;background:transparent;height:460px}
+.lhf{margin:18px 0 6px;max-width:1100px}
+.lhf iframe{display:block;width:100%;border:0;background:transparent;height:340px}
+.tsf{margin:18px 0 14px;max-width:980px}
+.tsf iframe{display:block;width:100%;border:0;background:transparent;height:380px}
+.sbf{margin:18px 0 14px;max-width:980px}
+.sbf iframe{display:block;width:100%;border:0;background:transparent;height:300px}
+.ptf{margin:18px 0 14px;max-width:980px}
+.ptf iframe{display:block;width:100%;border:0;background:transparent;height:380px}
+.ntf{margin:18px 0 14px;max-width:980px}
+.ntf iframe{display:block;width:100%;border:0;background:transparent;height:340px}
+.tdf{margin:18px 0 14px;max-width:980px}
+.tdf iframe{display:block;width:100%;border:0;background:transparent;height:560px}
+.tgf{margin:6px 0 14px;max-width:980px}
+.tgf iframe{display:block;width:100%;border:0;background:transparent;height:380px}
+.dtab.cmp.tmp th:first-child,.dtab.cmp.tmp td:first-child{width:6.5em;white-space:nowrap}
+.dtab.cmp.tmp td:nth-child(2),.dtab.cmp.tmp th:nth-child(2){width:46%}
+.rail-body table.mt{border-collapse:collapse;width:100%;margin:8px 0 10px;font-size:13px;line-height:1.5}
+.rail-body table.mt th,.rail-body table.mt td{border-bottom:1px solid var(--rule);padding:4px 6px 4px 0;text-align:left;font-weight:400}
+.rail-body table.mt th{color:var(--sub);font-size:12px}
+.rail-body table.mt td+td,.rail-body table.mt th+th{text-align:right}
+.msf{margin:18px 0 6px;max-width:1100px}
+.msf iframe{display:block;width:100%;border:0;background:transparent;height:520px}
+.crf{margin:18px 0 6px;max-width:1100px}
+.crf iframe{display:block;width:100%;border:0;background:transparent;height:260px}
+.crf2{margin:18px 0 6px;max-width:1100px}
+.crf2 iframe{display:block;width:100%;border:0;background:transparent;height:280px}
+.awf,.alf{margin:18px 0 6px;max-width:1100px}
+.awf iframe{display:block;width:100%;border:0;background:transparent;height:460px}
+.alf iframe{display:block;width:100%;border:0;background:transparent;height:440px}
+.mhf,.lsf{margin:18px 0 6px;max-width:1100px}
+.mhf iframe{display:block;width:100%;border:0;background:transparent;height:480px}
+.lsf iframe{display:block;width:100%;border:0;background:transparent;height:680px}
+.axf{margin:18px 0 6px;max-width:1100px}
+.axf iframe{display:block;width:100%;border:0;background:transparent;height:560px}
+.cxf{margin:18px 0 6px;max-width:1100px}
+.cxf iframe{display:block;width:100%;border:0;background:transparent;height:420px}
+.tx details.qa{margin:6px 0 14px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.tx details.qa>summary{cursor:pointer;list-style:none;padding:10px 0;font-size:15px;color:var(--sub);display:flex;align-items:center;gap:8px}
+.tx details.qa>summary::-webkit-details-marker{display:none}
+.tx details.qa>summary::before{content:"+";font-family:"IBM Plex Mono",monospace;width:1em;color:var(--ivory)}
+.tx details.qa[open]>summary::before{content:"−"}
+.tx details.qa>summary:hover,.tx details.qa>summary:focus-visible{color:var(--ivory)}
+.tx details.qa .qa-b{padding:4px 0 12px}
+.tx .qx{margin:.2em 0 .6em}
+.tx table.bt{border-collapse:collapse;width:100%;max-width:760px;margin:6px 0 14px;font-size:16px;line-height:1.6}
+.tx table.bt th,.tx table.bt td{border-bottom:1px solid var(--rule);padding:8px 14px 8px 0;text-align:left;font-weight:400;vertical-align:top}
+.tx table.bt th{color:var(--sub);font-size:13px}
+.tx table.bt td:first-child{white-space:nowrap;color:var(--ivory)}
+.rail-body table.mt.lt td+td,.rail-body table.mt.lt th+th{text-align:left}
+.c3f{margin:18px 0 6px;max-width:1100px}
+.c3f iframe{display:block;width:100%;border:0;background:transparent;height:440px}
+.tx>figure+.kb{margin-top:2.2em}
+.kb ul.how{font-size:14.5px;line-height:1.7;color:var(--sub)}
+.kb ul.how li{margin:.15em 0}
+.c3c{margin:18px 0 6px;max-width:1100px}
+.exb{max-width:1100px;box-sizing:border-box}@media(max-width:600px){.rc .bt{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}.rc .bt td,.rc .bt th{min-width:4em}}
+.c3c iframe{display:block;width:100%;border:0;background:transparent;height:600px}
+.kb dd>p.lbl{font-size:13px;color:var(--sub);margin:1.1em 0 .3em}
+.kb dd>p.fm{font-family:"IBM Plex Mono",monospace;font-size:16px;margin:.6em 0;padding:10px 14px;border-left:2px solid var(--rule)}
+.kb dd>p.fm sub{font-size:.7em}
+.kb dd>p.src{font-size:13px;color:var(--sub)}
+.kb dt .ex{display:inline-block;margin-left:8px;font-size:11.5px;font-weight:400;color:var(--sub);border:1px solid var(--rule);border-radius:4px;padding:1px 6px;vertical-align:2px}
+.kb dd>p.lbl .ex{margin-left:6px;font-size:11px;border:1px solid var(--rule);border-radius:4px;padding:1px 6px}
+.exb{border:1px solid #2a3847;border-left:3px solid #d0a866;border-radius:8px;background:#121c26;padding:12px 18px 6px;margin:12px 0 16px}.exb .exl{display:inline-block;font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.08em;color:#d0a866;border:1px solid #7a6338;border-radius:4px;padding:1px 7px;margin-bottom:6px}.exb figure{margin-left:0;margin-right:0}
+.flw{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:.4em 0 1em}.flw span{font-size:13px;border:1px solid #2a3847;background:#121c26;border-radius:5px;padding:3px 9px}.flw i{font-style:normal;color:#6b7782}.flv{display:flex;flex-direction:column;align-items:flex-start;gap:3px;margin:.4em 0 1em}.flv span{font-size:13px;border:1px solid #2a3847;background:#121c26;border-radius:5px;padding:3px 10px}.flv i{font-style:normal;color:#6b7782;padding-left:14px;line-height:1}.mx{display:inline-flex;align-items:center;gap:6px;font:12.5px ui-monospace,Menlo,monospace;margin:.3em 0 .8em}.mx .b{display:grid;gap:2px 10px;padding:2px 6px;border-left:1.5px solid #97a1a8;border-right:1.5px solid #97a1a8;border-radius:3px}
+.aiq{background:#0b1118;border:1px solid #2a3847;border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-size:14px;line-height:1.75;color:#c9d1d9}
+.aiql{display:block;font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.06em;color:#8b98a5;margin-bottom:4px}
+.aiq .aqt{font-size:13px;line-height:1.6;margin:6px 0 2px;width:100%}.aiq .aqt td,.aiq .aqt th{padding:6px 10px 6px 0;white-space:normal!important;overflow-wrap:anywhere;word-break:keep-all}
+.ex2{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}@media(max-width:900px){.ex2{grid-template-columns:1fr}}
+.rc .bt:not(.aqt) td:first-child{white-space:nowrap}
+</style>
+<header class="hd pg mono">
+<a class="mark" href="#home" style="text-transform:none;letter-spacing:0">교육 기록</a>
+<nav aria-label="기록"><a href="#physical-ai-c10">← 제10교과</a><span style="color:var(--sub)">No. 010 · 제10교과 · 4차시</span></nav>
+<span class="r">2026.12.23 공개</span>
+</header>
+<section class="ses pg">
+<div class="grid">
+<p class="kk mono">제10교과 도입 판단과 대면 프로젝트 준비 / 4차시 (전체 65차시)</p>
+<h1>포트폴리오 준비</h1>
+<dl class="mono">
+<dt>차시</dt><dd>4 / 5</dd>
+<dt>강사</dt><dd>박규동 (광운대학교 인공지능응용학과 교수)</dd>
+</dl>
+</div>
+</section>
+<section class="rc pg st">
+<h2>1분을 받고 9초만 말한 첫 답</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>면접 의자에는 혼자 앉는다</dt>
+<dd><ul><li>프로젝트는 팀으로 하지만 면접은 팀 면접이 아니어서 면접 의자에는 결국 혼자 앉으므로, 포트폴리오도 내가 한 일을 설명하는 면접의 언어로 구성할 필요가 있다.</li></ul><div class="exb"><span class="exl">EX · 1년 뒤 해맞이정밀 AI 전환 추진팀 사내 공모 (가상 사례)</span><ul><li>그 새벽의 일이 있고 1년 뒤, 사내 공모에 지원한 지우 씨에게 면접관은 「로트 판단 도우미 프로젝트에서 하신 일을 1분 안에 말씀해 주시겠어요?」라고 물었다.</li><li>지우 씨는 「저희 팀이 RAG 기반 로트 판단 도우미를 만들었고, 정확도가 높아서 현장 반응이 좋았습니다.」라고 답했다.</li></ul><table class="bt" style="max-width:1100px"><thead><tr><th>받은 시간과 실제로 쓴 시간</th><th>초</th></tr></thead><tbody><tr><td>면접관이 준 시간</td><td>60초</td></tr><tr><td>지우 씨의 답</td><td>9초 (분당 260음절로 읽을 때의 추정)</td></tr></tbody></table><ul><li>1분을 받고 9초만 답하면 면접관은 「조금 더 설명해 주세요」라고 되물을 수 있다.</li></ul></div><ul><li>면접에서는 보통 1분 답변을 많이 요구하므로 처음부터 1분짜리 답을 미리 준비해 둔다.</li><li>10초짜리는 너무 짧고, 30초 정도는 간략한 요약이며, 60초면 내용의 깊이를 넣을 수 있고, 1분을 넘으면 듣는 쪽에서 길게 느낀다.</li></ul></dd>
+<dt>세 질문 앞에서 말문이 막혔다</dt>
+<dd><table class="bt" style="max-width:1100px"><thead><tr><th>면접관의 질문</th><th>지우 씨의 머릿속</th><th>입 밖으로 나온 말</th></tr></thead><tbody><tr><td>1. 그중에 본인이 하신 일은 뭐죠?<br>2. 정확도는 어떻게 재셨습니까?<br>3. 틀린 적은 없었나요?</td><td>한 일은 정말 많았음: 시험지 10문항, 통과 기준, 키워드 방식과 비교, 8개와 6개, 구판 문서, 6번 문항의 회귀, 라인이 세 번 멈춘 밤</td><td>그게, 다 같이 했는데요.</td></tr></tbody></table><ul><li>머릿속에는 소재가 가득했지만, 한 일이 없어서가 아니라 한 일을 옮길 문장이 없어서 말문이 막혔다.</li></ul></dd>
+<dt>면접관은 그 새벽에 없었던 사람이다</dt>
+<dd><div class="exb"><span class="exl">EX · 면접 일주일 전의 모의 면접</span><ul><li>모의 면접을 봐 준 정 팀장은 「지우 씨가 한 일은 내가 다 압니다. 옆에서 봤으니까요. 그런데 다음 주 면접관은 그 새벽에 없었던 사람들이에요.」라고 말했다.</li></ul><table class="bt" style="max-width:none"><thead><tr><th>샤프트를 내보낼 때: 검사 성적서</th><th>내 일을 내보낼 때: 지우 씨의 첫 문장</th></tr></thead><tbody><tr><td>규격: 외경 25.000 mm, 허용 ±0.010<br>측정값: 25.004 mm<br>검사자, 판정: 지우, 합격</td><td>「정확도가 높아서 현장 반응이 좋았습니다.」<br>검사자 없음 · 기준 없음 · 측정값 없음</td></tr></tbody></table></div><ul><li>품질 엔지니어는 제품을 내보낼 때 성적서에 허용 오차와 측정값처럼 구체적인 값을 적지만, 정작 자기 일을 내보일 때는 기준도 없이 정확도가 높았다고 말하기 쉽다.</li><li>면접관은 프로젝트 현장에 없었으므로, 팀이 한 일을 처음 듣는 사람도 객관적으로 분명하게 이해할 수 있는 내 말로 바꿔야 한다.</li></ul></dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>첫 문장의 빈칸과 팀과 나의 구분</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>첫 문장을 토막 내면 빈칸이 보인다</dt>
+<dd><table class="bt" style="max-width:1100px"><thead><tr><th>지우 씨의 첫 문장을 토막 내면</th><th>면접관의 귀에는 이렇게 들림</th><th>고쳐 쓸 방향</th></tr></thead><tbody><tr><td>저희 팀이</td><td>그래서 당신은 무엇을 했는가?</td><td>1 팀과 나</td></tr><tr><td>RAG 기반 로트 판단 도우미를 만들었고,</td><td>이름은 알겠음. 무엇을 보고 어떻게 정했는가?</td><td>2 결정과 이유</td></tr><tr><td>정확도가 높아서</td><td>무엇 가운데 얼마이고, 무엇보다 높은가?</td><td>3 숫자의 꼬리표</td></tr><tr><td>현장 반응이 좋았습니다.</td><td>누가 그렇게 말했고, 재 본 적은 있는가?</td><td>4 근거와 가정</td></tr><tr><td>(빠진 말)</td><td>틀린 적은 없었는가?</td><td>5 한계와 다음</td></tr></tbody></table><ul><li>면접관이 뽑으려는 것은 팀이 아니라 사람이므로, 팀에서 했다는 말만으로는 본인이 무엇을 했는지 알 수 없다.</li><li>도구의 이름은 면접관이 알 수도 모를 수도 있으며, 이름만으로는 무엇을 했는지 알기 어렵다.</li><li>정 팀장의 세 질문은 이 빈칸을 그대로 짚었으므로, 왼쪽부터 하나씩 다섯 번 고쳐 쓰면 된다.</li></ul></dd>
+<dt>기여 지도: 1년 동안 한 일을 네 칸에 나눈다</dt>
+<dd><div class="exb"><span class="exl">EX · 지우 씨의 기여 지도 (프로젝트의 역할 분담은 강의용 가정)</span><table class="bt" style="max-width:1100px"><thead><tr><th>칸</th><th>담은 일</th></tr></thead><tbody><tr><td>나의 몫: 내가 결정한 것</td><td>최신 개정판만 검색하도록 조건을 걺. 고칠 때마다 전체를 다시 돌리기로 함</td></tr><tr><td>나의 몫: 내가 만든 것</td><td>평가 질문 10개와 문항별 통과 기준. 고친 뒤의 확인 절차 한 장</td></tr><tr><td>나의 몫: 내가 확인한 것</td><td>1판은 8개 통과, 키워드 방식은 6개. 한 줄을 고친 뒤 6번 문항이 틀림</td></tr><tr><td>팀이 함께 한 것</td><td>도우미 화면과 통합 구현은 전산팀, 현장 시범 운영은 최 반장, 배포 승인은 정 팀장</td></tr></tbody></table><ul><li>지우 씨가 맡은 일을 한 낱말로 줄이면 검증이다.</li></ul></div><ul><li>면접에서 「저는」으로 시작할 문장의 재료는 나의 몫 세 칸, 곧 내가 결정하고 만들고 확인한 일에 있다.</li><li>「다 같이 했는데요」는 틀린 말이 아니지만, 이런 지도를 한 번이라도 그려 본 사람은 그 칸에서 답을 끄집어낼 수 있다.</li></ul></dd>
+<dt>「저희」가 「팀이」와 「저는」으로 갈라진다</dt>
+<dd><div class="exb"><span class="exl">EX · 고쳐 쓴 문장 1</span><ul><li>「야간에 신입 혼자 로트 보류를 정해야 하는 문제가 있었습니다. 그 판단을 돕는 도우미를 팀이 만들었고, 저는 검증을 맡았습니다.」</li></ul></div><ul><li>팀을 지우라는 말이 아니며, 팀이 만든 것을 내가 만들었다고 말하면 꼬리 질문 두 번에 사실이 밝혀져 평가에 나쁜 영향을 줄 수 있으므로 팀이 한 일은 팀이 했다고 말한다.</li><li>내 몫에는 검증, 데이터 정리, 화면 설계처럼 한 낱말로 말할 수 있는 구체적인 이름을 붙인다.</li><li>어떤 판단을 돕는 일이었는지 알아야 내 역할이 자리를 잡으므로, 상황을 한 문장 먼저 깐다.</li><li>「검증을 맡았다」는 아직 직함이므로, 검증에서 실제로 무엇을 했는지가 이어져야 한다.</li></ul></dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>도구 이름 대신 결정과 이유를 말한다</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>지원자 열 명이 똑같이 말할 수 있는 문장</dt>
+<dd><ul><li>RAG라는 말은 배운 티가 나서 쓰고 싶지만, 면접관 자리에서 보면 지원자 열 명 가운데 열 명이 모두 RAG를 썼다고 말한다.</li><li>「RAG와 Agent를 사용해서 도우미를 만들었습니다.」는 요리사 면접에서 「저는 칼을 썼습니다」라고 말하는 것과 같아서, 궁금한 것은 무슨 칼을 썼는지가 아니라 어떤 상황에서 무엇을 어떻게 썰기로 했는지라는 판단이다.</li></ul></dd>
+<dt>본 것, 정한 것, 그 이유의 순서로 말한다</dt>
+<dd><figure class="c3c"><iframe class="nframe" src="postech/c10/s4/decision.html" title="평가 질문을 돌리다 구판이 섞여 검색되는 것을 보고, 최신 개정판만 검색하도록 정했으며, 그 이유는 2분의 차이라는 흐름" loading="lazy" scrolling="no"></iframe></figure><div class="exb"><span class="exl">EX · 구판이 섞여 검색된 일 (개정 2판과 3판의 기준은 강의용 가정)</span><ul><li>검색 결과에 WS-CNC-014 개정 2판의 「5분 이상」이 3판의 「3분 이상」과 함께 올라와, 검색 조건에 개정판을 걸어 3판만 가져오게 했다.</li><li>구판을 따르면 보류가 2분 늦어지고, 그 사이에도 3호기는 계속 깎는다.</li></ul><ul><li>고쳐 쓴 문장 2는 「평가 질문 10개를 만들어 돌리다가 구판 문서가 섞여 검색되는 것을 보고, 최신 개정판만 검색하도록 조건을 걸었습니다.」이다.</li></ul></div><ul><li>이 문장에는 RAG라는 말이 한 번도 나오지 않지만, 듣는 사람은 외부 문서를 끌어다 쓰는 쪽의 경험이 있다는 것을 안다.</li><li>면접관이 듣고 싶은 것은 무엇을 썼는지가 아니라 무엇을 보고 어떻게 정했는지이며, 이 말을 들은 면접관은 그 결과가 어떻게 되었는지를 이어서 묻는다.</li></ul></dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>숫자에는 꼬리표를 붙이고 못 잰 것은 가정으로 밝힌다</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>숫자에 붙일 꼬리표 세 개</dt>
+<dd><ul><li>「높다」는 형용사이지 숫자가 아니며, 「정확도가 80%입니다」도 숫자는 있지만 아직 모자라다.</li></ul><table class="bt" style="max-width:1100px"><thead><tr><th>꼬리표</th><th>묻는 것</th></tr></thead><tbody><tr><td>분모</td><td>무엇 가운데 몇인가?</td></tr><tr><td>조건</td><td>어떤 질문으로 어느 판을 쟀는가?</td></tr><tr><td>비교 대상</td><td>무엇과 견주어 높은가?</td></tr></tbody></table><ul><li>80%가 1,000개 가운데 800개인지 10개 가운데 8개인지는 분모가 있어야 알 수 있고, 그 수치가 객관적으로 높은지 낮은지는 비교 대상이 있어야 판단할 수 있다.</li></ul><div class="exb"><span class="exl">EX · 같은 평가 질문 10개로 잰 결과 (통과 문항 수는 설명용 수치)</span><table class="bt" style="max-width:1100px"><thead><tr><th>방식</th><th>통과한 문항 수</th></tr></thead><tbody><tr><td>키워드 검색만</td><td>6개</td></tr><tr><td>도우미 1판</td><td>8개</td></tr><tr><td>도우미 고친 판</td><td>10개</td></tr></tbody></table><ul><li>고쳐 쓴 문장 3은 「첫 판은 10개 가운데 8개를 통과했고, 같은 질문에서 키워드 검색만 쓴 방식은 6개였습니다. 고친 뒤에는 10개를 모두 통과했습니다.」이다.</li></ul></div><ul><li>「80%」는 분모를 숨기고, 「10개 가운데 8개」는 얼마나 쟀는지까지 보여 준다.</li><li>면접관이 「겨우 10개요?」라고 해도 움츠러들 필요는 없으며, 가진 수치와 방법을 정직하게 밝히는 답이 오히려 더 신뢰를 준다.</li></ul></dd>
+<dt>말마다 가리킬 자료를 옆에 적는다</dt>
+<dd><ul><li>하고 싶은 말을 쭉 적고, 그 말을 뒷받침할 근거 자료를 옆에 함께 기록해 둔다.</li></ul><div class="exb"><span class="exl">EX · 하고 싶은 말과 가리킬 자료 (표의 내용은 가상 사례)</span><table class="bt" style="max-width:none"><thead><tr><th>하고 싶은 말</th><th>가리킬 자료</th><th>꼬리표</th></tr></thead><tbody><tr><td>1판은 10개 가운데 8개 통과</td><td>문항별 평가 결과표</td><td>확인함</td></tr><tr><td>구판 문서가 섞여 검색됨</td><td>실행 기록에 남은 검색 조각</td><td>확인함</td></tr><tr><td>한 줄을 고친 뒤 6번 문항이 틀림</td><td>고치기 전과 후의 비교표</td><td>확인함</td></tr><tr><td>사람이 직접 찾으면 한 건에 평균 12분</td><td>기준선으로 재 둔 기록</td><td>확인함</td></tr><tr><td>도우미를 쓰면 한 건에 3분</td><td>현장에서 재지 못함</td><td>가정</td></tr></tbody></table></div></dd>
+<dt>재지 못한 효과는 가정이라고 밝힌다</dt>
+<dd><ul><li>기준선으로 12분을 재 두었으면 몇 분으로 줄었는지 재서 몇 퍼센트 개선되었다고 말할 수 있지만, 한 건에 3분은 현장에서 재 본 적이 없으므로 75% 단축되었다고 주장하기는 어렵다.</li><li>확인하지 못한 효과는 가정이며, 답변할 때 이런 부분까지 모두 열어 두는 것이 가장 깔끔하다.</li></ul><div class="exb"><span class="exl">EX · 고쳐 쓴 문장 4</span><ul><li>「문항별 결과표와 실행 기록이 남아 있습니다. 현장 대기 시간은 재지 못했고, 한 건에 12분에서 3분으로 줄 것이라고 가정했습니다.」</li></ul></div><ul><li>잰 것과 안 잰 것을 내가 구분해 기억하고 있다는 사실이 듣는 사람에게 큰 믿음을 준다.</li></ul></dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>한계와 다음 걸음을 말한다</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>틀린 적에 대한 답도 1분 안에 넣는다</dt>
+<dd><ul><li>가장 말하기 까다로운 빈칸은 안 되던 경우, 어려웠던 경우, 틀린 적에 대한 말이지만 1분 안에 충분히 넣을 수 있고, 잘못하고 고쳐 본 과정을 겪어 봤는지가 점점 더 중요해지고 있다.</li></ul><div class="exb"><span class="exl">EX · 지시문에 한 줄을 보탠 날 (가상 사례)</span><table class="bt" style="max-width:1100px"><thead><tr><th>문항</th><th>고치기 전</th><th>고친 뒤</th></tr></thead><tbody><tr><td>5번</td><td>실패</td><td>통과 (고쳐짐)</td></tr><tr><td>6번</td><td>통과</td><td>실패 (회귀)</td></tr></tbody></table><ul><li>잘 맞던 6번이 틀어진 것을 모른 채 내보냈고, 다음 날 야간조에서 라인이 세 번 멈췄다.</li></ul></div></dd>
+<dt>고백으로 끝내지 않고 세 토막으로 잇는다</dt>
+<dd><ul><li>이 일을 면접에서 말하면 일을 대충 했다고 여길까 봐 겁이 나지만, 한계는 고백으로만 끝나면 안 된다.</li></ul><figure class="c3c"><iframe class="nframe" src="postech/c10/s4/limit.html" title="무슨 일이 있었나(전에 맞던 문항이 틀림), 왜 그랬나(고친 문항만 다시 돌려 봄), 무엇을 바꿨나(고칠 때마다 전체를 다시 돌림)의 세 토막" loading="lazy" scrolling="no"></iframe></figure><div class="exb"><span class="exl">EX · 고쳐 쓴 문장 5</span><ul><li>「지시문 한 줄을 고쳤다가 전에 맞던 문항이 틀린 적이 있습니다. 그 뒤로는 고칠 때마다 전체를 다시 돌리는 절차를 만들었습니다.」</li></ul></div><ul><li>중고차도 「무사고」라고만 하는 매물보다 정비 기록을 내미는 매물을 더 믿는다.</li><li>한계를 숨기면 「운이 좋았던 사람」으로 보이고, 한계를 말하면 「다음에도 잡아낼 사람」으로 보인다.</li></ul></dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>다섯 문장을 60초 답으로 조립한다</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>9초짜리 문장이 약 60초 답이 된다</dt>
+<dd><ul><li>고쳐 쓴 문장 1~5를 순서대로 이으면 9초였던 처음의 답이 약 60초 답이 된다.</li><li>했던 일이 늘어나지 않았는데도 답은 훨씬 정제되고 깔끔해지며, 말이 느린 사람은 마지막 5번 같은 문장의 분량을 줄이면 된다.</li><li>기준선, 실행 기록, 회귀 테스트, 가정 같은 재료는 이미 가지고 있거나 프로젝트를 하면서 만들게 된다.</li></ul></dd>
+<dt>STAR에 근거와 한계를 보탠다</dt>
+<dd><ul><li>이 뼈대에는 이름이 있으며, 경험을 묻는 면접에서 쓰는 답변 틀인 STAR(상황, 과제, 행동, 결과)는 1970년대 미국 인사 컨설팅사 DDI에서 유래한 것으로 알려져 있다.</li></ul><table class="bt" style="max-width:1100px"><thead><tr><th>STAR의 칸</th><th>S 상황</th><th>T 과제</th><th>A 행동</th><th>R 결과</th><th>+ 근거</th><th>+ 한계</th></tr></thead><tbody><tr><td>고쳐 쓰기</td><td>1 팀과 나</td><td>1 팀과 나</td><td>2 결정과 이유</td><td>3 숫자의 꼬리표</td><td>4 근거와 가정</td><td>5 한계와 다음</td></tr></tbody></table><div class="exb"><span class="exl">EX · STAR의 네 칸만 채운 답</span><ul><li>상황은 팀 프로젝트, 과제는 도우미 만들기, 행동은 RAG로 만듦, 결과는 정확도가 높았음으로 칸은 다 찼지만 지우 씨의 첫 문장 그대로이다.</li></ul></div><ul><li>근거와 한계까지 보탠 답은 결과에 분모와 비교 대상을 붙이고, 어느 자료로 확인했는지 가리키며, 틀린 적과 그 뒤에 바꾼 것을 말한다.</li><li>STAR는 말의 순서를 잡아 주고, 근거와 한계는 그 말을 믿게 만든다.</li></ul></dd>
+<dt>면접 답변 다듬기 교안</dt>
+<dd><ul><li>교안의 「답변 조립」 탭에서 상황과 내 역할, 행동, 결과, 근거와 가정, 한계와 다음의 다섯 칸에서 문장을 하나씩 고르면, 조립된 답과 예상 낭독 시간, 점검표 다섯 항목이 나온다.</li><li>점검표 다섯 항목은 「내 역할이 드러남」, 「도구가 아니라 결정을 말함」, 「숫자에 분모와 비교 대상이 있음」, 「근거 자료를 가리킴」, 「한계와 다음 걸음을 말함」이다.</li></ul><div class="exb"><span class="exl">EX · 처음 골라져 있던 다섯 문장: 약 20초(87음절), 점검표 0칸 (교안의 가상 사례)</span><ul><li>「저희 팀이 RAG 기반 로트 판단 도우미를 만들었습니다. RAG와 Agent, 벡터 검색을 사용했습니다. 정확도가 높아서 현장 반응이 좋았습니다. 덕분에 현장 대기 시간도 많이 줄었습니다. 특별히 어려운 점 없이 잘 마무리했습니다.」</li></ul><table class="bt" style="max-width:none"><thead><tr><th>칸</th><th>고를 수 있는 문장</th><th>교안의 판정</th></tr></thead><tbody><tr><td>01 상황과 내 역할</td><td>저희 팀이 RAG 기반 로트 판단 도우미를 만들었습니다.</td><td>약함: "저희 팀"만 있고, 그 안에서 내가 무엇을 맡았는지가 없음</td></tr><tr><td></td><td>저는 로트 판단 도우미 프로젝트에 팀원으로 참여했습니다.</td><td>보통: "저는"은 나왔지만 무엇을 맡았는지가 없음. 참여는 역할이 아님</td></tr><tr><td></td><td>고쳐 쓴 문장 1</td><td>강함: 어떤 문제였는지 먼저 말하고, 팀이 한 일과 내 몫을 갈라서 말함</td></tr><tr><td>02 행동</td><td>RAG와 Agent, 벡터 검색을 사용했습니다.</td><td>약함: 도구 이름뿐임. 다른 지원자도 똑같이 말할 수 있는 문장</td></tr><tr><td></td><td>고쳐 쓴 문장 2</td><td>강함: 본 것(구판이 섞임)과 정한 것(최신 개정판만 검색)이 함께 있음</td></tr><tr><td>03 결과</td><td>정확도가 높아서 현장 반응이 좋았습니다.</td><td>약함: "높다", "좋다"는 형용사임. 숫자가 하나도 없음</td></tr><tr><td></td><td>정확도 80%를 달성했습니다.</td><td>보통: 숫자는 생겼지만 무엇 가운데 80%인지, 무엇과 견준 것인지 없음</td></tr><tr><td></td><td>고쳐 쓴 문장 3</td><td>강함: 분모(10개 가운데), 조건(같은 질문), 비교 대상(키워드 방식, 첫 판)이 다 있음</td></tr><tr><td>04 근거와 가정</td><td>결과는 자료로 정리했고, 현장 대기 시간은 12분에서 3분으로 줄었습니다.</td><td>보통: 자료는 가리켰지만 3분은 잰 적 없는 숫자임. 가정이라고 밝혀야 함</td></tr><tr><td></td><td>고쳐 쓴 문장 4</td><td>강함: 어느 자료인지 가리키고, 확인한 것과 가정한 것을 갈라서 말함</td></tr><tr><td>05 한계와 다음</td><td>특별히 어려운 점 없이 잘 마무리했습니다.</td><td>약함: 틀린 적이 없다는 말은 재 보지 않았다는 말로 들림</td></tr><tr><td></td><td>어려움도 있었지만 팀원들과 협력해서 잘 해결했습니다.</td><td>보통: 무슨 일이 있었고 그래서 무엇을 바꿨는지가 없음</td></tr><tr><td></td><td>고쳐 쓴 문장 5</td><td>강함: 무슨 일이 있었는지와 그 뒤에 무엇을 바꿨는지가 함께 있음</td></tr></tbody></table><ul><li>다섯 칸을 모두 강한 문장으로 고르면 점검표 다섯 칸이 모두 켜지고, 예상 낭독 시간 약 60초(259음절)로 60초 답이 완성된다.</li></ul></div><ul><li>문제없이 진행되는 프로젝트는 없으므로, 문제가 생겼을 때 대충 해결하고 넘기지 않고 했던 실수를 겸허하게 돌아보며 데이터로 정리해 두는 것이 면접과 포트폴리오의 밑거름이 된다.</li><li>지금 재료가 많지 않다면 다른 사람의 답변이나 지우 씨의 사례를 교정해 보는 연습을 해 두면, 나중에 재료가 생겼을 때 내 답도 다듬을 여유가 생긴다.</li></ul></dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>60초 답을 포트폴리오 한 장으로 옮긴다</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>말을 글로 펼친다</dt>
+<dd><ul><li>말은 하고 나면 사라지지만 글은 남으며, 포트폴리오는 새로 짓기보다 방금 만든 60초 답을 한 장에 펼치면 된다.</li></ul><div class="exb"><span class="exl">EX · 로트 판단 도우미: 야간의 보류 판단을 근거와 함께 돕기 · 해맞이정밀 품질팀 지우 (포트폴리오의 내용은 강의용 가정)</span><table class="bt" style="max-width:1100px"><thead><tr><th>칸</th><th>내용</th></tr></thead><tbody><tr><td>문제</td><td>야간에 신입 혼자 내려야 하는 로트 보류 판단. 근거를 직접 찾으면 한 건에 평균 12분</td></tr><tr><td>내 역할</td><td>검증 담당. 평가 질문 설계와 채점. 고친 뒤의 재확인</td></tr><tr><td>내가 내린 결정 세 가지</td><td>1 모른다고 답해야 정답인 문항을 평가 질문에 넣음<br>2 구판이 섞이지 않게 최신 개정판만 검색하게 함<br>3 고칠 때마다 평가 질문 전체를 다시 돌리게 함</td></tr><tr><td>검증</td><td>평가 질문 10개. 기준선은 키워드 방식<br>통과: 키워드 6개, 1판 8개, 고친 판 10개<br>붙임: 문항별 결과표, 실행 기록</td></tr><tr><td>한계와 다음</td><td>문항이 10개뿐임<br>대기 시간 3분은 재지 못한 가정<br>현장 실패 사례로 문항을 늘릴 계획</td></tr></tbody></table></div><ul><li>60초 답의 다섯 문장이 그대로 소제목이 되고, 답의 순서대로 펼친다.</li><li>말로 가리킨 결과표, 실행 기록, 전후 비교 같은 자료를 직접 붙이며, 이런 시각 자료가 말로 하는 답과 갈리는 결정적인 차이이다.</li><li>도구 목록 대신 결정 셋을 적고, 결정마다 무엇을 보고 정했는지를 쓴다.</li></ul></dd>
+<dt>재료는 프로젝트의 네 영역 A~D에 이미 있다</dt>
+<dd><table class="bt" style="max-width:1100px"><thead><tr><th>프로젝트의 네 영역</th><th>담은 것</th><th>옮겨 갈 칸</th></tr></thead><tbody><tr><td>A 결정과 사업 질문</td><td>바꿀 업무 판단과 행동, 연구 질문</td><td>문제</td></tr><tr><td>B 판단 구조와 서비스 설계</td><td>판단에 쓰는 근거와 승인자, 설계도</td><td>내가 내린 결정 세 가지</td></tr><tr><td>C 데이터와 문서 근거</td><td>쓸 데이터와 문서, 그 출처</td><td>검증</td></tr><tr><td>D 검증과 도입 판단</td><td>검증 계획, 평가 질문, 오류 유형</td><td>검증, 한계와 다음</td></tr><tr><td>기여 지도</td><td></td><td>내 역할</td></tr></tbody></table><ul><li>팀 작업지로 합칠 때는 어느 칸이 내 작업지에서 왔는지 표시해 둔다.</li></ul></dd>
+<dt>옮겨 적을 때 흔한 실수 세 가지</dt>
+<dd><table class="bt" style="max-width:1100px"><thead><tr><th>실수</th><th>이렇게 적기 쉬움</th><th>고치는 법</th></tr></thead><tbody><tr><td>도구 이름 늘어놓기</td><td>RAG, Agent, Vector Search, Harness 활용</td><td>도구마다 무엇을 보고 정했는지 한 줄</td></tr><tr><td>「우리」 뒤에 숨기</td><td>우리 팀은 평가 체계를 구축함</td><td>기여 지도의 내 몫 세 칸에서 주어를 「나」로</td></tr><tr><td>안 잰 효과를 잰 것처럼</td><td>현장 대기 시간 75% 단축</td><td>잰 숫자와 가정한 숫자에 꼬리표를 붙임</td></tr></tbody></table><ul><li>「RAG를 써서 문서와 관련된 이런 문제를 이렇게 풀었다」처럼 도구 이름을 쓰는 것은 괜찮지만, 명사만 늘어놓으면 안 된다.</li><li>하지 않은 일을 한 것처럼 말하면 「어떻게 측정하셨어요?」 같은 꼬리 질문에 결국 무너지고, 앞에서 한 모든 말의 신뢰까지 의심받는다.</li><li>내기 전에 교안의 「내 문장 점검」 탭에 내 문장을 넣어 보고, 끝으로 「이 숫자를 내가 쟀는가?」를 스스로 묻는다.</li></ul></dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>일주일 뒤의 면접과 확인 질문</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>세 질문이 답 안에 이미 있다</dt>
+<dd><div class="exb"><span class="exl">EX · 진짜 면접에서 (가상 사례)</span><table class="bt" style="max-width:1100px"><thead><tr><th>정 팀장이 물었던 세 질문</th><th>지우 씨의 60초 답</th></tr></thead><tbody><tr><td>그중에 본인이 하신 일은 뭐죠?</td><td>① 팀이 만들었고, 저는 검증을 맡았습니다<br>② 구판이 섞인 것을 보고 최신 개정판만 검색</td></tr><tr><td>정확도는 어떻게 재셨습니까?</td><td>③ 10개 가운데 8개, 키워드 방식은 6개<br>④ 결과표와 실행 기록, 대기 시간은 가정</td></tr><tr><td>틀린 적은 없었나요?</td><td>⑤ 전에 맞던 문항이 틀린 적이 있습니다</td></tr></tbody></table><ul><li>지우 씨의 60초 답에 세 질문의 답이 다 들어가 있었으므로, 진짜 면접에서 나온 새 질문은 「6번 문항이 왜 틀어졌는지, 조금 더 들려주시겠어요?」였다.</li></ul></div><ul><li>답을 들은 면접관이 다시 「무엇을 하셨죠?」라고 묻는다면 방금 한 말을 이해하지 못한 것이므로 경고 신호이다.</li><li>반대로 틀렸던 부분을 더 들려 달라는 질문은 질문이 지원자의 근거 위로 옮겨 왔다는 뜻이며, 이렇게 되면 지원자가 면접을 이끌 수도 있다.</li></ul></dd>
+<dt>확인 질문: 이 문장에서 빠진 것은?</dt>
+<dd><ul><li>포트폴리오에서 흔히 보는 두 문장 「챗봇 정확도를 90%까지 올렸습니다.」와 「팀원들과 협업해 Agent를 구현했습니다.」에서 빠진 것을 팀과 나, 결정과 이유, 숫자의 꼬리표, 근거와 가정, 한계와 다음을 힌트로 찾는다.</li></ul><div class="exb"><span class="exl">EX · 빠진 것을 채워 고쳐 쓴 예 (고쳐 쓴 문장은 설명용 가상 예시)</span><table class="bt" style="max-width:none"><thead><tr><th>처음 문장</th><th>빠진 것</th><th>고쳐 쓴 예</th></tr></thead><tbody><tr><td>챗봇 정확도를 90%까지 올렸습니다.</td><td>분모와 비교 대상 없음 · 주어 없음</td><td>제가 만든 평가 질문 20개 가운데 통과가 14개에서 18개로 늘었습니다. 문서 조각을 문단 단위로 다시 나눈 뒤였습니다.</td></tr><tr><td>팀원들과 협업해 Agent를 구현했습니다.</td><td>내 몫 없음 · 도구 이름만 있음</td><td>팀이 보류 요청 Agent를 만들었고, 저는 도구 실행이 실패했을 때의 처리를 맡았습니다. 실패했는데 완료했다고 답하는 사례를 보고, 실패하면 사람에게 넘기도록 정했습니다.</td></tr></tbody></table></div><ul><li>정답은 하나가 아니며, 다른 사람의 포트폴리오나 면접 답변, 그리고 내 답변에서 빠진 곳을 스스로 찾아 채울 수 있으면 충분하다.</li></ul></dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<section class="rc pg st">
+<h2>새벽의 경보에서 면접 의자까지</h2>
+<div class="body stw"><div class="tx">
+<dl class="kb">
+<dt>지우 씨가 지나온 계단</dt>
+<dd><table class="bt" style="max-width:1100px"><thead><tr><th>단계</th><th>다룬 것</th></tr></thead><tbody><tr><td>기술을 고름</td><td>누가 판단을 돕는가, 제품의 다섯 요소</td></tr><tr><td>모델의 원리를 앎</td><td>예측, 문맥, 종이 한 장, 뜻의 주소</td></tr><tr><td>공장의 지식을 연결함</td><td>두 서랍, 두 사서, 세 답의 채점</td></tr><tr><td>틀린 곳을 찾아 잼</td><td>범인 찾기, 시험지, 회귀</td></tr><tr><td>내 말로 설명함</td><td>팀과 나, 숫자, 근거, 한계</td></tr></tbody></table><ul><li>사례를 공장으로 든 것은 이 과정의 분야가 피지컬 AI와 관련되어 있기 때문이며, 꼭 공장이어야 하는 것은 아니다.</li><li>1년 전의 지우 씨는 경보 앞에서 무엇을 할지 몰랐던 3개월 차였고, 지금의 지우 씨는 한 일을 근거와 한계까지 60초에 말한다.</li></ul></dd>
+<dt>같은 길을 내 팀 과제로 걷는다</dt>
+<dd><ul><li>기여 지도는 끝난 뒤에 기억으로 그리지 않고, 프로젝트 첫날부터 매일 저녁 「오늘 내가 정한 것」, 「오늘 내가 만든 것」, 「오늘 내가 확인한 것」 세 줄씩 쌓는다.</li></ul><div class="exb"><span class="exl">EX · 매일 저녁 세 줄의 예</span><ul><li>정한 것은 「모른다고 답해야 정답인 문항을 평가 질문에 넣기로 함」, 만든 것은 「평가 질문 10개 초안과 통과 기준」, 확인한 것은 「키워드 방식은 10개 가운데 6개 통과」처럼 적는다.</li></ul></div><ul><li>어떤 상황을 해결하고 싶은지, 나의 역할과 내린 결정은 무엇인지, 검증은 어떻게 할지, 어떤 한계가 있었고 다음에 무엇을 할지를 매일 돌아보면 프로젝트의 경험이 풍성해진다.</li></ul></dd>
+</dl>
+</div>
+<aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
+</section>
+<nav class="ses-nav pg" aria-label="차시 이동"><a class="mono" href="#physical-ai-c10-s3" style="text-decoration:none">← 3차시</a><a class="mono" href="#physical-ai-c10-s5" style="text-decoration:none">5차시 →</a></nav>
+</template>
+<template id="notes-physical-ai-c10-s4">
 </template>
 <template id="sub-physical-ai-c10-s5">
 <style>
@@ -3150,7 +3427,7 @@ python eval.py 로 평가셋 실행
 </div>
 <aside class="rail" data-label="메모" aria-live="polite"><div class="rail-in"><div class="rail-h mono"><span class="rail-tt">메모</span><button type="button" class="rail-x" aria-label="닫기">닫기</button></div><div class="rail-body"></div></div></aside></div>
 </section>
-<nav class="ses-nav pg" aria-label="차시 이동"><a class="mono" href="#physical-ai-c10-s3" style="text-decoration:none">← 3차시</a><span></span></nav>
+<nav class="ses-nav pg" aria-label="차시 이동"><a class="mono" href="#physical-ai-c10-s4" style="text-decoration:none">← 4차시</a><span></span></nav>
 </template>
 <template id="notes-physical-ai-c10-s5">
 </template>
@@ -24017,7 +24294,7 @@ function fitTitle(){
 function route(){
   const slug=location.hash.slice(1);
   if(location.hash==='#physical-ai-c02-s6b')location.replace('#physical-ai-c02-s6');
-  const SUB={'postech-special-s01':'실시간 특강 1회차 현업자가 들려주는 AI 활용과 취업 이야기','physical-ai-c02':'제2교과 AI 모델의 원리와 선택','physical-ai-c04-s1':'제4교과 1차시 데이터·관계도·판단 온톨로지의 차이','physical-ai-c04-s2':'제4교과 2차시 업무 판단 하나에서 시작하는 판단 캔버스','physical-ai-c04-s3':'제4교과 3차시 객체 식별자·기준 시점·업무 용어의 정렬','physical-ai-c04-s4':'제4교과 4차시 근거·규칙·예외와 정보 공백 구분','physical-ai-c04-s5':'제4교과 5차시 업무 상태의 변화와 다음 행동 설계','physical-ai-c04-s6':'제4교과 6차시 권한·사람 승인·중단과 되돌림 기준','physical-ai-c04-s7':'제4교과 7차시 판단 근거와 사람의 수정 이유를 남기는 기록','physical-ai-c04-s8':'제4교과 8차시 실행 결과에 따른 규칙·예외의 갱신','physical-ai-c04-s9':'제4교과 9차시 사용자 화면과 뒤의 업무를 잇는 서비스 설계','physical-ai-c04-s10':'제4교과 10차시 서비스 설계와 기술 아키텍처의 대응','physical-ai-c05-s1':'제5교과 1차시 업무 질문을 데이터 단위·시점·계산 기준으로 바꾸기','physical-ai-c05-s2':'제5교과 2차시 CSV 자연어 분석과 원자료 수치 검증','physical-ai-c05-s3':'제5교과 3차시 실습 데이터 구조와 BigQuery 접속','physical-ai-c05-s4':'제5교과 4차시 SQL 생성과 업무 질의 구현','physical-ai-c05-s5':'제5교과 5차시 질의 결과 검증과 결측·중복·시점 점검','physical-ai-c05-s6':'제5교과 6차시 현실세계 데이터는 어떻게 모이는가, 센서·신호·엣지','physical-ai-c06-s1':'제6교과 1차시 현장 지식을 모델에 연결하기: 데이터 질의와 문서 검색(RAG)','physical-ai-c06-s2':'제6교과 2차시 키워드 검색과 Vector Search의 비교','physical-ai-c06-s3':'제6교과 3차시 문서·Chunk·검색·답변의 연결과 검색 결과 검증','physical-ai-c06-s4':'제6교과 4차시 공통 식별자로 데이터와 문서 연결','physical-ai-c06-s5':'제6교과 5차시 설비 매뉴얼·작업표준서 RAG 구현','physical-ai-c06-s6':'제6교과 6차시 정형 질의와 문서 근거를 연결하는 RAG 구현','physical-ai-c06-s7':'제6교과 7차시 검색·응답·인용의 품질 평가','physical-ai-c07-s1':'제7교과 1차시 Tool Calling과 도구 실행의 구분','physical-ai-c07-s2':'제7교과 2차시 근거 수집 Agent의 최소 구현','physical-ai-c07-s3':'제7교과 3차시 반복 실행·재시도·종료 조건 구현','physical-ai-c07-s4':'제7교과 4차시 역할 분담과 검수를 포함한 다중 Agent','physical-ai-c07-s5':'제7교과 5차시 상태·규칙·승인 절차를 실행 코드로 구현','physical-ai-c07-s6':'제7교과 6차시 실행 기록 저장과 실패 재현','physical-ai-c07':'제7교과 Agent와 Harness 구현','physical-ai-c08-s1':'제8교과 1차시 데이터는 어떻게 전달하는가, 통신·데이터 전송·품질 문제','physical-ai-c08-s2':'제8교과 2차시 현장에서 AI를 돌리는 법, 엣지·온디바이스 AI','physical-ai-c08-s3':'제8교과 3차시 여러 현장이 함께 배우는 AI, 연결 및 데이터 공유','physical-ai-c08-s4':'제8교과 4차시 산업 문제를 데이터·행동·평가 조건으로 해석','physical-ai-c08-s5':'제8교과 5차시 시뮬레이션·합성데이터·모방학습','physical-ai-c08':'제8교과 피지컬 AI 현장 적용','physical-ai-c09-s2':'제9교과 2차시 평가셋·기준선·사람 평가 설계','physical-ai-c09-s5':'제9교과 5차시 주장·수치·출처·실행 기록을 잇는 검증 근거 정리','physical-ai-c09-s1':'제9교과 1차시 통합 시스템 오류의 원인 구분: 데이터·검색·생성·도구 실행','physical-ai-c09-s4':'제9교과 4차시 평가셋 실행과 예외·회귀 검증','physical-ai-c09-s3':'제9교과 3차시 데이터·RAG·Agent·Harness 통합 구현','physical-ai-c09':'제9교과 시스템 통합과 검증','physical-ai-c10-s1':'제10교과 1차시 오류·검수·운영 비용을 반영한 도입 판단','physical-ai-c10-s2':'제10교과 2차시 온라인 작업지를 대면 팀 과제의 출발점으로 정리','physical-ai-c10-s3':'제10교과 3차시 문제·시연·효과·한계를 설명하는 Business Story','physical-ai-c10-s5':'제10교과 5차시 종강 특강: 제조 AI, 기업은 어떤 사람을 찾을까?','physical-ai-c10':'제10교과 도입 판단과 대면 프로젝트 준비','physical-ai-c06':'제6교과 문서 검색과 현장 RAG','physical-ai-c05':'제5교과 현장 데이터의 질의와 검증','physical-ai-c04':'제4교과 판단 온톨로지와 서비스 설계','physical-ai-c03':'제3교과 도메인 조사와 사업 문제정의','physical-ai-c03-s2':'제3교과 2차시 주장·출처·수치·날짜의 대조','physical-ai-c03-s3':'제3교과 3차시 CLUE: 바꿀 결정과 행동 선정','physical-ai-c03-s4':'제3교과 4차시 사업 질문을 검증 가능한 연구 질문으로 전환','physical-ai-c03-s5':'제3교과 5차시 Profit Curve: 기술 성능과 업무 성과의 관계','physical-ai-c03-s6':'제3교과 6차시 기준선·성과지표·확대와 중단 기준','physical-ai-c03-s7':'제3교과 7차시 사용자·구매자·승인자의 요구 확인','physical-ai-c03-s8':'제3교과 8차시 현업 도입 조건과 사용 시나리오 검증','physical-ai-c03-s9':'제3교과 9차시 XYZ로 데이터·기능·업무 필요 연결','physical-ai-c03-s1':'제3교과 1차시 산업 용어와 조사 질문 정리','physical-ai-c02-s1':'제2교과 1차시 토큰과 언어모델의 예측','physical-ai-c02-s2':'제2교과 2차시 Transformer와 Attention','physical-ai-c02-s3':'제2교과 3차시 Context의 구성','physical-ai-c02-s4':'제2교과 4차시 Embedding: 텍스트·이미지를 벡터로 표현하기','physical-ai-c02-s5':'제2교과 5차시 멀티모달 Foundation Model과 VLM','physical-ai-c02-s6':'제2교과 6차시 VLA와 로봇 Foundation Model','physical-ai-c02-s7':'제2교과 7차시 과제 요구사항에 따른 모델 비교·선택','manabe-room-a':'「생성의 조건」 전시실 A','manabe-room-b':'「과거의 지속」 전시실 B','manabe-room-c':'「응답과 응답 사이」 전시실 C','physical-ai-c01':'제1교과 산업·업무와 AI 적용 기회','physical-ai-c01-s1':'제1교과 1차시 제조 가치사슬과 현장의 업무','physical-ai-c01-s2':'제1교과 2차시 피지컬 AI의 적용 범위와 현장 도입 조건','physical-ai-c01-s3':'제1교과 3차시 AI·ML·Foundation Model의 역할','physical-ai-c01-s4':'제1교과 4차시 AI 제품의 다섯 요소','physical-ai-c01-s5':'제1교과 5차시 AI Taxonomy로 업무의 적용 기회 찾기','physical-ai-c01-s6':'제1교과 6차시 적용 후보의 효과·데이터·실행 가능성 비교'};
+  const SUB={'postech-special-s01':'실시간 특강 1회차 현업자가 들려주는 AI 활용과 취업 이야기','physical-ai-c02':'제2교과 AI 모델의 원리와 선택','physical-ai-c04-s1':'제4교과 1차시 데이터·관계도·판단 온톨로지의 차이','physical-ai-c04-s2':'제4교과 2차시 업무 판단 하나에서 시작하는 판단 캔버스','physical-ai-c04-s3':'제4교과 3차시 객체 식별자·기준 시점·업무 용어의 정렬','physical-ai-c04-s4':'제4교과 4차시 근거·규칙·예외와 정보 공백 구분','physical-ai-c04-s5':'제4교과 5차시 업무 상태의 변화와 다음 행동 설계','physical-ai-c04-s6':'제4교과 6차시 권한·사람 승인·중단과 되돌림 기준','physical-ai-c04-s7':'제4교과 7차시 판단 근거와 사람의 수정 이유를 남기는 기록','physical-ai-c04-s8':'제4교과 8차시 실행 결과에 따른 규칙·예외의 갱신','physical-ai-c04-s9':'제4교과 9차시 사용자 화면과 뒤의 업무를 잇는 서비스 설계','physical-ai-c04-s10':'제4교과 10차시 서비스 설계와 기술 아키텍처의 대응','physical-ai-c05-s1':'제5교과 1차시 업무 질문을 데이터 단위·시점·계산 기준으로 바꾸기','physical-ai-c05-s2':'제5교과 2차시 CSV 자연어 분석과 원자료 수치 검증','physical-ai-c05-s3':'제5교과 3차시 실습 데이터 구조와 BigQuery 접속','physical-ai-c05-s4':'제5교과 4차시 SQL 생성과 업무 질의 구현','physical-ai-c05-s5':'제5교과 5차시 질의 결과 검증과 결측·중복·시점 점검','physical-ai-c05-s6':'제5교과 6차시 현실세계 데이터는 어떻게 모이는가, 센서·신호·엣지','physical-ai-c06-s1':'제6교과 1차시 현장 지식을 모델에 연결하기: 데이터 질의와 문서 검색(RAG)','physical-ai-c06-s2':'제6교과 2차시 키워드 검색과 Vector Search의 비교','physical-ai-c06-s3':'제6교과 3차시 문서·Chunk·검색·답변의 연결과 검색 결과 검증','physical-ai-c06-s4':'제6교과 4차시 공통 식별자로 데이터와 문서 연결','physical-ai-c06-s5':'제6교과 5차시 설비 매뉴얼·작업표준서 RAG 구현','physical-ai-c06-s6':'제6교과 6차시 정형 질의와 문서 근거를 연결하는 RAG 구현','physical-ai-c06-s7':'제6교과 7차시 검색·응답·인용의 품질 평가','physical-ai-c07-s1':'제7교과 1차시 Tool Calling과 도구 실행의 구분','physical-ai-c07-s2':'제7교과 2차시 근거 수집 Agent의 최소 구현','physical-ai-c07-s3':'제7교과 3차시 반복 실행·재시도·종료 조건 구현','physical-ai-c07-s4':'제7교과 4차시 역할 분담과 검수를 포함한 다중 Agent','physical-ai-c07-s5':'제7교과 5차시 상태·규칙·승인 절차를 실행 코드로 구현','physical-ai-c07-s6':'제7교과 6차시 실행 기록 저장과 실패 재현','physical-ai-c07':'제7교과 Agent와 Harness 구현','physical-ai-c08-s1':'제8교과 1차시 데이터는 어떻게 전달하는가, 통신·데이터 전송·품질 문제','physical-ai-c08-s2':'제8교과 2차시 현장에서 AI를 돌리는 법, 엣지·온디바이스 AI','physical-ai-c08-s3':'제8교과 3차시 여러 현장이 함께 배우는 AI, 연결 및 데이터 공유','physical-ai-c08-s4':'제8교과 4차시 산업 문제를 데이터·행동·평가 조건으로 해석','physical-ai-c08-s5':'제8교과 5차시 시뮬레이션·합성데이터·모방학습','physical-ai-c08':'제8교과 피지컬 AI 현장 적용','physical-ai-c09-s2':'제9교과 2차시 평가셋·기준선·사람 평가 설계','physical-ai-c09-s5':'제9교과 5차시 주장·수치·출처·실행 기록을 잇는 검증 근거 정리','physical-ai-c09-s1':'제9교과 1차시 통합 시스템 오류의 원인 구분: 데이터·검색·생성·도구 실행','physical-ai-c09-s4':'제9교과 4차시 평가셋 실행과 예외·회귀 검증','physical-ai-c09-s3':'제9교과 3차시 데이터·RAG·Agent·Harness 통합 구현','physical-ai-c09':'제9교과 시스템 통합과 검증','physical-ai-c10-s1':'제10교과 1차시 오류·검수·운영 비용을 반영한 도입 판단','physical-ai-c10-s2':'제10교과 2차시 온라인 작업지를 대면 팀 과제의 출발점으로 정리','physical-ai-c10-s3':'제10교과 3차시 문제·시연·효과·한계를 설명하는 Business Story','physical-ai-c10-s5':'제10교과 5차시 종강 특강: 제조 AI, 기업은 어떤 사람을 찾을까?','physical-ai-c10-s4':'제10교과 4차시 포트폴리오 준비','physical-ai-c10':'제10교과 도입 판단과 대면 프로젝트 준비','physical-ai-c06':'제6교과 문서 검색과 현장 RAG','physical-ai-c05':'제5교과 현장 데이터의 질의와 검증','physical-ai-c04':'제4교과 판단 온톨로지와 서비스 설계','physical-ai-c03':'제3교과 도메인 조사와 사업 문제정의','physical-ai-c03-s2':'제3교과 2차시 주장·출처·수치·날짜의 대조','physical-ai-c03-s3':'제3교과 3차시 CLUE: 바꿀 결정과 행동 선정','physical-ai-c03-s4':'제3교과 4차시 사업 질문을 검증 가능한 연구 질문으로 전환','physical-ai-c03-s5':'제3교과 5차시 Profit Curve: 기술 성능과 업무 성과의 관계','physical-ai-c03-s6':'제3교과 6차시 기준선·성과지표·확대와 중단 기준','physical-ai-c03-s7':'제3교과 7차시 사용자·구매자·승인자의 요구 확인','physical-ai-c03-s8':'제3교과 8차시 현업 도입 조건과 사용 시나리오 검증','physical-ai-c03-s9':'제3교과 9차시 XYZ로 데이터·기능·업무 필요 연결','physical-ai-c03-s1':'제3교과 1차시 산업 용어와 조사 질문 정리','physical-ai-c02-s1':'제2교과 1차시 토큰과 언어모델의 예측','physical-ai-c02-s2':'제2교과 2차시 Transformer와 Attention','physical-ai-c02-s3':'제2교과 3차시 Context의 구성','physical-ai-c02-s4':'제2교과 4차시 Embedding: 텍스트·이미지를 벡터로 표현하기','physical-ai-c02-s5':'제2교과 5차시 멀티모달 Foundation Model과 VLM','physical-ai-c02-s6':'제2교과 6차시 VLA와 로봇 Foundation Model','physical-ai-c02-s7':'제2교과 7차시 과제 요구사항에 따른 모델 비교·선택','manabe-room-a':'「생성의 조건」 전시실 A','manabe-room-b':'「과거의 지속」 전시실 B','manabe-room-c':'「응답과 응답 사이」 전시실 C','physical-ai-c01':'제1교과 산업·업무와 AI 적용 기회','physical-ai-c01-s1':'제1교과 1차시 제조 가치사슬과 현장의 업무','physical-ai-c01-s2':'제1교과 2차시 피지컬 AI의 적용 범위와 현장 도입 조건','physical-ai-c01-s3':'제1교과 3차시 AI·ML·Foundation Model의 역할','physical-ai-c01-s4':'제1교과 4차시 AI 제품의 다섯 요소','physical-ai-c01-s5':'제1교과 5차시 AI Taxonomy로 업무의 적용 기회 찾기','physical-ai-c01-s6':'제1교과 6차시 적용 후보의 효과·데이터·실행 가능성 비교'};
   if(SUB[slug]){view.replaceChildren(document.getElementById('sub-'+slug).content.cloneNode(true));document.body.className='dark';document.title=SUB[slug];onHome=false;setupNotes(slug);window.scrollTo(0,0);return}
   const rec=RECORDS.find(r=>r.slug===slug);
   if(!rec&&slug==='records'&&onHome){document.getElementById('records').scrollIntoView({behavior:'smooth'});return}
